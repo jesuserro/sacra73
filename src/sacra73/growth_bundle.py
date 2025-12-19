@@ -43,6 +43,8 @@ COUNTS = {
     47: "forty-seven",
     53: "fifty-three",
     55: "fifty-five",
+    56: "fifty-six",
+    59: "fifty-nine",
 }
 
 

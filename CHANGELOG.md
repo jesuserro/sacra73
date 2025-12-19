@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.13
+
+- Added supported reference identities for 1 and 2 Corinthians, Galatians and Ephesians (`s73.ref.1co`, `s73.ref.2co`, `s73.ref.gal`, `s73.ref.eph`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; pending digests align with Director proofread titles on existing section IDs.
+- Recorded `releases/v0.6.13.json` as a pending-private structure candidate on the exact v0.6.12 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.18.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 56 reference outlines and three unchanged alternatives, with `test_v0613_release_keeps_v0612_pointers_and_lists_pending_structure` and a wrong-count regression at fifty-six proposals. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.13 notes](releases/v0.6.13.md).
+
 ## v0.6.12
 
 - Bound Director-approved scoped distribution for Acts and Romans under [S73-20261219-GROWTH-17](releases/v0.6.12-structure-approval.json) with exact `v0.6.12-structure-approval.json` (`c244ef58e704bafb36eb8a9e94d04a6d086dfed02ab0b458bd7dc57cc87e089f`), manifest `fd8d319f374e02ecdfc23fc2b3773766766121c2ccf8a75a781ca35756be2126` and checksums `7c38931365070b7d44e8aac98649c199c2921d08d44a958a485976c1ca973912` (Director build verified twice at candidate HEAD `b7c585f`).
