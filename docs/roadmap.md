@@ -39,7 +39,7 @@ its artifacts are separate gates.
 | v0.6.10 | Approved-scoped. Hosea, Joel, Amos, Obadiah, Jonah and Micah (44 references); [GROWTH-15](../releases/v0.6.10-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.11 | Approved-scoped. Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (50 references; all 46 OT books and 4 Gospels); [GROWTH-16](../releases/v0.6.11-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.12 | Approved-scoped. Acts and Romans (52 references); [GROWTH-17](../releases/v0.6.12-structure-approval.json). GitHub publication and canonical activation are separate gates. |
-| v0.6.13 | Pending-private candidate. 1–2 Corinthians, Galatians and Ephesians (56 references); independent review and scoped decision pending. |
+| v0.6.13 | Approved-scoped. 1–2 Corinthians, Galatians and Ephesians (56 references); [GROWTH-18](../releases/v0.6.13-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.14 | Philippians, Colossians and 1–2 Thessalonians (60). |
 | v0.6.15 | 1–2 Timothy, Titus, Philemon and Hebrews (65). |
 | v0.6.16 | James, 1–2 Peter and 1–2–3 John and Jude (72). |
