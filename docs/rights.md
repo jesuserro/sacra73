@@ -106,5 +106,10 @@ link to the [v0.3.0 wording](../releases/v0.3.0.md) and
 
 Source wording, source notes, raw provenance notes, archives, personal
 information, private paths, Navarra and new third-party content remain
-excluded. All other revisions and scopes are denied by default. Canonical
-activation requires a successful full-source backup and restore rehearsal.
+excluded. All other revisions and scopes are denied by default. The decision
+covers the exact revisions and formats it names. It does not cover new
+revisions, other books, other editions or other formats. Canonical activation
+requires a successful full-source backup and restore rehearsal. The Director
+activated the native outline and the seven approved revisions in the
+canonical database on 2026-12-12 after that rehearsal. The reviewer is an AI,
+and human editorial acceptance of the pilots is pending.

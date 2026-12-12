@@ -11,13 +11,14 @@ its artifacts are separate gates.
 | v0.2 | PostgreSQL foundations. Verify PostgreSQL 19 and Liquibase, establish reproducible migrations, and test with Python, Psycopg, and pytest. |
 | v0.2.1 | GitHub-first validation and lightweight main sentinel. Verify full rollout CI and measure eligible reuse on the next substantive PR. |
 | v0.3 | Text. Ingest a cleared edition with reproducible checks and verified passage mappings. Publish early complete text distributions once canon coverage and redistribution rights are verified. |
-| v0.4.0 | Native Outlines & Versioning. Recover sparse edition-native structure with stable passage links, source evidence, rights and immutable reviewed revisions. |
-| v0.4.1 | [S73 Reference Outline](reference-outline.md). Develop a translation-independent editorial outline in Spanish, then English. Pilot Genesis, John, Psalms and Daniel in that order. Require independent review before expansion. |
-| v0.4.2 | [Alternative Outlines](alternative-outlines.md). Support reviewed literary, narrative and thematic structures with discontinuous or overlapping ranges. |
-| v0.4.3 | [Versioned Structural Fingerprints](fingerprints.md). Deterministically measure tree structure, depth, boundaries, density, coverage, branching, relative lengths and distributions. Version methods and results independently and reuse identical results. Prototype visualizations with real data. |
-| v0.4.4 | Spanish Edition. Review Torres Amat as a candidate, including edition-specific rights and native coverage. |
-| v0.4.5 | Latin Edition. Review the Clementine Vulgate as a candidate, including edition-specific rights and native coverage. |
-| v0.4.6 | Multiedition Structural Consensus. Require verified mappings, distinguish missing data from measured zero, and account for source dependencies before counting independent evidence. |
+| v0.4.0 | Published. Native Outlines & Versioning. Recover sparse edition-native structure with stable passage links, source evidence, rights and immutable reviewed revisions. |
+| v0.4.1 | Published within v0.4.3. [S73 Reference Outline](reference-outline.md). Develop a translation-independent editorial outline in Spanish, then English. Pilot Genesis, John, Psalms and Daniel in that order. Require independent review before expansion. |
+| v0.4.2 | Published within v0.4.3. [Alternative Outlines](alternative-outlines.md). Support reviewed literary, narrative and thematic structures with discontinuous or overlapping ranges. |
+| v0.4.3 | Published. Cumulative release of v0.4.1 to v0.4.3. [Versioned Structural Fingerprints](fingerprints.md). Deterministically measure tree structure, depth, boundaries, density, coverage, branching, relative lengths and distributions. Version methods and results independently and reuse identical results. Prototype visualizations with real data. |
+| v0.4.3.1 | Maintenance. Structural quality and reproducibility. Fix chained outline loads in one transaction, document [recovery and exact reproduction](recovery.md), record [pilot review notes](pilot-review.md) and correct stale status text. Code and documentation only: no new dataset, schema, edition or export. |
+| v0.4.4 | Deferred. Spanish Edition. Review Torres Amat as a candidate, including edition-specific rights and native coverage. |
+| v0.4.5 | Deferred. Latin Edition. Review the Clementine Vulgate as a candidate, including edition-specific rights and native coverage. |
+| v0.4.6 | Deferred. Multiedition Structural Consensus. Require verified mappings, distinguish missing data from measured zero, and account for source dependencies before counting independent evidence. |
 | v0.5 | Connections. Ingest cleared references and validate source and target locators. |
 | v0.6 | Open Data Packs & Observatory. Automate reproducible cleared releases with rights, notices, manifests and visible coverage. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
@@ -31,6 +32,26 @@ its artifacts are separate gates.
 
 Later work includes red-letter presentation, additional languages, tradition
 sources, and an API or MCP interface.
+
+## Status after v0.4.3
+
+Every version through v0.4.3 is published. v0.4.1 and v0.4.2 were
+integrated into the cumulative v0.4.3 release and have no tags of their own.
+The Director activated the canonical database on 2026-12-12, after a
+full-source backup and restore rehearsal, with the v0.4.0 native outline and
+the seven revision-1 outlines. The published datasets are the
+[reference outlines](reference-outline.md), the
+[alternative outlines](alternative-outlines.md) and the
+[structural fingerprints](fingerprints.md), under the scoped
+[rights decision](rights.md). An AI reviewer independently reviewed the
+pilots. [Human editorial acceptance remains pending](pilot-review.md) and
+no 73-book expansion is approved.
+
+The v0.4.4 to v0.4.6 work waits on rights review and source acquisition.
+v0.4.3.1 acquires no source. "Candidate" in the
+older release notes and changelog entries is historical wording from before
+publication. The v0.4.3.1 technical manifest links the unchanged dataset
+manifests and publishes no new dataset.
 
 ## v0.1.1 acceptance and rights gate
 
@@ -64,5 +85,5 @@ The [PostgreSQL operations guide](postgresql.md) records the verified pins,
 isolation, migration and restore commands. The [v0.2.0 technical
 manifest](../releases/v0.2.0.json) references the published catalogue.
 The Director activates the single canonical WSL Docker instance after review.
-NAS copies are deferred pending recovery. CI uses its own disposable
+NAS copies are deferred pending recovery, as [recovery](recovery.md) notes. CI uses its own disposable
 Compose project and volume. Neon remains an optional later deployment choice.

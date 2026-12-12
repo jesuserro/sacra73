@@ -1,6 +1,20 @@
 # Changelog
 
-## v0.4.3 candidate
+## v0.4.3.1
+
+- Fixed loading several outlines in one outer transaction: each loader now
+  defers the section-to-revision key itself, and a failing proposal rolls back
+  the whole batch. Added synthetic and full-source regression tests.
+- Documented recovery of the private inputs and backups, exact reproduction
+  of the published v0.4.3 structure bundle, and factual pilot review notes.
+- Corrected status wording in the roadmap, README and rights policy. Marked
+  earlier candidate notes as historical. Explained the retained
+  `Private · HOLD` label in the approved fingerprint SVG.
+- Code and documentation only: no dataset, schema, edition or export change.
+
+See the [v0.4.3.1 notes](releases/v0.4.3.1.md).
+
+## v0.4.3
 
 - Integrated the v0.4.1 reference outline milestone for Genesis, John,
   Psalms and Daniel and the v0.4.2 milestone for three alternative outlines.
@@ -11,12 +25,12 @@
 See the [cumulative candidate notes](releases/v0.4.3.md) for the artifact
 scope and pending gates.
 
-## v0.4.0 candidate
+## v0.4.0
 
 - Added native passage spans, private WEBC outline recovery and immutable
   accepted outline revisions. See the [candidate notes](releases/v0.4.0.md).
 
-## v0.3.0 candidate
+## v0.3.0
 
 - Added pinned WEBC ingestion for the complete Catholic book set and the
   revision-scoped native unit schema.
@@ -25,7 +39,7 @@ scope and pending gates.
 
 See the [v0.3.0 candidate notes](releases/v0.3.0.md) for source and scope.
 
-## v0.2.1 candidate
+## v0.2.1
 
 - Use focused local validation and require the full hosted PR check on the
   exact merge tree.

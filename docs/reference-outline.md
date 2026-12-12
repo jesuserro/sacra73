@@ -86,6 +86,30 @@ S73_REFERENCE_USFM="$USFM_ARCHIVE" \
   tests/integration/test_database.py::test_reference_outline_full_source
 ```
 
+## Loading several proposals
+
+`reference_outline.load`, `alternative_outline.load` and
+`native_outlines.load` each open their own transaction, so a caller can run
+several of them inside one outer `conn.transaction()`. Every load defers the
+section-to-revision key at its start, inserts the sections before their
+revision row, then checks the key before it returns. A previous load in the
+same outer transaction therefore cannot leave the key immediate and make the
+next load fail. A failing proposal rolls back all earlier proposals in the
+batch. Repeating the same batch verifies the stored records and inserts
+nothing. Dry runs still roll back only their own savepoint.
+
+```python
+with conn.transaction():
+    for proposal in proposals:
+        loader = alt.load if isinstance(proposal, alt.Proposal) else ref.load
+        loader(conn, books, proposal, review=reviews[proposal.digest()], dry_run=False)
+```
+
+`test_chained_outline_loads_are_atomic` covers this with synthetic books.
+The private full-source `test_structure_batch_full_source` loads the seven
+approved proposals in one transaction when `S73_REFERENCE_PROPOSAL`,
+`S73_ALTERNATIVE_DIR` and `S73_REFERENCE_USFM` are set.
+
 ## Export gate
 
 The four revision-1 pilots received independent editorial acceptance and
