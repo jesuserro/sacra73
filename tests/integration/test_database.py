@@ -28,6 +28,9 @@ from sacra73 import (
     webc_promote,
     webc_verify,
 )
+from sacra73 import (
+    reference_outline as ref,
+)
 from sacra73.ingest import CANON, RELEASE_DIGESTS, RELEASE_MANIFEST, load_catalogue
 
 pytestmark = pytest.mark.database
@@ -1027,3 +1030,93 @@ def check_outline_constraints(
             " VALUES ('bad',1,%s,%s,%s,'missing',NULL)",
             webc_load.KEY,
         )
+
+
+@pytest.mark.skipif(
+    "S73_REFERENCE_PROPOSAL" not in os.environ,
+    reason="provide the private Genesis proposal and pinned archive for the pilot",
+)
+def test_reference_outline_full_source(database: Database) -> None:
+    proposal = ref.Proposal.read(Path(os.environ["S73_REFERENCE_PROPOSAL"]))
+    archive = Path(os.environ["S73_REFERENCE_USFM"])
+    books, _ = webc.parse(archive)
+    assert len(books) == 73
+    database.run("run", "--rm", "--build", "migrate")
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+
+    approval = ref.Review(
+        "accepted", proposal.digest(), "Disposable integration fixture", "2026-12-12"
+    )
+    second = replace(
+        proposal,
+        revision=proposal.revision + 1,
+        predecessor_sha256=proposal.digest(),
+        sections=(
+            replace(proposal.sections[0], es="Génesis · revisión de prueba"),
+            *proposal.sections[1:],
+        ),
+    )
+    review_two = replace(approval, content_sha256=second.digest())
+    with database.connect("owner") as owner:
+        assert ref.load(owner, books, proposal)
+        with owner.transaction():
+            assert (
+                owner.execute(
+                    "SELECT 1 FROM outline.identity WHERE outline_id = %s",
+                    (ref.OUTLINE,),
+                ).fetchone()
+                is None
+            )
+        with pytest.raises(PermissionError):
+            ref.load(owner, books, proposal, dry_run=False)
+        with pytest.raises(ValueError, match="predecessor"):
+            ref.load(owner, books, second, review=review_two, dry_run=False)
+        assert ref.load(owner, books, proposal, review=approval, dry_run=False)
+        assert not ref.load(owner, books, proposal, review=approval, dry_run=False)
+        with pytest.raises(ValueError, match="exact proposal"):
+            ref.load(
+                owner,
+                books,
+                proposal,
+                review=replace(approval, reviewed_on="2026-12-13"),
+            )
+        assert ref.load(owner, books, second, review=review_two, dry_run=False)
+        assert not ref.load(owner, books, second, review=review_two, dry_run=False)
+        assert not ref.load(owner, books, proposal, review=approval, dry_run=False)
+        identities = owner.execute(
+            """
+            SELECT section_id, position, parent_position
+            FROM outline.section WHERE outline_id = %s AND revision = %s
+            ORDER BY position
+            """,
+            (ref.OUTLINE, 1),
+        ).fetchall()
+        assert [row[0] for row in identities] == [item.id for item in proposal.sections]
+        assert (
+            identities
+            == owner.execute(
+                """
+            SELECT section_id, position, parent_position
+            FROM outline.section WHERE outline_id = %s AND revision = %s
+            ORDER BY position
+            """,
+                (ref.OUTLINE, 2),
+            ).fetchall()
+        )
+        assert owner.execute(
+            """
+            SELECT revision, wording FROM outline.title
+            WHERE outline_id = %s AND section_id = %s AND language = 'es'
+            ORDER BY revision
+            """,
+            (ref.OUTLINE, ref.OUTLINE),
+        ).fetchall() == [(1, proposal.sections[0].es), (2, second.sections[0].es)]
+        with pytest.raises(psycopg.errors.RaiseException), owner.transaction():
+            owner.execute(
+                "UPDATE outline.title SET wording = 'changed' WHERE outline_id = %s",
+                (ref.OUTLINE,),
+            )
