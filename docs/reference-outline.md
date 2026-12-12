@@ -88,10 +88,10 @@ S73_REFERENCE_USFM="$USFM_ARCHIVE" \
 
 ## Export gate
 
-Genesis received independent editorial acceptance. John, Psalms and Daniel
-await independent editorial decisions. Export for every pilot is on
-**HOLD** pending a separate Director rights decision.
-After both decisions, add `--review .webc/review.json --approval
+The four revision-1 pilots received independent editorial acceptance and
+scoped Director rights clearance under S73-20261212-REF-ALT-FP-01. Together
+they contain 238 sections, including 208 leaves, and cover 5,541 native units.
+For a single-pilot export, add `--review .webc/review.json --approval
 .webc/rights.json --export .webc/new-bundle` to the preview command. Obtain
 the rights file from the approving authority and keep it in trusted local
 storage. Its required fields are:
@@ -133,4 +133,4 @@ this approval replace the single-pilot `outline` and `content_sha256`
 fields with the exact ordered `revisions` array from the manifest design.
 The remaining scope fields match the single-pilot approval. Any missing
 pilot, clashing order, changed digest, missing review or incomplete
-rights scope prevents staging. The four-pilot export remains on HOLD.
+rights scope prevents staging. The exact four approved revisions may be staged under the [rights policy](rights.md).

@@ -1,0 +1,252 @@
+# SPDX-License-Identifier: Apache-2.0
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import pytest
+
+from sacra73 import alternative_outline as alt
+from sacra73 import fingerprint as fp
+from sacra73 import reference_outline as ref
+from sacra73 import structure_bundle as bundle
+from sacra73 import webc
+
+PARSE_ARCHIVE = webc.parse
+
+
+@dataclass
+class Inputs:
+    archive: Path
+    references: list[Path]
+    alternatives: list[Path]
+    reviews: Path
+    approval: Path
+
+    def stage(self, out: Path) -> None:
+        bundle.stage(
+            out,
+            self.archive,
+            self.references,
+            self.alternatives,
+            self.reviews,
+            self.approval,
+        )
+
+
+@pytest.fixture
+def inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Inputs:
+    books = [
+        webc.parse_book(
+            "private-path.usfm",
+            f"\\id {code} fixture\n\\c 1\n\\v 1 PRIVATE WORDING\n".encode(),
+            code,
+            1,
+            1,
+        )
+        for code in ref.PILOTS.values()
+    ]
+    proposals: list[ref.Proposal] = []
+    references: list[Path] = []
+    alternatives: list[Path] = []
+    approved: dict[str, str] = {}
+    for outline in bundle.OUTLINES:
+        provenance = (
+            1,
+            None,
+            "PRIVATE REASON",
+            "Codex",
+            "Fixture model",
+            "PRIVATE METHOD",
+        )
+        locator = f"{outline.split('.')[2].upper()}.1.1"
+        if outline in ref.PILOTS:
+            part = outline + ".001"
+            proposal = ref.Proposal(
+                *provenance,
+                outline=outline,
+                sections=(
+                    ref.Section(outline, None, "Libro", "Book"),
+                    ref.Section(part, outline, "Parte", "Part"),
+                    ref.Section(
+                        outline + ".002", part, "Inicio", "Opening", locator, locator
+                    ),
+                ),
+            )
+            selected = references
+        else:
+            proposal = alt.Proposal(
+                *provenance,
+                outline=outline,
+                kind="thematic",
+                overlap=False,
+                sections=(
+                    alt.Section(
+                        outline,
+                        None,
+                        "Tema",
+                        "Theme",
+                        ranges=((locator, locator),),
+                        boundary_note="PRIVATE NOTE",
+                    ),
+                ),
+            )
+            selected = alternatives
+        proposals.append(proposal)
+        approved[outline] = proposal.digest()
+        document = dict(asdict(proposal), status="pending", witness=ref.WITNESS)
+        if isinstance(proposal, alt.Proposal):
+            document["sections"] = [
+                {
+                    key: value
+                    for key, value in asdict(section).items()
+                    if key not in {"start", "end"}
+                }
+                for section in proposal.sections
+            ]
+        path = tmp_path / f"{outline}.json"
+        path.write_bytes(ref.json_bytes(document))
+        selected.append(path)
+
+    reviews = tmp_path / "reviews.json"
+    reviews.write_bytes(
+        ref.json_bytes(
+            {
+                key: asdict(
+                    ref.Review("accepted", digest, bundle.REVIEWER, "2026-12-12")
+                )
+                for key, digest in approved.items()
+            }
+        )
+    )
+    approval = tmp_path / "approval.json"
+    approval.write_bytes(
+        ref.json_bytes(
+            dict(
+                ref.export_scope(),
+                revisions=[
+                    dict(outline=key, revision=1, content_sha256=approved[key])
+                    for key in ref.PILOTS
+                ],
+                approved_by=bundle.AUTHORITY,
+                decision=bundle.DECISION,
+            )
+        )
+    )
+    monkeypatch.setattr(bundle, "approved_digests", lambda: approved)
+    # Pin synthetic evidence while leaving staging and projection code in use.
+    proof = tmp_path / "synthetic-proof"
+    fingerprints = [
+        fp.record(proof, proposal, ref.witness_book(proposal, books))
+        for proposal in proposals
+    ]
+    monkeypatch.setattr(bundle, "SVG_SHA256", webc.digest(fp.render(fingerprints)))
+    monkeypatch.setattr(
+        bundle,
+        "FINGERPRINT_JSON_SHA256",
+        {path.name: webc.digest(path.read_bytes()) for path in proof.iterdir()},
+    )
+    archive = tmp_path / "archive.zip"
+    archive.write_bytes(b"wrong archive")
+
+    def parse_fixture(
+        _: Path,
+    ) -> tuple[list[webc.Book], dict[str, dict[str, int | str]]]:
+        return books, {}
+
+    monkeypatch.setattr(bundle.webc, "parse", parse_fixture)
+    return Inputs(archive, references, alternatives, reviews, approval)
+
+
+@pytest.mark.parametrize(
+    ("target", "before", "after", "error", "match"),
+    [
+        ("reference", b'"Libro"', b'"Changed"', PermissionError, "unapproved proposal"),
+        (
+            "alternative",
+            b'"Tema"',
+            b'"Changed"',
+            PermissionError,
+            "unapproved proposal",
+        ),
+        (
+            "alternative",
+            b'"Tema"',
+            b'"Changed", "path": "/private"',
+            ValueError,
+            "unexpected alternative",
+        ),
+        (
+            "reference",
+            ref.WITNESS[-1].encode(),
+            b"wrong",
+            ValueError,
+            "pinned reference",
+        ),
+        ("reviews", b'"accepted"', b'"rejected"', PermissionError, "unexpected review"),
+        ("approval", b'"markdown"', b'"csv"', PermissionError, "rights approval"),
+    ],
+)
+def test_stage_denies_invalid_inputs(
+    inputs: Inputs,
+    tmp_path: Path,
+    target: str,
+    before: bytes,
+    after: bytes,
+    error: type[Exception],
+    match: str,
+) -> None:
+    path = {
+        "reference": inputs.references[0],
+        "alternative": inputs.alternatives[0],
+        "reviews": inputs.reviews,
+        "approval": inputs.approval,
+    }[target]
+    path.write_bytes(path.read_bytes().replace(before, after, 1))
+    out = tmp_path / "denied"
+    with pytest.raises(error, match=match):
+        inputs.stage(out)
+    assert not out.exists()
+
+
+def test_stage_rejects_archive_digest(
+    inputs: Inputs,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(bundle.webc, "parse", PARSE_ARCHIVE)
+    out = tmp_path / "denied"
+    with pytest.raises(ValueError, match="archive size or digest mismatch"):
+        inputs.stage(out)
+    assert not out.exists()
+
+
+def test_stage_is_byte_deterministic(inputs: Inputs, tmp_path: Path) -> None:
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    inputs.stage(first)
+    inputs.stage(second)
+    files = {path.name: path.read_bytes() for path in first.iterdir()}
+    assert files == {path.name: path.read_bytes() for path in second.iterdir()}
+    checksums = files.pop("SHA256SUMS")
+    assert (
+        checksums
+        == "".join(
+            f"{webc.digest(data)}  {name}\n" for name, data in sorted(files.items())
+        ).encode()
+    )
+    assert len(files) == 15
+    for data in files.values():
+        assert b"PRIVATE " not in data
+        assert b"private-path" not in data
+        assert b"boundary_note" not in data
+
+
+def test_stage_rejects_changed_fingerprint_record(
+    inputs: Inputs,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(bundle, "FINGERPRINT_JSON_SHA256", {})
+    out = tmp_path / "denied"
+    with pytest.raises(PermissionError, match="fingerprint JSON differs"):
+        inputs.stage(out)
+    assert not out.exists()

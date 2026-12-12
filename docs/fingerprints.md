@@ -59,7 +59,32 @@ ranges, background shows gaps, and translucent marks expose overlap.
 Section IDs and integer offsets appear in SVG tooltips. Method and result
 records are under `.webc/fingerprints/`.
 
-The private candidates, JSON records and SVG are on **HOLD** for export
-under the [rights policy](rights.md). The prototype compares positions
+The [rights policy](rights.md) permits staging the exact version-1 method,
+seven result records and generated SVG under S73-20261212-REF-ALT-FP-01.
+The prototype compares positions
 within each outline's own witness book. Cross-edition mapping and similarity
 search belong to later roadmap versions.
+
+## Stage the reviewed structure bundle
+
+Use the exact seven proposals and trusted local records issued under the
+decision. The review JSON is an object keyed by outline ID, with each
+value in the [reference review format](reference-outline.md). The reference
+approval uses the cumulative scope described in the same document. Keep
+both files and the proposal inputs in private storage.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.structure_bundle \
+  "$USFM_ARCHIVE" .webc/structure-bundle \
+  --reference "$GENESIS_REF" "$JOHN_REF" "$PSALMS_REF" "$DANIEL_REF" \
+  --alternative "$GENESIS_ALT" "$JOHN_ALT" "$PSALMS_ALT" \
+  --review "$REVIEWS" --reference-approval "$REFERENCE_APPROVAL"
+```
+
+The output directory must be new. It holds the two outline datasets in JSON
+and Markdown, the eight fingerprint JSON records, the SVG, the structure
+manifest, the NOTICE and SHA256SUMS. The command checks the regenerated JSON
+and SVG against the reviewed hashes. The SVG retains the prototype's
+`Private · HOLD` label to preserve the exact reviewed bytes. Artifact
+rights and publication status are recorded separately. Run
+`sha256sum -c SHA256SUMS` from the staged directory.
