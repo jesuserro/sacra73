@@ -66,7 +66,7 @@ the literary, narrative or thematic kind in the section evidence for the
 editorial outline. The database rehearsal verifies the pinned witness and
 all stored rows, then rolls back. An authorized apply requires
 `--apply --review .webc/review.json` with independent acceptance of the
-exact proposal digest. Use the [reference outline review format](reference-outline.md#proposals-and-validation).
+exact proposal digest. Use the [reference outline review format](reference-outline.md).
 An exact apply rerun verifies the accepted rows. For a rehearsal of an
 already accepted revision, pass its original review record.
 
