@@ -1,0 +1,65 @@
+# Versioned structural fingerprints
+
+Sacra73 computes `s73.fp.structure` version 1 for a validated reference or
+alternative outline proposal over the pinned WEBC witness. The metrics use
+the resolved hierarchy and native units. Both numbered and structural units
+count once per native position. A verse bridge counts as one unit. Editorial
+titles affect the proposal content digest and leave the metric payload
+identical. The preview also stays identical after a title-only revision.
+
+## Metrics
+
+| Field | Definition |
+| --- | --- |
+| Depth and branching | Root depth is zero. Branching is a histogram of immediate child counts for parents with children. Per-depth entries report section and leaf counts, branching, and length statistics. |
+| Coverage and gaps | Covered units are the root's unit union, including explicit parent ranges. Coverage divides that count by witness units in the book. Gaps are maximal uncovered ranges. |
+| Section length | A section counts each selected native unit once. Relative length divides that count by root units. Overlap between sections contributes to each section independently. |
+| Boundaries | Ranges use zero-based half-open witness offsets. Each maximal contiguous leaf range has two normalized edges, each offset divided by the book's witness unit count. Discontinuous leaves retain all edges. |
+| Density | Count non-root sections once overall and once per chapter they intersect. Divide by the book or chapter's native unit count and multiply by 100. A section spanning chapters contributes to each of those chapters. |
+| Length distribution | Include all sections, including the root. Min and max are integers. Quartiles and median use linear interpolation at `p × (n − 1)` on ascending lengths. |
+
+Calculations use integer or exact rational arithmetic. Ratios, density,
+normalized edges, and interpolated quantiles are decimal strings with six
+fractional places, rounded to nearest with ties to even. Positions in gaps and
+ranges remain integers so two nearby edges remain distinguishable even if
+their normalized strings coincide.
+
+## Identity and storage
+
+Method records use the algorithm ID and version as their file key. SHA-256
+of the canonical method record identifies its definition. A result revision
+is the SHA-256 of a canonical identity object with `algorithm`,
+`algorithm_version`, `outline`, `outline_sha256` and `witness`. The
+result record carries that identity, the method record digest, and the
+fingerprint payload. The outline content digest comes from its proposal
+format. A changed proposal digest or method version yields a distinct result
+revision.
+
+Canonical bytes are UTF-8 compact JSON with sorted keys, no ASCII escaping,
+and one terminal LF. Histogram counts use integer keys before serialization
+and JSON string keys on disk. Existing files are compared byte for byte.
+An exact rerun creates no revision. A different payload at an existing key
+aborts. Files are staged in the destination directory and installed using an
+exclusive hard link. The local filesystem must support hard links.
+
+## Private prototype
+
+From the repository worktree, pass the pinned USFM archive and repeat each
+proposal flag in the order you want in the preview.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.fingerprint \
+  "$USFM_ARCHIVE" --reference "$GENESIS_PROPOSAL" \
+  --alternative "$JOHN_ALTERNATIVE"
+```
+
+Open the resulting `.webc/fingerprints-<sha256>.svg` locally. Each outline
+has a witness-width strip for each depth. Colored segments show exact unit
+ranges, background shows gaps, and translucent marks expose overlap.
+Section IDs and integer offsets appear in SVG tooltips. Method and result
+records are under `.webc/fingerprints/`.
+
+The private candidates, JSON records and SVG are on **HOLD** for export
+under the [rights policy](rights.md). The prototype compares positions
+within each outline's own witness book. Cross-edition mapping and similarity
+search belong to later roadmap versions.
