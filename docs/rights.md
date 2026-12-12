@@ -86,3 +86,25 @@ The export excludes all source wording, notes, front matter, archived material
 and Navarra content. It retains eBible.org attribution and terms and links
 to the existing WEBC wording distribution. The approval authorizes this
 field scope and format. The Director controls publication separately.
+
+## Sacra73 reference, alternative and fingerprint approval
+
+The Sacra73 Director recorded S73-20261212-REF-ALT-FP-01 on 2026-12-12.
+The [source registry](sources.toml) pins the seven reviewed revision-1
+content digests, the WEBC USFM SHA-256 and the `s73.fp.structure` version 1
+method file SHA-256. Codex proposed the AI-assisted content. Claude Sonnet
+5.5 (S73 session director, AI) independently reviewed the revisions.
+
+Attribute the original editorial titles, organization, boundaries and
+creative visualization to Sacra73 under CC-BY-4.0 to the extent the project
+holds rights. CC0-1.0 applies to factual IDs, native locators, coverage and
+numerical metrics where rights permit. The format scope covers outline JSON
+and Markdown and the exact deterministic fingerprint method and results in
+JSON with their generated SVG. Preserve eBible.org attribution and terms and
+link to the [v0.3.0 wording](../releases/v0.3.0.md) and
+[v0.4.0 native outline](../releases/v0.4.0.md).
+
+Source wording, source notes, raw provenance notes, archives, personal
+information, private paths, Navarra and new third-party content remain
+excluded. All other revisions and scopes are denied by default. Canonical
+activation requires a successful full-source backup and restore rehearsal.

@@ -59,7 +59,8 @@ ranges, background shows gaps, and translucent marks expose overlap.
 Section IDs and integer offsets appear in SVG tooltips. Method and result
 records are under `.webc/fingerprints/`.
 
-The private candidates, JSON records and SVG are on **HOLD** for export
-under the [rights policy](rights.md). The prototype compares positions
+The [rights policy](rights.md) permits staging the exact version-1 method,
+seven result records and generated SVG under S73-20261212-REF-ALT-FP-01.
+The prototype compares positions
 within each outline's own witness book. Cross-edition mapping and similarity
 search belong to later roadmap versions.

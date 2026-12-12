@@ -146,3 +146,44 @@ factual_scope = [
 inference_terms = "CC-BY-4.0"
 inference_scope = "Sacra73 inferred ranges labeled sacra73-inference"
 publisher_terms = "https://ebible.org/eng-web-c/copyright.htm"
+
+[structure_approval]
+decision = "S73-20261212-REF-ALT-FP-01"
+approved_by = "Sacra73 Director"
+reviewer = "Claude Sonnet 5.5 (S73 session director, AI)"
+proposer = "Codex"
+decided_on = 2026-12-12
+status = "approved-scoped"
+source = "eng-web-c"
+revision = "2026-12-07"
+witness_sha256 = "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b"
+proposal_revision = 1
+outline_formats = ["JSON", "Markdown"]
+editorial_terms = "CC-BY-4.0"
+editorial_scope = ["original Sacra73 titles", "organization and boundaries"]
+factual_terms = "CC0-1.0"
+factual_scope = ["IDs", "native locators", "coverage", "numerical metrics"]
+fingerprint_formats = ["JSON", "SVG"]
+fingerprint_method = "s73.fp.structure"
+fingerprint_method_version = 1
+fingerprint_method_sha256 = "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93"
+excluded = [
+  "source wording",
+  "source notes",
+  "raw provenance notes",
+  "archives",
+  "personal information",
+  "private paths",
+  "Navarra",
+  "new third-party content",
+]
+publisher_terms = "https://ebible.org/eng-web-c/copyright.htm"
+
+[structure_approval.content_sha256]
+"s73.ref.gen" = "718a387b9ba644862c9002b8f8c58152a79b31a2f2b0823089f396cc5bcb6327"
+"s73.ref.jhn" = "35d62e0c89db7ce8dfe32cd8899e99a550815102af821bbb618ef4334c557e0b"
+"s73.ref.psa" = "d2c08ded0f2a621f1a6b0a7be081612ba3d249602de3fd0e388b9f5b973d3701"
+"s73.ref.dan" = "0b258ed2cc62af0f8c3d1fb0c803632e93c3629ecb468632c63683bb79a4875f"
+"s73.alt.gen.narrative-of-promise" = "7b503459ddbed809d007c22001456294e291725dff4c42b4574644b6e572c511"
+"s73.alt.jhn.signs" = "8d1ad289a14928f7cb67fbf04ee115d29cc83d7883d539ec0e1dce730479d0e7"
+"s73.alt.psa.theme-refuge" = "e0a40694fc51c0086f942fbfdce03ae77f8cce13b019a3ba0d4d135f33357c3f"
