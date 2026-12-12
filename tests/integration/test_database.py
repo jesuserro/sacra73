@@ -19,6 +19,7 @@ from zipfile import ZipFile
 import psycopg
 import pytest
 
+from sacra73 import alternative_outline as alt
 from sacra73 import (
     catalogue,
     native_outlines,
@@ -1203,3 +1204,95 @@ def check_reference_pilots(
     for row in (bundle / "SHA256SUMS").read_text().splitlines():
         digest, name = row.split("  ")
         assert webc.digest((bundle / name).read_bytes()) == digest
+
+
+@pytest.mark.skipif(
+    "S73_ALTERNATIVE_DIR" not in os.environ,
+    reason="provide the private alternative proposals and pinned archive",
+)
+def test_alternative_outline_full_source(database: Database) -> None:
+    folder = Path(os.environ["S73_ALTERNATIVE_DIR"])
+    genesis, john, psalms = (
+        alt.Proposal.read(folder / f"{outline}-r1.json")
+        for outline in (
+            "s73.alt.gen.narrative-of-promise",
+            "s73.alt.jhn.signs",
+            "s73.alt.psa.theme-refuge",
+        )
+    )
+    books, _ = webc.parse(Path(os.environ["S73_ALTERNATIVE_USFM"]))
+    assert len(books) == 73
+    database.run("run", "--rm", "--build", "migrate")
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+
+    secondary_id = "s73.alt.gen.fixture-second"
+    secondary = replace(
+        genesis,
+        outline=secondary_id,
+        kind="thematic",
+        sections=(replace(genesis.sections[1], id=secondary_id, parent=None),),
+    )
+    updated = replace(
+        genesis,
+        revision=2,
+        predecessor_sha256=genesis.digest(),
+        reason="Test a title revision",
+        sections=(
+            replace(genesis.sections[0], es="La promesa y sus generaciones"),
+            *genesis.sections[1:],
+        ),
+    )
+    with database.connect("owner") as owner:
+        with pytest.raises(PermissionError, match="independent"):
+            alt.load(owner, books, genesis, dry_run=False)
+        assert alt.load(owner, books, genesis)
+        with owner.transaction():
+            assert owner.execute(
+                "SELECT count(*) FROM outline.identity"
+            ).fetchone() == (0,)
+            assert owner.execute(
+                "SELECT count(*) FROM scripture.native_passage"
+            ).fetchone() == (0,)
+        for proposal in (genesis, john, psalms, secondary, updated):
+            review = ref.Review(
+                "accepted",
+                proposal.digest(),
+                "Disposable integration fixture",
+                "2026-12-12",
+            )
+            assert alt.load(owner, books, proposal, review=review, dry_run=False)
+            assert not alt.load(owner, books, proposal, review=review, dry_run=False)
+
+        assert owner.execute("SELECT count(*) FROM outline.identity").fetchone() == (4,)
+        assert owner.execute(
+            "SELECT revision, predecessor, section_id, wording FROM outline.revision"
+            " JOIN outline.title USING (outline_id, revision)"
+            " WHERE outline_id = %s AND section_id = %s AND language = 'es'"
+            " ORDER BY revision",
+            (genesis.outline, genesis.outline),
+        ).fetchall() == [
+            (1, None, genesis.outline, genesis.sections[0].es),
+            (2, 1, genesis.outline, updated.sections[0].es),
+        ]
+        for proposal in (genesis, john, psalms, secondary, updated):
+            tree = alt.resolve(proposal, ref.witness_book(proposal, books))
+            assert owner.execute(
+                "SELECT section_id, section_passage.position,"
+                " array_agg(coalesce(numbered_locator, structural_locator)"
+                " ORDER BY native_passage_span.position)"
+                " FROM outline.section_passage"
+                " JOIN outline.section USING (outline_id, revision, section_id)"
+                " JOIN scripture.native_passage_span USING (passage_id)"
+                " WHERE (outline_id, revision) = (%s, %s)"
+                " GROUP BY section.position, section_id, section_passage.position"
+                " ORDER BY section.position, section_passage.position",
+                (proposal.outline, proposal.revision),
+            ).fetchall() == [
+                (item.section.id, position, [unit.locator for unit in passage])
+                for item in tree
+                for position, passage in enumerate(item.passages, 1)
+            ]

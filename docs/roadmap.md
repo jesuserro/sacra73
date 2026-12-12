@@ -13,7 +13,7 @@ its artifacts are separate gates.
 | v0.3 | Text. Ingest a cleared edition with reproducible checks and verified passage mappings. Publish early complete text distributions once canon coverage and redistribution rights are verified. |
 | v0.4.0 | Native Outlines & Versioning. Recover sparse edition-native structure with stable passage links, source evidence, rights and immutable reviewed revisions. |
 | v0.4.1 | [S73 Reference Outline](reference-outline.md). Develop a translation-independent editorial outline in Spanish, then English. Pilot Genesis, John, Psalms and Daniel in that order. Require independent review before expansion. |
-| v0.4.2 | Alternative Outlines. Support reviewed literary, narrative and thematic structures with discontinuous or overlapping ranges. |
+| v0.4.2 | [Alternative Outlines](alternative-outlines.md). Support reviewed literary, narrative and thematic structures with discontinuous or overlapping ranges. |
 | v0.4.3 | Versioned Structural Fingerprints. Deterministically measure tree structure, depth, boundaries, density, coverage, branching, relative lengths and distributions. Version methods and results independently and reuse identical results. Prototype visualizations with real data. |
 | v0.4.4 | Spanish Edition. Review Torres Amat as a candidate, including edition-specific rights and native coverage. |
 | v0.4.5 | Latin Edition. Review the Clementine Vulgate as a candidate, including edition-specific rights and native coverage. |
