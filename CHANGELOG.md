@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.4.3 candidate
+
+- Integrated the v0.4.1 reference outline milestone for Genesis, John,
+  Psalms and Daniel and the v0.4.2 milestone for three alternative outlines.
+- Added deterministic version-1 structural fingerprints and an SVG preview.
+- Staged a rights-scoped candidate for the three new datasets, with links
+  to the existing catalogue, WEBC wording and native outline datasets.
+
+See the [cumulative candidate notes](releases/v0.4.3.md) for the artifact
+scope and pending gates.
+
 ## v0.4.0 candidate
 
 - Added native passage spans, private WEBC outline recovery and immutable
