@@ -115,8 +115,12 @@ class ResolvedSection:
     section: Section
     parent_position: int | None
     depth: int
-    units: tuple[NativeUnit, ...]
+    passages: tuple[tuple[NativeUnit, ...], ...]
     leaf: bool
+
+    @property
+    def units(self) -> tuple[NativeUnit, ...]:
+        return tuple(unit for passage in self.passages for unit in passage)
 
 
 def witness_book(proposal: Proposal, books: list[webc.Book]) -> webc.Book:
@@ -126,7 +130,11 @@ def witness_book(proposal: Proposal, books: list[webc.Book]) -> webc.Book:
     return book
 
 
-def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
+def validate_structure(
+    proposal: Proposal, book: webc.Book
+) -> tuple[
+    list[NativeUnit], dict[str, int], dict[str, list[str]], dict[str, tuple[int, int]]
+]:
     if type(proposal.revision) is not int or proposal.revision < 1:
         raise ValueError("revision must be a positive integer")
     previous = proposal.predecessor_sha256
@@ -164,7 +172,7 @@ def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
         raise ValueError("expected one book root")
 
     children: dict[str, list[str]] = {section.id: [] for section in sections}
-    locations: dict[str, tuple[int | None, int]] = {}
+    locations: dict[str, tuple[int, int]] = {}
     ancestors: list[Section] = []
     for position, section in enumerate(sections, 1):
         if section.id in locations or (
@@ -189,6 +197,12 @@ def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
         locations[section.id] = (position, len(ancestors))
         ancestors.append(section)
 
+    return units, positions, children, locations
+
+
+def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
+    units, positions, children, locations = validate_structure(proposal, book)
+    sections = proposal.sections
     ranges: dict[str, tuple[int, int]] = {}
     cursor = 0
     for section in sections:
@@ -235,7 +249,7 @@ def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
             section,
             None if section.parent is None else locations[section.parent][0],
             locations[section.id][1],
-            tuple(units[ranges[section.id][0] : ranges[section.id][1] + 1]),
+            (tuple(units[ranges[section.id][0] : ranges[section.id][1] + 1]),),
             not children[section.id],
         )
         for section in sections
@@ -261,8 +275,10 @@ def metrics(tree: list[ResolvedSection]) -> dict[str, object]:
     }
 
 
-def render(tree: list[ResolvedSection], *, heading: bool = True) -> str:
-    lines = [f"# {NAME}", ""] if heading else []
+def render(
+    tree: list[ResolvedSection], *, heading: bool = True, name: str = NAME
+) -> str:
+    lines = [f"# {name}", ""] if heading else []
     for item in tree:
         section = item.section
         title = " / ".join(
@@ -271,10 +287,11 @@ def render(tree: list[ResolvedSection], *, heading: bool = True) -> str:
         )
         # The title begins a list item's content, where a second list can start.
         title = re.sub(r"^(\d{1,9})?([.+)-])(?=\s)", r"\1\\\2", title)
-        lines.append(
-            f"{'  ' * item.depth}- {title} · `{section.id}` · "
-            f"`{item.units[0].locator}` - `{item.units[-1].locator}`"
+        ranges = ", ".join(
+            f"`{passage[0].locator}` - `{passage[-1].locator}`"
+            for passage in item.passages
         )
+        lines.append(f"{'  ' * item.depth}- {title} · `{section.id}` · {ranges}")
     return "\n".join(lines) + "\n"
 
 
@@ -288,6 +305,19 @@ def load(
 ) -> bool:
     """Return whether the transaction inserted a revision."""
     tree = resolve(proposal, witness_book(proposal, books))
+    return store(conn, books, proposal, tree, review=review, dry_run=dry_run)
+
+
+def store(
+    conn: Connection[Row],
+    books: list[webc.Book],
+    proposal: Proposal,
+    tree: list[ResolvedSection],
+    *,
+    review: Review | None,
+    dry_run: bool,
+    alternative_evidence: dict[str, object] | None = None,
+) -> bool:
     outline = proposal.outline
     if review is None and not dry_run:
         raise PermissionError("independent editorial acceptance is required")
@@ -315,7 +345,6 @@ def load(
     }
     for position, item in enumerate(tree, 1):
         section = item.section
-        passage = prefix + section.id
         tables["outline", "section"].append(
             (
                 *key,
@@ -331,26 +360,31 @@ def load(
                     "methodology": proposal.methodology,
                     "predecessor_sha256": dependency,
                     "boundary_note": section.boundary_note,
+                    **(alternative_evidence or {}),
                 },
             )
         )
         tables["outline", "title"].extend(
             [(*key, section.id, "es", section.es), (*key, section.id, "en", section.en)]
         )
-        tables["scripture", "native_passage"].append((passage, *webc_load.KEY))
-        tables["scripture", "native_passage_span"].extend(
-            (
-                passage,
-                index,
-                *webc_load.KEY,
-                unit.locator if isinstance(unit, webc.Unit) else None,
-                unit.locator if isinstance(unit, webc.StructuralUnit) else None,
+        for link_position, units in enumerate(item.passages, 1):
+            passage = prefix + section.id
+            if alternative_evidence is not None:
+                passage += f"/{link_position}"
+            tables["scripture", "native_passage"].append((passage, *webc_load.KEY))
+            tables["scripture", "native_passage_span"].extend(
+                (
+                    passage,
+                    index,
+                    *webc_load.KEY,
+                    unit.locator if isinstance(unit, webc.Unit) else None,
+                    unit.locator if isinstance(unit, webc.StructuralUnit) else None,
+                )
+                for index, unit in enumerate(units, 1)
             )
-            for index, unit in enumerate(item.units, 1)
-        )
-        tables["outline", "section_passage"].append(
-            (*key, section.id, 1, passage, "explicit", "explicit")
-        )
+            tables["outline", "section_passage"].append(
+                (*key, section.id, link_position, passage, "explicit", "explicit")
+            )
 
     with conn.transaction(force_rollback=dry_run):
         conn.execute("SET LOCAL statement_timeout = '45s'")
