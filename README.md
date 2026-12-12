@@ -27,8 +27,15 @@ private backups. The [v0.2.1 release](releases/v0.2.1.md) adopts GitHub-first CI
 The [v0.3.0 release notes](releases/v0.3.0.md) describe WEBC dataset 0.2.0:
 73 books, 1,328 chapters, 35,408 numbered units and 139 unnumbered native units.
 See the [download and query guide](docs/webc-downloads.md) for the approved
-formats, rights, integrity checks and restoration instructions. The study
-interface and additional editions are future work.
+formats, rights, integrity checks and restoration instructions.
+
+v0.4.0 to v0.4.3 added native outlines, four reference outlines, three
+alternative outlines and seven structural fingerprints, published under a
+scoped rights decision (see the [rights policy](docs/rights.md)). The
+[recovery guide](docs/recovery.md) explains how to restore the private inputs
+and reproduce the v0.4.3 bundle exactly. The [pilot review notes](docs/pilot-review.md)
+record caveats, and human editorial acceptance of the pilots is pending.
+The study interface and additional editions are future work.
 
 - English paths: [general index](en/index.md), [book list](en/books.md),
   [Genesis](en/Gn/index.md), [John](en/Jn/Jn-index.md)

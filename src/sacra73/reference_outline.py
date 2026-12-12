@@ -388,6 +388,10 @@ def store(
 
     with conn.transaction(force_rollback=dry_run):
         conn.execute("SET LOCAL statement_timeout = '45s'")
+        # The section-to-revision key is the only deferrable constraint. A prior
+        # load in the same outer transaction leaves it immediate, so defer it again
+        # before sections precede their revision row; it is checked again below.
+        conn.execute("SET CONSTRAINTS ALL DEFERRED")
         conn.execute(
             "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (outline,)
         )

@@ -85,6 +85,11 @@ The output directory must be new. It holds the two outline datasets in JSON
 and Markdown, the eight fingerprint JSON records, the SVG, the structure
 manifest, the NOTICE and SHA256SUMS. The command checks the regenerated JSON
 and SVG against the reviewed hashes. The SVG retains the prototype's
-`Private · HOLD` label to preserve the exact reviewed bytes. Artifact
-rights and publication status are recorded separately. Run
+`Private · HOLD` label to preserve the exact reviewed bytes. That label
+dates from the private prototype and does not state the artifact's present
+status. v0.4.3 published this exact SVG under the scoped rights decision.
+The [rights policy](rights.md) and [source registry](sources.toml) record
+rights and publication status, and the [review notes](pilot-review.md)
+explain the label. Reproduce the published bytes with the
+[recovery guide](recovery.md). Run
 `sha256sum -c SHA256SUMS` from the staged directory.

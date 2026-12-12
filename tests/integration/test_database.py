@@ -23,6 +23,7 @@ from sacra73 import alternative_outline as alt
 from sacra73 import (
     catalogue,
     native_outlines,
+    structure_bundle,
     webc,
     webc_candidate,
     webc_load,
@@ -472,6 +473,173 @@ def test_webc_ingest_transaction(
         pytest.raises(psycopg.errors.InsufficientPrivilege),
     ):
         reader.execute("SELECT * FROM scripture.native_structural_unit")
+
+
+def synthetic_proposal(
+    book: webc.Book,
+    outline: str,
+    chapters: list[list[webc.Unit | webc.StructuralUnit]],
+    *,
+    revision: int = 1,
+    predecessor: ref.Proposal | None = None,
+    title: str = "Fixture",
+) -> ref.Proposal:
+    sections = [ref.Section(outline, None, f"{title} es", f"{title} en")]
+    sections.append(ref.Section(f"{outline}.001", outline, "Parte", "Part"))
+    for number, units in enumerate(chapters, 2):
+        sections.append(
+            ref.Section(
+                f"{outline}.{number:03}",
+                f"{outline}.001",
+                f"Sección {number}",
+                f"Section {number}",
+                units[0].locator,
+                units[-1].locator,
+            )
+        )
+    return ref.Proposal(
+        revision,
+        predecessor.digest() if predecessor else None,
+        "Synthetic regression fixture",
+        "Fixture proposer",
+        "Fixture model",
+        "Fixture methodology",
+        tuple(sections),
+        outline,
+    )
+
+
+def test_chained_outline_loads_are_atomic(
+    database: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    database.run("run", "--rm", "--build", "migrate")
+    genesis = webc.parse_book(
+        "gen.usfm",
+        b"\\id GEN fixture\n\\c 1\n\\p\n\\v 1 A.\n\\v 2 B.\n\\c 2\n\\p\n\\v 1 C.\n",
+        "GEN",
+        1,
+        1,
+    )
+    psalms = webc.parse_book(
+        "psa.usfm",
+        b"\\id PSA fixture\n\\c 1\n\\d One.\n\\v 1 A.\n\\c 2\n\\d Two.\n\\v 1 B.\n",
+        "PSA",
+        2,
+        2,
+    )
+    books = [genesis, psalms]
+    monkeypatch.setattr(
+        webc_load, "SILVER_SHA256", webc_load.snapshot_digest(webc_load.records(books))
+    )
+    monkeypatch.setattr(
+        webc_load,
+        "STRUCTURAL_SHA256",
+        webc_load.snapshot_digest((webc_load.structural_records(books),)),
+    )
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+
+    def split(book: webc.Book) -> list[list[webc.Unit | webc.StructuralUnit]]:
+        units = webc_candidate.source_order(book)
+        return [[unit for unit in units if unit.chapter == c] for c in book.chapters]
+
+    first = synthetic_proposal(genesis, "s73.ref.gen", split(genesis))
+    second = synthetic_proposal(psalms, "s73.ref.psa", split(psalms))
+    third = synthetic_proposal(
+        psalms,
+        "s73.ref.psa",
+        split(psalms),
+        revision=2,
+        predecessor=second,
+        title="Revised",
+    )
+    bad = replace(third, predecessor_sha256="0" * 64)
+    chain = (first, second, third)
+    reviews = {
+        proposal.digest(): ref.Review(
+            "accepted", proposal.digest(), "Disposable fixture reviewer", "2026-12-12"
+        )
+        for proposal in (*chain, bad)
+    }
+
+    def load_all(owner: psycopg.Connection[tuple[object, ...]]) -> list[bool]:
+        return [
+            ref.load(
+                owner,
+                books,
+                proposal,
+                review=reviews[proposal.digest()],
+                dry_run=False,
+            )
+            for proposal in chain
+        ]
+
+    def counts(owner: psycopg.Connection[tuple[object, ...]]) -> tuple[object, ...]:
+        row = owner.execute(
+            "SELECT (SELECT count(*) FROM outline.revision),"
+            " (SELECT count(*) FROM outline.section),"
+            " (SELECT count(*) FROM outline.title),"
+            " (SELECT count(*) FROM scripture.native_passage)"
+        ).fetchone()
+        assert row is not None
+        return row
+
+    with database.connect("owner") as owner:
+        # A rejected later proposal rolls back every earlier load in the batch.
+        with pytest.raises(ValueError, match="predecessor"), owner.transaction():
+            assert ref.load(
+                owner, books, first, review=reviews[first.digest()], dry_run=False
+            )
+            assert ref.load(
+                owner, books, second, review=reviews[second.digest()], dry_run=False
+            )
+            ref.load(owner, books, bad, review=reviews[bad.digest()], dry_run=False)
+        assert counts(owner) == (0, 0, 0, 0)
+
+        with owner.transaction():
+            assert load_all(owner) == [True, True, True]
+            # Validation is immediate again after each load.
+            with (
+                pytest.raises(psycopg.errors.ForeignKeyViolation),
+                owner.transaction(),
+            ):
+                owner.execute(
+                    "INSERT INTO outline.section VALUES"
+                    " ('s73.ref.gen', 9, 'orphan', 99, NULL,"
+                    " jsonb_build_object('a', 1))"
+                )
+        persisted = counts(owner)
+        assert persisted == (3, 12, 24, 12)
+
+        # Exact replay of the whole batch inserts nothing.
+        with owner.transaction():
+            assert load_all(owner) == [False, False, False]
+        assert counts(owner) == persisted
+
+        # The native recovery uses the same ordering after another load.
+        snapshot = native_outlines.Snapshot([], [], [], [], [])
+        marker = psalms.structural[0]
+        native_outlines.recover_book(
+            psalms,
+            [native_outlines.Marker(marker.marker, marker.offset, marker.end)],
+            snapshot,
+        )
+        with owner.transaction():
+            assert not ref.load(
+                owner, books, first, review=reviews[first.digest()], dry_run=False
+            )
+            assert native_outlines.load(
+                owner,
+                books,
+                snapshot,
+                reviewer="Synthetic fixture",
+                reviewed_on=date(2026, 12, 12),
+                dry_run=False,
+            )
+        assert counts(owner)[0] == 4
 
 
 @pytest.mark.skipif(
@@ -1296,3 +1464,86 @@ def test_alternative_outline_full_source(database: Database) -> None:
                 for item in tree
                 for position, passage in enumerate(item.passages, 1)
             ]
+
+
+@pytest.mark.skipif(
+    not {"S73_REFERENCE_PROPOSAL", "S73_ALTERNATIVE_DIR", "S73_REFERENCE_USFM"}
+    <= os.environ.keys(),
+    reason="provide the private reference and alternative proposals and archive",
+)
+def test_structure_batch_full_source(database: Database) -> None:
+    references = Path(os.environ["S73_REFERENCE_PROPOSAL"]).parent
+    alternatives = Path(os.environ["S73_ALTERNATIVE_DIR"])
+    proposals: list[ref.Proposal] = [
+        *(
+            ref.Proposal.read(references / f"{name}-reference-r1.json")
+            for name in ("genesis", "john", "psalms", "daniel")
+        ),
+        *(
+            alt.Proposal.read(alternatives / f"{outline}-r1.json")
+            for outline in structure_bundle.ALTERNATIVES
+        ),
+    ]
+    assert tuple(proposal.outline for proposal in proposals) == (
+        structure_bundle.OUTLINES
+    )
+    books, _ = webc.parse(Path(os.environ["S73_REFERENCE_USFM"]))
+    database.run("run", "--rm", "--build", "migrate")
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+
+    reviews = {
+        proposal.digest(): ref.Review(
+            "accepted",
+            proposal.digest(),
+            "Disposable integration fixture",
+            "2026-12-12",
+        )
+        for proposal in proposals
+    }
+
+    def load_one(
+        owner: psycopg.Connection[tuple[object, ...]], proposal: ref.Proposal
+    ) -> bool:
+        review = reviews[proposal.digest()]
+        if isinstance(proposal, alt.Proposal):
+            return alt.load(owner, books, proposal, review=review, dry_run=False)
+        return ref.load(owner, books, proposal, review=review, dry_run=False)
+
+    def load_all(
+        owner: psycopg.Connection[tuple[object, ...]], batch: list[ref.Proposal]
+    ) -> list[bool]:
+        return [load_one(owner, proposal) for proposal in batch]
+
+    def counts(owner: psycopg.Connection[tuple[object, ...]]) -> tuple[object, ...]:
+        row = owner.execute(
+            "SELECT (SELECT count(*) FROM outline.revision),"
+            " (SELECT count(*) FROM outline.section),"
+            " (SELECT count(*) FROM outline.title),"
+            " (SELECT count(*) FROM outline.section_passage),"
+            " (SELECT count(*) FROM scripture.native_passage),"
+            " (SELECT count(*) FROM scripture.native_passage_span)"
+        ).fetchone()
+        assert row is not None
+        return row
+
+    # The final proposal depends on a revision that does not exist.
+    broken = replace(proposals[-1], revision=2, predecessor_sha256="0" * 64)
+    reviews[broken.digest()] = ref.Review(
+        "accepted", broken.digest(), "Disposable integration fixture", "2026-12-12"
+    )
+    with database.connect("owner") as owner:
+        with pytest.raises(ValueError, match="predecessor"), owner.transaction():
+            load_all(owner, [*proposals[:-1], broken])
+        assert counts(owner) == (0,) * 6
+
+        with owner.transaction():
+            assert load_all(owner, proposals) == [True] * 7
+        persisted = counts(owner)
+        assert persisted == (7, 255, 510, 281, 281, 18813)
+        with owner.transaction():
+            assert load_all(owner, proposals) == [False] * 7
+        assert counts(owner) == persisted
