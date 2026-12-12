@@ -148,3 +148,33 @@ def test_separate_review_and_rights_gates(
         assert webc.digest(data) == expected
         assert b"WITNESS TEXT" not in data and b"PRIVATE TITLE" not in data
     assert b'"es": "Inicio"' in (out / "outline.json").read_bytes()
+
+
+def test_psalm_title_cannot_be_assigned_to_previous_leaf(
+    proposal: ref.Proposal,
+) -> None:
+    book = webc.parse_book(
+        "fixture.usfm",
+        b"\\id PSA fixture\n\\c 1\n\\v 1 Verse.\n\\c 2\n\\d Heading.\n\\v 1 Next.\n",
+        "PSA",
+        1,
+        1,
+    )
+    (title,) = book.structural
+    outline = "s73.ref.psa"
+    part = outline + ".001"
+    sections = (
+        ref.Section(outline, None, "Salmos", "Psalms"),
+        ref.Section(part, outline, "Parte", "Part"),
+        ref.Section(outline + ".002", part, "Uno", "One", "PSA.1.1", "PSA.1.1"),
+        ref.Section(outline + ".003", part, "Dos", "Two", title.locator, "PSA.2.1"),
+    )
+    psalms = replace(proposal, outline=outline, sections=sections)
+    assert ref.resolve(psalms, book)[-1].units[0] == title
+    misplaced = (
+        *sections[:2],
+        replace(sections[2], end=title.locator, boundary_note="Test wrong assignment"),
+        replace(sections[3], start="PSA.2.1"),
+    )
+    with pytest.raises(ValueError, match="whole psalm"):
+        ref.resolve(replace(psalms, sections=misplaced), book)

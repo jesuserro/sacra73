@@ -1034,10 +1034,15 @@ def check_outline_constraints(
 
 @pytest.mark.skipif(
     "S73_REFERENCE_PROPOSAL" not in os.environ,
-    reason="provide the private Genesis proposal and pinned archive for the pilot",
+    reason="provide the private proposal directory and pinned archive for the pilots",
 )
-def test_reference_outline_full_source(database: Database) -> None:
-    proposal = ref.Proposal.read(Path(os.environ["S73_REFERENCE_PROPOSAL"]))
+def test_reference_outline_full_source(database: Database, tmp_path: Path) -> None:
+    folder = Path(os.environ["S73_REFERENCE_PROPOSAL"]).parent
+    proposals = [
+        ref.Proposal.read(folder / f"{name}-reference-r1.json")
+        for name in ("genesis", "john", "psalms", "daniel")
+    ]
+    proposal = proposals[0]
     archive = Path(os.environ["S73_REFERENCE_USFM"])
     books, _ = webc.parse(archive)
     assert len(books) == 73
@@ -1047,6 +1052,8 @@ def test_reference_outline_full_source(database: Database) -> None:
     with database.connect("ingest") as ingest:
         load_catalogue(ingest)
         webc_load.load(ingest, books)
+
+    check_reference_pilots(database, proposals, books, tmp_path)
 
     approval = ref.Review(
         "accepted", proposal.digest(), "Disposable integration fixture", "2026-12-12"
@@ -1120,3 +1127,79 @@ def test_reference_outline_full_source(database: Database) -> None:
                 "UPDATE outline.title SET wording = 'changed' WHERE outline_id = %s",
                 (ref.OUTLINE,),
             )
+
+
+def check_reference_pilots(
+    database: Database, proposals: list[ref.Proposal], books: list[webc.Book], out: Path
+) -> None:
+    assert [proposal.book for proposal in proposals] == ["GEN", "JHN", "PSA", "DAN"]
+    expected = [(1533, 0, 74), (879, 0, 44), (2461, 138, 56), (530, 0, 34)]
+    reviews = {
+        proposal.outline: ref.Review(
+            "accepted",
+            proposal.digest(),
+            "Disposable integration fixture",
+            "2026-12-12",
+        )
+        for proposal in proposals
+    }
+    with database.connect("owner") as owner:
+        for index, (proposal, (numbered, structural, leaves)) in enumerate(
+            zip(proposals, expected, strict=True)
+        ):
+            book = ref.witness_book(proposal, books)
+            tree = ref.resolve(proposal, book)
+            covered = [
+                unit for section in tree if section.leaf for unit in section.units
+            ]
+            assert covered == webc_candidate.source_order(book)
+            assert len(book.units) == numbered and len(book.structural) == structural
+            assert ref.metrics(tree)["leaves"] == leaves
+            if proposal.book == "DAN":
+                assert book.chapters == tuple(map(str, range(1, 15)))
+                assert covered[-1].locator == "DAG.14.42"
+            if index:
+                assert ref.load(owner, books, proposal)
+                with owner.transaction():
+                    assert (
+                        owner.execute(
+                            "SELECT 1 FROM outline.identity WHERE outline_id = %s",
+                            (proposal.outline,),
+                        ).fetchone()
+                        is None
+                    )
+                review = reviews[proposal.outline]
+                assert ref.load(owner, books, proposal, review=review, dry_run=False)
+                assert not ref.load(
+                    owner, books, proposal, review=review, dry_run=False
+                )
+    bundle = out / "bundle"
+    approval = dict(
+        ref.export_scope(),
+        revisions=[
+            dict(
+                outline=proposal.outline,
+                revision=proposal.revision,
+                content_sha256=proposal.digest(),
+            )
+            for proposal in proposals
+        ],
+        approved_by="Test authority",
+        decision="Disposable test only",
+    )
+    with pytest.raises(PermissionError, match="HOLD"):
+        ref.stage_collection(bundle, proposals, books, reviews, {})
+    with pytest.raises(PermissionError, match="HOLD"):
+        ref.stage_collection(bundle, proposals, books, {}, approval)
+    assert not bundle.exists()
+    ref.stage_collection(bundle, proposals, books, reviews, approval)
+    exported = json.loads((bundle / "outline.json").read_bytes())
+    assert [row["id"] for row in exported if row["parent"] is None] == list(ref.PILOTS)
+    assert all(
+        set(row) == {"id", "parent", "titles", "native_locators"} for row in exported
+    )
+    manifest = json.loads((bundle / "manifest.json").read_bytes())
+    assert manifest["revisions"] == approval["revisions"]
+    for row in (bundle / "SHA256SUMS").read_text().splitlines():
+        digest, name = row.split("  ")
+        assert webc.digest((bundle / name).read_bytes()) == digest

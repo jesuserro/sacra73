@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Validate, rehearse and stage the S73 Reference Outline Genesis pilot."""
+"""Validate, rehearse and stage the S73 Reference Outline pilots."""
 
 import argparse
 import json
@@ -20,6 +20,7 @@ from sacra73 import webc, webc_load
 from sacra73.webc_candidate import source_order
 
 OUTLINE = "s73.ref.gen"
+PILOTS = {f"s73.ref.{book.lower()}": book for book in ("GEN", "JHN", "PSA", "DAN")}
 NAME = "S73 Reference Outline"
 WITNESS = (*webc_load.KEY, webc.DIGEST)
 RIGHTS = "Editorial CC-BY-4.0; factual CC0-1.0; export approval separate"
@@ -58,24 +59,31 @@ class Proposal:
     model: str
     methodology: str
     sections: tuple[Section, ...]
+    outline: str = OUTLINE
+
+    @property
+    def book(self) -> str:
+        if self.outline not in PILOTS:
+            raise ValueError("unknown reference outline identity")
+        return PILOTS[self.outline]
 
     @classmethod
     def read(cls, path: Path) -> "Proposal":
         data = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
         if (
             data.pop("status") != "pending"
-            or data.pop("outline") != OUTLINE
+            or data["outline"] not in PILOTS
             or tuple(data.pop("witness")) != WITNESS
         ):
             raise ValueError(
-                "expected a pending proposal for the pinned Genesis witness"
+                "expected a pending proposal for a pinned reference outline witness"
             )
         sections = tuple(Section(**value) for value in data.pop("sections"))
         return cls(sections=sections, **data)
 
     def digest(self) -> str:
         # Keep audit metadata in the digest and exclude approval from its own target.
-        data = dict(outline=OUTLINE, witness=WITNESS, **asdict(self))
+        data = dict(witness=WITNESS, **asdict(self))
         return webc.digest(
             json.dumps(data, sort_keys=True, ensure_ascii=False).encode()
         )
@@ -111,6 +119,13 @@ class ResolvedSection:
     leaf: bool
 
 
+def witness_book(proposal: Proposal, books: list[webc.Book]) -> webc.Book:
+    (book,) = (
+        book for book in books if book.units and book.units[0].book == proposal.book
+    )
+    return book
+
+
 def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
     if type(proposal.revision) is not int or proposal.revision < 1:
         raise ValueError("revision must be a positive integer")
@@ -135,19 +150,28 @@ def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
         not positions
         or len(positions) != len(units)
         or len({unit.offset for unit in units}) != len(units)
-        or any(unit.book != "GEN" for unit in units)
+        or any(unit.book != proposal.book for unit in units)
     ):
-        raise ValueError("expected unique Genesis units in source order")
+        raise ValueError(
+            "expected unique witness units for the proposal book in source order"
+        )
     sections = proposal.sections
-    if not sections or sections[0].id != OUTLINE or sections[0].parent is not None:
-        raise ValueError("expected one Genesis book root")
+    if (
+        not sections
+        or sections[0].id != proposal.outline
+        or sections[0].parent is not None
+    ):
+        raise ValueError("expected one book root")
 
     children: dict[str, list[str]] = {section.id: [] for section in sections}
     locations: dict[str, tuple[int | None, int]] = {}
     ancestors: list[Section] = []
     for position, section in enumerate(sections, 1):
         if section.id in locations or (
-            position > 1 and not re.fullmatch(r"s73\.ref\.gen\.[0-9]{3,}", section.id)
+            position > 1
+            and not re.fullmatch(
+                re.escape(proposal.outline) + r"\.[0-9]{3,}", section.id
+            )
         ):
             raise ValueError("invalid or duplicate stable section identity")
         if any(
@@ -187,6 +211,15 @@ def resolve(proposal: Proposal, book: webc.Book) -> list[ResolvedSection]:
             and not section.boundary_note.strip()
         ):
             raise ValueError(f"{section.id}: cross-chapter leaf needs a boundary note")
+        if proposal.book == "PSA" and (
+            (first > 0 and units[first - 1].chapter == units[first].chapter)
+            or (
+                last + 1 < len(units) and units[last + 1].chapter == units[last].chapter
+            )
+        ):
+            raise ValueError(
+                f"{section.id}: leaves must contain each whole psalm with its title"
+            )
         ranges[section.id] = (first, last)
         cursor = last + 1
     if cursor != len(units):
@@ -228,8 +261,8 @@ def metrics(tree: list[ResolvedSection]) -> dict[str, object]:
     }
 
 
-def render(tree: list[ResolvedSection]) -> str:
-    lines = [f"# {NAME}", ""]
+def render(tree: list[ResolvedSection], *, heading: bool = True) -> str:
+    lines = [f"# {NAME}", ""] if heading else []
     for item in tree:
         section = item.section
         title = " / ".join(
@@ -254,13 +287,13 @@ def load(
     dry_run: bool = True,
 ) -> bool:
     """Return whether the transaction inserted a revision."""
-    (book,) = (book for book in books if book.units and book.units[0].book == "GEN")
-    tree = resolve(proposal, book)
+    tree = resolve(proposal, witness_book(proposal, books))
+    outline = proposal.outline
     if review is None and not dry_run:
         raise PermissionError("independent editorial acceptance is required")
     reviewer = review.reviewer if review else "Pending review (rollback rehearsal)"
     reviewed_on = review.accepted_date(proposal) if review else date(1970, 1, 1)
-    key = (OUTLINE, proposal.revision)
+    key = (outline, proposal.revision)
     dependency = proposal.predecessor_sha256
     revision = (
         *key,
@@ -271,7 +304,7 @@ def load(
         reviewed_on,
         RIGHTS,
     )
-    prefix = f"{OUTLINE}/{proposal.revision}/"
+    prefix = f"{outline}/{proposal.revision}/"
     tables: dict[tuple[str, str], list[Row]] = {
         ("outline", "section"): [],
         ("outline", "title"): [],
@@ -322,18 +355,18 @@ def load(
     with conn.transaction(force_rollback=dry_run):
         conn.execute("SET LOCAL statement_timeout = '45s'")
         conn.execute(
-            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (OUTLINE,)
+            "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (outline,)
         )
         webc_load.load(conn, books, verify_only=True)
         existing = conn.execute(
-            "SELECT kind FROM outline.identity WHERE outline_id = %s", (OUTLINE,)
+            "SELECT kind FROM outline.identity WHERE outline_id = %s", (outline,)
         ).fetchone()
         if existing not in (None, ("editorial",)):
             raise ValueError("outline identity conflicts")
         if dependency is not None and conn.execute(
             "SELECT content_sha256 FROM outline.revision"
             " WHERE (outline_id, revision) = (%s,%s)",
-            (OUTLINE, proposal.revision - 1),
+            (outline, proposal.revision - 1),
         ).fetchone() != (dependency,):
             raise ValueError("accepted predecessor digest does not match")
         inserted = (
@@ -345,7 +378,7 @@ def load(
         )
         if inserted and existing is None:
             conn.execute(
-                "INSERT INTO outline.identity VALUES (%s, 'editorial')", (OUTLINE,)
+                "INSERT INTO outline.identity VALUES (%s, 'editorial')", (outline,)
             )
         with conn.cursor() as cursor:
             for (schema, table), rows in tables.items():
@@ -398,10 +431,19 @@ def stage(
     approval: dict[str, object],
 ) -> None:
     review.accepted_date(proposal)
-    scope = {
+    scope = dict(
+        export_scope(), outline=proposal.outline, content_sha256=proposal.digest()
+    )
+    require_export_approval(approval, scope)
+    tree = resolve(proposal, book)
+    write_bundle(
+        out, project(tree), render(tree), {"revision": proposal.revision}, scope
+    )
+
+
+def export_scope() -> dict[str, object]:
+    return {
         "status": "approved",
-        "outline": OUTLINE,
-        "content_sha256": proposal.digest(),
         "witness_sha256": webc.DIGEST,
         "formats": ["json", "markdown"],
         "fields": ["ids", "hierarchy", "editorial-titles", "native-locators"],
@@ -409,6 +451,11 @@ def stage(
         "editorial_license": "CC-BY-4.0",
         "factual_license": "CC0-1.0",
     }
+
+
+def require_export_approval(
+    approval: dict[str, object], scope: dict[str, object]
+) -> None:
     authority = approval.get("approved_by")
     decision = approval.get("decision")
     if (
@@ -421,8 +468,44 @@ def stage(
         raise PermissionError(
             "HOLD: rights approval for this revision and field scope is required"
         )
-    tree = resolve(proposal, book)
-    projection = [
+
+
+def stage_collection(
+    out: Path,
+    proposals: list[Proposal],
+    books: list[webc.Book],
+    reviews: dict[str, Review],
+    approval: dict[str, object],
+) -> None:
+    """Stage an independently reviewed, separately approved four-pilot bundle."""
+    if [proposal.outline for proposal in proposals] != list(PILOTS):
+        raise ValueError("the cumulative bundle requires all four pilots in order")
+    revisions = [
+        dict(
+            outline=proposal.outline,
+            revision=proposal.revision,
+            content_sha256=proposal.digest(),
+        )
+        for proposal in proposals
+    ]
+    scope = dict(export_scope(), revisions=revisions)
+    require_export_approval(approval, scope)
+    if reviews.keys() != PILOTS.keys():
+        raise PermissionError("HOLD: independent reviews are required for every pilot")
+    for proposal in proposals:
+        reviews[proposal.outline].accepted_date(proposal)
+    trees = [resolve(proposal, witness_book(proposal, books)) for proposal in proposals]
+    write_bundle(
+        out,
+        [section for tree in trees for section in project(tree)],
+        f"# {NAME}\n\n" + "\n".join(render(tree, heading=False) for tree in trees),
+        {"revisions": revisions},
+        scope,
+    )
+
+
+def project(tree: list[ResolvedSection]) -> list[dict[str, object]]:
+    return [
         {
             "id": item.section.id,
             "parent": item.section.parent,
@@ -431,9 +514,18 @@ def stage(
         }
         for item in tree
     ]
+
+
+def write_bundle(
+    out: Path,
+    projection: list[dict[str, object]],
+    markdown: str,
+    revision_metadata: dict[str, object],
+    scope: dict[str, object],
+) -> None:
     files = {
         "outline.json": json_bytes(projection),
-        "outline.md": render(tree).encode(),
+        "outline.md": markdown.encode(),
         "NOTICE.txt": (
             "S73 Reference Outline · Sacra73\n"
             "Original titles, structure and editorial boundaries: CC-BY-4.0.\n"
@@ -446,7 +538,7 @@ def stage(
     files["manifest.json"] = json_bytes(
         {
             "name": NAME,
-            "revision": proposal.revision,
+            **revision_metadata,
             "witness": WITNESS,
             "rights": scope,
             "sha256": {name: webc.digest(data) for name, data in files.items()},
@@ -484,8 +576,8 @@ def main() -> None:
     if args.export and not (args.review and args.approval):
         parser.error("HOLD: --export requires --review and --approval")
     books, _ = webc.parse(args.archive)
-    (book,) = (book for book in books if book.units and book.units[0].book == "GEN")
     proposal = Proposal.read(args.proposal)
+    book = witness_book(proposal, books)
     review = (
         Review(**json.loads(args.review.read_bytes(), object_pairs_hook=unique_fields))
         if args.review
@@ -493,7 +585,14 @@ def main() -> None:
     )
     tree = resolve(proposal, book)
     print(
-        json_bytes(dict(content_sha256=proposal.digest(), **metrics(tree))).decode(),
+        json_bytes(
+            dict(
+                content_sha256=proposal.digest(),
+                numbered=len(book.units),
+                structural=len(book.structural),
+                **metrics(tree),
+            )
+        ).decode(),
         end="",
         file=sys.stderr,
     )

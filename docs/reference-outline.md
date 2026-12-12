@@ -1,6 +1,6 @@
 # S73 Reference Outline
 
-The Genesis pilot follows the [roadmap](roadmap.md) and
+The Genesis, John, Psalms and Daniel pilots follow the [roadmap](roadmap.md) and
 [rights policy](rights.md). Sacra73 editors choose the units and original
 titles. Spanish comes first, with one English title for the same stable
 section ID. These divisions are a Sacra73 editorial judgment. The pinned
@@ -10,14 +10,15 @@ edition requires separate evidence.
 ## Proposals and validation
 
 Keep pending proposals, reviewer decisions and rehearsal outputs under the
-ignored `.webc/` directory. Read Genesis in native order. Place narrative
+ignored `.webc/` directory. Read each book in native order. Place narrative
 breaks at changes of scene, action, speaker or family line, and preserve
 genealogies and transitions in the coverage. Form the Spanish title from
 the passage and supply its English equivalent. Use descriptive wording
 created for this outline. Record proposer, model, method and revision
 reason in the proposal.
 
-The proposal identifies the outline `s73.ref.gen`, status `pending`, the
+The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa` or
+`s73.ref.dan`, status `pending`, the
 WEBC witness tuple `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
@@ -33,6 +34,16 @@ ordered union of their children. Validation compares every leaf in
 preorder against the next slice of the witness in raw byte order, including
 empty and unnumbered units. An unknown endpoint, gap, overlap or incomplete
 book aborts validation.
+
+The approved Genesis proposal keeps its original identity and digest. John
+keeps the accusation scene across JHN 7:53 and 8:1–11 in one leaf, with
+the transition recorded in its boundary note. Psalms uses five editorial
+parts and groups consecutive complete psalms. The resolver rejects any
+leaf boundary within a psalm, including a cut between its title and first
+numbered unit. The 138 native title units retain their opaque `u…` locators.
+Daniel has canonical identity `DAN` and WEBC native book prefix `DAG`.
+Its 14 chapters include the prayer and song in the furnace, Susanna, and
+Bel and the dragon. The loader uses the native `DAG` locators throughout.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
@@ -63,7 +74,8 @@ new revision. A different review or proposal for the same revision fails.
 For rehearsals of an already accepted revision, pass its original review
 record.
 
-The full-witness integration check uses the isolated Compose fixture with
+Place all four proposal files beside the Genesis proposal to run the
+full-witness integration check. It uses the isolated Compose fixture with
 its own project, volume and loopback port. Its temporary review records
 exercise the loader in the test cluster.
 
@@ -76,8 +88,9 @@ S73_REFERENCE_USFM="$USFM_ARCHIVE" \
 
 ## Export gate
 
-Genesis is on **HOLD** pending independent editorial acceptance and a
-separate Director rights decision for the exact revision and formats.
+Genesis received independent editorial acceptance. John, Psalms and Daniel
+await independent editorial decisions. Export for every pilot is on
+**HOLD** pending a separate Director rights decision.
 After both decisions, add `--review .webc/review.json --approval
 .webc/rights.json --export .webc/new-bundle` to the preview command. Obtain
 the rights file from the approving authority and keep it in trusted local
@@ -86,7 +99,7 @@ storage. Its required fields are:
 | Field | Required value |
 | --- | --- |
 | `status` | `approved` |
-| `outline` | `s73.ref.gen` |
+| `outline` | The approved pilot outline ID |
 | `content_sha256` | Exact proposal digest reported in the preview |
 | `witness_sha256` | Exact pinned USFM archive SHA-256 |
 | `formats` | `["json", "markdown"]` |
@@ -102,3 +115,22 @@ The bundle contains `outline.json`, `outline.md`, `manifest.json`,
 hierarchy, original bilingual titles and native locators. Verify it by
 running `sha256sum -c SHA256SUMS` inside the bundle. Publishing requires
 a separate Director decision.
+
+
+## Cumulative bundle
+
+The cumulative export stages one JSON section array and one Markdown tree
+with four roots in pilot order (GEN, JHN, PSA, DAN). Stable section IDs
+identify both each book and its descendants. JSON has the same field
+allowlist as individual exports. The manifest binds the ordered list of
+`{outline, revision, content_sha256}` entries to the pinned witness and
+file digests. The NOTICE and checksum rules apply to the entire bundle.
+
+The `stage_collection` Python API takes proposals in pilot order, books
+parsed from the pinned archive, an independent review record keyed by
+each outline ID, and a distinct authority-supplied approval record. For
+this approval replace the single-pilot `outline` and `content_sha256`
+fields with the exact ordered `revisions` array from the manifest design.
+The remaining scope fields match the single-pilot approval. Any missing
+pilot, clashing order, changed digest, missing review or incomplete
+rights scope prevents staging. The four-pilot export remains on HOLD.
