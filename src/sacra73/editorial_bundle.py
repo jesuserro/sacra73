@@ -87,6 +87,17 @@ def build(
                 "reviewed_on": reviewed_on,
             }
         )
+    return project_bundle(archive, proposals, revisions), revisions
+
+
+def project_bundle(
+    archive: Path,
+    proposals: list[ref.Proposal],
+    revisions: list[dict[str, object]],
+    *,
+    dataset_version: str = DATASET_VERSION,
+    notice_title: str = "Editorial consolidation candidate",
+) -> dict[str, bytes]:
     if webc.digest(fp.canonical(asdict(fp.ALGORITHM))) != old.METHOD_SHA256:
         raise PermissionError("fingerprint method differs from the pinned method")
 
@@ -134,7 +145,7 @@ def build(
             "observatory-v1.svg": fp.render_observatory_v1(measurements),
             "observatory-v1.csv": fp.observatory_summary_v1(rows),
             "NOTICE.txt": (
-                "Sacra73 · Editorial consolidation candidate\n"
+                f"Sacra73 · {notice_title}\n"
                 "Distribution requires a separate exact-scope rights decision.\n"
                 "Proposed terms for original editorial titles, structure, boundaries "
                 "and visualization: CC-BY-4.0 where Sacra73 holds rights. "
@@ -148,22 +159,25 @@ def build(
             ).encode(),
         }
     )
+    alternatives = tuple(p.outline for p in proposals if isinstance(p, alt.Proposal))
+    references = tuple(p.outline for p in proposals if not isinstance(p, alt.Proposal))
+    outlines = tuple(p.outline for p in proposals)
     datasets = [
         old.dataset(
             "s73-reference-outlines",
             ["reference-outline.json", "reference-outline.md"],
-            tuple(ref.PILOTS),
+            references,
         ),
         old.dataset(
             "s73-alternative-outlines",
             ["alternative-outlines.json", "alternative-outlines.md"],
-            old.ALTERNATIVES,
+            alternatives,
         ),
-        old.dataset("s73-structural-fingerprints", fingerprint_names, old.OUTLINES),
+        old.dataset("s73-structural-fingerprints", fingerprint_names, outlines),
         old.dataset(
             "s73-structural-observatory",
             ["observatory-v1.svg", "observatory-v1.csv"],
-            old.OUTLINES,
+            outlines,
         ),
     ]
     files["structure-manifest.json"] = ref.json_bytes(
@@ -186,7 +200,13 @@ def build(
                 ),
             },
             "datasets": [
-                dict(dataset, dataset_version=DATASET_VERSION) for dataset in datasets
+                dict(
+                    dataset,
+                    dataset_version=DATASET_VERSION
+                    if dataset["dataset_id"] == "s73-alternative-outlines"
+                    else dataset_version,
+                )
+                for dataset in datasets
             ],
             "sha256": hashes(files),
         }
@@ -194,11 +214,22 @@ def build(
     files["SHA256SUMS"] = "".join(
         f"{digest}  {name}\n" for name, digest in sorted(hashes(files).items())
     ).encode()
-    return files, revisions
+    return files
 
 
 def verify_scope(
     scope_path: Path, files: dict[str, bytes], revisions: list[dict[str, object]]
+) -> None:
+    verify_distribution_scope(scope_path, files, revisions)
+
+
+def verify_distribution_scope(
+    scope_path: Path,
+    files: dict[str, bytes],
+    revisions: list[dict[str, object]],
+    *,
+    previous_decisions: tuple[str, ...] = (old.DECISION,),
+    version: str = "v0.4.5",
 ) -> None:
     scope = read_object(scope_path)
     decision = scope.get("decision")
@@ -218,10 +249,10 @@ def verify_scope(
     if (
         not isinstance(decision, str)
         or not re.fullmatch(r"S73-[0-9]{8}-[A-Z0-9-]+", decision)
-        or decision == old.DECISION
+        or decision in previous_decisions
         or fp.canonical(scope) != fp.canonical(expected)
     ):
-        raise PermissionError("exact v0.4.5 distribution scope is required")
+        raise PermissionError(f"exact {version} distribution scope is required")
 
 
 def stage(out: Path, files: dict[str, bytes]) -> None:
@@ -237,6 +268,15 @@ def stage(out: Path, files: dict[str, bytes]) -> None:
         except OSError:
             out.rmdir()
             raise
+
+
+def verify_files(out: Path, files: dict[str, bytes]) -> None:
+    entries = {path.name: path for path in out.iterdir()}
+    if entries.keys() != files.keys() or any(
+        path.is_symlink() or not path.is_file() or path.read_bytes() != files[name]
+        for name, path in entries.items()
+    ):
+        raise ValueError("existing private bundle differs from the verified bytes")
 
 
 def main() -> None:
@@ -259,12 +299,7 @@ def main() -> None:
         stage(args.out, files)
     else:
         verify_scope(args.verify_scope, files, revisions)
-        entries = {path.name: path for path in args.out.iterdir()}
-        if entries.keys() != files.keys() or any(
-            path.is_symlink() or not path.is_file() or path.read_bytes() != files[name]
-            for name, path in entries.items()
-        ):
-            raise ValueError("existing private bundle differs from the verified bytes")
+        verify_files(args.out, files)
 
 
 if __name__ == "__main__":

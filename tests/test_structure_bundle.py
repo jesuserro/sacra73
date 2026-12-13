@@ -7,6 +7,7 @@ import pytest
 
 from sacra73 import alternative_outline as alt
 from sacra73 import editorial_bundle as editorial
+from sacra73 import expansion_bundle as expansion
 from sacra73 import fingerprint as fp
 from sacra73 import reference_outline as ref
 from sacra73 import structure_bundle as bundle
@@ -44,7 +45,7 @@ def inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Inputs:
             1,
             1,
         )
-        for code in ref.PILOTS.values()
+        for code in ref.SUPPORTED_REFERENCES.values()
     ]
     proposals: list[ref.Proposal] = []
     references: list[Path] = []
@@ -254,7 +255,7 @@ def test_stage_rejects_changed_fingerprint_record(
     assert not out.exists()
 
 
-def test_editorial_stage_and_exact_scope(inputs: Inputs, tmp_path: Path) -> None:
+def prepare_editorial_reviews(inputs: Inputs) -> dict[str, str]:
     reviews = bundle.approved_digests()
     new_reviews = editorial.read_object(inputs.reviews)
     for path in [*inputs.references[1:], *inputs.alternatives]:
@@ -272,6 +273,11 @@ def test_editorial_stage_and_exact_scope(inputs: Inputs, tmp_path: Path) -> None
             )
         )
     inputs.reviews.write_bytes(ref.json_bytes(new_reviews))
+    return reviews
+
+
+def test_editorial_stage_and_exact_scope(inputs: Inputs, tmp_path: Path) -> None:
+    reviews = prepare_editorial_reviews(inputs)
 
     def build():
         return editorial.build(
@@ -334,4 +340,109 @@ def test_editorial_stage_and_exact_scope(inputs: Inputs, tmp_path: Path) -> None
         build()
     path.write_bytes(proposal_bytes.replace(b'"Libro"', b'"Changed"'))
     with pytest.raises(PermissionError, match="editorial review"):
+        build()
+
+
+def test_expansion_bundle_and_exact_scope(
+    inputs: Inputs, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prepare_editorial_reviews(inputs)
+    old_files, old_revisions = editorial.build(
+        inputs.archive, inputs.references, inputs.alternatives, inputs.reviews
+    )
+    prior = tmp_path / "v045-scope.json"
+    baseline = ref.json_bytes(
+        {"revisions": old_revisions, "sha256": editorial.hashes(old_files)}
+    )
+    prior.write_bytes(baseline)
+    monkeypatch.setattr(expansion, "V045_SCOPE_SHA256", webc.digest(baseline))
+
+    references = inputs.references.copy()
+    reviews: dict[str, dict[str, object]] = {}
+    genesis = inputs.references[0].read_text()
+    for outline in expansion.NEW_REFERENCES:
+        book = ref.SUPPORTED_REFERENCES[outline]
+        path = tmp_path / f"{book}.json"
+        path.write_text(
+            genesis.replace(ref.OUTLINE, outline).replace("GEN.", f"{book}.")
+        )
+        references.append(path)
+        reviews[outline] = asdict(
+            ref.Review(
+                "accepted",
+                ref.Proposal.read(path).digest(),
+                "Independent",
+                "2026-12-13",
+            )
+        )
+    inputs.reviews.write_bytes(ref.json_bytes(reviews))
+
+    def build():
+        return expansion.build(
+            inputs.archive, references, inputs.alternatives, inputs.reviews, prior
+        )
+
+    files, revisions = build()
+    assert (files, revisions) == build()
+    assert [row["outline"] for row in revisions] == list(expansion.OUTLINES)
+    assert revisions[:4] + revisions[6:] == old_revisions
+    manifest = json.loads(files["structure-manifest.json"])
+    assert manifest["status"] == "private-candidate"
+    assert [item["dataset_version"] for item in manifest["datasets"]] == [
+        "0.3.0",
+        "0.2.0",
+        "0.3.0",
+        "0.3.0",
+    ]
+    assert len(files) == len(old_files) + 2
+    for name in ("alternative-outlines.json", "alternative-outlines.md"):
+        assert files[name] == old_files[name]
+
+    destination = tmp_path / "expansion"
+    editorial.stage(destination, files)
+    scope = {
+        "status": "approved-scoped",
+        "use": "public-distribution",
+        "approved_by": bundle.AUTHORITY,
+        "decision": "S73-20261213-EXPANSION-TEST",
+        "witness": ref.WITNESS,
+        "revisions": revisions,
+        "fingerprint_method_sha256": bundle.METHOD_SHA256,
+        "formats": editorial.FORMATS,
+        "fields": editorial.FIELDS,
+        "rights": editorial.RIGHTS,
+        "sha256": editorial.hashes(files),
+    }
+    inputs.approval.write_bytes(
+        ref.json_bytes(dict(scope, decision=expansion.V045_DECISION))
+    )
+    with pytest.raises(PermissionError, match="distribution scope"):
+        expansion.verify_scope(inputs.approval, destination, files, revisions)
+    inputs.approval.write_bytes(ref.json_bytes(scope))
+    expansion.verify_scope(inputs.approval, destination, files, revisions)
+    (destination / "SHA256SUMS").write_bytes(b"tampered")
+    with pytest.raises(ValueError, match="verified bytes"):
+        expansion.verify_scope(inputs.approval, destination, files, revisions)
+
+    prior.write_bytes(baseline + b"\n")
+    with pytest.raises(PermissionError, match=r"exact v0.4.5"):
+        build()
+    prior.write_bytes(baseline)
+    first = references[0]
+    original = first.read_bytes()
+    first.write_bytes(original.replace(b'"Libro"', b'"Changed"'))
+    with pytest.raises(PermissionError, match=r"accepted v0.4.5 revision"):
+        build()
+    first.write_bytes(original)
+    inputs.reviews.write_bytes(
+        ref.json_bytes(
+            dict(
+                reviews,
+                **{
+                    "s73.ref.exo": dict(reviews["s73.ref.exo"], status="pending"),
+                },
+            )
+        )
+    )
+    with pytest.raises(PermissionError, match="independent acceptance"):
         build()

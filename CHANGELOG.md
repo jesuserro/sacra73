@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.6
+
+- Added independently reviewed Exodus and Matthew reference outlines, with 67 and 76 leaves and full native witness coverage.
+- Expanded the cumulative reference, fingerprint and observatory datasets to 0.3.0; alternative outlines remain at 0.2.0.
+- Preserved prior release bytes and documented exceptional bibliographic consultation without reuse.
+
+See the [v0.4.6 notes](releases/v0.4.6.md).
+
 ## v0.4.5
 
 - Clarified the John and Daniel reference titles and marked the three
