@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
+import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import pytest
 
 from sacra73 import alternative_outline as alt
+from sacra73 import editorial_bundle as editorial
 from sacra73 import fingerprint as fp
 from sacra73 import reference_outline as ref
 from sacra73 import structure_bundle as bundle
@@ -250,3 +252,86 @@ def test_stage_rejects_changed_fingerprint_record(
     with pytest.raises(PermissionError, match="fingerprint JSON differs"):
         inputs.stage(out)
     assert not out.exists()
+
+
+def test_editorial_stage_and_exact_scope(inputs: Inputs, tmp_path: Path) -> None:
+    reviews = bundle.approved_digests()
+    new_reviews = editorial.read_object(inputs.reviews)
+    for path in [*inputs.references[1:], *inputs.alternatives]:
+        document = json.loads(path.read_bytes())
+        key = document["outline"]
+        document.update(revision=2, predecessor_sha256=reviews[key])
+        path.write_bytes(ref.json_bytes(document))
+        reader = alt.Proposal if path in inputs.alternatives else ref.Proposal
+        new_reviews[key] = asdict(
+            ref.Review(
+                "accepted",
+                reader.read(path).digest(),
+                editorial.REVIEWER,
+                editorial.REVIEW_DATE,
+            )
+        )
+    inputs.reviews.write_bytes(ref.json_bytes(new_reviews))
+
+    def build():
+        return editorial.build(
+            inputs.archive, inputs.references, inputs.alternatives, inputs.reviews
+        )
+
+    files, revisions = build()
+    assert (files, revisions) == build()
+    manifest = json.loads(files["structure-manifest.json"])
+    assert manifest["status"] == "private-candidate"
+    assert all(item["dataset_version"] == "0.2.0" for item in manifest["datasets"])
+    assert len(files) == 18
+    assert {"observatory-v1.svg", "observatory-v1.csv"} <= files.keys()
+    for data in files.values():
+        assert b"PRIVATE " not in data
+        assert b"private-path" not in data
+        assert b"boundary_note" not in data
+
+    destination = tmp_path / "candidate"
+    editorial.stage(destination, files)
+    assert {path.name: path.read_bytes() for path in destination.iterdir()} == files
+    with pytest.raises(FileExistsError):
+        editorial.stage(destination, files)
+
+    scope = {
+        "status": "approved-scoped",
+        "use": "public-distribution",
+        "approved_by": bundle.AUTHORITY,
+        "decision": "S73-20261213-TEST",
+        "witness": ref.WITNESS,
+        "revisions": revisions,
+        "fingerprint_method_sha256": bundle.METHOD_SHA256,
+        "formats": editorial.FORMATS,
+        "fields": editorial.FIELDS,
+        "rights": editorial.RIGHTS,
+        "sha256": editorial.hashes(files),
+    }
+    inputs.approval.write_bytes(ref.json_bytes(scope))
+    editorial.verify_scope(inputs.approval, files, revisions)
+    invalid_scopes: tuple[dict[str, object], ...] = (
+        {"status": "pending"},
+        {"decision": bundle.DECISION},
+        {"sha256": {}},
+        {"formats": ["JSON"]},
+        {"rights": {}},
+        {"revisions": revisions[:-1]},
+        {"witness": []},
+        {"fingerprint_method_sha256": "0" * 64},
+        {"extra": True},
+    )
+    for changes in invalid_scopes:
+        inputs.approval.write_bytes(ref.json_bytes(dict(scope, **changes)))
+        with pytest.raises(PermissionError, match="distribution scope"):
+            editorial.verify_scope(inputs.approval, files, revisions)
+
+    path = inputs.references[1]
+    proposal_bytes = path.read_bytes()
+    path.write_bytes(proposal_bytes.replace(reviews["s73.ref.jhn"].encode(), b"0" * 64))
+    with pytest.raises(PermissionError, match="predecessor"):
+        build()
+    path.write_bytes(proposal_bytes.replace(b'"Libro"', b'"Changed"'))
+    with pytest.raises(PermissionError, match="editorial review"):
+        build()

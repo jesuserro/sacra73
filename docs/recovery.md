@@ -107,3 +107,40 @@ replay verifies the stored records and inserts nothing. See
 To rehearse the seven approved proposals, restore a dump into an isolated
 project, run them in one transaction, repeat the run, then dump and restore
 again before comparing counts and ACLs.
+
+## Prepare the private v0.4.5 editorial bundle
+
+Use the approved Genesis revision 1 and the six Director-reviewed revision 2
+proposals. Supply a JSON object keyed by outline ID with exact editorial
+review records for all seven proposals. The Genesis record is the original
+v0.4.3 acceptance. The other six bind the reviewed digests to the Director's
+2026-12-13 editorial decision. Use the private inputs and a new directory
+under the ignored `.webc/` path.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.editorial_bundle \
+  "$USFM_ARCHIVE" .webc/v045-release/bundle \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$EDITORIAL_REVIEWS"
+(cd .webc/v045-release/bundle && sha256sum -c SHA256SUMS)
+```
+
+The manifest marks the bundle as a private candidate and lists payload hashes.
+The checksum file also covers the manifest. The two hashes named in the
+[technical manifest](../releases/v0.4.5.json) identify this packet.
+Only projected outline fields, measurements, review identities and
+attribution enter the bundle. Proposed terms appear in the notice.
+
+For an exact rights check after the Director issues a trusted scope record,
+rerun the same command with `--verify-scope "$DIRECTOR_SCOPE"`. Verification
+regenerates the files in memory, compares the trusted scope, and compares
+the existing bundle byte for byte. It leaves the bundle in place. The
+record must specify `status: "approved-scoped"`, `use: "public-distribution"`,
+`approved_by: "Sacra73 Director"`, and the new S73 decision ID. It must copy
+the exact witness tuple, ordered revisions with reviewer identities and
+dates, fingerprint method digest, format and field allowlists, rights terms,
+and the SHA-256 map of every file including the manifest and `SHA256SUMS`.
+The allowlists and terms are defined in the
+[editorial bundle command](../src/sacra73/editorial_bundle.py). The verified
+record is a local authority input. Publication is a separate Director action.

@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.5 candidate
+
+- Clarified the John and Daniel reference titles and marked the three
+  alternatives as selections. Kept Genesis at revision 1 and documented its
+  intermediate level and criteria for future outlines.
+- Added individual Psalm leaves with all existing IDs, whole-psalm coverage
+  and native title units retained.
+- Added private cumulative staging and exact rights-scope verification for
+  the proposed structure datasets version 0.2.0. Fingerprint method v1 and
+  the published v0.4.3 bundle remain reproducible.
+
+See the [v0.4.5 candidate notes](releases/v0.4.5.md).
+
 ## v0.4.4
 
 - Added structural observatory display v1: an opt-in private SVG and CSV

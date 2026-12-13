@@ -120,3 +120,6 @@ editorial acceptance to the active Director. Future proposals still require
 independent review and Director acceptance. Exact revision, provenance and
 rights gates apply separately. The structural observatory v1 SVG and CSV
 remain private pending clearance for those outputs.
+
+The Director independently accepted six revision-2 proposals on 2026-12-13.
+Genesis retains revision 1. The Director separately approved the exact v0.4.5 cumulative structure bundle under [S73-20261213-EDITORIAL-02](../releases/v0.4.5-structure-approval.json) on 2026-12-13. This covers only the original Sacra73 editorial fields, factual native coordinates, method v1, measurements, SVG/CSV projections, attribution and checksums enumerated by that record. No new third-party content or source wording is authorized. The candidate labels are retained as generation history; the separate scoped decision controls distribution. See [private staging and verification](recovery.md).
