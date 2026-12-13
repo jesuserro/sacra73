@@ -112,6 +112,10 @@ approved proposals in one transaction when `S73_REFERENCE_PROPOSAL`,
 
 ## Export gate
 
+The operator gave human editorial approval to these revision-1 outlines on
+2026-12-13. See the [pilot review notes](pilot-review.md) for the scope
+and delegation of future editorial decisions.
+
 The four revision-1 pilots received independent editorial acceptance and
 scoped Director rights clearance under S73-20261212-REF-ALT-FP-01. Together
 they contain 238 sections, including 208 leaves, and cover 5,541 native units.

@@ -16,11 +16,14 @@ its artifacts are separate gates.
 | v0.4.2 | Published within v0.4.3. [Alternative Outlines](alternative-outlines.md). Support reviewed literary, narrative and thematic structures with discontinuous or overlapping ranges. |
 | v0.4.3 | Published. Cumulative release of v0.4.1 to v0.4.3. [Versioned Structural Fingerprints](fingerprints.md). Deterministically measure tree structure, depth, boundaries, density, coverage, branching, relative lengths and distributions. Version methods and results independently and reuse identical results. Prototype visualizations with real data. |
 | v0.4.3.1 | Maintenance. Structural quality and reproducibility. Fix chained outline loads in one transaction, document [recovery and exact reproduction](recovery.md), record [pilot review notes](pilot-review.md) and correct stale status text. Code and documentation only: no new dataset, schema, edition or export. |
-| v0.4.4 | Deferred. Spanish Edition. Review Torres Amat as a candidate, including edition-specific rights and native coverage. |
-| v0.4.5 | Deferred. Latin Edition. Review the Clementine Vulgate as a candidate, including edition-specific rights and native coverage. |
-| v0.4.6 | Deferred. Multiedition Structural Consensus. Require verified mappings, distinguish missing data from measured zero, and account for source dependencies before counting independent evidence. |
-| v0.5 | Connections. Ingest cleared references and validate source and target locators. |
-| v0.6 | Open Data Packs & Observatory. Automate reproducible cleared releases with rights, notices, manifests and visible coverage. |
+| v0.4.4 | Structural Observatory I. Add a private, versioned SVG and comparable summary over existing fingerprint v1 results. |
+| v0.4.5 | Editorial Consolidation. Address pilot titles, boundaries and coverage notes through scoped proposals and independent review. |
+| v0.4.6 | First expansion. Develop Exodus and Matthew proposals and validate their witness mappings, coverage and editorial decisions. |
+| v0.4.7 | Pentateuch and Gospels completion. Complete and review the remaining books in these two groups. |
+| v0.5.0 | Connections. Ingest cleared references and validate source and target locators. |
+| v0.5.1 | Relational Observatory. Explore reviewed connections with traceable sources and visible coverage. |
+| v0.6.0 | Semantic pilot. Develop sourced thematic or semantic assertions with passage-level evidence and independent review. |
+| v0.6.1 | Semantic Observatory. Expose reviewed assertions with evidence, scope and coverage. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
@@ -30,8 +33,13 @@ its artifacts are separate gates.
 | v0.13 | Connected experience. Link study and exploration with shared passage identity. |
 | v1.0 | Stable release. Document compatibility and verify data integrity, usability, and reproducible delivery. |
 
-Later work includes red-letter presentation, additional languages, tradition
-sources, and an API or MCP interface.
+The four approved fronts are editorial growth, structural observation,
+biblical connections and relational observation, and semantic knowledge.
+The later study and exploration experience remains outside this scope. New editions are deferred, including Torres Amat and the Clementine
+Vulgate. Multiedition structural consensus is also deferred. It requires
+verified mappings, explicit missing data and review of source dependencies.
+Later work includes red-letter presentation, tradition sources, and an API or
+MCP interface.
 
 ## Status after v0.4.3
 
@@ -44,10 +52,12 @@ the seven revision-1 outlines. The published datasets are the
 [alternative outlines](alternative-outlines.md) and the
 [structural fingerprints](fingerprints.md), under the scoped
 [rights decision](rights.md). An AI reviewer independently reviewed the
-pilots. [Human editorial acceptance remains pending](pilot-review.md) and
-no 73-book expansion is approved.
+pilots. On 2026-12-13 the operator approved all seven revision-1 indexes
+editorially and delegated future editorial acceptance to the active Director
+after independent proposal review. The [pilot review notes](pilot-review.md)
+record the scope. New revisions and outputs require their own provenance and
+rights decisions.
 
-The v0.4.4 to v0.4.6 work waits on rights review and source acquisition.
 v0.4.3.1 acquires no source. "Candidate" in the
 older release notes and changelog entries is historical wording from before
 publication. The v0.4.3.1 technical manifest links the unchanged dataset

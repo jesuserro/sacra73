@@ -65,6 +65,30 @@ The prototype compares positions
 within each outline's own witness book. Cross-edition mapping and similarity
 search belong to later roadmap versions.
 
+## Structural observatory display v1
+
+Add `--observatory v1` to the private prototype command to also write
+`.webc/observatory-v1-<sha256>.svg` and
+`.webc/observatory-v1-<sha256>.csv`. These projections use existing fingerprint
+v1 measurements and have their own display version. Keep both outputs
+private until the exact outputs and distribution scope receive rights clearance.
+
+Each SVG strip spans the full native witness for its book. Gray bands mark
+units outside root coverage. Blank space within covered units means there is
+no section at that depth. Dark underlines show where two or more sections
+overlap in the same row. Section colors distinguish ranges and carry no
+editorial meaning.
+
+The CSV labels each row as a reference or alternative outline and reports
+witness units, covered units, leaf count, leaves per 100 witness units, max
+depth, and minimum, quartiles, median and maximum native units per leaf.
+Leaf lengths count a shared unit separately in each leaf that includes it.
+Density uses the full witness as its denominator even for partial
+alternatives. Reference and alternative outlines serve different editorial
+purposes. Compare coverage and scope before comparing density, depth or leaf
+size. Values are descriptive and depend on witness unitization, selection and
+editorial hierarchy.
+
 ## Stage the reviewed structure bundle
 
 Use the exact seven proposals and trusted local records issued under the

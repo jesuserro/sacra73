@@ -3,9 +3,12 @@
 These notes record factual observations from reading the four reference
 previews, the three alternative previews and the structural fingerprint SVG
 published in v0.4.3. An AI implementation worker wrote them on 2026-12-12.
-They are not an editorial acceptance and no human has reviewed them or the
-pilots. Human editorial acceptance of the pilot titles and boundaries remains
-pending. It is not a condition of the v0.4.3.1 technical release.
+Human editorial acceptance was pending when the notes were written on
+2026-12-12. On 2026-12-13 the operator gave human editorial approval to all
+four reference and three alternative revision-1 indexes. The operator
+delegated future editorial acceptance to the active Director after
+independent proposal review. Exact provenance and rights decisions remain
+separate.
 
 Nothing here changes an accepted revision. The seven revision-1 proposals,
 their digests and the published bytes stay as approved. Each suggestion is
@@ -122,9 +125,9 @@ SVG, with SHA-256
 cleared and published in v0.4.3 with the label inside it. Rights status
 lives in the [rights policy](rights.md) and the
 [source registry](sources.toml), not in the picture. Editing the label
-would change the pinned bytes, so the label stays. No corrected asset,
-approval or version is created. A later method version may display a
-neutral header when it is reviewed.
+would change the pinned bytes, so the label stays. The separate observatory
+display v1 uses a neutral heading with fingerprint method v1. Its SVG and CSV
+remain private pending exact rights clearance.
 
 ## Suggested later revisions
 
@@ -139,7 +142,5 @@ These are optional, none is applied, and each needs its own review.
    and English verbs.
 4. Daniel: note the Greek additions in the root metadata.
 5. Genesis: record why it has an extra level, or normalize the depth.
-6. Fingerprint display: add an on-picture legend, section labels or a text
-   description, and a neutral header, in a new display-only artifact version.
-7. Obtain human editorial review of all seven proposals before treating them
-   as editorially accepted.
+6. Consider printed section labels after reviewing the separate display v1,
+   which provides a legend, accessible description and neutral heading.

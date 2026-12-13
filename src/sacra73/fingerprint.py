@@ -2,12 +2,14 @@
 """Compute private structural fingerprint records and render a static preview."""
 
 import argparse
+import csv
 import json
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from fractions import Fraction
 from html import escape
+from io import StringIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -289,11 +291,142 @@ def render(fingerprints: Sequence[Fingerprint]) -> bytes:
     return ("\n".join([*lines, "</g>", "</svg>"]) + "\n").encode()
 
 
+def overlap_ranges(sections: Sequence[Section]) -> list[tuple[int, int]]:
+    edges: Counter[int] = Counter()
+    for section in sections:
+        for start, end in section.ranges:
+            edges[start] += 1
+            edges[end] -= 1
+
+    overlaps: list[tuple[int, int]] = []
+    active = start = 0
+    for edge, change in sorted(edges.items()):
+        previous = active
+        active += change
+        if previous < 2 <= active:
+            start = edge
+        elif active < 2 <= previous:
+            overlaps.append((start, edge))
+    return overlaps
+
+
+def render_observatory_v1(fingerprints: Sequence[Fingerprint]) -> bytes:
+    """Project v1 sections on their native witness axes."""
+    height = 88 + sum(37 + 22 * (value.max_depth + 1) for value in fingerprints)
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" '
+        f'viewBox="0 0 1000 {height}" role="img" aria-labelledby="heading" '
+        'aria-describedby="description" data-display-version="1">',
+        '<title id="heading">Sacra73 structural observatory</title>',
+        '<desc id="description">Each outline spans its own witness book, in native '
+        "unit order. Rows show depth, starting at zero for the root. Gray bands "
+        "mark witness units outside root coverage. Colored bands show section ranges. "
+        "Dark underlines mark overlapping sections at the same depth. "
+        "Colors encode display roles only. See the accompanying CSV for "
+        "outline-level counts and leaf sizes.</desc>",
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<g fill="#182739" font-family="sans-serif" font-size="14">',
+        '<text x="24" y="30" font-size="22">Sacra73 structural observatory</text>',
+        '<text x="24" y="55">Rows by depth (0 = root) · Full witness axis · '
+        "Colors carry no editorial meaning</text>",
+        '<rect x="24" y="67" width="10" height="10" fill="#287998"/>',
+        '<rect x="34" y="67" width="10" height="10" fill="#6854a3"/>',
+        '<text x="51" y="77">Section range</text>',
+        '<rect x="170" y="67" width="20" height="10" fill="#d2dbe4"/>',
+        '<text x="197" y="77">Witness gap</text>',
+        '<rect x="310" y="74" width="20" height="3" fill="#182739"/>',
+        '<text x="337" y="77">Same-depth overlap</text>',
+    ]
+    y = 88
+    for value in fingerprints:
+        label = escape(value.sections[0].id)
+        lines.append(
+            f'<text x="24" y="{y + 16}">{label} · '
+            f"{value.covered_units}/{value.witness_units} witness units</text>"
+        )
+        y += 24
+        for depth in range(value.max_depth + 1):
+            sections = [section for section in value.sections if section.depth == depth]
+            lines.append(f'<text x="24" y="{y + 12}">{depth}</text>')
+            lines.append(
+                f'<rect x="60" y="{y}" width="916" height="16" '
+                'fill="none" stroke="#d2dbe4"/>'
+            )
+            for start, end in value.gaps:
+                lines.append(
+                    observatory_band(value, start, end, y, 16, "#d2dbe4", "Witness gap")
+                )
+            for index, section in enumerate(sections):
+                fill = ("#287998", "#6854a3")[index % 2]
+                for start, end in section.ranges:
+                    lines.append(
+                        observatory_band(value, start, end, y, 12, fill, section.id)
+                    )
+            for start, end in overlap_ranges(sections):
+                lines.append(
+                    observatory_band(value, start, end, y + 13, 3, "#182739", "Overlap")
+                )
+            y += 22
+        y += 13
+    return ("\n".join([*lines, "</g>", "</svg>"]) + "\n").encode()
+
+
+def observatory_band(
+    value: Fingerprint, start: int, end: int, y: int, height: int, fill: str, label: str
+) -> str:
+    x = fixed(60 + Fraction(916 * start, value.witness_units))
+    width = fixed(Fraction(916 * (end - start), value.witness_units))
+    return (
+        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{fill}">'
+        f"<title>{escape(label)} [{start}, {end})</title></rect>"
+    )
+
+
+def observatory_summary_v1(rows: Sequence[tuple[str, Fingerprint]]) -> bytes:
+    output = StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    statistics = ("min", "q1", "median", "q3", "max")
+    writer.writerow(
+        [
+            "outline",
+            "outline_type",
+            "witness_units",
+            "covered_units",
+            "leaf_count",
+            "leaves_per_100_witness_units",
+            "max_depth",
+            *(f"leaf_units_{statistic}" for statistic in statistics),
+        ]
+    )
+    for kind, value in rows:
+        sizes = distribution(
+            [section.units for section in value.sections if section.leaf]
+        )
+        writer.writerow(
+            [
+                value.sections[0].id,
+                kind,
+                value.witness_units,
+                value.covered_units,
+                value.leaf_count,
+                fixed(Fraction(100 * value.leaf_count, value.witness_units)),
+                value.max_depth,
+                *(sizes[statistic] for statistic in statistics),
+            ]
+        )
+    return output.getvalue().encode()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--reference", type=Path, action="append", default=[])
     parser.add_argument("--alternative", type=Path, action="append", default=[])
+    parser.add_argument(
+        "--observatory",
+        choices=["v1"],
+        help="also write private observatory SVG and CSV",
+    )
     args = parser.parse_args()
     proposals: list[ref.Proposal] = [ref.Proposal.read(path) for path in args.reference]
     proposals.extend(alt.Proposal.read(path) for path in args.alternative)
@@ -308,6 +441,22 @@ def main() -> None:
     ]
     preview = render(fingerprints)
     store_exact(directory / f"fingerprints-{webc.digest(preview)}.svg", preview)
+    if args.observatory == "v1":
+        rows = [
+            (
+                "alternative" if isinstance(proposal, alt.Proposal) else "reference",
+                value,
+            )
+            for proposal, value in zip(proposals, fingerprints, strict=True)
+        ]
+        for extension, payload in (
+            ("svg", render_observatory_v1(fingerprints)),
+            ("csv", observatory_summary_v1(rows)),
+        ):
+            store_exact(
+                directory / f"observatory-v1-{webc.digest(payload)}.{extension}",
+                payload,
+            )
 
 
 if __name__ == "__main__":

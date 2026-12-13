@@ -34,7 +34,10 @@ alternative outlines and seven structural fingerprints, published under a
 scoped rights decision (see the [rights policy](docs/rights.md)). The
 [recovery guide](docs/recovery.md) explains how to restore the private inputs
 and reproduce the v0.4.3 bundle exactly. The [pilot review notes](docs/pilot-review.md)
-record caveats, and human editorial acceptance of the pilots is pending.
+record caveats and the operator's 2026-12-13 editorial approval of all seven
+revision-1 outlines. Future proposals require independent review and Director
+editorial acceptance. The [structural observatory](docs/fingerprints.md)
+offers an opt-in private SVG and CSV preview.
 The study interface and additional editions are future work.
 
 - English paths: [general index](en/index.md), [book list](en/books.md),
