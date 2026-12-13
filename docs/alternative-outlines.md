@@ -80,6 +80,10 @@ S73_ALTERNATIVE_DIR="$PWD/.webc" S73_ALTERNATIVE_USFM="$USFM_ARCHIVE" \
   tests/integration/test_database.py::test_alternative_outline_full_source
 ```
 
+The operator gave human editorial approval to these revision-1 outlines on
+2026-12-13. See the [pilot review notes](pilot-review.md) for the scope
+and delegation of future editorial decisions.
+
 The three revision-1 alternatives received independent editorial acceptance
 and scoped Director rights clearance under S73-20261212-REF-ALT-FP-01. The
 approved set contains 17 sections across Genesis (5), John (9) and Psalms (3).

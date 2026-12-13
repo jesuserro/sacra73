@@ -111,5 +111,12 @@ covers the exact revisions and formats it names. It does not cover new
 revisions, other books, other editions or other formats. Canonical activation
 requires a successful full-source backup and restore rehearsal. The Director
 activated the native outline and the seven approved revisions in the
-canonical database on 2026-12-12 after that rehearsal. The reviewer is an AI,
-and human editorial acceptance of the pilots is pending.
+canonical database on 2026-12-12 after that rehearsal. The independent reviewer
+was an AI.
+
+On 2026-12-13 the operator gave human editorial approval to the existing
+four reference and three alternative revision-1 indexes and delegated future
+editorial acceptance to the active Director. Future proposals still require
+independent review and Director acceptance. Exact revision, provenance and
+rights gates apply separately. The structural observatory v1 SVG and CSV
+remain private pending clearance for those outputs.

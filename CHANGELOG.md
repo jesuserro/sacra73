@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.4.4
+
+- Added structural observatory display v1: an opt-in private SVG and CSV
+  summary over the existing fingerprint v1 measurements, with a legend,
+  accessible description and neutral heading. Fingerprint method v1 and the
+  published v0.4.3 bytes are unchanged.
+- Recorded the operator's 2026-12-13 editorial approval of the seven
+  revision-1 outlines and the delegation of future editorial acceptance.
+  Updated the roadmap to the approved v0.4.4 to v0.6.1 sequence.
+- Code and documentation only: no dataset, schema, edition or export change.
+  The new SVG and CSV stay private pending exact rights clearance.
+
+See the [v0.4.4 notes](releases/v0.4.4.md).
+
 ## v0.4.3.1
 
 - Fixed loading several outlines in one outer transaction: each loader now
