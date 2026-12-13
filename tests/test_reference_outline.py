@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import pytest
@@ -75,6 +75,78 @@ def test_whole_units_in_source_order(
         "units_per_leaf": {"min": 1, "median": 2, "max": 3},
     }
     assert "Inicio / Opening" in ref.render(tree)
+
+
+@pytest.mark.parametrize("book_id", ["EXO", "MAT"])
+def test_expansion_proposal_resolves_without_extending_pilots(
+    tmp_path: Path, witness: webc.Book, proposal: ref.Proposal, book_id: str
+) -> None:
+    outline = f"s73.ref.{book_id.lower()}"
+    part = f"{outline}.001"
+    sections = (
+        ref.Section(outline, None, "Libro", "Book"),
+        ref.Section(part, outline, "Parte", "Part"),
+        ref.Section(
+            f"{outline}.002",
+            part,
+            "Inicio",
+            "Opening",
+            f"{book_id}.1.fixture",
+            f"{book_id}.1.3",
+        ),
+        ref.Section(
+            f"{outline}.003",
+            part,
+            "Cierre",
+            "Closing",
+            f"{book_id}.2.1",
+            f"{book_id}.2.1",
+        ),
+    )
+    expected = replace(proposal, outline=outline, sections=sections)
+    path = tmp_path / "proposal.json"
+    path.write_bytes(
+        ref.json_bytes(dict(status="pending", witness=ref.WITNESS, **asdict(expected)))
+    )
+    loaded = ref.Proposal.read(path)
+    assert loaded == expected
+    assert loaded.book == book_id
+    with pytest.raises(ValueError, match="proposal book"):
+        ref.resolve(loaded, witness)
+
+    raw = (
+        f"\\id {book_id} fixture\n\\c 1\n"
+        + "\\v 1-2 First.\n\\v 3\n\\c 2\n\\v 1 Last.\n"
+    )
+    book = webc.parse_book(
+        "fixture.usfm",
+        raw.encode(),
+        book_id,
+        1,
+        1,
+    )
+    (heading,) = witness.structural
+    book = replace(
+        book,
+        structural=(
+            replace(
+                heading,
+                locator=f"{book_id}.1.fixture",
+                book=book_id,
+                native_book=book_id,
+            ),
+        ),
+    )
+    assert ref.resolve(loaded, ref.witness_book(loaded, [witness, book]))[0].units == (
+        *book.structural,
+        *book.units,
+    )
+    assert tuple(ref.PILOTS.items()) == (
+        ("s73.ref.gen", "GEN"),
+        ("s73.ref.jhn", "JHN"),
+        ("s73.ref.psa", "PSA"),
+        ("s73.ref.dan", "DAN"),
+    )
 
 
 def test_render_preserves_prose_punctuation_and_escapes_markup(

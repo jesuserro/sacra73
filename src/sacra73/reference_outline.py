@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Validate, rehearse and stage the S73 Reference Outline pilots."""
+"""Validate, rehearse and stage S73 Reference Outline proposals."""
 
 import argparse
 import json
@@ -21,6 +21,7 @@ from sacra73.webc_candidate import source_order
 
 OUTLINE = "s73.ref.gen"
 PILOTS = {f"s73.ref.{book.lower()}": book for book in ("GEN", "JHN", "PSA", "DAN")}
+SUPPORTED_REFERENCES = {**PILOTS, "s73.ref.exo": "EXO", "s73.ref.mat": "MAT"}
 NAME = "S73 Reference Outline"
 WITNESS = (*webc_load.KEY, webc.DIGEST)
 RIGHTS = "Editorial CC-BY-4.0; factual CC0-1.0; export approval separate"
@@ -63,16 +64,16 @@ class Proposal:
 
     @property
     def book(self) -> str:
-        if self.outline not in PILOTS:
+        if self.outline not in SUPPORTED_REFERENCES:
             raise ValueError("unknown reference outline identity")
-        return PILOTS[self.outline]
+        return SUPPORTED_REFERENCES[self.outline]
 
     @classmethod
     def read(cls, path: Path) -> "Proposal":
         data = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
         if (
             data.pop("status") != "pending"
-            or data["outline"] not in PILOTS
+            or data["outline"] not in SUPPORTED_REFERENCES
             or tuple(data.pop("witness")) != WITNESS
         ):
             raise ValueError(

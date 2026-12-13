@@ -48,14 +48,18 @@ outline.
 
 ### Proposal format
 
-The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa` or
-`s73.ref.dan`, status `pending`, the
+The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
+`s73.ref.dan`, `s73.ref.exo` or `s73.ref.mat`, status `pending`, the
 WEBC witness tuple `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
 has `id`, `parent` (null at the root), `es` and `en`. Allocate a new
 language-independent ID for a new section. Carry forward IDs when the
 same sections get revised titles.
+
+Exodus and Matthew are supported for first-expansion proposals. The v0.4.3
+and v0.4.5 bundle builders still use the four historical reference pilots in
+their original order.
 
 Each leaf needs inclusive `start` and `end` native locators such as
 `GEN.1.1` and `GEN.1.31`. Resolve labels exactly, including any bridge,
@@ -193,3 +197,17 @@ fields with the exact ordered `revisions` array from the manifest design.
 The remaining scope fields match the single-pilot approval. Any missing
 pilot, clashing order, changed digest, missing review or incomplete
 rights scope prevents staging. The exact four approved revisions may be staged under the [rights policy](rights.md).
+
+### Exceptional bibliographic consultation
+
+The pinned witness is the primary basis for original editorial divisions and
+bilingual titles. Apply Sacra73's criteria and independent review first.
+For a specific unresolved boundary or hierarchy, the Director may consult
+legitimately accessible scholarly references, including the Navarra Bible
+index, only as a punctual bibliographic aid. Do not copy or reconstruct its
+titles, hierarchy or sequence, or use it as an input to automated generation.
+Record the source, specific question and independent textual justification
+when consulted. The historical Navarra index remains quarantined pending
+rights clearance; this policy does not authorize use of that quarantined
+material or distribution of third-party expression. No Navarra consultation
+was needed for Exodus and Matthew in v0.4.6.

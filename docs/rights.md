@@ -123,3 +123,10 @@ remain private pending clearance for those outputs.
 
 The Director independently accepted six revision-2 proposals on 2026-12-13.
 Genesis retains revision 1. The Director separately approved the exact v0.4.5 cumulative structure bundle under [S73-20261213-EDITORIAL-02](../releases/v0.4.5-structure-approval.json) on 2026-12-13. This covers only the original Sacra73 editorial fields, factual native coordinates, method v1, measurements, SVG/CSV projections, attribution and checksums enumerated by that record. No new third-party content or source wording is authorized. The candidate labels are retained as generation history; the separate scoped decision controls distribution. See [private staging and verification](recovery.md).
+
+On 2026-12-13 the Director independently accepted the refined Exodus and
+Matthew revision-1 outlines and separately approved the exact nine-outline
+v0.4.6 distribution under [S73-20261213-EXPANSION-03](../releases/v0.4.6-structure-approval.json).
+Only the enumerated project-owned editorial fields, factual coordinates,
+method v1, projections, attribution and checksums are covered. The prior
+scope and published bytes are unchanged. Navarra remains quarantined.
