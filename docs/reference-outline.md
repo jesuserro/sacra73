@@ -49,17 +49,17 @@ outline.
 ### Proposal format
 
 The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
-`s73.ref.dan`, `s73.ref.exo` or `s73.ref.mat`, status `pending`, the
-WEBC witness tuple `[edition, source, source revision, USFM SHA-256]`, a positive
+`s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`
+`s73.ref.deu`, `s73.ref.mrk` or `s73.ref.luk`, status `pending`, the WEBC witness tuple
+`[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
 has `id`, `parent` (null at the root), `es` and `en`. Allocate a new
 language-independent ID for a new section. Carry forward IDs when the
 same sections get revised titles.
 
-Exodus and Matthew are supported for first-expansion proposals. The v0.4.3
-and v0.4.5 bundle builders still use the four historical reference pilots in
-their original order.
+Release builders use the reference identities specified for their respective
+releases.
 
 Each leaf needs inclusive `start` and `end` native locators such as
 `GEN.1.1` and `GEN.1.31`. Resolve labels exactly, including any bridge,

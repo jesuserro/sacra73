@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.7
+
+- Completed the Pentateuch and four Gospels reference outlines: Leviticus, Numbers, Deuteronomy, Mark and Luke, with five independent editorial acceptances.
+- Expanded the cumulative reference, fingerprint and observatory datasets to 0.4.0, retaining alternative outlines 0.2.0 and all historical releases.
+- Preserved every native unit, including Mark 16:9–20 and the empty Luke 17:36 unit.
+
+See the [v0.4.7 notes](releases/v0.4.7.md).
+
 ## v0.4.6
 
 - Added independently reviewed Exodus and Matthew reference outlines, with 67 and 76 leaves and full native witness coverage.
