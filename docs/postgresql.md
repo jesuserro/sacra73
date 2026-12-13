@@ -40,11 +40,41 @@ file does not change existing role passwords. Rotate them with an authenticated
 configuration. If bootstrap fails, check logs and verify all roles before
 continuing. A later start can skip initialization on an already-created cluster.
 
-The port is dynamically assigned on loopback. After migration and specific
-Director approval to load the catalogue, configure an owner-readable libpq
-password file with the loopback host, published port, `sacra73` database and
-`s73_ingest` user. Use `PGPASSFILE` for its path and pass only the port to
-the loader.
+## Canonical port and owner connection
+
+The canonical project publishes only `127.0.0.1:49340`, declared in
+`compose.yml`. The disposable `compose.test.yml` publishes a dynamic loopback
+port and never 49340. `db/services.yml` declares no port, because Compose
+appends a port list inherited through `extends` instead of replacing it.
+`s73 port db 5432` must print `127.0.0.1:49340`. Changing the published port
+recreates the container but keeps the named volume and the existing roles.
+
+The operator provisions the private libpq owner profile at
+`~/.local/share/sacra73/auth/owner.pgpass`, in a mode-0700 directory with
+file mode 0600. libpq ignores a password file that the group or others can
+read. Its single line has the form
+`127.0.0.1:49340:sacra73:s73_owner:<password>`. Do not print, copy, commit
+or regenerate it, and do not pass its value on a command line. Check
+canonical connectivity with the existing file through `PGPASSFILE`. `-w`
+fails instead of prompting when no matching entry exists.
+
+```sh
+export PGPASSFILE="$HOME/.local/share/sacra73/auth/owner.pgpass"
+test "$(stat -c %a "$PGPASSFILE")" = 600
+psql -X -w -At "host=127.0.0.1 port=49340 dbname=sacra73 user=s73_owner" \
+  -c 'select current_user, current_database()'
+```
+
+It prints `s73_owner|sacra73`. A failure means the port binding, the file
+mode or the stored entry needs operator attention; it never calls for a new
+password or a new cluster.
+
+## Load the catalogue
+
+After migration and specific Director approval to load the catalogue,
+configure a separate owner-readable libpq password file with the loopback
+host, port 49340, `sacra73` database and `s73_ingest` user. Use `PGPASSFILE`
+for its path and pass only the port to the loader.
 
 ```sh
 uv sync --locked
@@ -122,7 +152,7 @@ After separate Director approval for canonical activation and a verified
 backup, apply migration 002 and load the approved catalogue. The unpublished 002 now
 includes `scripture.native_structural_unit`. Recreate disposable clusters
 that used the earlier development checksum before running this revision. Using the
-verified database port and the appropriate owner connection in a private
+verified canonical port 49340 and the appropriate owner connection in a private
 `PGPASSFILE`, register the approved source archive, edition and native
 versification. Run the same command with the ingest connection to load it.
 
