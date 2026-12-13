@@ -20,6 +20,7 @@ its artifacts are separate gates.
 | v0.4.5 | Editorial Consolidation. Address pilot titles, boundaries and coverage notes through scoped proposals and independent review. |
 | v0.4.6 | First expansion. Develop Exodus and Matthew proposals and validate their witness mappings, coverage and editorial decisions. |
 | v0.4.7 | Pentateuch and Gospels completion. Complete and review the remaining books in these two groups. |
+| v0.4.8 | Maintenance. Canonical authentication stability. Bind the canonical database only to loopback port 49340, keep disposable test ports dynamic, and document the private owner connection profile and connectivity check. Code and documentation only: no new dataset, schema, edition or export. |
 | v0.5.0 | Connections. Ingest cleared references and validate source and target locators. |
 | v0.5.1 | Relational Observatory. Explore reviewed connections with traceable sources and visible coverage. |
 | v0.6.0 | Semantic pilot. Develop sourced thematic or semantic assertions with passage-level evidence and independent review. |

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.8
+
+- Fixed the canonical database port: `compose.yml` binds only `127.0.0.1:49340`, while disposable test projects keep a dynamic loopback port. Each Compose file now declares its own port instead of inheriting one.
+- Added a daemon-free regression test for the canonical and disposable Compose boundary.
+- Documented the private libpq owner profile, its mode 0600, and a canonical connectivity check with the existing `psql` and `PGPASSFILE`.
+- Code and documentation only: no dataset, schema, edition or export change.
+
+See the [v0.4.8 notes](releases/v0.4.8.md).
+
 ## v0.4.7
 
 - Completed the Pentateuch and four Gospels reference outlines: Leviticus, Numbers, Deuteronomy, Mark and Luke, with five independent editorial acceptances.

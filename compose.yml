@@ -4,6 +4,8 @@ services:
     extends:
       file: db/services.yml
       service: db
+    ports:
+      - "127.0.0.1:49340:5432"
   migrate:
     extends:
       file: db/services.yml
