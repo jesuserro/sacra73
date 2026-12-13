@@ -21,7 +21,13 @@ from sacra73.webc_candidate import source_order
 
 OUTLINE = "s73.ref.gen"
 PILOTS = {f"s73.ref.{book.lower()}": book for book in ("GEN", "JHN", "PSA", "DAN")}
-SUPPORTED_REFERENCES = {**PILOTS, "s73.ref.exo": "EXO", "s73.ref.mat": "MAT"}
+SUPPORTED_REFERENCES = {
+    **PILOTS,
+    **{
+        f"s73.ref.{book.lower()}": book
+        for book in ("EXO", "MAT", "LEV", "NUM", "DEU", "MRK", "LUK")
+    },
+}
 NAME = "S73 Reference Outline"
 WITNESS = (*webc_load.KEY, webc.DIGEST)
 RIGHTS = "Editorial CC-BY-4.0; factual CC0-1.0; export approval separate"

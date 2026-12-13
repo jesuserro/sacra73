@@ -130,3 +130,10 @@ v0.4.6 distribution under [S73-20261213-EXPANSION-03](../releases/v0.4.6-structu
 Only the enumerated project-owned editorial fields, factual coordinates,
 method v1, projections, attribution and checksums are covered. The prior
 scope and published bytes are unchanged. Navarra remains quarantined.
+
+On 2026-12-13 the Director independently accepted Leviticus, Numbers,
+Deuteronomy, Mark and Luke revision 1 and approved only the exact cumulative
+fourteen-outline distribution under [S73-20261213-GROWTH-04](../releases/v0.4.7-structure-approval.json).
+Historical scope records and release bytes remain unchanged. The decision
+covers original editorial fields and factual coordinates and derived metrics,
+not new source wording or quarantined Navarra material.
