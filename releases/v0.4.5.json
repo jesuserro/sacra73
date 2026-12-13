@@ -1,0 +1,93 @@
+{
+  "software_version": "0.4.5",
+  "database_schema_version": 3,
+  "release_kind": "editorial consolidation",
+  "dataset_changes": "approved-scoped structure datasets; prior datasets retained",
+  "datasets": [
+    {
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.1.1/manifest.json",
+      "manifest_sha256": "8c980fcbe59532f43cbba6fc9b53467b7ac34efd3fdf530ed2d7953532dbf1ba"
+    },
+    {
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.3.0/manifest.json",
+      "manifest_sha256": "03f2848fa9cbe7f1dc03d6457cafe97986752359e3be764caa8fd4b41f1e64f2"
+    },
+    {
+      "dataset_id": "eng-web-c-native",
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.0/outline-manifest.json",
+      "manifest_sha256": "e28abb5bdc68b41ee67892c55c812fbe0003a8064825f2fb7c1dc24c6ef74195"
+    },
+    {
+      "dataset_id": "s73-reference-outlines",
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.3/structure-manifest.json",
+      "manifest_sha256": "86f1eeba4226dc324ddecc1a0c0189edf7b9a51d525a9e41b828dd2855e97165"
+    },
+    {
+      "dataset_id": "s73-alternative-outlines",
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.3/structure-manifest.json",
+      "manifest_sha256": "86f1eeba4226dc324ddecc1a0c0189edf7b9a51d525a9e41b828dd2855e97165"
+    },
+    {
+      "dataset_id": "s73-structural-fingerprints",
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.3/structure-manifest.json",
+      "manifest_sha256": "86f1eeba4226dc324ddecc1a0c0189edf7b9a51d525a9e41b828dd2855e97165"
+    },
+    {
+      "dataset_id": "s73-reference-outlines",
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.5/structure-manifest.json",
+      "manifest_sha256": "19c8407beea9df197476d9828c8a02f0ac58982dbba57eb5020453f615a8631d"
+    },
+    {
+      "dataset_id": "s73-alternative-outlines",
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.5/structure-manifest.json",
+      "manifest_sha256": "19c8407beea9df197476d9828c8a02f0ac58982dbba57eb5020453f615a8631d"
+    },
+    {
+      "dataset_id": "s73-structural-fingerprints",
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.5/structure-manifest.json",
+      "manifest_sha256": "19c8407beea9df197476d9828c8a02f0ac58982dbba57eb5020453f615a8631d"
+    },
+    {
+      "dataset_id": "s73-structural-observatory",
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.5/structure-manifest.json",
+      "manifest_sha256": "19c8407beea9df197476d9828c8a02f0ac58982dbba57eb5020453f615a8631d"
+    }
+  ],
+  "structure_bundle": {
+    "status": "approved-scoped",
+    "manifest_name": "structure-manifest.json",
+    "manifest_sha256": "19c8407beea9df197476d9828c8a02f0ac58982dbba57eb5020453f615a8631d",
+    "checksums_sha256": "e65501470e5dfd3704890da2eaf2fe8887156df27c167ae21b9ec45749c9c2d6",
+    "datasets": [
+      {
+        "dataset_id": "s73-reference-outlines",
+        "dataset_version": "0.2.0"
+      },
+      {
+        "dataset_id": "s73-alternative-outlines",
+        "dataset_version": "0.2.0"
+      },
+      {
+        "dataset_id": "s73-structural-fingerprints",
+        "dataset_version": "0.2.0"
+      },
+      {
+        "dataset_id": "s73-structural-observatory",
+        "dataset_version": "0.2.0"
+      }
+    ],
+    "decision": "S73-20261213-EDITORIAL-02",
+    "approval": "v0.4.5-structure-approval.json",
+    "approval_sha256": "4bf29212eb758b9b1411667623e495aad20ac7a76cd545768e10a71ba84d847f"
+  }
+}

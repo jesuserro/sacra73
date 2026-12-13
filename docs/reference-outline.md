@@ -17,6 +17,37 @@ the passage and supply its English equivalent. Use descriptive wording
 created for this outline. Record proposer, model, method and revision
 reason in the proposal.
 
+### Editorial criteria for the Pentateuch and Gospels
+
+Choose a unit by its role in the book and keep it large enough to retain
+the context needed to read it. Use these criteria when drafting boundaries.
+
+| Material | Boundary criterion |
+| --- | --- |
+| Narrative | Follow a scene or action through its outcome. Consider a break when the setting, participants or action changes, and keep transitions with the scene they introduce or conclude. |
+| Law | Group provisions by subject or case. Keep a condition with its rule, exceptions and consequences. |
+| Genealogy | Keep a line of descent and its framing together. Use a shift of lineage or a return to narrative as a boundary. |
+| Poetry | Use a complete poem as the unit when its extent is identifiable. Follow the sustained pattern of lines, parallelism, refrain or formal opening and close. A poem can recount events. When event sequence and scene changes organize the passage, use the narrative criterion. Preserve a psalm's title unit with its numbered units. |
+| Speech | Keep the occasion and audience identifiable. Divide a long speech at a clear change of topic or addressee, preserving the relationship to its narrative frame. |
+| Prophecy | Keep a distinct oracle or vision with its framing and interpretation. Consider a break at a new oracle, vision or addressee. |
+| Argument | Follow the question or claim through its reasoning and response. Break at a new problem or sustained turn in the argument. |
+
+When forms are embedded, describe the role of the passage in its immediate
+context and record the reason for the boundary. Use translation-independent
+section IDs and record exact native endpoints for each witness. Treat a
+numbering correspondence across editions as a separate mapping that needs
+its own evidence.
+
+Genesis uses an intermediate level because each broad story cycle contains
+several connected movements. For example, the Joseph cycle groups the move
+from the cistern to responsibility for the grain, the journeys that lead
+to Joseph revealing his identity, and the family's settlement and farewells.
+The intermediate groups keep these movements navigable while the leaves
+identify individual scenes. Depth reflects the editorial structure of each
+outline.
+
+### Proposal format
+
 The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa` or
 `s73.ref.dan`, status `pending`, the
 WEBC witness tuple `[edition, source, source revision, USFM SHA-256]`, a positive
