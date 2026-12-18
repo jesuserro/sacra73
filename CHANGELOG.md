@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.1
+
+- Added relational observatory v1 (`s73.obs.relational` method and display version 1): a deterministic, accessible SVG and CSV of link counts from Matthew to each target book by relation, confidence and resolution, over the accepted `s73.xref.mat` revision 1 only.
+- Kept unresolved links visible and stated partial coverage, one source book and one witness revision on both outputs. The outputs exclude source wording and evidence text.
+- Added a private candidate bundle that refuses paths inside the repository and denies public export, and staging that fails closed without an exact Director approval of the output hashes.
+- Published `s73-relational-observatory` 0.1.0 (SVG, CSV) under scoped decision S73-20261218-OBSERVATORY-01. Every v0.5.0 dataset pointer, the connections payload and digest, schema and fingerprint v1 are unchanged.
+
+See the [v0.5.1 notes](releases/v0.5.1.md).
+
 ## v0.5.0
 
 - Added the biblical connections model in additive changeset `004-connections`: directed links with stable digest IDs, witness-scoped reusable endpoint passages, explicit unresolved targets, evidence and append-only revisions.

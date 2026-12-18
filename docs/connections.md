@@ -90,3 +90,63 @@ of the exact digest. `--candidate` writes a private pending bundle with JSON,
 CSV, a manifest and checksums, and refuses a path inside the repository. Its
 manifest denies public export. `--export` additionally requires a Director
 approval that matches the exact scope.
+
+## Relational observatory v1
+
+Method `s73.obs.relational` version 1 with display version 1 projects an
+accepted connections dataset as a private SVG and CSV. The method and
+display are versioned independently of the data. The only accepted input
+is `s73.xref.mat` revision 1: either the exact published `connections.json`,
+verified by its SHA-256, or the reviewed proposal, which must regenerate
+those exact bytes after validation and independent acceptance. Any other
+input fails closed.
+
+```bash
+uv run --no-sync python -m sacra73.relational_observatory \
+  --connections CONNECTIONS_JSON --candidate DIR
+uv run --no-sync python -m sacra73.relational_observatory \
+  --proposal PROPOSAL --archive ARCHIVE --review REVIEW --candidate DIR
+```
+
+Links are grouped from the source book to each target book. A mapped link
+counts for the book of its target range. An unresolved link counts for the
+book it names, or in a separate canon-level unresolved row. Unresolved
+links are never dropped.
+
+- The SVG shows one square per link, with solid, hatched, dotted and
+  dashed empty squares for high, medium, low confidence and unresolved
+  links. The squares carry the direction, the link ID and the native
+  ranges. Text beside each row states every count, so color is never
+  needed. The figure states its scope: one source book, one witness
+  revision and partial coverage. Colors carry no editorial meaning.
+- The CSV has one row per target book, the canon-level unresolved row and
+  a total row. Each row counts links by relation, confidence and
+  resolution, with distinct source and target units. It also records the
+  method, display version, dataset, revision, content digest, input SHA-256,
+  witness and coverage.
+
+The outputs contain no source wording, evidence text or unresolved claims.
+Identical input gives identical bytes; they carry no timestamps or local
+paths.
+
+Limitations: coverage is partial and Matthew is the only source book.
+A missing book means no link has been reviewed yet, not that no connection
+exists. Counts describe an editorial selection of explicit quotations and
+references. They are not a measure of importance, influence or frequency.
+A range counts once per link, whatever its length.
+
+On 2026-12-18 the Director approved the exact v1 SVG, CSV and notice
+hashes for public distribution under
+[S73-20261218-OBSERVATORY-01](../releases/v0.5.1-observatory-approval.json):
+CC-BY-4.0 for the original visualization design and CC0-1.0 for the factual
+counts, identifiers and native locators. Other inputs, methods and display
+versions need their own decision.
+
+`--candidate` writes a private pending bundle with the SVG, CSV, a
+candidate notice, a manifest and `SHA256SUMS`. It refuses a path inside
+the repository. The manifest denies public export and proposes the exact
+scope: CC-BY-4.0 for the original visualization design and CC0-1.0 for the
+factual counts, identifiers and native locators, bound to the exact payload
+hashes. `--export DIR --approval FILE` stages the bundle only when a
+Director decision matches that scope exactly. The SVG and CSV bytes are the
+same in the candidate and the staged bundle.
