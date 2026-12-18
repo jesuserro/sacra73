@@ -49,8 +49,9 @@ outline.
 ### Proposal format
 
 The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
-`s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`
-`s73.ref.deu`, `s73.ref.mrk` or `s73.ref.luk`, status `pending`, the WEBC witness tuple
+`s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`,
+`s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg` or
+`s73.ref.rut`, status `pending`, the WEBC witness tuple
 `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
@@ -79,6 +80,14 @@ numbered unit. The 138 native title units retain their opaque `u…` locators.
 Daniel has canonical identity `DAN` and WEBC native book prefix `DAG`.
 Its 14 chapters include the prayer and song in the furnace, Susanna, and
 Bel and the dragon. The loader uses the native `DAG` locators throughout.
+
+The Director independently accepted the v0.5.2 Joshua, Judges and Ruth
+revision-1 proposals on 2026-12-18. Together they cover 1,361 native units: Joshua has 658 units in 51
+leaves, Judges 618 in 50 and Ruth 85 in 7. All three books contain only
+numbered units in the pinned witness. Joshua groups the allotment and
+boundary lists by tribe. Judges names each judge the text identifies. Its
+only cross-chapter leaf, JDG 7:16–8:3, keeps Ephraim's complaint with the
+capture of Oreb and Zeeb that prompts it.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

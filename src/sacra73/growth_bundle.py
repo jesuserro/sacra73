@@ -23,6 +23,7 @@ NEW_REFERENCES = (
 OUTLINES = (*ref.PILOTS, *expansion.NEW_REFERENCES, *NEW_REFERENCES, *old.ALTERNATIVES)
 V046_SCOPE_SHA256 = "f9684718b9806c51d720f40a4b74ccf2dfb2811aebf942db0d80edee32b8322d"
 V046_DECISION = "S73-20261213-EXPANSION-03"
+COUNTS = {3: "three", 5: "five", 14: "fourteen", 17: "seventeen"}
 
 
 def build(
@@ -32,23 +33,58 @@ def build(
     review_path: Path,
     prior_scope: Path,
 ) -> tuple[dict[str, bytes], list[dict[str, object]]]:
+    return build_cumulative(
+        archive,
+        references,
+        alternatives,
+        review_path,
+        prior_scope,
+        outlines=OUTLINES,
+        new_references=NEW_REFERENCES,
+        prior_scope_sha256=V046_SCOPE_SHA256,
+        prior_version="v0.4.6",
+        version="v0.4.7",
+        dataset_version="0.4.0",
+        notice_title="Pentateuch and Gospels completion candidate",
+    )
+
+
+def build_cumulative(
+    archive: Path,
+    references: list[Path],
+    alternatives: list[Path],
+    review_path: Path,
+    prior_scope: Path,
+    *,
+    outlines: tuple[str, ...],
+    new_references: tuple[str, ...],
+    prior_scope_sha256: str,
+    prior_version: str,
+    version: str,
+    dataset_version: str,
+    notice_title: str,
+) -> tuple[dict[str, bytes], list[dict[str, object]]]:
+    """Add newly reviewed first revisions to the exact prior cumulative scope."""
     proposals = [
         *(ref.Proposal.read(path) for path in references),
         *(alt.Proposal.read(path) for path in alternatives),
     ]
-    if tuple(proposal.outline for proposal in proposals) != OUTLINES:
-        raise PermissionError("provide the fourteen proposals in v0.4.7 order")
+    if tuple(proposal.outline for proposal in proposals) != outlines:
+        raise PermissionError(
+            f"provide the {COUNTS[len(outlines)]} proposals in {version} order"
+        )
 
     baseline = prior_scope.read_bytes()
-    if webc.digest(baseline) != V046_SCOPE_SHA256:
-        raise PermissionError("the exact v0.4.6 scope record is required")
+    if webc.digest(baseline) != prior_scope_sha256:
+        raise PermissionError(f"the exact {prior_version} scope record is required")
     approved = json.loads(baseline, object_pairs_hook=ref.unique_fields)
     prior_revisions = cast(list[dict[str, object]], approved["revisions"])
     prior = {item["outline"]: item for item in prior_revisions}
     reviews = editorial.read_object(review_path)
-    if reviews.keys() != set(NEW_REFERENCES):
+    if reviews.keys() != set(new_references):
         raise PermissionError(
-            "exact independent reviews are required for all five new references"
+            "exact independent reviews are required for all "
+            f"{COUNTS[len(new_references)]} new references"
         )
 
     revisions: list[dict[str, object]] = []
@@ -60,7 +96,7 @@ def build(
             "content_sha256": proposal.digest(),
             "predecessor_sha256": proposal.predecessor_sha256,
         }
-        if key in NEW_REFERENCES:
+        if key in new_references:
             if (proposal.revision, proposal.predecessor_sha256) != (1, None):
                 raise PermissionError(f"expected first revision for {key}")
             review_fields = reviews[key]
@@ -73,7 +109,8 @@ def build(
             pinned = prior[key]
             if any(pinned[field] != value for field, value in revision.items()):
                 raise PermissionError(
-                    f"proposal differs from the accepted v0.4.6 revision: {key}"
+                    "proposal differs from the accepted "
+                    f"{prior_version} revision: {key}"
                 )
             revision = pinned
         revisions.append(revision)
@@ -82,12 +119,14 @@ def build(
         archive,
         proposals,
         revisions,
-        dataset_version="0.4.0",
-        notice_title="Pentateuch and Gospels completion candidate",
+        dataset_version=dataset_version,
+        notice_title=notice_title,
     )
     for name in ("alternative-outlines.json", "alternative-outlines.md"):
         if webc.digest(files[name]) != approved["sha256"][name]:
-            raise PermissionError("alternative outline bytes differ from v0.4.6")
+            raise PermissionError(
+                f"alternative outline bytes differ from {prior_version}"
+            )
     return files, revisions
 
 

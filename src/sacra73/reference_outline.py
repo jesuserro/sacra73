@@ -25,7 +25,18 @@ SUPPORTED_REFERENCES = {
     **PILOTS,
     **{
         f"s73.ref.{book.lower()}": book
-        for book in ("EXO", "MAT", "LEV", "NUM", "DEU", "MRK", "LUK")
+        for book in (
+            "EXO",
+            "MAT",
+            "LEV",
+            "NUM",
+            "DEU",
+            "MRK",
+            "LUK",
+            "JOS",
+            "JDG",
+            "RUT",
+        )
     },
 }
 NAME = "S73 Reference Outline"

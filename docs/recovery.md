@@ -186,3 +186,26 @@ The alternatives retain version 0.2.0 and the exact v0.4.6 payload bytes.
 With a separate trusted v0.4.7 rights record, repeat the command with
 `--verify-scope "$DIRECTOR_SCOPE"` to verify the approved scope and the
 exact staged bytes.
+
+## Prepare the private v0.5.2 cumulative bundle
+
+After independent acceptance of the Joshua, Judges and Ruth revision-1
+references, provide their exact review records in one JSON object keyed by
+outline ID. Use the 11 v0.4.7 reference inputs and the three original
+alternatives with the exact v0.4.7 scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_iii_bundle \
+  "$USFM_ARCHIVE" .webc/v052-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_III_REVIEWS" --prior-scope releases/v0.4.7-structure-approval.json
+```
+
+The reference, fingerprint and observatory datasets use version 0.5.0.
+The alternatives keep version 0.2.0 and the exact v0.4.7 payload bytes.
+With a separate trusted v0.5.2 rights record, repeat the command with
+`--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7 command above still
+reproduces its published bundle byte for byte.

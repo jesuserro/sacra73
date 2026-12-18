@@ -3,7 +3,6 @@ import hashlib
 import json
 import re
 import subprocess
-import tomllib
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -388,8 +387,7 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
 def test_release_keeps_dataset_pointers_and_binds_the_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.5.0.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.1.json").read_bytes())
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert current["software_version"] == project["project"]["version"] == "0.5.1"
+    assert current["software_version"] == "0.5.1"
     assert current["database_schema_version"] == previous["database_schema_version"]
     assert current["datasets"][:-1] == previous["datasets"]
     assert current["connections_bundle"] == previous["connections_bundle"]
