@@ -154,3 +154,7 @@ The decision covers original editorial evidence and factual coordinates,
 not source wording beyond the WEBC scope, WEBC notes or Navarra material.
 Other revisions, books and formats remain denied by default. See
 [biblical connections](connections.md).
+
+The v0.5.1 relational observatory SVG and CSV derive only from the accepted
+revision-1 dataset and contain no source wording or evidence text. They
+remain private pending a separate Director decision on their exact hashes.
