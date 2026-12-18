@@ -30,6 +30,7 @@ from sacra73 import (
     webc_promote,
     webc_verify,
 )
+from sacra73 import connections as xref
 from sacra73 import (
     reference_outline as ref,
 )
@@ -223,6 +224,7 @@ def test_postgresql_foundation(
             ("001-foundation",),
             ("002-native-scripture",),
             ("003-native-outlines",),
+            ("004-connections",),
         ]
         for role in ("s73_owner", "s73_ingest", "s73_reader"):
             assert owner.execute(
@@ -403,6 +405,7 @@ def test_postgresql_foundation(
             ("001-foundation",),
             ("002-native-scripture",),
             ("003-native-outlines",),
+            ("004-connections",),
         ]
 
 
@@ -640,6 +643,229 @@ def test_chained_outline_loads_are_atomic(
                 dry_run=False,
             )
         assert counts(owner)[0] == 4
+
+
+def test_connection_loads_are_exact_and_append_only(
+    database: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    database.run("run", "--rm", "--build", "migrate")
+    books = [
+        webc.parse_book(
+            "isa.usfm", b"\\id ISA x\n\\c 7\n\\p\n\\v 1 A.\n\\v 2 B.\n", "ISA", 1, 23
+        ),
+        webc.parse_book(
+            "jer.usfm", b"\\id JER x\n\\c 1\n\\p\n\\v 1 C.\n", "JER", 2, 24
+        ),
+        webc.parse_book(
+            "mat.usfm",
+            b"\\id MAT x\n\\c 1\n\\p\n\\v 1 D.\n\\v 2 E.\n\\v 3 F.\n",
+            "MAT",
+            3,
+            47,
+        ),
+    ]
+    monkeypatch.setattr(
+        webc_load, "SILVER_SHA256", webc_load.snapshot_digest(webc_load.records(books))
+    )
+    monkeypatch.setattr(
+        webc_load,
+        "STRUCTURAL_SHA256",
+        webc_load.snapshot_digest((webc_load.structural_records(books),)),
+    )
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+
+    def evidence(locator: str, note: str = "") -> dict[str, str]:
+        return {
+            "formula_locator": locator,
+            "formula": "Fixture formula.",
+            "correspondence": "Fixture correspondence.",
+            "uncertainty": note,
+        }
+
+    quote = xref.Link(
+        "explicit-quotation",
+        xref.Range("MAT.1.1", "MAT.1.2"),
+        xref.Range("ISA.7.1", "ISA.7.2"),
+        None,
+        "mapped",
+        "high",
+        evidence("MAT.1.1"),
+    )
+    open_claims = [
+        xref.Link(
+            "explicit-quotation",
+            xref.Range("MAT.1.3", "MAT.1.3"),
+            None,
+            xref.Unresolved(book, claim),
+            "unresolved",
+            None,
+            evidence("MAT.1.3", "No witness verse identified."),
+        )
+        for book, claim in ((None, "alpha"), ("JER", "beta"))
+    ]
+    first = xref.Proposal(
+        "s73.xref.mat",
+        1,
+        None,
+        "Fixture",
+        "Fixture proposer",
+        "Fixture model",
+        "Fixture methodology",
+        "partial",
+        (quote, *open_claims),
+    )
+    added = xref.Link(
+        "explicit-quotation",
+        xref.Range("MAT.1.1", "MAT.1.1"),
+        xref.Range("JER.1.1", "JER.1.1"),
+        None,
+        "mapped",
+        "medium",
+        evidence("MAT.1.1", "Fixture uncertainty."),
+    )
+    second = replace(
+        first,
+        revision=2,
+        predecessor_sha256=first.digest(),
+        links=(added, quote, *open_claims),
+    )
+
+    def review(proposal: xref.Proposal) -> xref.Review:
+        return xref.Review(
+            "accepted", proposal.digest(), "Fixture reviewer", "2026-12-18"
+        )
+
+    def counts(owner: psycopg.Connection[tuple[object, ...]]) -> tuple[object, ...]:
+        row = owner.execute(
+            "SELECT (SELECT count(*) FROM connection.revision),"
+            " (SELECT count(*) FROM connection.link),"
+            " (SELECT count(*) FROM scripture.native_passage),"
+            " (SELECT count(*) FROM scripture.native_passage_span)"
+        ).fetchone()
+        assert row is not None
+        return row
+
+    with database.connect("owner") as owner:
+        assert xref.load(owner, books, first)
+        assert counts(owner) == (0, 0, 0, 0)
+        with pytest.raises(PermissionError):
+            xref.load(owner, books, first, dry_run=False)
+        with pytest.raises(ValueError, match="predecessor"):
+            xref.load(owner, books, second, review=review(second), dry_run=False)
+        assert xref.load(owner, books, first, review=review(first), dry_run=False)
+        # Three endpoint passages (five spans) carry three links, two unresolved.
+        assert counts(owner) == (1, 3, 3, 5)
+        assert not xref.load(owner, books, first, review=review(first), dry_run=False)
+        assert owner.execute(
+            "SELECT target_key, target_book FROM connection.link"
+            " WHERE resolution = 'unresolved' ORDER BY position"
+        ).fetchall() == [
+            ("unresolved:canon:alpha", None),
+            ("unresolved:JER:beta", "JER"),
+        ]
+
+        assert xref.load(owner, books, second, review=review(second), dry_run=False)
+        # Endpoints are reused; only the two new ranges are added.
+        assert counts(owner) == (2, 7, 5, 7)
+        ids = owner.execute(
+            "SELECT revision, link_id, position FROM connection.link"
+            " WHERE source_passage = %s AND relation = 'explicit-quotation'"
+            " AND target_passage = %s ORDER BY revision",
+            (
+                quote.source.endpoint(),
+                quote.target.endpoint() if quote.target else None,
+            ),
+        ).fetchall()
+        assert [(r, p) for r, _, p in ids] == [(1, 1), (2, 2)]
+        assert ids[0][1] == ids[1][1] == quote.link_id("s73.xref.mat")
+
+        with pytest.raises(psycopg.errors.RaiseException), owner.transaction():
+            owner.execute("UPDATE connection.link SET confidence = 'low'")
+        with pytest.raises(psycopg.errors.RaiseException), owner.transaction():
+            owner.execute("DELETE FROM connection.revision")
+        with (
+            pytest.raises(psycopg.errors.RaiseException, match="immutable"),
+            owner.transaction(),
+        ):
+            owner.execute(
+                "INSERT INTO scripture.native_passage_span VALUES"
+                " (%s, 9, 'webc', 'eng-web-c', '2026-12-07', 'MAT.1.3', NULL)",
+                (quote.source.endpoint(),),
+            )
+        source = quote.source.endpoint()
+        evidence_json = '{"a": 1}'
+        bad_rows = (
+            (psycopg.errors.CheckViolation, "unresolved:canon:Bad Claim", None),
+            (psycopg.errors.CheckViolation, "unresolved:JER:x", None),
+            (psycopg.errors.ForeignKeyViolation, "unresolved:ZZZ:x", "ZZZ"),
+        )
+        for error, key, book in bad_rows:
+            with pytest.raises(error), owner.transaction():
+                owner.execute("SET CONSTRAINTS ALL DEFERRED")
+                owner.execute(
+                    "INSERT INTO connection.link VALUES ('s73.xref.mat', 9,"
+                    " 's73.xref.mat.0123456789abcdef', 1, 'source-to-target',"
+                    " 'explicit-quotation', %s, NULL, %s, %s, 'unresolved', NULL, %s)",
+                    (source, key, book, evidence_json),
+                )
+        with pytest.raises(psycopg.errors.UniqueViolation), owner.transaction():
+            owner.execute("SET CONSTRAINTS ALL DEFERRED")
+            for position, link_id in enumerate(("0" * 16, "1" * 16), 1):
+                owner.execute(
+                    "INSERT INTO connection.link VALUES ('s73.xref.mat', 9, %s, %s,"
+                    " 'source-to-target', 'explicit-quotation', %s, NULL,"
+                    " 'unresolved:canon:same', NULL, 'unresolved', NULL, %s)",
+                    (f"s73.xref.mat.{link_id}", position, source, evidence_json),
+                )
+        with pytest.raises(psycopg.errors.CheckViolation), owner.transaction():
+            owner.execute("SET CONSTRAINTS ALL DEFERRED")
+            owner.execute(
+                "INSERT INTO connection.link VALUES ('s73.xref.mat', 9,"
+                " 's73.xref.gen.0123456789abcdef', 1, 'source-to-target',"
+                " 'explicit-quotation', %s, NULL, 'unresolved:canon:x', NULL,"
+                " 'unresolved', NULL, %s)",
+                (source, evidence_json),
+            )
+        assert counts(owner) == (2, 7, 5, 7)
+
+
+@pytest.mark.skipif(
+    "S73_CONNECTIONS_PROPOSAL" not in os.environ,
+    reason="provide the private connections proposal, review and pinned archive",
+)
+def test_connections_full_source(database: Database, tmp_path: Path) -> None:
+    proposal = xref.Proposal.read(Path(os.environ["S73_CONNECTIONS_PROPOSAL"]))
+    review = xref.Review(
+        **json.loads(Path(os.environ["S73_CONNECTIONS_REVIEW"]).read_bytes())
+    )
+    books, _ = webc.parse(Path(os.environ["S73_REFERENCE_USFM"]))
+    assert len(books) == 73
+    tree = xref.validate(proposal, books)
+    database.run("run", "--rm", "--build", "migrate")
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+    with database.connect("owner") as owner:
+        assert xref.load(owner, books, proposal)
+        assert xref.load(owner, books, proposal, review=review, dry_run=False)
+        assert not xref.load(owner, books, proposal, review=review, dry_run=False)
+        assert owner.execute(
+            "SELECT count(*), count(DISTINCT link_id),"
+            " count(*) FILTER (WHERE resolution = 'unresolved')"
+            " FROM connection.link"
+        ).fetchone() == (len(tree), len(tree), 1)
+        assert owner.execute(
+            "SELECT count(*) FROM scripture.native_passage"
+            " WHERE passage_id LIKE 's73.range/%'"
+        ).fetchone() == (len(xref.endpoints(tree)),)
+    first = xref.candidate(tmp_path / "one", proposal, books, ROOT)
+    assert first == xref.candidate(tmp_path / "two", proposal, books, ROOT)
 
 
 @pytest.mark.skipif(

@@ -137,3 +137,13 @@ fourteen-outline distribution under [S73-20261213-GROWTH-04](../releases/v0.4.7-
 Historical scope records and release bytes remain unchanged. The decision
 covers original editorial fields and factual coordinates and derived metrics,
 not new source wording or quarantined Navarra material.
+
+## Biblical connections pilot
+
+The v0.5.0 Matthew connections pilot is an original Sacra73 editorial
+dataset. It is based only on the cleared WEBC numbered verse wording. It
+excludes WEBC notes and cross-reference markers, external compilations and
+Navarra material. The proposed terms are CC-BY-4.0 for original evidence
+descriptions and CC0-1.0 for factual identifiers and native locators. No
+rights decision covers it yet, and public export is denied. See
+[biblical connections](connections.md).

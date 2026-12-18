@@ -472,3 +472,141 @@ CREATE TRIGGER title_truncate BEFORE TRUNCATE ON outline.title
     FOR EACH STATEMENT EXECUTE FUNCTION outline.reject_mutation();
 CREATE TRIGGER link_truncate BEFORE TRUNCATE ON outline.section_passage
     FOR EACH STATEMENT EXECUTE FUNCTION outline.reject_mutation();
+
+--changeset sacra73:004-connections splitStatements:false
+-- Directed passage connections. Each revision is an immutable, reviewed set of
+-- links between native passages of an ingested edition. A link records its
+-- evidence and keeps unresolved targets explicit instead of dropping them.
+CREATE SCHEMA connection;
+
+CREATE TABLE connection.identity (
+    dataset_id text PRIMARY KEY CHECK (dataset_id ~ '^s73\.xref\.[a-z0-9]+$')
+);
+
+CREATE TABLE connection.revision (
+    dataset_id text NOT NULL REFERENCES connection.identity,
+    revision integer NOT NULL CHECK (revision > 0),
+    predecessor integer,
+    content_sha256 text NOT NULL CHECK (content_sha256 ~ '^[0-9a-f]{64}$'),
+    basis text NOT NULL CHECK (basis <> ''),
+    coverage text NOT NULL CHECK (coverage IN ('partial', 'complete')),
+    reason text NOT NULL CHECK (reason <> ''),
+    reviewer text NOT NULL CHECK (reviewer <> ''),
+    reviewed_on date NOT NULL,
+    rights text NOT NULL CHECK (rights <> ''),
+    PRIMARY KEY (dataset_id, revision),
+    FOREIGN KEY (dataset_id, predecessor) REFERENCES connection.revision,
+    CHECK ((revision = 1 AND predecessor IS NULL)
+        OR (revision > 1 AND predecessor IS NOT NULL AND predecessor = revision - 1))
+);
+
+CREATE TABLE connection.link (
+    dataset_id text NOT NULL,
+    revision integer NOT NULL,
+    -- Stable across revisions: a digest of the dataset, source range, target
+    -- identity and relation, independent of position.
+    link_id text NOT NULL,
+    position integer NOT NULL CHECK (position > 0),
+    direction text NOT NULL CHECK (direction = 'source-to-target'),
+    relation text NOT NULL CHECK (relation IN ('explicit-quotation', 'explicit-reference')),
+    source_passage text NOT NULL REFERENCES scripture.native_passage,
+    target_passage text REFERENCES scripture.native_passage,
+    -- Stable target identity: the mapped passage, or an explicit unresolved
+    -- claim with its canon book when the source identifies one.
+    target_key text NOT NULL CHECK (target_key <> ''),
+    target_book text REFERENCES scripture.book,
+    resolution text NOT NULL CHECK (resolution IN ('mapped', 'unresolved')),
+    confidence text CHECK (confidence IN ('high', 'medium', 'low')),
+    evidence jsonb NOT NULL CHECK (jsonb_typeof(evidence) = 'object' AND evidence <> '{}'),
+    PRIMARY KEY (dataset_id, revision, link_id),
+    UNIQUE (dataset_id, revision, position),
+    UNIQUE (dataset_id, revision, source_passage, relation, target_key),
+    FOREIGN KEY (dataset_id, revision) REFERENCES connection.revision DEFERRABLE INITIALLY DEFERRED,
+    CHECK (link_id = dataset_id || '.' || right(link_id, 16) AND right(link_id, 16) ~ '^[0-9a-f]{16}$'),
+    CHECK ((resolution = 'mapped') = (target_passage IS NOT NULL)),
+    CHECK (CASE resolution
+        WHEN 'mapped' THEN target_key = target_passage AND target_book IS NULL
+        ELSE target_key = 'unresolved:' || coalesce(target_book, 'canon') || ':'
+            || substring(target_key from '[^:]+$')
+            AND target_key ~ '^unresolved:([A-Z0-9]{3}|canon):[a-z0-9]+(-[a-z0-9]+)*$'
+    END),
+    CHECK ((resolution = 'mapped') = (confidence IS NOT NULL)),
+    CHECK (source_passage IS DISTINCT FROM target_passage)
+);
+
+CREATE INDEX link_target ON connection.link (target_passage);
+
+CREATE FUNCTION connection.guard_accepted() RETURNS trigger LANGUAGE plpgsql
+SET search_path = pg_catalog AS $$
+BEGIN
+    IF TG_OP <> 'INSERT' THEN
+        RAISE EXCEPTION 'connection records are append-only';
+    END IF;
+    -- Serialize revisions and their links per dataset.
+    PERFORM 1 FROM connection.identity WHERE dataset_id = NEW.dataset_id FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE foreign_key_violation USING MESSAGE = 'missing connection identity';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM connection.revision r
+        WHERE (r.dataset_id, r.revision) = (NEW.dataset_id, NEW.revision)
+    ) THEN
+        RAISE EXCEPTION 'accepted connection revision is immutable';
+    END IF;
+    IF TG_TABLE_NAME = 'revision' THEN
+        IF EXISTS (
+            SELECT 1 FROM connection.revision r
+            WHERE (r.dataset_id, r.revision, r.content_sha256) =
+                (NEW.dataset_id, NEW.predecessor, NEW.content_sha256)
+        ) THEN
+            RAISE EXCEPTION 'connection revision repeats its predecessor';
+        END IF;
+    END IF;
+    IF TG_TABLE_NAME = 'link' THEN
+        -- Lock the linked passages and require spans, as outline links do.
+        PERFORM 1 FROM scripture.native_passage
+            WHERE passage_id IN (NEW.source_passage, NEW.target_passage) FOR UPDATE;
+        IF NOT EXISTS (
+            SELECT 1 FROM scripture.native_passage_span WHERE passage_id = NEW.source_passage
+        ) OR (NEW.target_passage IS NOT NULL AND NOT EXISTS (
+            SELECT 1 FROM scripture.native_passage_span WHERE passage_id = NEW.target_passage
+        )) THEN
+            RAISE EXCEPTION 'native passage must contain a span';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER connection_revision_insert BEFORE INSERT ON connection.revision
+    FOR EACH ROW EXECUTE FUNCTION connection.guard_accepted();
+CREATE TRIGGER connection_link_guard BEFORE INSERT OR UPDATE OR DELETE ON connection.link
+    FOR EACH ROW EXECUTE FUNCTION connection.guard_accepted();
+CREATE TRIGGER connection_revision_immutable BEFORE UPDATE OR DELETE OR TRUNCATE
+    ON connection.revision FOR EACH STATEMENT EXECUTE FUNCTION outline.reject_mutation();
+CREATE TRIGGER connection_link_truncate BEFORE TRUNCATE ON connection.link
+    FOR EACH STATEMENT EXECUTE FUNCTION outline.reject_mutation();
+CREATE TRIGGER connection_identity_update BEFORE UPDATE ON connection.identity
+    FOR EACH ROW WHEN (OLD IS DISTINCT FROM NEW) EXECUTE FUNCTION outline.reject_mutation();
+
+-- A native passage linked by a connection is immutable as well.
+CREATE OR REPLACE FUNCTION outline.guard_span() RETURNS trigger LANGUAGE plpgsql
+SET search_path = pg_catalog AS $$
+BEGIN
+    -- Lock and version the passage row to serialize with section attachment.
+    UPDATE scripture.native_passage SET passage_id = passage_id
+        WHERE passage_id = NEW.passage_id;
+    IF NOT FOUND THEN
+        RAISE foreign_key_violation USING MESSAGE = 'missing native passage';
+    END IF;
+    IF EXISTS (SELECT 1 FROM outline.section_passage WHERE passage_id = NEW.passage_id)
+        OR EXISTS (
+            SELECT 1 FROM connection.link
+            WHERE NEW.passage_id IN (source_passage, target_passage)
+        )
+    THEN
+        RAISE EXCEPTION 'linked native passage is immutable';
+    END IF;
+    RETURN NEW;
+END;
+$$;

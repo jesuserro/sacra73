@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.0
+
+- Added the biblical connections model in additive changeset `004-connections`: directed links with stable digest IDs, witness-scoped reusable endpoint passages, explicit unresolved targets, evidence and append-only revisions.
+- Added fail-closed validation, a rollback rehearsal loader, and a private candidate bundle that denies public export pending review and rights.
+- Prepared a private pending Matthew pilot of 24 links with partial coverage, based only on cleared WEBC numbered verse wording.
+- Kept every earlier dataset pointer unchanged.
+
+See the [v0.5.0 notes](releases/v0.5.0.md).
+
 ## v0.4.8
 
 - Fixed the canonical database port: `compose.yml` binds only `127.0.0.1:49340`, while disposable test projects keep a dynamic loopback port. Each Compose file now declares its own port instead of inheriting one.

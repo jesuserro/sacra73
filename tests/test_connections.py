@@ -1,0 +1,339 @@
+# SPDX-License-Identifier: Apache-2.0
+import hashlib
+import json
+import subprocess
+from dataclasses import replace
+from pathlib import Path
+from typing import cast
+
+import pytest
+
+from sacra73 import connections as xref
+from sacra73 import webc
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "72347fc801c1624f997de6219db11a643d3edfb5"
+
+
+def book(native: str, position: int, canon: int, body: bytes) -> webc.Book:
+    return webc.parse_book(
+        f"{native.lower()}.usfm", b"\\id " + native.encode() + b" x\n" + body,
+        native, position, canon,
+    )  # fmt: skip
+
+
+BOOKS = [
+    book("ISA", 1, 23, b"\\c 7\n\\p\n\\v 1 A.\n\\v 2 B.\n"),
+    book("JER", 2, 24, b"\\c 1\n\\p\n\\v 1 C.\n"),
+    book(
+        "MAT",
+        3,
+        47,
+        b"\\c 1\n\\p\n\\v 1 D.\n\\v 2 E.\n\\v 3 F.\n\\c 2\n\\p\n\\v 1 G.\n",
+    ),
+]
+
+
+def evidence(locator: str = "MAT.1.1", uncertainty: str = "") -> dict[str, str]:
+    return {
+        "formula_locator": locator,
+        "formula": "Fixture formula.",
+        "correspondence": "Fixture correspondence.",
+        "uncertainty": uncertainty,
+    }
+
+
+def mapped(
+    start: str = "MAT.1.1",
+    end: str = "MAT.1.2",
+    target: tuple[str, str] = ("ISA.7.1", "ISA.7.2"),
+    **changes: object,
+) -> xref.Link:
+    link = xref.Link(
+        "explicit-quotation",
+        xref.Range(start, end),
+        xref.Range(*target),
+        None,
+        "mapped",
+        "high",
+        evidence(start),
+    )
+    return replace(link, **changes)  # type: ignore[arg-type]
+
+
+def unresolved(claim: str, book_id: str | None = None) -> xref.Link:
+    return xref.Link(
+        "explicit-quotation",
+        xref.Range("MAT.1.3", "MAT.1.3"),
+        None,
+        xref.Unresolved(book_id, claim),
+        "unresolved",
+        None,
+        evidence("MAT.1.3", "No witness verse identified."),
+    )
+
+
+def proposal(*links: xref.Link, **changes: object) -> xref.Proposal:
+    value = xref.Proposal(
+        "s73.xref.mat",
+        1,
+        None,
+        "Fixture",
+        "Fixture proposer",
+        "Fixture model",
+        "Fixture methodology",
+        "partial",
+        links or (mapped(),),
+    )
+    return replace(value, **changes)  # type: ignore[arg-type]
+
+
+def test_valid_proposal_round_trips_deterministically() -> None:
+    value = proposal(mapped(), unresolved("first"))
+    raw = json.dumps(value.document(), ensure_ascii=False).encode()
+    parsed = xref.Proposal.parse(raw)
+    assert parsed == value
+    assert parsed.digest() == value.digest()
+    tree = xref.validate(parsed, BOOKS)
+    assert [unit.locator for unit in tree[0].source] == ["MAT.1.1", "MAT.1.2"]
+    assert [unit.locator for unit in tree[0].target] == ["ISA.7.1", "ISA.7.2"]
+    assert tree[1].target == ()
+    assert xref.metrics(value, tree)["resolution"] == {"mapped": 1, "unresolved": 1}
+
+
+def test_endpoint_and_link_identity_are_stable_across_revisions() -> None:
+    first = mapped()
+    later = mapped("MAT.1.1", "MAT.1.1", ("JER.1.1", "JER.1.1"))
+    one = proposal(first)
+    two = proposal(later, first, revision=2, predecessor_sha256=one.digest())
+    ids_one = [item.id for item in xref.validate(one, BOOKS)]
+    ids_two = [item.id for item in xref.validate(two, BOOKS)]
+    # The unchanged link keeps its ID although its position moved.
+    assert ids_one == [first.link_id("s73.xref.mat")] == ids_two[1:]
+    assert ids_two[0] == later.link_id("s73.xref.mat") != ids_one[0]
+    assert first.source.endpoint() == (
+        "s73.range/eng-web-c/2026-12-07/MAT.1.1..MAT.1.2"
+    )
+    rows_one = xref.records(one, xref.validate(one, BOOKS))
+    rows_two = xref.records(two, xref.validate(two, BOOKS))
+    assert set(rows_one["native_passage"]) <= set(rows_two["native_passage"])
+    # A different relation is a different link.
+    other = replace(first, relation="explicit-reference")
+    assert other.link_id("s73.xref.mat") != first.link_id("s73.xref.mat")
+
+
+@pytest.mark.parametrize(
+    ("link", "message"),
+    [
+        (mapped(start="MAT.9.9"), "missing native locator"),
+        (mapped(target=("ISA.7.1", "ISA.7.9")), "missing native locator"),
+        (mapped(target=("ISA.7.2", "ISA.7.1")), "invalid native range"),
+        (mapped(target=("ISA.7.1", "JER.1.1")), "invalid native range"),
+        (mapped(start="ISA.7.1", end="ISA.7.1"), "source must lie in MAT"),
+        (mapped(target=("MAT.1.1", "MAT.1.2")), "own source"),
+        (mapped(confidence=None), "target and confidence"),
+        (mapped(relation="allusion"), "unknown relation"),
+        (mapped(resolution="maybe"), "unknown resolution"),
+        (mapped(confidence="medium"), "need a note"),
+        (mapped(evidence=evidence("MAT.1.3")), "outside the source"),
+        (mapped(evidence={"formula_locator": "MAT.1.1"}), "evidence"),
+        (replace(unresolved("x"), confidence="low"), "explicit claim"),
+        (replace(unresolved("x"), unresolved=None), "explicit claim"),
+        (unresolved("Not A Slug"), "explicit claim"),
+        (unresolved("x", "ZZZ"), "explicit claim"),
+        (replace(unresolved("x"), evidence=evidence("MAT.1.3")), "need a note"),
+    ],
+)
+def test_invalid_links_fail_closed(link: xref.Link, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        xref.validate(proposal(link), BOOKS)
+
+
+def test_distinct_unresolved_targets_are_kept_and_duplicates_rejected() -> None:
+    first, second = unresolved("alpha"), unresolved("beta", "JER")
+    tree = xref.validate(proposal(first, second), BOOKS)
+    assert [item.link.target_key() for item in tree] == [
+        "unresolved:canon:alpha",
+        "unresolved:JER:beta",
+    ]
+    assert len({item.id for item in tree}) == 2
+    with pytest.raises(ValueError, match="duplicate connection"):
+        xref.validate(proposal(first, first), BOOKS)
+    with pytest.raises(ValueError, match="duplicate connection"):
+        xref.validate(proposal(mapped(), mapped()), BOOKS)
+
+
+def test_links_follow_source_then_target_order() -> None:
+    early = mapped("MAT.1.1", "MAT.1.1", ("ISA.7.1", "ISA.7.1"))
+    later = mapped("MAT.1.1", "MAT.1.1", ("JER.1.1", "JER.1.1"))
+    xref.validate(proposal(early, later, unresolved("z")), BOOKS)
+    with pytest.raises(ValueError, match="source order"):
+        xref.validate(proposal(later, early), BOOKS)
+    with pytest.raises(ValueError, match="source order"):
+        xref.validate(proposal(unresolved("z"), early), BOOKS)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"status": "accepted"},
+        {"direction": "target-to-source"},
+        {"basis": "external-cross-references"},
+        {"witness": ["webc", "eng-web-c", "2026-12-07", "0" * 64]},
+        {"versification": ["kjv", "1"]},
+    ],
+)
+def test_parse_rejects_unpinned_or_redirected_documents(
+    change: dict[str, object],
+) -> None:
+    document = proposal().document() | change
+    with pytest.raises(ValueError, match="pending proposal"):
+        xref.Proposal.parse(json.dumps(document).encode())
+
+
+def test_parse_rejects_duplicate_fields() -> None:
+    raw = json.dumps(proposal().document())[:-1] + ', "coverage": "complete"}'
+    with pytest.raises(ValueError, match="duplicate fields"):
+        xref.Proposal.parse(raw.encode())
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"revision": 0},
+        {"revision": 2},
+        {"predecessor_sha256": "0" * 64},
+        {"proposer": " "},
+        {"coverage": "exhaustive"},
+        {"dataset": "s73.xref.gen"},
+        {"links": ()},
+    ],
+)
+def test_proposal_metadata_fails_closed(change: dict[str, object]) -> None:
+    with pytest.raises(ValueError):
+        xref.validate(proposal(**change), BOOKS)
+
+
+def test_review_must_be_independent_and_exact() -> None:
+    value = proposal()
+    ok = xref.Review("accepted", value.digest(), "Independent", "2026-12-18")
+    assert str(ok.accepted_date(value)) == "2026-12-18"
+    for review in (
+        replace(ok, status="pending"),
+        replace(ok, content_sha256="0" * 64),
+        replace(ok, reviewer="fixture proposer"),
+        replace(ok, reviewer="Fixture Model"),
+        replace(ok, reviewer=" "),
+    ):
+        with pytest.raises(PermissionError):
+            review.accepted_date(value)
+
+
+def test_private_candidate_is_deterministic_and_denies_export(
+    tmp_path: Path,
+) -> None:
+    value = proposal(mapped(), unresolved("alpha"))
+    first = xref.candidate(tmp_path / "one", value, BOOKS, ROOT)
+    second = xref.candidate(tmp_path / "two", value, BOOKS, ROOT)
+    assert first == second
+    assert sorted(path.name for path in (tmp_path / "one").iterdir()) == sorted(first)
+    assert (tmp_path / "one").stat().st_mode & 0o777 == 0o700
+    manifest = json.loads(first["manifest.json"])
+    assert manifest["rights"]["status"] == "pending"
+    assert manifest["rights"]["public_export"] == "denied"
+    assert manifest["content_sha256"] == value.digest()
+    assert first["NOTICE.txt"] == xref.CANDIDATE_NOTICE.encode()
+    assert b"PENDING" in first["NOTICE.txt"]
+    assert b"CC-BY" not in first["NOTICE.txt"]
+    proposed = manifest["rights"]["proposed_scope"]
+    assert proposed["status"] == "proposed" and proposed["review"] is None
+    assert (
+        proposed["payload_sha256"]["NOTICE.txt"]
+        == hashlib.sha256(xref.CLEARED_NOTICE.encode()).hexdigest()
+    )
+    for name, digest in manifest["sha256"].items():
+        assert hashlib.sha256(first[name]).hexdigest() == digest
+    rows = first["connections.csv"].decode().splitlines()
+    assert len(rows) == 3
+    assert ",unresolved:canon:alpha," in rows[2]
+    with pytest.raises(FileExistsError):
+        xref.candidate(tmp_path / "one", value, BOOKS, ROOT)
+    with pytest.raises(PermissionError, match="outside the repository"):
+        xref.candidate(ROOT / "dist" / "candidate", value, BOOKS, ROOT)
+
+
+def test_public_stage_requires_review_and_exact_rights_approval(
+    tmp_path: Path,
+) -> None:
+    value = proposal()
+    tree = xref.validate(value, BOOKS)
+    review = xref.Review("accepted", value.digest(), "Independent", "2026-12-18")
+    scope = xref.export_scope(value, tree, review)
+    approval = dict(scope, approved_by="Director", decision="S73-TEST")
+    hashes = cast(dict[str, str], scope["payload_sha256"])
+    assert list(hashes) == ["connections.json", "connections.csv", "NOTICE.txt"]
+    mutated = xref.payload(tree, xref.CLEARED_NOTICE + "extra\n")
+    for bad in (
+        {},
+        dict(approval, formats=["json", "csv", "sql"]),
+        dict(approval, content_sha256="0" * 64),
+        dict(approval, approved_by=" "),
+        dict(approval, review=None),
+        dict(approval, payload_sha256=dict(hashes, **{"NOTICE.txt": "0" * 64})),
+        dict(
+            approval,
+            payload_sha256={
+                k: hashlib.sha256(v).hexdigest() for k, v in mutated.items()
+            },
+        ),
+    ):
+        with pytest.raises(PermissionError, match="HOLD"):
+            xref.stage(tmp_path / "out", value, BOOKS, review, bad, ROOT)
+    # Another reviewer or date than the one the decision names is refused.
+    for other in (
+        replace(review, reviewer="Another independent reviewer"),
+        replace(review, reviewed_on="2026-12-19"),
+    ):
+        with pytest.raises(PermissionError, match="HOLD"):
+            xref.stage(tmp_path / "out", value, BOOKS, other, approval, ROOT)
+    with pytest.raises(PermissionError):
+        xref.stage(
+            tmp_path / "out",
+            value,
+            BOOKS,
+            replace(review, reviewer="Fixture proposer"),
+            approval,
+            ROOT,
+        )
+    # A changed proposal no longer matches the approved payload.
+    changed = proposal(replace(mapped(), evidence=dict(evidence(), formula="Other.")))
+    changed_review = replace(review, content_sha256=changed.digest())
+    with pytest.raises(PermissionError, match="HOLD"):
+        xref.stage(tmp_path / "out", changed, BOOKS, changed_review, approval, ROOT)
+    assert not (tmp_path / "out").exists()
+    files = xref.stage(tmp_path / "out", value, BOOKS, review, approval, ROOT)
+    assert json.loads(files["manifest.json"])["rights"] == approval
+    assert files["NOTICE.txt"] == xref.CLEARED_NOTICE.encode()
+    for name, digest in hashes.items():
+        assert hashlib.sha256(files[name]).hexdigest() == digest
+
+
+def test_schema_changes_are_additive() -> None:
+    base = subprocess.check_output(
+        ["git", "show", f"{BASE}:db/schema.sql"], cwd=ROOT
+    ).decode()
+    current = (ROOT / "db/schema.sql").read_text(encoding="utf-8")
+    assert current.startswith(base)
+    assert (
+        current[len(base) :].lstrip().startswith("--changeset sacra73:004-connections")
+    )
+
+
+def test_release_preserves_historical_dataset_pointers() -> None:
+    previous = json.loads((ROOT / "releases/v0.4.8.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.5.0.json").read_bytes())
+    assert current["software_version"] == "0.5.0"
+    assert current["database_schema_version"] == 4
+    assert current["datasets"] == previous["datasets"]
+    assert all(item["status"] == "pending" for item in current["candidates"])
+    assert all("manifest" not in item for item in current["candidates"])
