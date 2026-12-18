@@ -77,7 +77,10 @@ def test_whole_units_in_source_order(
     assert "Inicio / Opening" in ref.render(tree)
 
 
-@pytest.mark.parametrize("book_id", ["EXO", "MAT", "LEV", "NUM", "DEU", "MRK", "LUK"])
+@pytest.mark.parametrize(
+    "book_id",
+    ["EXO", "MAT", "LEV", "NUM", "DEU", "MRK", "LUK", "JOS", "JDG", "RUT"],
+)
 def test_expansion_proposal_resolves_without_extending_pilots(
     tmp_path: Path, witness: webc.Book, proposal: ref.Proposal, book_id: str
 ) -> None:
