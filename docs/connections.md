@@ -2,9 +2,9 @@
 
 S73 Biblical Connections records directed links between native passages of
 the pinned WEBC witness. Version 0.5.0 pilots the model with Matthew as the
-only source book. The pilot is a private, pending candidate: it needs
-independent editorial review and a separate Director rights decision before
-any canonical activation or public export.
+only source book. The Director accepted the exact revision-1 digest after
+independent editorial review and approved its JSON and CSV distribution
+under [S73-20261218-CONNECTIONS-01](../releases/v0.5.0-connections-approval.json).
 
 ## Source gate decision
 

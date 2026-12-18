@@ -334,6 +334,14 @@ def test_release_preserves_historical_dataset_pointers() -> None:
     current = json.loads((ROOT / "releases/v0.5.0.json").read_bytes())
     assert current["software_version"] == "0.5.0"
     assert current["database_schema_version"] == 4
-    assert current["datasets"] == previous["datasets"]
-    assert all(item["status"] == "pending" for item in current["candidates"])
-    assert all("manifest" not in item for item in current["candidates"])
+    assert current["datasets"][:-1] == previous["datasets"]
+    added = current["datasets"][-1]
+    bundle = current["connections_bundle"]
+    assert added["dataset_id"] == "s73-biblical-connections"
+    assert added["manifest_sha256"] == bundle["manifest_sha256"]
+    approval = (ROOT / "releases" / bundle["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == bundle["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == bundle["decision"]
+    assert decision["content_sha256"] == bundle["content_sha256"]
+    assert decision["review"]["content_sha256"] == bundle["content_sha256"]

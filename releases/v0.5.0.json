@@ -1,8 +1,8 @@
 {
   "software_version": "0.5.0",
   "database_schema_version": 4,
-  "release_kind": "code and private candidate",
-  "dataset_changes": "none published; one private pending candidate",
+  "release_kind": "biblical connections I",
+  "dataset_changes": "approved-scoped Matthew connections pilot; prior datasets retained",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -97,22 +97,25 @@
       "dataset_version": "0.4.0",
       "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.4.7/structure-manifest.json",
       "manifest_sha256": "0326f8755629b2c44633f4287c9fc250353a541c014da06322f17002222b56c5"
-    }
-  ],
-  "candidates": [
+    },
     {
       "dataset_id": "s73-biblical-connections",
-      "dataset": "s73.xref.mat",
-      "revision": 1,
-      "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
-      "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
-      "coverage": "partial",
-      "status": "pending",
-      "gates": [
-        "independent editorial review",
-        "Director rights decision",
-        "canonical activation"
-      ]
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.0/manifest.json",
+      "manifest_sha256": "c43faf2539dbd989e15bb384e7d2d0e00c2b77b3e41caf5baefb8eb441278053"
     }
-  ]
+  ],
+  "connections_bundle": {
+    "status": "approved-scoped",
+    "manifest_name": "manifest.json",
+    "manifest_sha256": "c43faf2539dbd989e15bb384e7d2d0e00c2b77b3e41caf5baefb8eb441278053",
+    "checksums_sha256": "8a1aca9671dce1087e1862f226b7dc602c5ccb0a7289a335d125075c984d3301",
+    "dataset": "s73.xref.mat",
+    "revision": 1,
+    "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
+    "coverage": "partial",
+    "decision": "S73-20261218-CONNECTIONS-01",
+    "approval": "v0.5.0-connections-approval.json",
+    "approval_sha256": "c37b458dc22836f2156d2b6ef8ba7e8a89ddd8b1c40c2151e705aca8c6a65b02"
+  }
 }

@@ -144,6 +144,13 @@ The v0.5.0 Matthew connections pilot is an original Sacra73 editorial
 dataset. It is based only on the cleared WEBC numbered verse wording. It
 excludes WEBC notes and cross-reference markers, external compilations and
 Navarra material. The proposed terms are CC-BY-4.0 for original evidence
-descriptions and CC0-1.0 for factual identifiers and native locators. No
-rights decision covers it yet, and public export is denied. See
+descriptions and CC0-1.0 for factual identifiers and native locators.
+
+On 2026-12-18 the Director approved only the exact revision-1 digest, its
+independent editorial review and the enumerated JSON, CSV and notice hashes
+for public distribution under
+[S73-20261218-CONNECTIONS-01](../releases/v0.5.0-connections-approval.json).
+The decision covers original editorial evidence and factual coordinates,
+not source wording beyond the WEBC scope, WEBC notes or Navarra material.
+Other revisions, books and formats remain denied by default. See
 [biblical connections](connections.md).

@@ -4,7 +4,7 @@
 
 - Added the biblical connections model in additive changeset `004-connections`: directed links with stable digest IDs, witness-scoped reusable endpoint passages, explicit unresolved targets, evidence and append-only revisions.
 - Added fail-closed validation, a rollback rehearsal loader, and a private candidate bundle that denies public export pending review and rights.
-- Prepared a private pending Matthew pilot of 24 links with partial coverage, based only on cleared WEBC numbered verse wording.
+- Published the Matthew pilot `s73-biblical-connections` 0.1.0: 24 links with partial coverage, based only on cleared WEBC numbered verse wording, under scoped decision S73-20261218-CONNECTIONS-01.
 - Kept every earlier dataset pointer unchanged.
 
 See the [v0.5.0 notes](releases/v0.5.0.md).

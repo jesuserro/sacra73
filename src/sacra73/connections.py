@@ -52,8 +52,7 @@ COVERAGE = {"partial", "complete"}
 EVIDENCE_FIELDS = {"formula_locator", "formula", "correspondence", "uncertainty"}
 CLAIM = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RIGHTS = (
-    "Editorial evidence CC-BY-4.0 and factual locators CC0-1.0 proposed;"
-    " pending Director rights decision; export approval separate"
+    "Editorial evidence CC-BY-4.0; factual locators CC0-1.0; export approval separate"
 )
 type Row = tuple[object, ...]
 

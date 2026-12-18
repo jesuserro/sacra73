@@ -21,7 +21,7 @@ its artifacts are separate gates.
 | v0.4.6 | First expansion. Develop Exodus and Matthew proposals and validate their witness mappings, coverage and editorial decisions. |
 | v0.4.7 | Pentateuch and Gospels completion. Complete and review the remaining books in these two groups. |
 | v0.4.8 | Maintenance. Canonical authentication stability. Bind the canonical database only to loopback port 49340, keep disposable test ports dynamic, and document the private owner connection profile and connectivity check. Code and documentation only: no new dataset, schema, edition or export. |
-| v0.5.0 | [Biblical Connections I](connections.md). Model directed links between witness-scoped native passages and validate source and target locators. Pilot an original, partial Matthew dataset based only on cleared WEBC verse wording, pending independent review and rights. |
+| v0.5.0 | [Biblical Connections I](connections.md). Model directed links between witness-scoped native passages and validate source and target locators. Publish an original, partial Matthew dataset based only on cleared WEBC verse wording under a scoped rights decision. |
 | v0.5.1 | Relational Observatory. Explore reviewed connections with traceable sources and visible coverage. |
 | v0.5.2 | Joshua, Judges and Ruth. Develop original reference outlines and review them independently. |
 | v0.5.3 | Connections growth. Extend reviewed connections with the same evidence and rights gates. |
