@@ -171,3 +171,14 @@ input and payload hashes for public distribution under
 [S73-20261218-OBSERVATORY-01](../releases/v0.5.1-observatory-approval.json):
 CC-BY-4.0 for the original visualization design and CC0-1.0 for factual
 counts. Other inputs and versions remain denied by default.
+
+On 2026-12-18 the Director independently accepted Mark connections
+revision 1 (`s73.xref.mrk`) and approved only its exact JSON, CSV and
+notice hashes under
+[S73-20261218-CONNECTIONS-02](../releases/v0.5.3-mark-connections-approval.json),
+with the same terms and exclusions as the Matthew pilot. The Director also
+approved only the exact relational observatory display v2 SVG, CSV and
+notice over Matthew and Mark revision 1 under
+[S73-20261218-OBSERVATORY-02](../releases/v0.5.3-observatory-approval.json).
+The reviewer was an AI in a separate session of the same model family as
+the author.

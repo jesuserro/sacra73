@@ -7,8 +7,10 @@ independent editorial review and approved its JSON and CSV distribution
 under [S73-20261218-CONNECTIONS-01](../releases/v0.5.0-connections-approval.json).
 
 Version 0.5.3 adds Mark as a second source book: dataset `s73.xref.mrk`
-revision 1, with the same basis, model and gates. It is a private pending
-proposal. It is not accepted, and no rights decision covers it yet.
+revision 1, with the same basis, model and gates. The Director accepted the
+exact revision-1 digest after independent editorial review and approved its
+JSON and CSV distribution under
+[S73-20261218-CONNECTIONS-02](../releases/v0.5.3-mark-connections-approval.json).
 
 ## Source gate decision
 
@@ -210,5 +212,7 @@ uv run --no-sync python -m sacra73.relational_observatory \
 ```
 
 Several `--connections` inputs select display v2. `--display 2` selects it
-for a single input. Display v2 outputs are private pending candidates
-until a Director decision approves their exact hashes.
+for a single input. The Director approved the exact display v2 SVG, CSV and
+notice over Matthew and Mark revision 1 under
+[S73-20261218-OBSERVATORY-02](../releases/v0.5.3-observatory-approval.json).
+Other inputs and display versions need their own decision.

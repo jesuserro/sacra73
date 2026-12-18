@@ -102,6 +102,13 @@ ACCEPTED = {
         "partial",
         "S73-20261218-CONNECTIONS-01",
     ),
+    "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092": Accepted(
+        "s73.xref.mrk",
+        1,
+        "f5af9cef2acb6c9ea0552222b8e69816282485b237475efc4e3ed95a6afa87fa",
+        "partial",
+        "S73-20261218-CONNECTIONS-02",
+    ),
 }
 SHA256 = re.compile(r"[0-9a-f]{64}")
 

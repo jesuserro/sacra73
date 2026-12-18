@@ -2,7 +2,7 @@
   "software_version": "0.5.3",
   "database_schema_version": 4,
   "release_kind": "biblical connections growth",
-  "dataset_changes": "none published; Mark connections revision 1 and relational observatory display v2 are pending private candidates; prior datasets retained",
+  "dataset_changes": "approved-scoped Mark connections revision 1 and relational observatory display v2; prior datasets retained",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -127,6 +127,19 @@
       "dataset_version": "0.5.0",
       "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.2/structure-manifest.json",
       "manifest_sha256": "82b040531579332149bf5036da3bb63fda58533f1c8bb744b726caff6021f990"
+    },
+    {
+      "dataset_id": "s73-biblical-connections",
+      "dataset": "s73.xref.mrk",
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.3/connections-manifest.json",
+      "manifest_sha256": "eec33c7ed0a8c90abca7faa1704d3a14332acf52ab4bda79b02459d11417b080"
+    },
+    {
+      "dataset_id": "s73-relational-observatory",
+      "dataset_version": "0.2.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.3/observatory-manifest.json",
+      "manifest_sha256": "b4c5bc42109b868377366b8911794a5eca20565f7e9e140f39547b23992ef67b"
     }
   ],
   "connections_bundle": {
@@ -228,28 +241,83 @@
     "approval": "v0.5.2-structure-approval.json",
     "approval_sha256": "5c6becd13fe931a17d933f92ed00a1060e0a1551fdd79832cfe27f4e17858438"
   },
-  "pending_candidates": [
+  "growth_bundles": [
     {
       "kind": "connections",
-      "status": "pending-private-candidate",
+      "status": "approved-scoped",
       "dataset": "s73.xref.mrk",
       "revision": 1,
       "content_sha256": "f5af9cef2acb6c9ea0552222b8e69816282485b237475efc4e3ed95a6afa87fa",
       "coverage": "partial",
-      "review": "pending",
-      "rights": "pending; public export denied"
+      "decision": "S73-20261218-CONNECTIONS-02",
+      "approval": "v0.5.3-mark-connections-approval.json",
+      "approval_sha256": "3daf47119467536b02fb3354b924e550054c5dca387bbf8ca32442b468c3e1f3",
+      "assets": {
+        "connections-NOTICE.txt": {
+          "bundle_name": "NOTICE.txt",
+          "sha256": "96d7f8bdccc1cb8cef8bce0d6976c9958ac6a80c2f702daa0f911cf92fcb0a3d"
+        },
+        "connections-SHA256SUMS": {
+          "bundle_name": "SHA256SUMS",
+          "sha256": "301aad637027892ebc27528e54a2bd408367c20afe1f49d03a502d34d2e42a20"
+        },
+        "connections.csv": {
+          "bundle_name": "connections.csv",
+          "sha256": "6ed579218661664f91b9f9b633479ac0e10d56b5bdc9de080f33b9d875b8ec96"
+        },
+        "connections.json": {
+          "bundle_name": "connections.json",
+          "sha256": "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092"
+        },
+        "connections-manifest.json": {
+          "bundle_name": "manifest.json",
+          "sha256": "eec33c7ed0a8c90abca7faa1704d3a14332acf52ab4bda79b02459d11417b080"
+        }
+      }
     },
     {
       "kind": "relational-observatory",
-      "status": "pending-private-candidate",
+      "status": "approved-scoped",
       "method": "s73.obs.relational",
       "method_version": 1,
       "display_version": 2,
       "inputs": [
-        "s73.xref.mat revision 1 (S73-20261218-CONNECTIONS-01)",
-        "s73.xref.mrk revision 1 (pending acceptance)"
+        {
+          "dataset": "s73.xref.mat",
+          "revision": 1,
+          "decision": "S73-20261218-CONNECTIONS-01"
+        },
+        {
+          "dataset": "s73.xref.mrk",
+          "revision": 1,
+          "decision": "S73-20261218-CONNECTIONS-02"
+        }
       ],
-      "rights": "pending; public export denied"
+      "decision": "S73-20261218-OBSERVATORY-02",
+      "approval": "v0.5.3-observatory-approval.json",
+      "approval_sha256": "ff3c4f411f9f44d85dc2b890cefc2a04ffe0619d14334ebfb981f94421c2ffc3",
+      "assets": {
+        "observatory-NOTICE.txt": {
+          "bundle_name": "NOTICE.txt",
+          "sha256": "f9ccafb1547d758baa94830234c61b5ba3832f03d02e6c388652b6e3c4fb9a3e"
+        },
+        "observatory-SHA256SUMS": {
+          "bundle_name": "SHA256SUMS",
+          "sha256": "63f2298568c46cc702a38c68f8772c784a4a61b139d0693d7bee5cbdc7e06786"
+        },
+        "observatory-manifest.json": {
+          "bundle_name": "manifest.json",
+          "sha256": "b4c5bc42109b868377366b8911794a5eca20565f7e9e140f39547b23992ef67b"
+        },
+        "relational-observatory.csv": {
+          "bundle_name": "relational-observatory.csv",
+          "sha256": "9da9da649333557dfbdcfe20424c20f98f91ce1b50ba64c27538eaa1d76c7ec7"
+        },
+        "relational-observatory.svg": {
+          "bundle_name": "relational-observatory.svg",
+          "sha256": "c53ce55d90dd5c22dadb237b50e4f07127c2bb19b2d7fb9d3135624de202af28"
+        }
+      }
     }
   ]
 }

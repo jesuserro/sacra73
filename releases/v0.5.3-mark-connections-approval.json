@@ -1,0 +1,36 @@
+{
+  "status": "approved",
+  "dataset": "s73.xref.mrk",
+  "revision": 1,
+  "content_sha256": "f5af9cef2acb6c9ea0552222b8e69816282485b237475efc4e3ed95a6afa87fa",
+  "review": {
+    "status": "accepted",
+    "content_sha256": "f5af9cef2acb6c9ea0552222b8e69816282485b237475efc4e3ed95a6afa87fa",
+    "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+    "reviewed_on": "2026-12-18"
+  },
+  "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "fields": [
+    "ids",
+    "direction",
+    "relation",
+    "native-locators",
+    "resolution",
+    "confidence",
+    "editorial-evidence"
+  ],
+  "payload_sha256": {
+    "connections.json": "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092",
+    "connections.csv": "6ed579218661664f91b9f9b633479ac0e10d56b5bdc9de080f33b9d875b8ec96",
+    "NOTICE.txt": "96d7f8bdccc1cb8cef8bce0d6976c9958ac6a80c2f702daa0f911cf92fcb0a3d"
+  },
+  "use": "public-distribution",
+  "editorial_license": "CC-BY-4.0",
+  "factual_license": "CC0-1.0",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261218-CONNECTIONS-02"
+}

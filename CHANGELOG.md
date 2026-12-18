@@ -3,10 +3,10 @@
 ## v0.5.3
 
 - Registered Mark as a second connections source book (`s73.xref.mrk`). The model, schema and gates are unchanged, and the Matthew revision-1 digest, payload and approval are unchanged.
-- Prepared a private pending Mark revision-1 proposal: 25 links (20 mapped, 5 unresolved), based only on Mark's own WEBC numbered verse wording, with partial coverage.
+- Published Mark connections revision 1 (`s73-biblical-connections` 0.2.0): 25 links (20 mapped, 5 unresolved), based only on Mark's own WEBC numbered verse wording, with partial coverage, under S73-20261218-CONNECTIONS-02.
 - Added relational observatory display v2: one section per accepted dataset with its digests and decision, incremental source coverage and visible unresolved links. Method v1 is unchanged, and display v1 still reproduces the published v0.5.1 outputs byte for byte.
 - Added an explicit trusted registry for revisions accepted later. It cannot override pinned entries. Added an isolated database test that loads a second dataset into schema revision 4.
-- Nothing new is published. Every v0.5.2 dataset pointer and bundle is unchanged.
+- Published relational observatory display v2 over Matthew and Mark (`s73-relational-observatory` 0.2.0) under S73-20261218-OBSERVATORY-02. Every v0.5.2 dataset pointer and bundle is unchanged.
 
 See the [v0.5.3 notes](releases/v0.5.3.md).
 

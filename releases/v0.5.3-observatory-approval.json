@@ -1,0 +1,53 @@
+{
+  "status": "approved",
+  "method": "s73.obs.relational",
+  "method_version": 1,
+  "method_sha256": "fc1b9d8f1c94563b8ad09fdd075882b66d544cc147cd97117b70c099c35806de",
+  "display_version": 2,
+  "inputs": [
+    {
+      "dataset": "s73.xref.mat",
+      "revision": 1,
+      "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
+      "connections_sha256": "11b088088a1983b35cc6efc7d1d50dcbc6f042c9f733e0a5691cc5d9c5ba49d2",
+      "coverage": "partial",
+      "decision": "S73-20261218-CONNECTIONS-01",
+      "source_book": "MAT"
+    },
+    {
+      "dataset": "s73.xref.mrk",
+      "revision": 1,
+      "content_sha256": "f5af9cef2acb6c9ea0552222b8e69816282485b237475efc4e3ed95a6afa87fa",
+      "connections_sha256": "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092",
+      "coverage": "partial",
+      "decision": "S73-20261218-CONNECTIONS-02",
+      "source_book": "MRK"
+    }
+  ],
+  "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+  "formats": [
+    "svg",
+    "csv"
+  ],
+  "fields": [
+    "source-book-sections",
+    "target-book-link-counts",
+    "relation-counts",
+    "confidence-counts",
+    "resolution-counts",
+    "unit-counts",
+    "link-ids",
+    "native-locators",
+    "input-digests-and-decisions"
+  ],
+  "payload_sha256": {
+    "relational-observatory.svg": "c53ce55d90dd5c22dadb237b50e4f07127c2bb19b2d7fb9d3135624de202af28",
+    "relational-observatory.csv": "9da9da649333557dfbdcfe20424c20f98f91ce1b50ba64c27538eaa1d76c7ec7",
+    "NOTICE.txt": "f9ccafb1547d758baa94830234c61b5ba3832f03d02e6c388652b6e3c4fb9a3e"
+  },
+  "use": "public-distribution",
+  "design_license": "CC-BY-4.0",
+  "factual_license": "CC0-1.0",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261218-OBSERVATORY-02"
+}

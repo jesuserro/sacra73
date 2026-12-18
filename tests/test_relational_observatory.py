@@ -443,6 +443,13 @@ REGISTRY = {
 }
 
 
+@pytest.fixture(autouse=True)
+def synthetic_registry_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Pin only Matthew, so the synthetic Mark fixture stands in for revision 1."""
+    pinned = {k: v for k, v in obs.ACCEPTED.items() if v.dataset == "s73.xref.mat"}
+    monkeypatch.setattr(obs, "ACCEPTED", pinned)
+
+
 def both() -> obs.View:
     registry = obs.load_registry(json.dumps(REGISTRY).encode())
     mark = obs.read_published(MARK_RAW, registry | ACCEPTED)

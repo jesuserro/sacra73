@@ -11,6 +11,7 @@ from typing import cast
 import pytest
 
 from sacra73 import connections as xref
+from sacra73 import relational_observatory as obs
 from sacra73 import webc
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -396,28 +397,41 @@ def test_matthew_revision_1_still_stages_the_published_bundle(tmp_path: Path) ->
     assert digest["SHA256SUMS"] == bundle["checksums_sha256"]
 
 
-def test_v053_release_keeps_v052_pointers_and_lists_pending_candidates() -> None:
+def test_v053_release_keeps_v052_pointers_and_binds_approvals() -> None:
     previous = json.loads((ROOT / "releases/v0.5.2.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.3.json").read_bytes())
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert current["software_version"] == project["project"]["version"] == "0.5.3"
     assert current["database_schema_version"] == previous["database_schema_version"]
     for key in (
-        "datasets",
         "connections_bundle",
         "relational_observatory",
         "structure_bundle",
     ):
         assert current[key] == previous[key], key
-    pending = current["pending_candidates"]
-    assert [item["kind"] for item in pending] == [
+    assert current["datasets"][:-2] == previous["datasets"]
+    bundles = current["growth_bundles"]
+    assert [item["kind"] for item in bundles] == [
         "connections",
         "relational-observatory",
     ]
-    for item in pending:
-        assert item["status"] == "pending-private-candidate"
-        assert not any("url" in key or "manifest" in key for key in item)
-        assert "https://" not in json.dumps(item)
-    assert pending[0]["dataset"] == "s73.xref.mrk"
-    assert pending[0]["revision"] == 1
-    assert pending[1]["display_version"] == 2
+    names: set[str] = set()
+    for item, added in zip(bundles, current["datasets"][-2:], strict=True):
+        assert item["status"] == "approved-scoped"
+        approval = (ROOT / "releases" / item["approval"]).read_bytes()
+        assert hashlib.sha256(approval).hexdigest() == item["approval_sha256"]
+        decision = json.loads(approval)
+        assert decision["decision"] == item["decision"]
+        assets = item["assets"]
+        manifest = [a for a in assets.values() if a["bundle_name"] == "manifest.json"]
+        assert [a["sha256"] for a in manifest] == [added["manifest_sha256"]]
+        payload = {a["bundle_name"]: a["sha256"] for a in assets.values()}
+        for name, sha in decision["payload_sha256"].items():
+            assert payload[name] == sha
+        assert not names & set(assets)
+        names |= set(assets)
+    assert bundles[0]["dataset"] == "s73.xref.mrk"
+    assert bundles[0]["content_sha256"] in {
+        meta.content_sha256 for meta in obs.ACCEPTED.values()
+    }
+    assert bundles[1]["display_version"] == 2
