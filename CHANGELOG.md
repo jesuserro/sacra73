@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.4
+
+- Supported reference identities for 1 and 2 Samuel and 1 and 2 Kings (`s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki`, `s73.ref.2ki`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; 1–2 Samuel are accepted and 1–2 Kings are pending independent review.
+- Added `growth_iv_bundle` for 18 reference outlines and three unchanged alternatives on the exact v0.5.2 scope, with reference, fingerprint and observatory datasets 0.6.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7 and v0.5.2 builders still reproduce their published bundles byte for byte.
+- Recorded v0.5.4 release metadata that keeps every v0.5.3 dataset pointer and bundle block and lists the cumulative structure bundle as a pending private candidate without a URL. No schema or dependency change.
+
+See the [v0.5.4 notes](releases/v0.5.4.md).
+
 ## v0.5.3
 
 - Registered Mark as a second connections source book (`s73.xref.mrk`). The model, schema and gates are unchanged, and the Matthew revision-1 digest, payload and approval are unchanged.

@@ -3,7 +3,6 @@ import hashlib
 import json
 import os
 import subprocess
-import tomllib
 from dataclasses import replace
 from pathlib import Path
 from typing import cast
@@ -400,8 +399,7 @@ def test_matthew_revision_1_still_stages_the_published_bundle(tmp_path: Path) ->
 def test_v053_release_keeps_v052_pointers_and_binds_approvals() -> None:
     previous = json.loads((ROOT / "releases/v0.5.2.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.3.json").read_bytes())
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert current["software_version"] == project["project"]["version"] == "0.5.3"
+    assert current["software_version"] == "0.5.3"
     assert current["database_schema_version"] == previous["database_schema_version"]
     for key in (
         "connections_bundle",

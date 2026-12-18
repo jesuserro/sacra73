@@ -50,8 +50,9 @@ outline.
 
 The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
 `s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`,
-`s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg` or
-`s73.ref.rut`, status `pending`, the WEBC witness tuple
+`s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg`,
+`s73.ref.rut`, `s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki` or `s73.ref.2ki`,
+status `pending`, the WEBC witness tuple
 `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section

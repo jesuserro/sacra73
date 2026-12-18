@@ -25,7 +25,7 @@ its artifacts are separate gates.
 | v0.5.1 | [Relational Observatory I](connections.md). Project accepted connections as a private, versioned SVG and CSV with traceable inputs, visible unresolved links and stated partial coverage. Publish the v1 outputs under a scoped rights decision. |
 | v0.5.2 | Joshua, Judges and Ruth. Original reference outlines, independently reviewed and published in the cumulative 14-reference bundle under a scoped rights decision. |
 | v0.5.3 | [Biblical Connections II](connections.md). Add Mark as a second source book under the same evidence and rights gates. Project accepted datasets together in relational observatory display v2, keeping display v1 reproducible. Both are published under scoped rights decisions. |
-| v0.5.4 | Samuel and Kings. Develop 1 and 2 Samuel and 1 and 2 Kings reference outlines and review them independently. |
+| v0.5.4 | Samuel and Kings. Original 1 and 2 Samuel and 1 and 2 Kings reference outlines (revision 1), with Samuel accepted and Kings pending independent review; cumulative 18-reference bundle candidate prepared without publication. |
 | v0.6.0 | Semantic pilot. Develop sourced thematic or semantic assertions with passage-level evidence and independent review. |
 | v0.6.1 | Semantic Observatory. Expose reviewed assertions with evidence, scope and coverage. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |

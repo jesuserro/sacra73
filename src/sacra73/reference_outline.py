@@ -36,6 +36,10 @@ SUPPORTED_REFERENCES = {
             "JOS",
             "JDG",
             "RUT",
+            "1SA",
+            "2SA",
+            "1KI",
+            "2KI",
         )
     },
 }
