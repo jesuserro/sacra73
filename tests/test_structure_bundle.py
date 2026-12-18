@@ -749,21 +749,35 @@ def test_growth_iii_bundle_and_exact_scope(
         build()
 
 
-def test_v052_release_keeps_pointers_and_lists_pending_bundle() -> None:
+def test_v052_release_keeps_pointers_and_binds_the_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.5.1.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.2.json").read_bytes())
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert current["software_version"] == project["project"]["version"] == "0.5.2"
     for key in (
         "database_schema_version",
-        "datasets",
         "connections_bundle",
         "relational_observatory",
     ):
         assert current[key] == previous[key]
+    assert current["datasets"][:-3] == previous["datasets"]
     pending = current["structure_bundle"]
-    assert pending["status"] == "pending-private-candidate"
-    assert pending["manifest_url"] is None
+    assert pending["status"] == "approved-scoped"
+    assert all(
+        item["manifest_sha256"] == pending["manifest_sha256"]
+        and item["manifest"] == pending["manifest_url"]
+        for item in current["datasets"][-3:]
+    )
+    approval = (ROOT / "releases" / pending["approval"]).read_bytes()
+    assert webc.digest(approval) == pending["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == pending["decision"]
+    assert decision["sha256"]["structure-manifest.json"] == pending["manifest_sha256"]
+    accepted = {r["outline"]: r["content_sha256"] for r in decision["revisions"]}
+    assert all(
+        accepted[item["outline"]] == item["content_sha256"]
+        for item in pending["new_references"]
+    )
     assert pending["builder"] == growth_iii.__name__
     scope = (ROOT / "releases" / pending["prior_scope"]).read_bytes()
     assert webc.digest(scope) == pending["prior_scope_sha256"]
@@ -772,7 +786,7 @@ def test_v052_release_keeps_pointers_and_lists_pending_bundle() -> None:
     assert pending["prior_decision"] == growth_iii.V047_DECISION
     assert pending["witness_sha256"] == ref.WITNESS[-1]
     assert pending["fingerprint_method_sha256"] == bundle.METHOD_SHA256
-    assert [item["outline"] for item in pending["pending_references"]] == list(
+    assert [item["outline"] for item in pending["new_references"]] == list(
         growth_iii.NEW_REFERENCES
     )
     assert [item["dataset_version"] for item in pending["datasets"]] == [

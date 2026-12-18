@@ -81,8 +81,8 @@ Daniel has canonical identity `DAN` and WEBC native book prefix `DAG`.
 Its 14 chapters include the prayer and song in the furnace, Susanna, and
 Bel and the dragon. The loader uses the native `DAG` locators throughout.
 
-The v0.5.2 proposals for Joshua, Judges and Ruth are pending independent
-review. Together they cover 1,361 native units: Joshua has 658 units in 51
+The Director independently accepted the v0.5.2 Joshua, Judges and Ruth
+revision-1 proposals on 2026-12-18. Together they cover 1,361 native units: Joshua has 658 units in 51
 leaves, Judges 618 in 50 and Ruth 85 in 7. All three books contain only
 numbered units in the pinned witness. Joshua groups the allotment and
 boundary lists by tribe. Judges names each judge the text identifies. Its

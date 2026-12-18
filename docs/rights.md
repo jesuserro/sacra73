@@ -138,6 +138,15 @@ Historical scope records and release bytes remain unchanged. The decision
 covers original editorial fields and factual coordinates and derived metrics,
 not new source wording or quarantined Navarra material.
 
+On 2026-12-18 the Director independently accepted Joshua, Judges and Ruth
+revision 1 and approved only the exact cumulative 14-reference and
+three-alternative v0.5.2 distribution under
+[S73-20261218-GROWTH-05](../releases/v0.5.2-structure-approval.json). The
+reviewer was an AI in a separate session of the same model family as the
+author. The decision covers original editorial fields, factual coordinates
+and derived metrics, not new source wording or quarantined Navarra
+material. Historical scope records and release bytes remain unchanged.
+
 ## Biblical connections pilot
 
 The v0.5.0 Matthew connections pilot is an original Sacra73 editorial

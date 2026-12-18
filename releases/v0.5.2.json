@@ -2,7 +2,7 @@
   "software_version": "0.5.2",
   "database_schema_version": 4,
   "release_kind": "reference outline growth III",
-  "dataset_changes": "pending private candidate for Joshua, Judges and Ruth reference outlines; every v0.5.1 dataset pointer retained",
+  "dataset_changes": "approved-scoped Joshua, Judges and Ruth reference outlines; alternatives unchanged; prior datasets retained",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -109,6 +109,24 @@
       "dataset_version": "0.1.0",
       "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.1/manifest.json",
       "manifest_sha256": "52cfb32eecb95e511b8ab0fe2f88e5311324e0ff2082b0463a0501810240b9f9"
+    },
+    {
+      "dataset_id": "s73-reference-outlines",
+      "dataset_version": "0.5.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.2/structure-manifest.json",
+      "manifest_sha256": "82b040531579332149bf5036da3bb63fda58533f1c8bb744b726caff6021f990"
+    },
+    {
+      "dataset_id": "s73-structural-fingerprints",
+      "dataset_version": "0.5.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.2/structure-manifest.json",
+      "manifest_sha256": "82b040531579332149bf5036da3bb63fda58533f1c8bb744b726caff6021f990"
+    },
+    {
+      "dataset_id": "s73-structural-observatory",
+      "dataset_version": "0.5.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.2/structure-manifest.json",
+      "manifest_sha256": "82b040531579332149bf5036da3bb63fda58533f1c8bb744b726caff6021f990"
     }
   ],
   "connections_bundle": {
@@ -148,10 +166,10 @@
     "approval_sha256": "d101dc978662ade77c651885bb6f22e4947734ac2fda245628b9a0b4155a58ed"
   },
   "structure_bundle": {
-    "status": "pending-private-candidate",
+    "status": "approved-scoped",
     "builder": "sacra73.growth_iii_bundle",
     "manifest_name": "structure-manifest.json",
-    "manifest_url": null,
+    "manifest_url": "https://github.com/jesuserro/sacra73/releases/download/v0.5.2/structure-manifest.json",
     "prior_scope": "v0.4.7-structure-approval.json",
     "prior_scope_sha256": "4707112a43f525ea6ae6015a40f8d6bf250c2a7c5874eae7f4b8bfee79eeac8a",
     "prior_decision": "S73-20261213-GROWTH-04",
@@ -175,29 +193,39 @@
         "dataset_version": "0.5.0"
       }
     ],
-    "pending_references": [
+    "manifest_sha256": "82b040531579332149bf5036da3bb63fda58533f1c8bb744b726caff6021f990",
+    "checksums_sha256": "3e966774e097f4467923f13692ffe85d3c0e35d36e045fc9fe12f7ccb3a24a56",
+    "new_references": [
       {
         "outline": "s73.ref.jos",
         "revision": 1,
         "content_sha256": "50d421c557d129a4e9fa5d4a89b63457f5f948de3eb0d51a31b93e7a5fe78acd",
         "units": 658,
-        "leaves": 51
+        "leaves": 51,
+        "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+        "reviewed_on": "2026-12-18"
       },
       {
         "outline": "s73.ref.jdg",
         "revision": 1,
         "content_sha256": "709cecfb89012d778a58cd66464b0bb3bd5667e54751448ecb3c9dd58cb91bb7",
         "units": 618,
-        "leaves": 50
+        "leaves": 50,
+        "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+        "reviewed_on": "2026-12-18"
       },
       {
         "outline": "s73.ref.rut",
         "revision": 1,
         "content_sha256": "7394dcbf6dfb5e34bc8a9664f7531373b603575cb6d0363894381df7541b769c",
         "units": 85,
-        "leaves": 7
+        "leaves": 7,
+        "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+        "reviewed_on": "2026-12-18"
       }
     ],
-    "public_export": "denied pending independent editorial acceptance and a separate Director rights decision"
+    "decision": "S73-20261218-GROWTH-05",
+    "approval": "v0.5.2-structure-approval.json",
+    "approval_sha256": "5c6becd13fe931a17d933f92ed00a1060e0a1551fdd79832cfe27f4e17858438"
   }
 }

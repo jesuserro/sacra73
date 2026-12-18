@@ -2,9 +2,9 @@
 
 ## v0.5.2
 
-- Prepared original Spanish-first bilingual reference outline proposals for Joshua, Judges and Ruth (revision 1): 1,361 native units in 108 terminal sections, pending independent editorial review.
-- Added the `growth_iii_bundle` cumulative builder for 14 reference outlines and three unchanged alternatives on the exact v0.4.7 scope. Reference, fingerprint and observatory datasets would use version 0.5.0. Alternatives keep 0.2.0 and their exact bytes.
-- Code and documentation only: every v0.5.1 dataset pointer, the connections bundle, the relational observatory, schema and fingerprint v1 are unchanged. The v0.4.7 bundle still reproduces byte for byte, and the new bundle remains a pending private candidate.
+- Prepared original Spanish-first bilingual reference outline proposals for Joshua, Judges and Ruth (revision 1): 1,361 native units in 108 terminal sections, independently accepted by the Director.
+- Added the `growth_iii_bundle` cumulative builder for 14 reference outlines and three unchanged alternatives on the exact v0.4.7 scope. Reference, fingerprint and observatory datasets use version 0.5.0. Alternatives keep 0.2.0 and their exact bytes.
+- Published the cumulative bundle under scoped decision S73-20261218-GROWTH-05. Every v0.5.1 dataset pointer, the connections bundle, the relational observatory, schema and fingerprint v1 are unchanged, and the v0.4.7 bundle still reproduces byte for byte.
 
 See the [v0.5.2 notes](releases/v0.5.2.md).
 
