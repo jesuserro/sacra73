@@ -1,0 +1,36 @@
+{
+  "status": "approved",
+  "dataset": "s73.xref.mat",
+  "revision": 1,
+  "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
+  "review": {
+    "status": "accepted",
+    "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
+    "reviewer": "ChatGPT (Sacra73 Director, independent AI reviewer)",
+    "reviewed_on": "2026-12-18"
+  },
+  "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "fields": [
+    "ids",
+    "direction",
+    "relation",
+    "native-locators",
+    "resolution",
+    "confidence",
+    "editorial-evidence"
+  ],
+  "payload_sha256": {
+    "connections.json": "11b088088a1983b35cc6efc7d1d50dcbc6f042c9f733e0a5691cc5d9c5ba49d2",
+    "connections.csv": "1eec9080c608715287f85bac30e5054f5cc23977dca27795eeff443e9b07a608",
+    "NOTICE.txt": "96d7f8bdccc1cb8cef8bce0d6976c9958ac6a80c2f702daa0f911cf92fcb0a3d"
+  },
+  "use": "public-distribution",
+  "editorial_license": "CC-BY-4.0",
+  "factual_license": "CC0-1.0",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261218-CONNECTIONS-01"
+}
