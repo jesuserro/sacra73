@@ -90,6 +90,14 @@ boundary lists by tribe. Judges names each judge the text identifies. Its
 only cross-chapter leaf, JDG 7:16–8:3, keeps Ephraim's complaint with the
 capture of Oreb and Zeeb that prompts it.
 
+The Director independently accepted the v0.5.4 Samuel and Kings revision-1
+proposals on 2026-12-18. They cover 3,040 native units in 241 terminal
+sections: 1 Samuel 810 units in 50 leaves, 2 Samuel 695 in 49, 1 Kings 816
+in 72 and 2 Kings 719 in 70. All four preserve the pinned native order
+without gaps or overlaps. Samuel follows the literary movements of the
+narrative; Kings retains the interleaved regnal order and identifies the
+Elijah and Elisha cycles.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

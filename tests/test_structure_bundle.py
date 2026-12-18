@@ -948,25 +948,18 @@ def test_growth_iv_bundle_and_exact_scope(
         build()
 
 
-def test_v054_release_keeps_v053_pointers_and_lists_pending_structure() -> None:
+def test_v054_release_keeps_v053_pointers_and_binds_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.5.3.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.4.json").read_bytes())
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert current["software_version"] == project["project"]["version"] == "0.5.4"
     assert current["database_schema_version"] == previous["database_schema_version"]
-    for key in (
-        "connections_bundle",
-        "relational_observatory",
-        "structure_bundle",
-        "growth_bundles",
-    ):
+    for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
         assert current[key] == previous[key], key
-    assert current["datasets"] == previous["datasets"]
-    pending = current["pending_candidates"]
-    assert len(pending) == 1
-    structure = pending[0]
-    assert structure["kind"] == "structure"
-    assert structure["status"] == "pending-private-candidate"
+    assert current["datasets"][:-3] == previous["datasets"]
+    assert "pending_candidates" not in current
+    structure = current["structure_bundle"]
+    assert structure["status"] == "approved-scoped"
     assert structure["builder"] == growth_iv.__name__
     assert structure["prior_scope"] == "v0.5.2-structure-approval.json"
     assert structure["prior_scope_sha256"] == growth_iv.V052_SCOPE_SHA256
@@ -979,11 +972,29 @@ def test_v054_release_keeps_v053_pointers_and_lists_pending_structure() -> None:
         "0.6.0",
         "0.6.0",
     ]
-    assert [item["outline"] for item in structure["pending_references"]] == list(
+    assert [item["outline"] for item in structure["new_references"]] == list(
         growth_iv.NEW_REFERENCES
     )
     scope = (ROOT / "releases" / structure["prior_scope"]).read_bytes()
     assert webc.digest(scope) == structure["prior_scope_sha256"]
+    approval = (ROOT / "releases" / structure["approval"]).read_bytes()
+    assert webc.digest(approval) == structure["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == structure["decision"]
+    assert decision["status"] == "approved-scoped"
+    assert decision["sha256"]["structure-manifest.json"] == structure["manifest_sha256"]
+    assert decision["sha256"]["SHA256SUMS"] == structure["checksums_sha256"]
+    assert len(decision["revisions"]) == 21
+    accepted = {item["outline"]: item for item in decision["revisions"]}
+    for item in structure["new_references"]:
+        for key in ("revision", "content_sha256", "reviewer", "reviewed_on"):
+            assert item[key] == accepted[item["outline"]][key]
+    assert all(
+        item["manifest_sha256"] == structure["manifest_sha256"]
+        and item["manifest"] == structure["manifest_url"]
+        and item["dataset_version"] == "0.6.0"
+        for item in current["datasets"][-3:]
+    )
 
 
 _PRIVATE = Path.home() / ".local/share/sacra73"
