@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 import hashlib
 import json
+import os
 import subprocess
+import tomllib
 from dataclasses import replace
 from pathlib import Path
 from typing import cast
@@ -9,6 +11,7 @@ from typing import cast
 import pytest
 
 from sacra73 import connections as xref
+from sacra73 import relational_observatory as obs
 from sacra73 import webc
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +34,7 @@ BOOKS = [
         47,
         b"\\c 1\n\\p\n\\v 1 D.\n\\v 2 E.\n\\v 3 F.\n\\c 2\n\\p\n\\v 1 G.\n",
     ),
+    book("MRK", 4, 48, b"\\c 1\n\\p\n\\v 1 H.\n\\v 2 I.\n"),
 ]
 
 
@@ -345,3 +349,89 @@ def test_release_preserves_historical_dataset_pointers() -> None:
     assert decision["decision"] == bundle["decision"]
     assert decision["content_sha256"] == bundle["content_sha256"]
     assert decision["review"]["content_sha256"] == bundle["content_sha256"]
+
+
+def test_mark_dataset_is_registered_with_the_same_gates() -> None:
+    assert xref.SOURCE_BOOKS == {"s73.xref.mat": "MAT", "s73.xref.mrk": "MRK"}
+    link = mapped("MRK.1.1", "MRK.1.2", ("ISA.7.1", "ISA.7.1"))
+    mark = proposal(link, unresolved("alpha"), dataset="s73.xref.mrk")
+    with pytest.raises(ValueError, match="source must lie in MRK"):
+        xref.validate(mark, BOOKS)
+    claim = replace(
+        unresolved("alpha"),
+        source=xref.Range("MRK.1.2", "MRK.1.2"),
+        evidence=evidence("MRK.1.2", "No witness verse identified."),
+    )
+    mark = proposal(link, claim, dataset="s73.xref.mrk")
+    tree = xref.validate(mark, BOOKS)
+    assert [item.id.rsplit(".", 1)[0] for item in tree] == ["s73.xref.mrk"] * 2
+    # The same ranges in another dataset are another link with the same endpoints.
+    assert tree[0].id != link.link_id("s73.xref.mat")
+    assert xref.metrics(mark, tree)["dataset"] == "s73.xref.mrk"
+    raw = json.dumps(mark.document()).encode()
+    assert xref.Proposal.parse(raw) == mark
+    with pytest.raises(ValueError, match="source must lie in MAT"):
+        xref.validate(proposal(link), BOOKS)
+
+
+@pytest.mark.skipif(
+    "S73_CONNECTIONS_PROPOSAL" not in os.environ,
+    reason="provide the private Matthew proposal, review and pinned archive",
+)
+def test_matthew_revision_1_still_stages_the_published_bundle(tmp_path: Path) -> None:
+    proposal_ = xref.Proposal.read(Path(os.environ["S73_CONNECTIONS_PROPOSAL"]))
+    review = xref.Review(
+        **json.loads(Path(os.environ["S73_CONNECTIONS_REVIEW"]).read_bytes())
+    )
+    books, _ = webc.parse(Path(os.environ["S73_REFERENCE_USFM"]))
+    approval = json.loads(
+        (ROOT / "releases/v0.5.0-connections-approval.json").read_bytes()
+    )
+    assert proposal_.digest() == approval["content_sha256"]
+    files = xref.stage(tmp_path / "out", proposal_, books, review, approval, ROOT)
+    bundle = json.loads((ROOT / "releases/v0.5.0.json").read_bytes())[
+        "connections_bundle"
+    ]
+    digest = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
+    assert digest["manifest.json"] == bundle["manifest_sha256"]
+    assert digest["SHA256SUMS"] == bundle["checksums_sha256"]
+
+
+def test_v053_release_keeps_v052_pointers_and_binds_approvals() -> None:
+    previous = json.loads((ROOT / "releases/v0.5.2.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.5.3.json").read_bytes())
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert current["software_version"] == project["project"]["version"] == "0.5.3"
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    for key in (
+        "connections_bundle",
+        "relational_observatory",
+        "structure_bundle",
+    ):
+        assert current[key] == previous[key], key
+    assert current["datasets"][:-2] == previous["datasets"]
+    bundles = current["growth_bundles"]
+    assert [item["kind"] for item in bundles] == [
+        "connections",
+        "relational-observatory",
+    ]
+    names: set[str] = set()
+    for item, added in zip(bundles, current["datasets"][-2:], strict=True):
+        assert item["status"] == "approved-scoped"
+        approval = (ROOT / "releases" / item["approval"]).read_bytes()
+        assert hashlib.sha256(approval).hexdigest() == item["approval_sha256"]
+        decision = json.loads(approval)
+        assert decision["decision"] == item["decision"]
+        assets = item["assets"]
+        manifest = [a for a in assets.values() if a["bundle_name"] == "manifest.json"]
+        assert [a["sha256"] for a in manifest] == [added["manifest_sha256"]]
+        payload = {a["bundle_name"]: a["sha256"] for a in assets.values()}
+        for name, sha in decision["payload_sha256"].items():
+            assert payload[name] == sha
+        assert not names & set(assets)
+        names |= set(assets)
+    assert bundles[0]["dataset"] == "s73.xref.mrk"
+    assert bundles[0]["content_sha256"] in {
+        meta.content_sha256 for meta in obs.ACCEPTED.values()
+    }
+    assert bundles[1]["display_version"] == 2

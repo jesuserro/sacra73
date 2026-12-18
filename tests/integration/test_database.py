@@ -833,6 +833,124 @@ def test_connection_loads_are_exact_and_append_only(
         assert counts(owner) == (2, 7, 5, 7)
 
 
+def test_connection_datasets_share_endpoints_without_schema_change(
+    database: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A second source dataset loads into the 004 schema beside the first."""
+    database.run("run", "--rm", "--build", "migrate")
+    books = [
+        webc.parse_book(
+            "isa.usfm", b"\\id ISA x\n\\c 7\n\\p\n\\v 1 A.\n\\v 2 B.\n", "ISA", 1, 23
+        ),
+        webc.parse_book(
+            "mat.usfm", b"\\id MAT x\n\\c 1\n\\p\n\\v 1 D.\n\\v 2 E.\n", "MAT", 2, 47
+        ),
+        webc.parse_book(
+            "mrk.usfm", b"\\id MRK x\n\\c 1\n\\p\n\\v 1 H.\n\\v 2 I.\n", "MRK", 3, 48
+        ),
+    ]
+    monkeypatch.setattr(
+        webc_load, "SILVER_SHA256", webc_load.snapshot_digest(webc_load.records(books))
+    )
+    monkeypatch.setattr(
+        webc_load,
+        "STRUCTURAL_SHA256",
+        webc_load.snapshot_digest((webc_load.structural_records(books),)),
+    )
+    with database.connect("owner") as owner:
+        webc_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        webc_load.load(ingest, books)
+
+    def link(source: str, claim: str | None = None) -> xref.Link:
+        evidence = {
+            "formula_locator": source,
+            "formula": "Fixture formula.",
+            "correspondence": "Fixture correspondence.",
+            "uncertainty": "" if claim is None else "Fixture note.",
+        }
+        if claim is not None:
+            return xref.Link(
+                "explicit-reference",
+                xref.Range(source, source),
+                None,
+                xref.Unresolved(None, claim),
+                "unresolved",
+                None,
+                evidence,
+            )
+        return xref.Link(
+            "explicit-quotation",
+            xref.Range(source, source),
+            xref.Range("ISA.7.1", "ISA.7.2"),
+            None,
+            "mapped",
+            "high",
+            evidence,
+        )
+
+    def proposal(dataset: str, *links: xref.Link) -> xref.Proposal:
+        return xref.Proposal(
+            dataset, 1, None, "Fixture", "Fixture proposer", "Fixture model",
+            "Fixture methodology", "partial", links,
+        )  # fmt: skip
+
+    matthew = proposal("s73.xref.mat", link("MAT.1.1"))
+    mark = proposal("s73.xref.mrk", link("MRK.1.1"), link("MRK.1.2", "alpha"))
+
+    def accept(value: xref.Proposal) -> xref.Review:
+        return xref.Review("accepted", value.digest(), "Fixture reviewer", "2026-12-18")
+
+    def counts(owner: psycopg.Connection[tuple[object, ...]]) -> tuple[object, ...]:
+        row = owner.execute(
+            "SELECT (SELECT count(*) FROM connection.identity),"
+            " (SELECT count(*) FROM connection.revision),"
+            " (SELECT count(*) FROM connection.link),"
+            " (SELECT count(*) FROM scripture.native_passage)"
+        ).fetchone()
+        assert row is not None
+        return row
+
+    with database.connect("owner") as owner:
+        assert xref.load(owner, books, matthew, review=accept(matthew), dry_run=False)
+        assert counts(owner) == (1, 1, 1, 2)
+        # Rehearsal of the second dataset rolls back completely.
+        assert xref.load(owner, books, mark)
+        assert counts(owner) == (1, 1, 1, 2)
+        assert xref.load(owner, books, mark, review=accept(mark), dry_run=False)
+        # The shared Isaiah target endpoint is reused; only the two Mark
+        # source ranges are new.
+        assert counts(owner) == (2, 2, 3, 4)
+        assert not xref.load(owner, books, mark, review=accept(mark), dry_run=False)
+        assert not xref.load(
+            owner, books, matthew, review=accept(matthew), dry_run=False
+        )
+        assert owner.execute(
+            "SELECT dataset_id, count(*), count(DISTINCT target_passage),"
+            " count(*) FILTER (WHERE resolution = 'unresolved')"
+            " FROM connection.link GROUP BY dataset_id ORDER BY dataset_id"
+        ).fetchall() == [("s73.xref.mat", 1, 1, 0), ("s73.xref.mrk", 2, 1, 1)]
+        assert owner.execute(
+            "SELECT count(DISTINCT target_passage) FROM connection.link"
+        ).fetchone() == (1,)
+        with pytest.raises(psycopg.errors.CheckViolation), owner.transaction():
+            owner.execute("SET CONSTRAINTS ALL DEFERRED")
+            owner.execute(
+                "INSERT INTO connection.link VALUES ('s73.xref.mrk', 2,"
+                " 's73.xref.mat.0123456789abcdef', 1, 'source-to-target',"
+                " 'explicit-quotation', %s, NULL, 'unresolved:canon:x', NULL,"
+                " 'unresolved', NULL, '{\"a\": 1}')",
+                (mark.links[0].source.endpoint(),),
+            )
+        with pytest.raises(psycopg.errors.RaiseException), owner.transaction():
+            owner.execute(
+                "UPDATE connection.link SET confidence = 'low'"
+                " WHERE dataset_id = 's73.xref.mrk'"
+            )
+        assert counts(owner) == (2, 2, 3, 4)
+
+
 @pytest.mark.skipif(
     "S73_CONNECTIONS_PROPOSAL" not in os.environ,
     reason="provide the private connections proposal, review and pinned archive",

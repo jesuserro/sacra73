@@ -6,6 +6,12 @@ only source book. The Director accepted the exact revision-1 digest after
 independent editorial review and approved its JSON and CSV distribution
 under [S73-20261218-CONNECTIONS-01](../releases/v0.5.0-connections-approval.json).
 
+Version 0.5.3 adds Mark as a second source book: dataset `s73.xref.mrk`
+revision 1, with the same basis, model and gates. The Director accepted the
+exact revision-1 digest after independent editorial review and approved its
+JSON and CSV distribution under
+[S73-20261218-CONNECTIONS-02](../releases/v0.5.3-mark-connections-approval.json).
+
 ## Source gate decision
 
 The Director recorded the source decision for this pilot on 2026-12-18.
@@ -24,13 +30,19 @@ cross-reference dataset, and its coverage is recorded as `partial`.
 
 ## Selection
 
-A link is proposed only when Matthew's own wording supports it:
+A link is proposed only when the source book's own wording supports it:
 
-- `explicit-quotation`: Matthew introduces words with a formula such as
+- `explicit-quotation`: the source introduces words with a formula such as
   "it is written", "spoken through the prophet", "fulfilled" or "did you never
   read", and the target verse wording in the same witness corresponds.
-- `explicit-reference`: Matthew names a specific person and event without a
-  quotation formula, and a target passage narrates it.
+- `explicit-reference`: the source names a specific person and event without a
+  quotation formula, and a target passage narrates it. In Mark, an appeal to
+  what is written that gives no words, such as "as it is written about him",
+  is also recorded as a reference. Its target stays unresolved when no
+  passage can be singled out.
+
+Each dataset is read on its own. Mark's links are justified from Mark's
+wording and are not copied from the Matthew dataset.
 
 No other relation types are asserted. Evidence is described in original words
 and does not quote other editions. A link that is not `high` confidence, or
@@ -64,8 +76,14 @@ immutable.
   and correspondence descriptions, the uncertainty note, the source-native
   ranges, witness, versification and proposal provenance.
 
+Each dataset has exactly one registered source book: `s73.xref.mat` for
+Matthew and `s73.xref.mrk` for Mark. Registration is the only model change
+for a new source book. The `004-connections` schema already accepts any
+`s73.xref.<book>` dataset, and an isolated database test loads a second
+dataset beside the first and reuses their shared endpoints.
+
 Validation fails closed on missing locators, reversed or cross-book ranges,
-sources outside Matthew, self-links, unknown relations, malformed evidence,
+sources outside the dataset's source book, self-links, unknown relations, malformed evidence,
 duplicates, unordered links, a redirected direction or basis, and an
 unpinned witness or versification. Links follow source order, then canon
 target order.
@@ -75,6 +93,13 @@ target order.
 Locators are native to `webc-usfm` revision `2026-12-07`. Where other
 traditions number a target differently, the link records it as an
 uncertainty, for example Isaiah 9:1-2 and Jonah 1:17.
+
+The witness uses native book codes `DAG` and `ESG` for the Greek forms of
+Daniel and Esther. Their locators differ from the canon IDs `DAN` and
+`EST`. Mark's reference to Daniel names the book as an unresolved target
+`DAN` rather than mapping a `DAG` range. The observatory groups a mapped
+link by the book code of its target locator. A mapped Daniel or Esther
+target needs a reviewed change first.
 
 ## Commands
 
@@ -129,7 +154,7 @@ The outputs contain no source wording, evidence text or unresolved claims.
 Identical input gives identical bytes; they carry no timestamps or local
 paths.
 
-Limitations: coverage is partial and Matthew is the only source book.
+Limitations: coverage is partial and Matthew is the only accepted source book.
 A missing book means no link has been reviewed yet, not that no connection
 exists. Counts describe an editorial selection of explicit quotations and
 references. They are not a measure of importance, influence or frequency.
@@ -150,3 +175,44 @@ factual counts, identifiers and native locators, bound to the exact payload
 hashes. `--export DIR --approval FILE` stages the bundle only when a
 Director decision matches that scope exactly. The SVG and CSV bytes are the
 same in the candidate and the staged bundle.
+
+## Relational observatory display v2
+
+Display version 2 projects several accepted datasets in one SVG and CSV.
+The counting rules are those of method `s73.obs.relational` version 1, so
+the method version and its SHA-256 are unchanged. Display v1 still
+produces the published v0.5.1 bytes from the Matthew input. A test checks
+this when the published `connections.json` is provided as
+`S73_PUBLISHED_CONNECTIONS`.
+
+- The figure has one section per accepted dataset, in canon order of its
+  source book. Each section states the dataset, revision, coverage,
+  content and input SHA-256 and the decision. Rows from the source book to
+  each target book, a canon-level unresolved row and a per-source total
+  follow, then a total over every dataset. The scope line states how many
+  of the 73 books have an accepted dataset as source. A book without a
+  section has no accepted dataset yet.
+- The CSV adds a `decision` column. It has `target-book`,
+  `unresolved-canon` and `source-total` rows per dataset, then one `total`
+  row with empty dataset fields.
+- The manifest and the proposed scope list every input with its digests
+  and decision. An approval binds that exact list of inputs.
+
+Accepted inputs stay hash-pinned in the code. A revision accepted later is
+supplied as an explicit trusted registry with `--accepted FILE`. The file
+is a JSON object that maps each exact `connections.json` SHA-256 to its
+dataset, revision, content digest, coverage and decision. It can add
+entries but cannot change a pinned one. Without it, an unpinned input
+fails closed.
+
+```bash
+uv run --no-sync python -m sacra73.relational_observatory \
+  --connections MATTHEW_JSON --connections MARK_JSON \
+  --accepted REGISTRY --candidate DIR
+```
+
+Several `--connections` inputs select display v2. `--display 2` selects it
+for a single input. The Director approved the exact display v2 SVG, CSV and
+notice over Matthew and Mark revision 1 under
+[S73-20261218-OBSERVATORY-02](../releases/v0.5.3-observatory-approval.json).
+Other inputs and display versions need their own decision.
