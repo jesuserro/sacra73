@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import hashlib
 import json
+import os
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -36,6 +37,7 @@ BOOKS = [
         47,
         b"\\c 1\n\\p\n\\v 1 Zephyrine D.\n\\v 2 E.\n\\v 3 F.\n\\c 2\n\\p\n\\v 1 G.\n",
     ),
+    book("MRK", 4, 48, b"\\c 1\n\\p\n\\v 1 Zephyrine H.\n\\v 2 I.\n"),
 ]
 
 
@@ -376,12 +378,18 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
         approval["decision"],
     )
     paths = git("ls-tree", "-r", "--name-only", BASE, "--", "releases").split()
-    paths += [
-        b"src/sacra73/fingerprint.py",
-        b"src/sacra73/connections.py",
-        b"db",
-    ]
+    paths += [b"src/sacra73/fingerprint.py", b"db"]
     assert not git("diff", "--name-only", BASE, "--", *(p.decode() for p in paths))
+    # The connections model only registers further source books.
+    changed = [
+        line
+        for line in git("diff", "-U0", BASE, "--", "src/sacra73/connections.py")
+        .decode()
+        .splitlines()
+        if line[:1] in "+-" and not line.startswith(("+++", "---"))
+    ]
+    assert all("SOURCE_BOOKS" in line or line[1:].startswith("#") for line in changed)
+    assert xref.SOURCE_BOOKS["s73.xref.mat"] == "MAT"
 
 
 def test_release_keeps_dataset_pointers_and_binds_the_approval() -> None:
@@ -406,3 +414,250 @@ def test_release_keeps_dataset_pointers_and_binds_the_approval() -> None:
     assert decision["decision"] == bundle["decision"]
     assert decision["method_sha256"] == hashlib.sha256(obs.method_bytes()).hexdigest()
     assert decision["connections_sha256"] == bundle["connections_sha256"]
+
+
+MARK = xref.Proposal(
+    "s73.xref.mrk",
+    1,
+    None,
+    "Fixture",
+    "Fixture proposer",
+    "Fixture model",
+    "Fixture methodology",
+    "partial",
+    (
+        mapped("MRK.1.1", "ISA.7.1", "high"),
+        unresolved("MRK.1.2", "secretclaimgamma", None),
+    ),
+)
+MARK_RAW = xref.payload(xref.validate(MARK, BOOKS))["connections.json"]
+MARK_SHA = hashlib.sha256(MARK_RAW).hexdigest()
+REGISTRY = {
+    MARK_SHA: {
+        "dataset": "s73.xref.mrk",
+        "revision": 1,
+        "content_sha256": MARK.digest(),
+        "coverage": "partial",
+        "decision": "S73-TEST-MARK",
+    }
+}
+
+
+def both() -> obs.View:
+    registry = obs.load_registry(json.dumps(REGISTRY).encode())
+    mark = obs.read_published(MARK_RAW, registry | ACCEPTED)
+    # Inputs are put in source-book canon order whatever order they come in.
+    return obs.multi([mark, data()])
+
+
+def test_multi_dataset_display_v2_keeps_sections_digests_and_unresolved() -> None:
+    view = both()
+    assert [x.source_book for x in view.inputs] == ["MAT", "MRK"]
+    files = obs.payload(view)
+    assert files == obs.payload(both())
+    # Display v1 of the Matthew input is unchanged by the second dataset.
+    assert obs.payload(data()) == obs.payload(obs.as_view(data()))
+    table = [row.split(",") for row in files[obs.CSV].decode().splitlines()]
+    rows = [dict(zip(table[0], row, strict=True)) for row in table[1:]]
+    assert {row["display_version"] for row in rows} == {"2"}
+    assert {row["method"] + row["method_version"] for row in rows} == {
+        "s73.obs.relational1"
+    }
+    assert [(r["source_book"], r["row"], r["target_book"]) for r in rows] == [
+        ("MAT", "target-book", "ISA"),
+        ("MAT", "target-book", "JER"),
+        ("MAT", "unresolved-canon", ""),
+        ("MAT", "source-total", ""),
+        ("MRK", "target-book", "ISA"),
+        ("MRK", "unresolved-canon", ""),
+        ("MRK", "source-total", ""),
+        ("", "total", ""),
+    ]
+    decisions = {(r["dataset"], r["decision"], r["content_sha256"]) for r in rows}
+    assert decisions == {
+        ("s73.xref.mat", "S73-TEST-INPUT", PROPOSAL.digest()),
+        ("s73.xref.mrk", "S73-TEST-MARK", MARK.digest()),
+        ("", "", ""),
+    }
+    assert rows[-1]["links"] == "7"
+    assert rows[-1]["resolution_unresolved"] == "3"
+    assert rows[3]["links"] == "5" and rows[6]["links"] == "2"
+    svg = files[obs.SVG]
+    root = ET.fromstring(svg)
+    assert root.get("data-display-version") == "2"
+    assert root.get("data-method-version") == "1"
+    text = svg.decode()
+    for phrase in (
+        "2 of 73 canon books as source (MAT, MRK)",
+        "Source MAT · dataset s73.xref.mat revision 1 · coverage partial"
+        " · decision S73-TEST-INPUT",
+        "decision S73-TEST-MARK",
+        f"connections sha256 {MARK_SHA}",
+        "MRK → ISA",
+        "MRK → unresolved",
+        "MRK total: 2 links · 1 mapped · 1 unresolved",
+        "Total: 7 links · 4 mapped · 3 unresolved",
+        "A book without a section has no accepted dataset yet",
+        "display v2",
+    ):
+        assert phrase in text, phrase
+    cells = [
+        rect
+        for rect in root.iter(f"{SVG_NS}rect")
+        if rect.find(f"{SVG_NS}title") is not None
+    ]
+    assert len(cells) == 7
+    assert len([r for r in cells if r.get("stroke-dasharray") is not None]) == 3
+    notice = files["NOTICE.txt"].decode()
+    assert "s73.xref.mat revision 1 (partial coverage), S73-TEST-INPUT." in notice
+    assert "s73.xref.mrk revision 1 (partial coverage), S73-TEST-MARK." in notice
+    for value in files.values():
+        for forbidden in (WORDING, b"Fixture formula", b"Fixture note", b"secretclaim"):
+            assert forbidden not in value
+
+
+def test_registry_is_explicit_and_cannot_override_pinned_revisions() -> None:
+    with pytest.raises(PermissionError, match="HOLD"):
+        obs.read_published(MARK_RAW)
+    pinned = next(iter(obs.ACCEPTED))
+    entry = REGISTRY[MARK_SHA]
+    bads: list[object] = [
+        {},
+        [],
+        {"not-a-sha": entry},
+        {MARK_SHA: entry | {"extra": 1}},
+        {MARK_SHA: entry | {"dataset": "s73.xref.gen"}},
+        {MARK_SHA: entry | {"revision": 0}},
+        {MARK_SHA: entry | {"revision": True}},
+        {MARK_SHA: entry | {"content_sha256": "x"}},
+        {MARK_SHA: entry | {"coverage": "exhaustive"}},
+        {MARK_SHA: entry | {"decision": " "}},
+    ]
+    for bad in bads:
+        with pytest.raises(ValueError):
+            obs.load_registry(json.dumps(bad).encode())
+    for conflict in (
+        {pinned: entry},
+        {MARK_SHA: entry | {"dataset": "s73.xref.mat"}},
+    ):
+        with pytest.raises(PermissionError, match="HOLD"):
+            obs.load_registry(json.dumps(conflict).encode())
+    with pytest.raises(ValueError, match="duplicate fields"):
+        doubled = json.dumps(REGISTRY)[:-1] + ", " + json.dumps(REGISTRY)[1:]
+        obs.load_registry(doubled.encode())
+    # Re-stating a pinned entry exactly is harmless.
+    meta = obs.ACCEPTED[pinned]
+    same = {pinned: asdict(meta)}
+    assert obs.load_registry(json.dumps(same).encode()) == obs.ACCEPTED
+
+
+def test_views_fail_closed() -> None:
+    view = both()
+    mat, mark = view.inputs
+    with pytest.raises(ValueError, match="exactly one"):
+        obs.View((mat, mark), obs.DISPLAY_VERSION)
+    with pytest.raises(ValueError, match="display"):
+        obs.View((mat,), 3)
+    with pytest.raises(ValueError, match="no input"):
+        obs.multi([])
+    with pytest.raises(ValueError, match="one accepted revision"):
+        obs.multi([mat, mat])
+    with pytest.raises(ValueError, match="canon order"):
+        obs.View((mark, mat), obs.MULTI_DISPLAY_VERSION)
+    # A single dataset can also use display v2, with its own hashes.
+    single = obs.multi([mat])
+    assert obs.payload(single)[obs.SVG] != obs.payload(mat)[obs.SVG]
+
+
+def test_multi_dataset_candidate_and_stage_bind_every_input(tmp_path: Path) -> None:
+    view = both()
+    first = obs.candidate(tmp_path / "one", view, ROOT)
+    assert first == obs.candidate(tmp_path / "two", view, ROOT)
+    manifest = json.loads(first["manifest.json"])
+    assert manifest["display_version"] == 2
+    assert manifest["source_coverage"] == {
+        "source_books": ["MAT", "MRK"],
+        "canon_books": 73,
+    }
+    assert [x["decision"] for x in manifest["inputs"]] == [
+        "S73-TEST-INPUT",
+        "S73-TEST-MARK",
+    ]
+    assert manifest["totals"]["links"] == 7
+    assert manifest["totals"]["target_groups"] == 5
+    rights = manifest["rights"]
+    assert rights["status"] == "pending" and rights["public_export"] == "denied"
+    proposed = rights["proposed_scope"]
+    assert proposed["display_version"] == 2
+    assert [x["connections_sha256"] for x in proposed["inputs"]] == [
+        next(iter(ACCEPTED)),
+        MARK_SHA,
+    ]
+    assert b"PRIVATE PENDING CANDIDATE" in first["NOTICE.txt"]
+    scope = obs.export_scope(view)
+    approval = dict(scope, approved_by="Director", decision="S73-TEST")
+    inputs = cast(list[dict[str, object]], scope["inputs"])
+    for bad in (
+        dict(approval, display_version=1),
+        dict(approval, inputs=inputs[:1]),
+        dict(approval, inputs=[inputs[0], dict(inputs[1], decision="other")]),
+        dict(approval, method_sha256="0" * 64),
+    ):
+        with pytest.raises(PermissionError, match="HOLD"):
+            obs.stage(tmp_path / "out", view, bad, ROOT)
+    # An approval of one dataset's v2 output does not cover two datasets.
+    single = obs.export_scope(obs.multi([view.inputs[0]]))
+    with pytest.raises(PermissionError, match="HOLD"):
+        obs.stage(
+            tmp_path / "out", view, dict(single, approved_by="D", decision="X"), ROOT
+        )
+    assert not (tmp_path / "out").exists()
+    files = obs.stage(tmp_path / "out", view, approval, ROOT)
+    assert [files[n] for n in (obs.SVG, obs.CSV)] == [
+        first[n] for n in (obs.SVG, obs.CSV)
+    ]
+
+
+def test_cli_projects_several_datasets_only_with_a_trusted_registry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(obs, "ACCEPTED", ACCEPTED)
+    mat, mark = tmp_path / "mat.json", tmp_path / "mrk.json"
+    mat.write_bytes(RAW)
+    mark.write_bytes(MARK_RAW)
+    registry = tmp_path / "registry.json"
+    registry.write_text(json.dumps(REGISTRY))
+    args = ["--connections", str(mat), "--connections", str(mark)]
+    with pytest.raises(PermissionError, match="HOLD"):
+        obs.main(args)
+    obs.main([*args, "--accepted", str(registry), "--candidate", str(tmp_path / "c")])
+    assert (tmp_path / "c" / obs.SVG).read_bytes() == obs.payload(both(), False)[
+        obs.SVG
+    ]
+    with pytest.raises(ValueError, match="exactly one"):
+        obs.main([*args, "--accepted", str(registry), "--display", "1"])
+    obs.main(["--connections", str(mat), "--candidate", str(tmp_path / "v1")])
+    assert (tmp_path / "v1" / obs.SVG).read_bytes() == obs.payload(data())[obs.SVG]
+
+
+@pytest.mark.skipif(
+    "S73_PUBLISHED_CONNECTIONS" not in os.environ,
+    reason="provide the published v0.5.0 connections.json",
+)
+def test_display_v1_reproduces_the_published_observatory(tmp_path: Path) -> None:
+    raw = Path(os.environ["S73_PUBLISHED_CONNECTIONS"]).read_bytes()
+    value = obs.read_published(raw)
+    approval = json.loads(
+        (ROOT / "releases/v0.5.1-observatory-approval.json").read_bytes()
+    )
+    files = obs.stage(tmp_path / "out", value, approval, ROOT)
+    release = json.loads((ROOT / "releases/v0.5.1.json").read_bytes())
+    bundle = release["relational_observatory"]
+    assert (
+        hashlib.sha256(files["manifest.json"]).hexdigest() == bundle["manifest_sha256"]
+    )
+    assert hashlib.sha256(files["SHA256SUMS"]).hexdigest() == bundle["checksums_sha256"]
+    published = os.environ.get("S73_PUBLISHED_OBSERVATORY")
+    if published is not None:
+        for name, data_ in files.items():
+            assert (Path(published) / name).read_bytes() == data_

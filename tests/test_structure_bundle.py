@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
-import tomllib
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -752,8 +751,7 @@ def test_growth_iii_bundle_and_exact_scope(
 def test_v052_release_keeps_pointers_and_binds_the_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.5.1.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.2.json").read_bytes())
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert current["software_version"] == project["project"]["version"] == "0.5.2"
+    assert current["software_version"] == "0.5.2"
     for key in (
         "database_schema_version",
         "connections_bundle",

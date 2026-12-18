@@ -39,7 +39,8 @@ from sacra73.reference_outline import (
 )
 
 NAME = "S73 Biblical Connections"
-SOURCE_BOOKS = {"s73.xref.mat": "MAT"}
+# Each dataset has one source book; its links start in that book only.
+SOURCE_BOOKS = {"s73.xref.mat": "MAT", "s73.xref.mrk": "MRK"}
 WITNESS = (*webc_load.KEY, webc.DIGEST)
 VERSIFICATION = webc_load.VERSIFICATION
 ENDPOINT_PREFIX = f"s73.range/{webc.SOURCE}/{webc.REVISION}/"
