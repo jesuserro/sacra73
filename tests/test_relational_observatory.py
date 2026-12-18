@@ -385,18 +385,26 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
     assert not git("diff", "--name-only", BASE, "--", *(p.decode() for p in paths))
 
 
-def test_release_keeps_dataset_pointers_and_lists_a_private_candidate() -> None:
+def test_release_keeps_dataset_pointers_and_binds_the_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.5.0.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.5.1.json").read_bytes())
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert current["software_version"] == project["project"]["version"] == "0.5.1"
     assert current["database_schema_version"] == previous["database_schema_version"]
-    assert current["datasets"] == previous["datasets"]
+    assert current["datasets"][:-1] == previous["datasets"]
     assert current["connections_bundle"] == previous["connections_bundle"]
-    pending = current["relational_observatory"]
-    assert pending["status"] == "pending-private-candidate"
-    assert pending["method"] == obs.METHOD.id
-    assert pending["method_version"] == obs.METHOD.version
-    assert pending["display_version"] == obs.DISPLAY_VERSION
-    assert pending["connections_sha256"] in obs.ACCEPTED
-    assert "://" not in json.dumps(pending)
+    bundle = current["relational_observatory"]
+    assert bundle["status"] == "approved-scoped"
+    assert bundle["method"] == obs.METHOD.id
+    assert bundle["method_version"] == obs.METHOD.version
+    assert bundle["display_version"] == obs.DISPLAY_VERSION
+    assert bundle["connections_sha256"] in obs.ACCEPTED
+    added = current["datasets"][-1]
+    assert added["dataset_id"] == "s73-relational-observatory"
+    assert added["manifest_sha256"] == bundle["manifest_sha256"]
+    approval = (ROOT / "releases" / bundle["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == bundle["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == bundle["decision"]
+    assert decision["method_sha256"] == hashlib.sha256(obs.method_bytes()).hexdigest()
+    assert decision["connections_sha256"] == bundle["connections_sha256"]

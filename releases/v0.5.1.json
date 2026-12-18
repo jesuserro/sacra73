@@ -2,7 +2,7 @@
   "software_version": "0.5.1",
   "database_schema_version": 4,
   "release_kind": "relational observatory I",
-  "dataset_changes": "none; every v0.5.0 dataset pointer retained",
+  "dataset_changes": "approved-scoped relational observatory v1; every v0.5.0 dataset pointer retained",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -103,6 +103,12 @@
       "dataset_version": "0.1.0",
       "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.0/manifest.json",
       "manifest_sha256": "c43faf2539dbd989e15bb384e7d2d0e00c2b77b3e41caf5baefb8eb441278053"
+    },
+    {
+      "dataset_id": "s73-relational-observatory",
+      "dataset_version": "0.1.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.5.1/manifest.json",
+      "manifest_sha256": "52cfb32eecb95e511b8ab0fe2f88e5311324e0ff2082b0463a0501810240b9f9"
     }
   ],
   "connections_bundle": {
@@ -119,7 +125,7 @@
     "approval_sha256": "c37b458dc22836f2156d2b6ef8ba7e8a89ddd8b1c40c2151e705aca8c6a65b02"
   },
   "relational_observatory": {
-    "status": "pending-private-candidate",
+    "status": "approved-scoped",
     "method": "s73.obs.relational",
     "method_version": 1,
     "display_version": 1,
@@ -132,8 +138,13 @@
     "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
     "connections_sha256": "11b088088a1983b35cc6efc7d1d50dcbc6f042c9f733e0a5691cc5d9c5ba49d2",
     "coverage": "partial",
-    "proposed_design_license": "CC-BY-4.0",
-    "proposed_factual_license": "CC0-1.0",
-    "public_export": "denied pending a separate Director rights decision"
+    "manifest_name": "manifest.json",
+    "manifest_sha256": "52cfb32eecb95e511b8ab0fe2f88e5311324e0ff2082b0463a0501810240b9f9",
+    "checksums_sha256": "04fb3c0339e11100c2da937c6c9ce6ae7a4629869b19210e48d4d4a313c251b2",
+    "design_license": "CC-BY-4.0",
+    "factual_license": "CC0-1.0",
+    "decision": "S73-20261218-OBSERVATORY-01",
+    "approval": "v0.5.1-observatory-approval.json",
+    "approval_sha256": "d101dc978662ade77c651885bb6f22e4947734ac2fda245628b9a0b4155a58ed"
   }
 }

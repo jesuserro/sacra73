@@ -135,6 +135,13 @@ exists. Counts describe an editorial selection of explicit quotations and
 references. They are not a measure of importance, influence or frequency.
 A range counts once per link, whatever its length.
 
+On 2026-12-18 the Director approved the exact v1 SVG, CSV and notice
+hashes for public distribution under
+[S73-20261218-OBSERVATORY-01](../releases/v0.5.1-observatory-approval.json):
+CC-BY-4.0 for the original visualization design and CC0-1.0 for the factual
+counts, identifiers and native locators. Other inputs, methods and display
+versions need their own decision.
+
 `--candidate` writes a private pending bundle with the SVG, CSV, a
 candidate notice, a manifest and `SHA256SUMS`. It refuses a path inside
 the repository. The manifest denies public export and proposes the exact
