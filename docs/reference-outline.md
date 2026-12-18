@@ -50,8 +50,9 @@ outline.
 
 The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
 `s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`,
-`s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg` or
-`s73.ref.rut`, status `pending`, the WEBC witness tuple
+`s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg`,
+`s73.ref.rut`, `s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki` or `s73.ref.2ki`,
+status `pending`, the WEBC witness tuple
 `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
@@ -88,6 +89,14 @@ numbered units in the pinned witness. Joshua groups the allotment and
 boundary lists by tribe. Judges names each judge the text identifies. Its
 only cross-chapter leaf, JDG 7:16–8:3, keeps Ephraim's complaint with the
 capture of Oreb and Zeeb that prompts it.
+
+The Director independently accepted the v0.5.4 Samuel and Kings revision-1
+proposals on 2026-12-18. They cover 3,040 native units in 241 terminal
+sections: 1 Samuel 810 units in 50 leaves, 2 Samuel 695 in 49, 1 Kings 816
+in 72 and 2 Kings 719 in 70. All four preserve the pinned native order
+without gaps or overlaps. Samuel follows the literary movements of the
+narrative; Kings retains the interleaved regnal order and identifies the
+Elijah and Elisha cycles.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

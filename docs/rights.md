@@ -147,6 +147,16 @@ author. The decision covers original editorial fields, factual coordinates
 and derived metrics, not new source wording or quarantined Navarra
 material. Historical scope records and release bytes remain unchanged.
 
+On 2026-12-18 the Director independently accepted 1 and 2 Samuel and 1 and
+2 Kings revision 1 and approved only the exact cumulative 18-reference
+and three-alternative v0.5.4 distribution under
+[S73-20261218-GROWTH-06](../releases/v0.5.4-structure-approval.json). The
+Samuel and Kings authors and their independent AI reviewers are recorded
+with the exact review identities and proposal digests. The same limited
+editorial and factual rights apply; no new source wording, source notes or
+quarantined Navarra material is authorized. Historical scope records and
+release bytes remain unchanged.
+
 ## Biblical connections pilot
 
 The v0.5.0 Matthew connections pilot is an original Sacra73 editorial

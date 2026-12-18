@@ -23,7 +23,14 @@ NEW_REFERENCES = (
 OUTLINES = (*ref.PILOTS, *expansion.NEW_REFERENCES, *NEW_REFERENCES, *old.ALTERNATIVES)
 V046_SCOPE_SHA256 = "f9684718b9806c51d720f40a4b74ccf2dfb2811aebf942db0d80edee32b8322d"
 V046_DECISION = "S73-20261213-EXPANSION-03"
-COUNTS = {3: "three", 5: "five", 14: "fourteen", 17: "seventeen"}
+COUNTS = {
+    3: "three",
+    4: "four",
+    5: "five",
+    14: "fourteen",
+    17: "seventeen",
+    21: "twenty-one",
+}
 
 
 def build(
