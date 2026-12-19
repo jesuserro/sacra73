@@ -421,6 +421,46 @@ Director build manifest for this release pins SHA-256
 for `SHA256SUMS` (48 files). GitHub release artifacts and canonical activation
 follow separate rehearsal and publication gates.
 
+## v0.6.8 Reference Outline Growth XI (Jeremiah, Lamentations and Baruch)
+
+Provide the three private revision-1 reference inputs together with the
+34 v0.6.7 reference inputs and the three original alternatives on the exact
+v0.6.7 structure scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.8 "$USFM_ARCHIVE" .webc/v068-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
+  "$WISDOM_REF" "$SIRACH_REF" "$ISAIAH_REF" \
+  "$JEREMIAH_REF" "$LAMENTATIONS_REF" "$BARUCH_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_XI_REVIEWS" --prior-scope releases/v0.6.7-structure-approval.json
+```
+
+The reference, fingerprint and observatory datasets use version 0.13.0.
+The alternatives keep version 0.2.0 and the exact v0.6.7 alternative
+payload bytes. Scoped distribution is recorded in
+`releases/v0.6.8.json` and
+[../releases/v0.6.8-structure-approval.json](../releases/v0.6.8-structure-approval.json)
+under
+[S73-20261219-GROWTH-13](../releases/v0.6.8-structure-approval.json).
+Director build
+manifest for this release pins SHA-256
+`74c4eaf795c5216e9b4eddb2cbfbc359c4c8f93fa166d15ffe676f02918871aa` for
+`structure-manifest.json` and
+`f21ba5dbc04bc220519758a43580db27b31a94c0ff3e881f6d3c852e33ca3a69` for
+`SHA256SUMS` (51 files). GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The v0.6.7 Director build
+under `director-v06/v067-review/build2` must still reproduce byte for byte
+with the published reviews and prior scope.
+
 ## v0.6.5 Biblical Connections III (Luke and John)
 
 After approval, Luke and John revision 1 and the four-Gospel observatory are

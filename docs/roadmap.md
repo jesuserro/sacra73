@@ -34,7 +34,7 @@ its artifacts are separate gates.
 | v0.6.5 | Published. [Biblical Connections III](connections.md). Luke and John connection pilots and a four-Gospel relational observatory, independently reviewed and approved under scoped rights decisions. |
 | v0.6.6 | Approved. Editorial consolidation audit of all 33 reference outlines (26 022 native units, 1 861 leaves), fingerprint v1, structural observatory v1 and four-Gospel connections/relational observatory under scoped decision S73-20261219-AUDIT-01. Audit report only; no new dataset distribution (see [v0.6.6 notes](../releases/v0.6.6.md)). |
 | v0.6.7 | Approved (scoped). Isaiah reference outline (revision 1), independently reviewed and approved in the cumulative 34-reference bundle under S73-20261219-GROWTH-12; release rehearsal and GitHub publication are separate gates. |
-| v0.6.8 | Jeremiah, Lamentations and Baruch (37). |
+| v0.6.8 | Approved-scoped. Jeremiah, Lamentations and Baruch (37 references); [GROWTH-13](../releases/v0.6.8-structure-approval.json). |
 | v0.6.9 | Ezekiel (38; Daniel already covered). |
 | v0.6.10 | Hosea, Joel, Amos, Obadiah, Jonah and Micah (44). |
 | v0.6.11 | Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (50; all 46 OT books and 4 Gospels). |

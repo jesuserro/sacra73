@@ -178,6 +178,17 @@ approved under [S73-20261219-GROWTH-12](../releases/v0.6.7-structure-approval.js
 see [v0.6.7.md](../releases/v0.6.7.md). Release builders recognize
 `s73.ref.isa` for this wave.
 
+The Director independently accepted the v0.6.8 Jeremiah, Lamentations and
+Baruch revision-1 proposals on 2026-12-19. They cover 1,364, 154 and 213
+native units in 102, 11 and 12 terminal sections respectively without gaps or
+overlaps in the pinned witness. Jeremiah respects discourse and narrative
+transitions; Lamentations keeps distinct poems and acrostic stanzas in chapter
+3; Baruch includes the Letter against idols within `BAR` chapter 6. Scoped
+distribution is approved under
+[S73-20261219-GROWTH-13](../releases/v0.6.8-structure-approval.json); see
+[v0.6.8.md](../releases/v0.6.8.md). Release builders recognize `s73.ref.jer`,
+`s73.ref.lam` and `s73.ref.bar` for this wave.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 
