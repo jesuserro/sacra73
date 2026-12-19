@@ -37,7 +37,7 @@ its artifacts are separate gates.
 | v0.6.8 | Approved-scoped. Jeremiah, Lamentations and Baruch (37 references); [GROWTH-13](../releases/v0.6.8-structure-approval.json). |
 | v0.6.9 | Approved-scoped. Ezekiel reference outline revision 1 (38 references); [GROWTH-14](../releases/v0.6.9-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.10 | Approved-scoped. Hosea, Joel, Amos, Obadiah, Jonah and Micah (44 references); [GROWTH-15](../releases/v0.6.10-structure-approval.json). GitHub publication and canonical activation are separate gates. |
-| v0.6.11 | Candidate. Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (50 references; all 46 OT books and 4 Gospels); private revision-1 proposals pending independent editorial review. |
+| v0.6.11 | Approved-scoped. Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (50 references; all 46 OT books and 4 Gospels); [GROWTH-16](../releases/v0.6.11-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.12 | Acts and Romans (52). |
 | v0.6.13 | 1–2 Corinthians, Galatians and Ephesians (56). |
 | v0.6.14 | Philippians, Colossians and 1–2 Thessalonians (60). |

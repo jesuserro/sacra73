@@ -2,9 +2,9 @@
 
 ## v0.6.11
 
-- Added supported reference identities for Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (`s73.ref.nam`, `hab`, `zep`, `hag`, `zec`, `mal`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; independent editorial review is pending.
-- Recorded `releases/v0.6.11.json` as a pending-private structure candidate on the exact v0.6.10 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.16.0; alternatives remain 0.2.0.
-- Extended `growth_v_bundle` for 50 reference outlines and three unchanged alternatives, with `test_v0611_release_keeps_v0610_pointers_and_lists_pending_structure` and a wrong-count regression at fifty-three proposals. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+- Bound Director-approved scoped distribution for Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi under [S73-20261219-GROWTH-16](releases/v0.6.11-structure-approval.json) with exact `v0.6.11-structure-approval.json` (`4bfa65791b9809fbf41fce77e1abbc1a75efb68fe302610479f848860325775c`), manifest `70e7af75f6c87dbbaf9abde39c987b03395661a012962bd5764bfc15361612f3` and checksums `792c28ba3d678c068de9614af58bc574884f369b81fcff378836641f90caf14e` (Director build verified twice at candidate HEAD `a3ea432`).
+- Promoted `structure_bundle` in `releases/v0.6.11.json` to the approved-scoped 50-reference scope (460 units, 79 terminal and 106 new sections, four cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.16.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0611_release_keeps_v0610_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.11 notes](releases/v0.6.11.md).
 

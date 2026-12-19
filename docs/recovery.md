@@ -515,18 +515,20 @@ follow separate rehearsal and publication gates. The Director build under
 `director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
 the published reviews and prior scope.
 
-## v0.6.11 Reference Outline Growth XIV (candidate: Nahum through Malachi)
+## v0.6.11 Reference Outline Growth XIV (Nahum through Malachi)
 
-Provide the six revision-1 inputs together with the 44 v0.6.10 reference inputs
-and the three original alternatives on the exact v0.6.10 structure scope record
-(`--version v0.6.11`, `--prior-scope releases/v0.6.10-structure-approval.json`,
-the same `--reference`/`--alternative`/`--review` form as v0.6.10 with the six
-new references last). Planned reference, fingerprint and observatory datasets
-are at 0.16.0; alternatives keep 0.2.0 and exact bytes. The pending candidate is
-recorded in [../releases/v0.6.11.json](../releases/v0.6.11.json) with
-`manifest_url` null until scoped approval. The v0.6.10 Director build under
-`director-v06/v0610-review/build2` must reproduce byte for byte from private
-inputs.
+After approval, the cumulative 50-reference and three-alternative bundle is
+scoped in [../releases/v0.6.11-structure-approval.json](../releases/v0.6.11-structure-approval.json).
+The technical manifest [../releases/v0.6.11.json](../releases/v0.6.11.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.16.0. Alternatives keep
+version 0.2.0 and the exact v0.6.10 alternative payload bytes. Expected manifest
+`70e7af75f6c87dbbaf9abde39c987b03395661a012962bd5764bfc15361612f3` and checksums
+`792c28ba3d678c068de9614af58bc574884f369b81fcff378836641f90caf14e` (64 files). Payloads are distributed on
+the GitHub v0.6.11 release, not under the `releases/` source tree. GitHub release
+artifacts and canonical activation follow separate rehearsal and publication
+gates. The Director build under `director-v06/v0611-review/build2` (64 files)
+must reproduce byte for byte with the published reviews and prior scope.
 
 ## v0.6.5 Biblical Connections III (Luke and John)
 

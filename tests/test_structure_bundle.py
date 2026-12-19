@@ -2433,28 +2433,26 @@ def test_growth_v0611_rejects_wrong_proposal_count(
         )
 
 
-def test_v0611_release_keeps_v0610_pointers_and_lists_pending_structure() -> None:
+def test_v0611_release_keeps_v0610_pointers_and_binds_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.6.10.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.11.json").read_bytes())
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert current["software_version"] == project["project"]["version"] == "0.6.11"
+    assert current["software_version"] == "0.6.11"
+    assert project["project"]["version"] == "0.6.11"
     assert current["database_schema_version"] == previous["database_schema_version"]
-    for key in (
-        "connections_bundle",
-        "relational_observatory",
-        "structure_bundle",
-        "growth_bundles",
-        "datasets",
-        "consolidation_audit",
-    ):
+    for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
         assert current[key] == previous[key], key
-    assert "pending_candidates" not in previous
+    assert current["consolidation_audit"] == previous["consolidation_audit"]
+    assert current["datasets"][:-3] == previous["datasets"]
+    assert "pending_candidates" not in current
     wave = growth_v.WAVES["v0.6.11"]
-    (structure,) = current["pending_candidates"]
-    assert structure["kind"] == "structure"
-    assert structure["status"] == "pending-private-candidate"
+    structure = current["structure_bundle"]
+    assert structure["status"] == "approved-scoped"
     assert structure["builder"] == growth_v.__name__
-    assert structure["manifest_url"] is None
+    assert structure["manifest_url"] == (
+        "https://github.com/jesuserro/sacra73/releases/download/v0.6.11/"
+        "structure-manifest.json"
+    )
     assert structure["prior_scope"] == previous["structure_bundle"]["approval"]
     assert structure["prior_scope_sha256"] == wave.prior_scope_sha256
     assert (
@@ -2471,50 +2469,55 @@ def test_v0611_release_keeps_v0610_pointers_and_lists_pending_structure() -> Non
         "0.16.0",
         "0.16.0",
     ]
-    assert [item["outline"] for item in structure["pending_references"]] == list(
+    assert [item["outline"] for item in structure["new_references"]] == list(
         wave.new_references
     )
-    pending = {item["outline"]: item for item in structure["pending_references"]}
-    assert pending["s73.ref.nam"]["units"] == 47
-    assert pending["s73.ref.nam"]["leaves"] == 9
-    assert pending["s73.ref.nam"]["content_sha256"] == (
+    accepted = {item["outline"]: item for item in structure["new_references"]}
+    assert accepted["s73.ref.nam"]["content_sha256"] == (
         "8df1167483337624456478e045b267c5588190e931096eb2ca8b64161020576c"
     )
-    assert pending["s73.ref.hab"]["units"] == 56
-    assert pending["s73.ref.hab"]["leaves"] == 13
-    assert pending["s73.ref.hab"]["content_sha256"] == (
+    assert accepted["s73.ref.hab"]["content_sha256"] == (
         "5216ca71b3eade7e53615e1e32441ce62a236c0a5e1c8d590ba35eb821d3fb19"
     )
-    assert pending["s73.ref.zep"]["units"] == 53
-    assert pending["s73.ref.zep"]["leaves"] == 10
-    assert pending["s73.ref.zep"]["content_sha256"] == (
+    assert accepted["s73.ref.zep"]["content_sha256"] == (
         "0009e758fd0c7065bffda1f79610a2599aee4c8e61d86d7e407594ceae2a6064"
     )
-    assert pending["s73.ref.hag"]["units"] == 38
-    assert pending["s73.ref.hag"]["leaves"] == 7
-    assert pending["s73.ref.hag"]["content_sha256"] == (
+    assert accepted["s73.ref.hag"]["content_sha256"] == (
         "4009c3a35529126da373457138b6f0e2f9228ff0d5efaa39f6b7b7dae5e4bc11"
     )
-    assert pending["s73.ref.zec"]["units"] == 211
-    assert pending["s73.ref.zec"]["leaves"] == 31
-    assert pending["s73.ref.zec"]["content_sha256"] == (
+    assert accepted["s73.ref.zec"]["content_sha256"] == (
         "3a29c0e63f937af16956d473586e56bdd959673880bace72c712143eabaf130f"
     )
-    assert pending["s73.ref.mal"]["units"] == 55
-    assert pending["s73.ref.mal"]["leaves"] == 9
-    assert pending["s73.ref.mal"]["content_sha256"] == (
+    assert accepted["s73.ref.mal"]["content_sha256"] == (
         "202acadde58000d829b4255f0c2f7a15789c569cf4c3bdc02611e8dc52b87dad"
     )
-    assert all(
-        item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
-        for item in structure["pending_references"]
-    )
-    assert set(structure["editorial_review"]) == set(wave.new_references)
     scope = (ROOT / "releases" / structure["prior_scope"]).read_bytes()
     assert webc.digest(scope) == structure["prior_scope_sha256"]
     prior = json.loads(scope)
     assert [item["outline"] for item in prior["revisions"]] == list(
         growth_v.outlines("v0.6.10")
+    )
+    approval = (ROOT / "releases" / structure["approval"]).read_bytes()
+    assert webc.digest(approval) == structure["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == structure["decision"] == "S73-20261219-GROWTH-16"
+    assert decision["decision"] not in growth_v.previous_decisions("v0.6.11")
+    assert decision["status"] == "approved-scoped"
+    assert decision["sha256"]["structure-manifest.json"] == structure["manifest_sha256"]
+    assert decision["sha256"]["SHA256SUMS"] == structure["checksums_sha256"]
+    assert [item["outline"] for item in decision["revisions"]] == list(
+        growth_v.outlines("v0.6.11")
+    )
+    assert decision["revisions"][:44] + decision["revisions"][50:] == prior["revisions"]
+    reviewed = {item["outline"]: item for item in decision["revisions"]}
+    for item in structure["new_references"]:
+        for key in ("revision", "content_sha256", "reviewer", "reviewed_on"):
+            assert item[key] == reviewed[item["outline"]][key]
+    assert all(
+        item["manifest_sha256"] == structure["manifest_sha256"]
+        and item["manifest"] == structure["manifest_url"]
+        and item["dataset_version"] == "0.16.0"
+        for item in current["datasets"][-3:]
     )
 
 
