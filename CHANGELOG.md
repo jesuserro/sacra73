@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.10
+
+- Bound Director-approved scoped distribution for Hosea, Joel, Amos, Obadiah, Jonah and Micah under [S73-20261219-GROWTH-15](releases/v0.6.10-structure-approval.json) with exact `v0.6.10-structure-approval.json`, manifest `efa6978bd7ae0466bed8ae55255dff8643bdf03cbb7044ca2e219c2ae6536432` and checksums `f9f86898cfc57e1832282cbb54a03c525ba7ecf6a61177d9aa7891a3cc56d3c3` (Director build verified twice at rehearsed HEAD `2b4b378`).
+- Promoted `structure_bundle` in `releases/v0.6.10.json` to approved-scoped 44-reference scope; appended reference, fingerprint and observatory datasets at 0.15.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. Supported reference identities and `growth_v_bundle` wave metadata were recorded in the rehearsed candidate; no further `src/` change after that commit.
+- Renamed release regression to `test_v0610_release_keeps_v069_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.10 notes](releases/v0.6.10.md).
+
 ## v0.6.9
 
 - Bound Director-approved scoped distribution for Ezekiel under [S73-20261219-GROWTH-14](releases/v0.6.9-structure-approval.json) with exact `v0.6.9-structure-approval.json`, manifest `08e03e6181135c0f0416725a9a641dc9a23bc325f1088b0f40355c85c5567c67` and checksums `f586324010b5638bbadcaf01ca23fd27a2a5a83e4dc2cd560ab05b1e0c6bd141`.

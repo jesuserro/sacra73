@@ -198,6 +198,20 @@ Scoped distribution is approved under
 [v0.6.9.md](../releases/v0.6.9.md). Release builders recognize `s73.ref.ezk`
 for this wave.
 
+The Director independently accepted the v0.6.10 Hosea, Joel, Amos, Obadiah,
+Jonah and Micah revision-1 proposals on 2026-12-19. They cover 590 native units
+in 87 terminal sections without gaps or overlaps in the pinned witness. Hosea
+honours symbolic marriage and cross-chapter promises; Joel includes
+repentance, divine answer and the Spirit outpouring (2:28–32); Amos keeps
+national oracles, Israel speeches and visions distinct; Obadiah stays a single
+short indictment; Jonah follows narrative scenes; Micah respects
+judgment–restoration transitions including Bethlehem and the covenant lawsuit.
+Scoped distribution is approved under
+[S73-20261219-GROWTH-15](../releases/v0.6.10-structure-approval.json); see
+[v0.6.10.md](../releases/v0.6.10.md). Release builders recognize `s73.ref.hos`,
+`s73.ref.jol`, `s73.ref.amo`, `s73.ref.oba`, `s73.ref.jon` and `s73.ref.mic`
+for this wave.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

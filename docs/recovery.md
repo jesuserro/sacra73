@@ -499,6 +499,22 @@ follow separate rehearsal and publication gates. The v0.6.8 Director build
 under `director-v06/v068-review/build2` (51 files) must still reproduce byte
 for byte with the published reviews and prior scope.
 
+## v0.6.10 Reference Outline Growth XIII (Hosea through Micah)
+
+After approval, the cumulative 44-reference and three-alternative bundle is
+scoped in [../releases/v0.6.10-structure-approval.json](../releases/v0.6.10-structure-approval.json).
+The technical manifest [../releases/v0.6.10.json](../releases/v0.6.10.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.15.0. Alternatives keep
+version 0.2.0 and the exact v0.6.9 alternative payload bytes. Expected manifest
+`efa6978bd7ae0466bed8ae55255dff8643bdf03cbb7044ca2e219c2ae6536432` and
+checksums `f9f86898cfc57e1832282cbb54a03c525ba7ecf6a61177d9aa7891a3cc56d3c3`
+(58 files). Payloads are distributed on the GitHub v0.6.10 release, not under the
+`releases/` source tree. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The Director build under
+`director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
+the published reviews and prior scope.
+
 ## v0.6.5 Biblical Connections III (Luke and John)
 
 After approval, Luke and John revision 1 and the four-Gospel observatory are

@@ -60,6 +60,12 @@ SUPPORTED_REFERENCES = {
             "LAM",
             "BAR",
             "EZK",
+            "HOS",
+            "JOL",
+            "AMO",
+            "OBA",
+            "JON",
+            "MIC",
         )
     },
 }

@@ -124,6 +124,23 @@ WAVES = {
         dataset_version="0.14.0",
         notice_title="Reference Outline Growth XII candidate",
     ),
+    "v0.6.10": Wave(
+        new_references=(
+            "s73.ref.hos",
+            "s73.ref.jol",
+            "s73.ref.amo",
+            "s73.ref.oba",
+            "s73.ref.jon",
+            "s73.ref.mic",
+        ),
+        prior_version="v0.6.9",
+        prior_scope_sha256=(
+            "100f9f02b57820bc03a0f8d78812cd8166c023c9f979d398d4ed5c4de93d7ce3"
+        ),
+        prior_decision="S73-20261219-GROWTH-14",
+        dataset_version="0.15.0",
+        notice_title="Reference Outline Growth XIII candidate",
+    ),
 }
 LATEST = list(WAVES)[-1]
 
