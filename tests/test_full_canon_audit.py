@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: Apache-2.0
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from sacra73 import full_canon_audit as audit
+from sacra73 import growth_v_bundle as growth_v
+from sacra73 import relational_observatory as obs
+from sacra73 import webc
+
+ROOT = Path(__file__).resolve().parents[1]
+_PRIVATE = Path.home() / ".local/share/sacra73"
+SHA256 = re.compile(r"[0-9a-f]{64}")
+
+
+def _v0617_audit_paths() -> (
+    tuple[Path, tuple[Path, ...], tuple[Path, ...], Path, Path, Path] | None
+):
+    required = (
+        _PRIVATE / f"webc/{webc.DIGEST}.zip",
+        _PRIVATE / "director-v06/inputs.json",
+        _PRIVATE / "director-v06/v0617-review/build2/structure-manifest.json",
+        _PRIVATE / "director-v06/v0617-review/build2/observatory-v1.csv",
+        ROOT / "releases/v0.6.16-structure-approval.json",
+        _PRIVATE / "director-v06/v0617-review/reviews.json",
+    )
+    if not all(path.exists() for path in required):
+        return None
+    cfg = json.loads((_PRIVATE / "director-v06/inputs.json").read_text())["v0.6.17"]
+    return (
+        _PRIVATE / f"webc/{webc.DIGEST}.zip",
+        tuple(Path(p) for p in cfg["references"]),
+        tuple(Path(p) for p in cfg["alternatives"]),
+        _PRIVATE / "director-v06/v0617-review/build2",
+        Path(cfg["reviews"]),
+        ROOT / cfg["prior_scope_file"],
+    )
+
+
+def test_published_audit_report_matches_expected_totals() -> None:
+    report = json.loads((ROOT / "releases/v0.6.18-audit-report.json").read_bytes())
+    assert report["machine_status"] == "pass"
+    assert report["publishable_pass"] is True
+    assert report["material_defect_count"] == 0
+    assert report["structure_manifest_sha256"] == audit.PINNED_MANIFEST_SHA256
+    assert len(report["audit_scope_outlines"]) == 76
+    summary = report["factual_summary"]
+    assert summary["reference_outlines"] == 73
+    scope = summary["outline_identity_scope"]
+    assert scope["bundle_manifest_revision_rows"] == 76
+    assert scope["canonical_database_revision_rows_documented"] == 83
+    assert summary["native_units"] == 35547
+    assert len(report["per_book"]) == 76
+    for row in report["per_book"]:
+        assert row["machine_status"] == "pass"
+        assert row["manifest_digest_match"] is True
+        if row["outline_kind"] == "reference":
+            assert row["native_sequence_match"] is True
+        else:
+            assert "native_sequence_match" not in row
+            assert row["structural_resolution"] == "pass"
+    assert "editorial_sampling" in report
+    assert "editorial_findings" not in report
+
+
+def test_run_requires_reproduction_inputs() -> None:
+    manifest = json.loads(
+        (ROOT / "releases/v0.6.17-structure-approval.json").read_bytes()
+    )
+    with pytest.raises(ValueError, match="publishable audit requires"):
+        audit.run(
+            audit.AuditInputs(
+                archive=Path("/nonexistent/archive.zip"),
+                reference_paths=(),
+                alternative_paths=(),
+                published_manifest=manifest,
+                published_manifest_sha256=audit.PINNED_MANIFEST_SHA256,
+                published_observatory_csv=b"",
+                published_bundle_dir=Path("/nonexistent"),
+                reviews=Path("/nonexistent/reviews.json"),
+                prior_scope=Path("/nonexistent/prior.json"),
+            )
+        )
+
+
+@pytest.mark.skipif(_v0617_audit_paths() is None, reason="private v0.6.17 audit inputs")
+def test_run_incomplete_reports_incomplete_status() -> None:
+    paths = _v0617_audit_paths()
+    assert paths is not None
+    archive, references, alternatives, bundle_dir, _, _ = paths
+    manifest_path = bundle_dir / "structure-manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    partial = audit.run_incomplete(
+        archive,
+        references,
+        alternatives,
+        manifest,
+        webc.digest(manifest_path.read_bytes()),
+    )
+    assert partial["publishable_pass"] is False
+    assert partial["machine_status"] in {"incomplete", "fail"}
+
+
+@pytest.mark.skipif(_v0617_audit_paths() is None, reason="private v0.6.17 audit inputs")
+def test_wrong_manifest_sha_fails_machine_pass() -> None:
+    paths = _v0617_audit_paths()
+    assert paths is not None
+    archive, references, alternatives, bundle_dir, reviews, prior_scope = paths
+    manifest_path = bundle_dir / "structure-manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    report = audit.run(
+        audit.AuditInputs(
+            archive=archive,
+            reference_paths=references,
+            alternative_paths=alternatives,
+            published_manifest=manifest,
+            published_manifest_sha256="0" * 64,
+            published_observatory_csv=(bundle_dir / "observatory-v1.csv").read_bytes(),
+            published_bundle_dir=bundle_dir,
+            reviews=reviews,
+            prior_scope=prior_scope,
+        )
+    )
+    assert report["machine_status"] == "fail"
+    assert report["publishable_pass"] is False
+    assert (
+        any(
+            row.get("machine_status") == "fail"
+            or not row.get("manifest_digest_match", True)
+            for row in report["per_book"]
+        )
+        or report["material_defect_count"] > 0
+    )
+
+
+def test_v0618_release_keeps_v0617_pointers_and_binds_audit() -> None:
+    previous = json.loads((ROOT / "releases/v0.6.17.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.6.18.json").read_bytes())
+    assert current["software_version"] == "0.6.18"
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    for key in (
+        "connections_bundle",
+        "relational_observatory",
+        "structure_bundle",
+        "growth_bundles",
+        "consolidation_audit",
+        "datasets",
+    ):
+        assert current[key] == previous[key], key
+    assert "pending_candidates" not in current
+    canon = current["full_canon_audit"]
+    assert canon["status"] == "pending-independent-review"
+    assert canon["distribution_authorization"] == "pending-independent-review"
+    assert canon["machine_status"] == "pass"
+    assert canon["decision"] == "S73-20261219-AUDIT-02"
+    assert canon["material_defects"] == 0
+    assert canon["publishable_pass"] is True
+    assert "reviewed_on" not in canon
+    assert canon["structure_manifest_sha256"] == audit.PINNED_MANIFEST_SHA256
+    structure = previous["structure_bundle"]
+    assert canon["structure_manifest_sha256"] == structure["manifest_sha256"]
+    approval = (ROOT / "releases" / canon["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == canon["approval_sha256"]
+    report = (ROOT / "releases" / canon["audit_report"]).read_bytes()
+    assert hashlib.sha256(report).hexdigest() == canon["audit_report_sha256"]
+    record = json.loads(approval)
+    assert record["status"] == "pending-independent-review"
+    assert record["decision"] == "S73-20261219-AUDIT-02"
+    assert "approved_by" not in record
+    assert "reviewed_on" not in record
+    assert record["factual_summary"]["distribution_authorization"] == (
+        "pending-independent-review"
+    )
+    assert record["scope"]["bundle_manifest_revision_rows"] == 76
+    assert record["scope"]["canonical_database_revision_rows_documented"] == 83
+    assert "not re-hosted" in record["scope"]["observatory_distribution"].lower()
+    assert obs.SHA256.fullmatch(record["scope"]["structural_observatory_v1_csv_sha256"])
+
+
+@pytest.mark.skipif(_v0617_audit_paths() is None, reason="private v0.6.17 audit inputs")
+def test_full_canon_audit_reproduces_v0617_bundle_and_observatory() -> None:
+    paths = _v0617_audit_paths()
+    assert paths is not None
+    archive, references, alternatives, bundle_dir, reviews, prior_scope = paths
+    manifest_path = bundle_dir / "structure-manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    report = audit.run(
+        audit.AuditInputs(
+            archive=archive,
+            reference_paths=references,
+            alternative_paths=alternatives,
+            published_manifest=manifest,
+            published_manifest_sha256=webc.digest(manifest_path.read_bytes()),
+            published_observatory_csv=(bundle_dir / "observatory-v1.csv").read_bytes(),
+            published_bundle_dir=bundle_dir,
+            reviews=reviews,
+            prior_scope=prior_scope,
+        )
+    )
+    assert report["machine_status"] == "pass"
+    assert report["publishable_pass"] is True
+
+
+def test_growth_v0618_outlines_still_terminate_at_v0617() -> None:
+    assert growth_v.LATEST == "v0.6.17"
+    roots = growth_v.outlines("v0.6.17")
+    assert len(roots) == 76
+    assert sum(1 for outline in roots if outline.startswith("s73.ref.")) == 73

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.18
+
+- Added `sacra73.full_canon_audit` for a reproducible machine audit over the pinned WEBC witness and cumulative v0.6.17 reference and alternative outlines: native order, manifest digests, bundle reproduction, and structural observatory v1 CSV parity, with editorial findings separated from machine PASS.
+- Recorded candidate audit metadata in `releases/v0.6.18.json`, `releases/v0.6.18-full-canon-audit.json` (**pending-independent-review**; proposed decision **S73-20261219-AUDIT-02** and CC0/Apache-2.0 terms only), `releases/v0.6.18-audit-report.json` and `releases/v0.6.18-audit-SHA256SUMS`, retaining every v0.6.17 dataset pointer, structure bundle, consolidation audit and connection block unchanged. Machine report may pass independently of distribution authorization.
+- Added focused release regression tests. No schema change or dependency pin change. Independent review, Dot binding, GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.18 notes](releases/v0.6.18.md).
+
 ## v0.6.17
 
 - Bound Director-approved scoped distribution for Revelation under [S73-20261219-GROWTH-22](releases/v0.6.17-structure-approval.json) with exact `v0.6.17-structure-approval.json` (`5f944bbccb95f6b3994918d2b5339636f23d8e29c873486eb5f5e4796ebea3f2`), manifest `e2531d61376cebc6eebeb49c67b3eafe5c88be7845fd05fe7004eea1cf2749ac` and checksums `ac9c8b05ffdfd941ac669ef918dbbe7b0260baa73de85a8769338374a932f4bc` (Director build verified twice at candidate HEAD `eb3d46d`).
