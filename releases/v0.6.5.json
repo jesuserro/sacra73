@@ -477,13 +477,13 @@
       "status": "private-candidate",
       "dataset": "s73.xref.jhn",
       "revision": 1,
-      "content_sha256": "0d6b8ee0d5e465513e943c11861ce5eb193d7ef1951b0eee5bc0b8fc05a28a9a",
-      "connections_sha256": "ecfbd78a2e5b6d0725768b909a73949f95f7afba33cc4aaf58c2ba3cc1094339",
+      "content_sha256": "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
+      "connections_sha256": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
       "coverage": "partial",
       "metrics": {
         "dataset": "s73.xref.jhn",
         "revision": 1,
-        "content_sha256": "0d6b8ee0d5e465513e943c11861ce5eb193d7ef1951b0eee5bc0b8fc05a28a9a",
+        "content_sha256": "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
         "coverage": "partial",
         "links": 23,
         "resolution": {
@@ -511,10 +511,10 @@
         "source_units": 26,
         "target_units": 20
       },
-      "manifest_sha256": "23ac6e8c74a8facf93763567529018a8e23471a0fe16efbf0f4b7e9b403a49b7",
+      "manifest_sha256": "5c78260e2a69c2961560fab6cae2d69268e6d26ee6874c6446f1ae159ba95368",
       "payload_sha256": {
-        "connections.json": "ecfbd78a2e5b6d0725768b909a73949f95f7afba33cc4aaf58c2ba3cc1094339",
-        "connections.csv": "733f4191d1112a6a4b111562e08216574240826dee28fb05cf64241b8daedead",
+        "connections.json": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
+        "connections.csv": "3f527a4784b3658486852d753f838720d2070d44b955c11e33cfe2bdae9d71eb",
         "NOTICE.txt": "9edb1c220d6a50ef44dcc3a52ae80b518aa75203270482c0cebfbe65aa132c48"
       }
     },
@@ -573,8 +573,8 @@
         {
           "dataset": "s73.xref.jhn",
           "revision": 1,
-          "content_sha256": "0d6b8ee0d5e465513e943c11861ce5eb193d7ef1951b0eee5bc0b8fc05a28a9a",
-          "connections_sha256": "ecfbd78a2e5b6d0725768b909a73949f95f7afba33cc4aaf58c2ba3cc1094339",
+          "content_sha256": "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
+          "connections_sha256": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
           "coverage": "partial",
           "decision": "S73-PENDING-JOHN-CONNECTIONS-04",
           "source_book": "JHN",
@@ -586,10 +586,10 @@
           ]
         }
       ],
-      "manifest_sha256": "03daba7fd072c90f549fdd38b1579498c6f507c133384e26133e8b4a7630db21",
+      "manifest_sha256": "64f71e121a225888c19db722fde8bd4a999c098b559005828b4dbbceca442f93",
       "payload_sha256": {
-        "relational-observatory.svg": "4fb68a2e06679a1d386f04632cb1dfacf2314131a58fac26016d1e3a7bdc74c9",
-        "relational-observatory.csv": "30bdb4b67908e90cee6018b1d6c04a640135e4b9d200e379ba1f1497eb8aaf82",
+        "relational-observatory.svg": "83b8d5027514e7c6e2e69bea988646331ad4858b7bb94d7b4664a253453193a3",
+        "relational-observatory.csv": "bb5c2d3982ea2c13d6fb30a675f7015649ab2b2c105bacd86bf2e7573bea518b",
         "NOTICE.txt": "4994d674860b5fd1d8b224c1d8bd2bdf5bc785ff65d53109bce7a3d04929df04"
       },
       "totals": {
