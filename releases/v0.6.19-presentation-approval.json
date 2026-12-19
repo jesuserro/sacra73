@@ -1,12 +1,20 @@
 {
+  "approved_by": "Sacra73 Director",
   "book_count": 73,
-  "output_artifacts": [
-    "reference-outline.md",
-    "reference-outline.json"
-  ],
-  "output_sha256": {
-    "reference-outline.json": "94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b",
-    "reference-outline.md": "765d87a22ba10ca076f3cca2a18db1e862fa229a1594103d5837c288b08fc452"
+  "catechism_presentation": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html (§120)",
+  "decision": "S73-20261219-PRESENTATION-01",
+  "distribution_urls": {
+    "reference-outline.json": "https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.json",
+    "reference-outline.md": "https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.md"
+  },
+  "historical_source": {
+    "note": "Editorial reference-outline content approved in v0.6.17; this release reorders book blocks only.",
+    "reference_outline_sha256": {
+      "reference-outline.json": "1ff2dcb38bb730cbf7cbbcb22eb65f926c10380058eb7c30ea3a5623c616e089",
+      "reference-outline.md": "4b981c7c99bb43e0421a26060b7a748ee24700491e6347fbb8b5990bb1ee2217"
+    },
+    "release": "v0.6.17",
+    "structure_approval": "v0.6.17-structure-approval.json"
   },
   "presentation_order": [
     "s73.ref.gen",
@@ -83,21 +91,19 @@
     "s73.ref.jud",
     "s73.ref.rev"
   ],
-  "release": "v0.6.19",
+  "reviewed_on": "2026-12-19",
   "rights": {
-    "distribution": "pending independent review and Director decision",
-    "editorial_titles": "unchanged from approved v0.6.17 reference content; reorder only",
-    "structure_content_sha256": "unchanged per-book blocks"
+    "editorial": "CC-BY-4.0 where Sacra73 holds rights",
+    "factual": "CC0-1.0 where rights permit",
+    "publisher_terms": "https://ebible.org/eng-web-c/copyright.htm"
   },
   "schema_version": 1,
   "section_count": 3401,
-  "source_release": "v0.6.17",
-  "source_scope": "v0.6.17-structure-approval.json",
-  "source_sha256": {
-    "reference-outline.json": "1ff2dcb38bb730cbf7cbbcb22eb65f926c10380058eb7c30ea3a5623c616e089",
-    "reference-outline.md": "4b981c7c99bb43e0421a26060b7a748ee24700491e6347fbb8b5990bb1ee2217"
+  "sha256": {
+    "reference-outline.json": "94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b",
+    "reference-outline.md": "765d87a22ba10ca076f3cca2a18db1e862fa229a1594103d5837c288b08fc452"
   },
-  "status": "pending-independent-review",
+  "status": "approved-scoped",
   "transition_book_ids": [
     "MAL",
     "MAT",

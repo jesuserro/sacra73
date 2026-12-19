@@ -48,10 +48,11 @@ The study interface and additional editions are future work.
 Source archives omit the historical `en/` and `es/` trees. These links require
 the repository, where the files remain tracked and accessible in Git history.
 
-The official public whole-Bible S73 Reference Outline index is documented in
-[v0.6.19](releases/v0.6.19.md) (`reference-outline.md` and
-`reference-outline.json` in Catholic presentation order; independent review
-pending).
+Official whole-Bible S73 Reference Outline index (Catholic presentation order,
+[v0.6.19](releases/v0.6.19.md)):
+
+- [reference-outline.md](https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.md)
+- [reference-outline.json](https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.json)
 
 The [legacy inventory](docs/legacy.md) explains the contents and their limits.
 The [rights policy](docs/rights.md) defines the terms for new work and the

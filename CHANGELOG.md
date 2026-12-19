@@ -3,7 +3,7 @@
 ## v0.6.19
 
 - Added `sacra73.reference_presentation` to deterministically reorder the approved v0.6.17 whole-Bible `reference-outline.md` and `reference-outline.json` into Catholic presentation order while preserving each book block exactly.
-- Recorded pending-independent-review presentation metadata in [v0.6.19-reference-presentation.json](releases/v0.6.19-reference-presentation.json) (`6b7e2a274f82b93141fbe36ca9bae0c88eb92eb5eaad151e666eaa123fee164f`) and [v0.6.19.json](releases/v0.6.19.json), retaining every v0.6.18 dataset pointer, structure bundle and audit block unchanged.
+- Bound Director-approved scoped presentation under [S73-20261219-PRESENTATION-01](releases/v0.6.19-presentation-approval.json) with exact `v0.6.19-presentation-approval.json` (`c7810223d7debb71f4e87e43a9121c6cd9eaa8f19c1df804e4a022a898bf4ce3`), export digests in `releases/v0.6.19-reference-SHA256SUMS` (`a7d784d7a09765ed00d8676cf94aa938f32f92825c5b6e8906f2104177265664`), retaining every v0.6.18 dataset pointer, structure bundle and audit block unchanged.
 - Added focused presentation regression tests. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.19 notes](releases/v0.6.19.md).
