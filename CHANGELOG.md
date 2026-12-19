@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.13
+
+- Bound Director-approved scoped distribution for 1–2 Corinthians, Galatians and Ephesians under [S73-20261219-GROWTH-18](releases/v0.6.13-structure-approval.json) with exact `v0.6.13-structure-approval.json` (`4ffad9e215dc8061adff592ed96a50a042138ceafc2c350a8abd3ced5074c201`), manifest `715872e7b9ac33f7ca8ea67ff56fcb874efd43cc726bdea02b3cec77b13d85c2` and checksums `5f6c13a41d94e1c1ab3fe18774025ddf6886e93724a2dd97b7597451fbfab271` (Director build verified twice at candidate HEAD `84b5717`).
+- Promoted `structure_bundle` in `releases/v0.6.13.json` to the approved-scoped 56-reference scope (998 new units, 84 terminal and 111 sections, three cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.18.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0613_release_keeps_v0612_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.13 notes](releases/v0.6.13.md).
+
 ## v0.6.12
 
 - Bound Director-approved scoped distribution for Acts and Romans under [S73-20261219-GROWTH-17](releases/v0.6.12-structure-approval.json) with exact `v0.6.12-structure-approval.json` (`c244ef58e704bafb36eb8a9e94d04a6d086dfed02ab0b458bd7dc57cc87e089f`), manifest `fd8d319f374e02ecdfc23fc2b3773766766121c2ccf8a75a781ca35756be2126` and checksums `7c38931365070b7d44e8aac98649c199c2921d08d44a958a485976c1ca973912` (Director build verified twice at candidate HEAD `b7c585f`).

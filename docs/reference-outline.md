@@ -239,6 +239,21 @@ Romans). Scoped distribution is approved under
 [v0.6.12.md](../releases/v0.6.12.md). Release builders recognize `s73.ref.act`
 and `s73.ref.rom` for this wave.
 
+The Director independently accepted the v0.6.13 1 and 2 Corinthians, Galatians
+and Ephesians revision-1 proposals on 2026-12-19. They cover 437, 257, 149 and
+155 native numbered units in 34, 22, 14 and 14 terminal sections (111 sections
+in all; 998 units) without gaps or overlaps in the pinned witness; none of the
+four books has structural units. 1 Corinthians follows unity and issues in
+communal life, resurrection and collection; 2 Corinthians follows
+reconciliation, collection and defense of the apostolate; Galatians follows
+justification, promise, freedom and life in the Spirit; Ephesians follows
+blessing, reconciliation and unity, conduct and final exhortation. Three
+cross-chapter leaves are used (two in 2 Corinthians and one in Ephesians).
+Scoped distribution is approved under
+[S73-20261219-GROWTH-18](../releases/v0.6.13-structure-approval.json); see
+[v0.6.13.md](../releases/v0.6.13.md). Release builders recognize `s73.ref.1co`,
+`s73.ref.2co`, `s73.ref.gal` and `s73.ref.eph` for this wave.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

@@ -74,6 +74,10 @@ SUPPORTED_REFERENCES = {
             "MAL",
             "ACT",
             "ROM",
+            "1CO",
+            "2CO",
+            "GAL",
+            "EPH",
         )
     },
 }
