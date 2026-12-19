@@ -31,7 +31,7 @@ its artifacts are separate gates.
 | v0.6.2 | Published. 1 and 2 Maccabees. Original reference outlines, independently reviewed and published in the cumulative 27-reference bundle under a scoped rights decision. |
 | v0.6.3 | Published. Job, Proverbs, Ecclesiastes and Song of Songs. Original reference outlines, independently reviewed and approved in the cumulative 31-reference bundle under a scoped rights decision. |
 | v0.6.4 | Published. Wisdom and Sirach. Original reference outlines, independently reviewed and approved in the cumulative 33-reference bundle under a scoped rights decision. |
-| v0.6.5 | [Biblical Connections III](connections.md). Explicit citation pilots from Luke and John under the same evidence and rights gates, and a relational observatory over the four Gospels. |
+| v0.6.5 | Published. [Biblical Connections III](connections.md). Luke and John connection pilots and a four-Gospel relational observatory, independently reviewed and approved under scoped rights decisions. |
 | v0.6.6 | Consolidation audit of all 33 reference outlines: titles, boundaries, coverage and method consistency through scoped proposals and independent review. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |

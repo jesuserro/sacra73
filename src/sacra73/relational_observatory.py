@@ -109,6 +109,20 @@ ACCEPTED = {
         "partial",
         "S73-20261218-CONNECTIONS-02",
     ),
+    "4217839b7868dc9a6b90b16515ae2fe4e91a96819af85b8f71fcfa8e27ab1611": Accepted(
+        "s73.xref.luk",
+        1,
+        "83ec4b5fa3330249b165f59cb206eb12aad7b4786349f18e6b52d5783bea2548",
+        "partial",
+        "S73-20261219-CONNECTIONS-03",
+    ),
+    "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683": Accepted(
+        "s73.xref.jhn",
+        1,
+        "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
+        "partial",
+        "S73-20261219-CONNECTIONS-04",
+    ),
 }
 SHA256 = re.compile(r"[0-9a-f]{64}")
 

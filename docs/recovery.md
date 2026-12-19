@@ -383,26 +383,19 @@ Director build manifest for this release pins SHA-256
 `structure-manifest.json` and `7dd914e91232eee61b64d9c064c3964ba40a97028401c69859225ac2f9fc7317`
 for `SHA256SUMS` (47 files).
 
-## Private v0.6.5 Biblical Connections III (Luke and John)
+## v0.6.5 Biblical Connections III (Luke and John)
 
-Use the pinned WEBC archive and private proposals under
-`~/.local/share/sacra73/director-v06/v065-private/`. Regenerate assets with
-`build_private_assets.py` (modes `0700`/`0600`). Validate and stage candidates
-without granting rights:
+After approval, Luke and John revision 1 and the four-Gospel observatory are
+scoped in `releases/v0.6.5-luke-connections-approval.json`,
+`releases/v0.6.5-john-connections-approval.json` and
+`releases/v0.6.5-observatory-approval.json`. The technical manifest
+`releases/v0.6.5.json` maps prefixed release asset names to bundle SHA-256
+values. Payloads are distributed on the GitHub v0.6.5 release, not under the
+`releases/` source tree.
 
-```bash
-WEBC=~/.local/share/sacra73/webc/69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b.zip
-PRIV=~/.local/share/sacra73/director-v06/v065-private
-uv run --no-sync python -m sacra73.connections "$WEBC" "$PRIV/luke-connections-r1.json"
-uv run --no-sync python -m sacra73.connections "$WEBC" "$PRIV/john-connections-r1.json"
-uv run --no-sync python -m sacra73.relational_observatory \
-  --connections ~/.local/share/sacra73/director-v05/v050-review/stage1/connections.json \
-  --connections ~/.local/share/sacra73/director-v05/v053-review/mrk-stage1/connections.json \
-  --connections "$PRIV/luk-connections.json" \
-  --connections "$PRIV/jhn-connections.json" \
-  --accepted "$PRIV/observatory-v2-staging-registry.json" \
-  --candidate "$PRIV/observatory-v2-four-gospels-candidate"
-```
-
-Do not `--export` or run canonical database activation until separate Director
-rights and approvals bind the exact payload hashes.
+Regeneration uses the pinned `ACCEPTED` registry in
+`sacra73.relational_observatory` plus the published Matthew and Mark connection
+bytes. Display v1 (Matthew alone) and display v2 (Matthew and Mark) must still
+match the v0.5.1 and v0.5.3 approved hashes recorded in `growth_bundles`.
+Database activation and export follow the same rollback-first rehearsal policy
+as prior connection waves; canonical apply remains Director-owned.

@@ -12,6 +12,16 @@ exact revision-1 digest after independent editorial review and approved its
 JSON and CSV distribution under
 [S73-20261218-CONNECTIONS-02](../releases/v0.5.3-mark-connections-approval.json).
 
+Version 0.6.5 adds Luke and John: datasets `s73.xref.luk` and `s73.xref.jhn`
+revision 1, with the same basis, model and gates. The Director accepted the
+exact revision-1 digests after independent editorial review and approved their
+JSON and CSV distribution under
+[S73-20261219-CONNECTIONS-03](../releases/v0.6.5-luke-connections-approval.json)
+and
+[S73-20261219-CONNECTIONS-04](../releases/v0.6.5-john-connections-approval.json).
+The four-Gospel relational observatory display is approved under
+[S73-20261219-OBSERVATORY-03](../releases/v0.6.5-observatory-approval.json).
+
 ## Source gate decision
 
 The Director recorded the source decision for this pilot on 2026-12-18.

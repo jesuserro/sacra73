@@ -2,8 +2,9 @@
 
 ## v0.6.5
 
-- Registered Luke and John as connection source books (`s73.xref.luk`, `s73.xref.jhn`) with synthetic four-Gospel relational observatory regression; display v2 remains generic and method v1 is unchanged. Private revision-1 proposals and candidate bundles remain outside the repository pending Director review.
-- Added release metadata `v0.6.5` with `pending_candidates` for the exact Luke and John connection payloads and a four-Gospel observatory staging candidate, preserving every v0.6.4 approved dataset pointer. No schema or dependency change; no approval or public export.
+- Registered Luke and John as connection source books (`s73.xref.luk`, `s73.xref.jhn`) with synthetic four-Gospel relational observatory regression; display v2 remains generic and method v1 is unchanged. Both revision-1 payloads were independently accepted.
+- Pinned Luke and John in `relational_observatory.ACCEPTED` and approved the exact connection and four-Gospel observatory bundles under S73-20261219-CONNECTIONS-03, S73-20261219-CONNECTIONS-04 and S73-20261219-OBSERVATORY-03, retaining every v0.6.4 dataset pointer, connection bundle, relational observatory and structure bundle. No schema or dependency change.
+- Marked v0.6.5 as published in the roadmap.
 
 See the [v0.6.5 notes](releases/v0.6.5.md).
 

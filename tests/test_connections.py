@@ -440,35 +440,42 @@ def test_v053_release_keeps_v052_pointers_and_binds_approvals() -> None:
     assert bundles[1]["display_version"] == 2
 
 
-def test_v065_release_keeps_v064_pointers_and_records_pending_candidates() -> None:
+def test_v065_release_keeps_v064_pointers_and_binds_approvals() -> None:
     previous = json.loads((ROOT / "releases/v0.6.4.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.5.json").read_bytes())
     assert current["software_version"] == "0.6.5"
     assert current["database_schema_version"] == previous["database_schema_version"]
-    for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
+    for key in ("connections_bundle", "relational_observatory", "structure_bundle"):
         assert current[key] == previous[key], key
-    assert current["datasets"] == previous["datasets"]
-    pending = current["pending_candidates"]
-    assert [item["kind"] for item in pending] == [
+    assert current["datasets"][:-3] == previous["datasets"]
+    assert "pending_candidates" not in current
+    bundles = current["growth_bundles"]
+    assert len(bundles) == len(previous["growth_bundles"]) + 3
+    assert bundles[:2] == previous["growth_bundles"]
+    assert [item["kind"] for item in bundles[2:]] == [
         "connections",
         "connections",
         "relational-observatory",
     ]
-    assert all(item["status"] == "private-candidate" for item in pending)
-    assert [item["dataset"] for item in pending[:2]] == [
-        "s73.xref.luk",
-        "s73.xref.jhn",
-    ]
-    luk, jhn, obs_pending = pending
-    assert luk["revision"] == jhn["revision"] == 1
-    assert luk["payload_sha256"]["connections.json"] == luk["connections_sha256"]
-    assert jhn["payload_sha256"]["connections.json"] == jhn["connections_sha256"]
-    assert "manifest" not in luk and "manifest" not in jhn
-    assert obs_pending["display_version"] == 2
-    assert len(obs_pending["inputs"]) == 4
-    assert {x["dataset"] for x in obs_pending["inputs"]} == {
-        "s73.xref.mat",
-        "s73.xref.mrk",
-        "s73.xref.luk",
-        "s73.xref.jhn",
+    names: set[str] = set()
+    for item, added in zip(bundles[2:], current["datasets"][-3:], strict=True):
+        assert item["status"] == "approved-scoped"
+        approval = (ROOT / "releases" / item["approval"]).read_bytes()
+        assert hashlib.sha256(approval).hexdigest() == item["approval_sha256"]
+        decision = json.loads(approval)
+        assert decision["decision"] == item["decision"]
+        assets = item["assets"]
+        manifest = [a for a in assets.values() if a["bundle_name"] == "manifest.json"]
+        assert [a["sha256"] for a in manifest] == [added["manifest_sha256"]]
+        payload = {a["bundle_name"]: a["sha256"] for a in assets.values()}
+        for name, sha in decision["payload_sha256"].items():
+            assert payload[name] == sha
+        assert not names & set(assets)
+        names |= set(assets)
+    assert bundles[2]["dataset"] == "s73.xref.luk"
+    assert bundles[3]["dataset"] == "s73.xref.jhn"
+    assert bundles[2]["content_sha256"] in {
+        meta.content_sha256 for meta in obs.ACCEPTED.values()
     }
+    assert bundles[4]["display_version"] == 2
+    assert len(bundles[4]["inputs"]) == 4

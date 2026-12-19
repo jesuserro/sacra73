@@ -1,0 +1,36 @@
+{
+  "status": "approved",
+  "dataset": "s73.xref.jhn",
+  "revision": 1,
+  "content_sha256": "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
+  "review": {
+    "status": "accepted",
+    "content_sha256": "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
+    "reviewer": "ChatGPT (Sacra73 Director, independent of Cursor Composer 2.5 author)",
+    "reviewed_on": "2026-12-19"
+  },
+  "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "fields": [
+    "ids",
+    "direction",
+    "relation",
+    "native-locators",
+    "resolution",
+    "confidence",
+    "editorial-evidence"
+  ],
+  "payload_sha256": {
+    "connections.json": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
+    "connections.csv": "3f527a4784b3658486852d753f838720d2070d44b955c11e33cfe2bdae9d71eb",
+    "NOTICE.txt": "96d7f8bdccc1cb8cef8bce0d6976c9958ac6a80c2f702daa0f911cf92fcb0a3d"
+  },
+  "use": "public-distribution",
+  "editorial_license": "CC-BY-4.0",
+  "factual_license": "CC0-1.0",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261219-CONNECTIONS-04"
+}

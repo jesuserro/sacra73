@@ -16,6 +16,7 @@ from sacra73 import fingerprint, webc
 from sacra73 import relational_observatory as obs
 
 ROOT = Path(__file__).resolve().parents[1]
+PRODUCTION_ACCEPTED = dict(obs.ACCEPTED)
 BASE = "0349cdd2311fc7fcefed7718ccbad7cd0d47c2a9"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 WORDING = b"Zephyrine"
@@ -390,7 +391,13 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
         .splitlines()
         if line[:1] in "+-" and not line.startswith(("+++", "---"))
     ]
-    assert all("SOURCE_BOOKS" in line or line[1:].startswith("#") for line in changed)
+    assert all(
+        "SOURCE_BOOKS" in line
+        or line[1:].strip() in ("{", "}")
+        or "s73.xref." in line
+        or line[1:].startswith("#")
+        for line in changed
+    )
     assert xref.SOURCE_BOOKS["s73.xref.mat"] == "MAT"
     assert xref.SOURCE_BOOKS["s73.xref.jhn"] == "JHN"
 
@@ -689,6 +696,71 @@ def four() -> obs.View:
             obs.read_published(JOHN_RAW, registry | ACCEPTED),
         ]
     )
+
+
+def test_v065_accepted_registry_pins_luke_and_john() -> None:
+    pinned = PRODUCTION_ACCEPTED
+    assert len(pinned) == 4
+    luk = pinned["4217839b7868dc9a6b90b16515ae2fe4e91a96819af85b8f71fcfa8e27ab1611"]
+    jhn = pinned["075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683"]
+    assert (
+        luk.dataset == "s73.xref.luk" and luk.decision == "S73-20261219-CONNECTIONS-03"
+    )
+    assert (
+        jhn.dataset == "s73.xref.jhn" and jhn.decision == "S73-20261219-CONNECTIONS-04"
+    )
+    assert (
+        luk.content_sha256
+        == "83ec4b5fa3330249b165f59cb206eb12aad7b4786349f18e6b52d5783bea2548"
+    )
+    assert (
+        jhn.content_sha256
+        == "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331"
+    )
+
+
+def _v065_release_assets() -> Path | None:
+    root = Path.home() / ".local/share/sacra73/director-v06/v065-review"
+    assets = root / "release-assets"
+    if not (assets / "luke-connections.json").is_file():
+        return None
+    if not (root / "historic-matthew/connections.json").is_file():
+        return None
+    return assets
+
+
+@pytest.mark.skipif(_v065_release_assets() is None, reason="Director release-assets")
+def test_v065_regenerated_observatory_matches_approved_payload_hashes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(obs, "ACCEPTED", PRODUCTION_ACCEPTED)
+    assets = _v065_release_assets()
+    assert assets is not None
+    review = assets.parent
+    mat = obs.read_published(
+        (review / "historic-matthew/connections.json").read_bytes()
+    )
+    mrk = obs.read_published((review / "historic-mark/connections.json").read_bytes())
+    luk = obs.read_published((assets / "luke-connections.json").read_bytes())
+    jhn = obs.read_published((assets / "john-connections.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.6.5.json").read_bytes())
+    four = obs.payload(obs.multi([mat, mrk, luk, jhn]))
+    obs_bundle = release["growth_bundles"][-1]
+    for name in (obs.SVG, obs.CSV):
+        assert (
+            hashlib.sha256(four[name]).hexdigest()
+            == obs_bundle["assets"][name]["sha256"]
+        )
+    pair = obs.payload(obs.multi([mat, mrk]))
+    old_pair = release["growth_bundles"][1]
+    for name in (obs.SVG, obs.CSV):
+        assert (
+            hashlib.sha256(pair[name]).hexdigest() == old_pair["assets"][name]["sha256"]
+        )
+    v1 = obs.payload(mat)
+    historic_v1 = review / "historic-observatory-v1/relational-observatory.svg"
+    if historic_v1.is_file():
+        assert v1[obs.SVG] == historic_v1.read_bytes()
 
 
 def test_four_gospel_display_v2_keeps_matthew_v1_and_pair_v2_exact() -> None:
