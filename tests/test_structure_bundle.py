@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
 import re
-import tomllib
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -3009,7 +3008,7 @@ def test_v0616_release_keeps_v0615_pointers_and_binds_approval() -> None:
 
 
 def test_v0615_release_keeps_v0614_pointers_and_binds_approval() -> None:
-    """Historical release metadata: bind the frozen v0.6.15 manifest, not live pyproject."""
+    """Bind frozen v0.6.15 manifest metadata; not live pyproject."""
     previous = json.loads((ROOT / "releases/v0.6.14.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.15.json").read_bytes())
     assert current["software_version"] == "0.6.15"
