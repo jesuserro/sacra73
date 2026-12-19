@@ -2113,9 +2113,9 @@ def test_v069_release_keeps_v068_pointers_and_lists_pending_structure() -> None:
     )
     pending = {item["outline"]: item for item in structure["pending_references"]}
     assert pending["s73.ref.ezk"]["units"] == 1273
-    assert pending["s73.ref.ezk"]["leaves"] == 63
+    assert pending["s73.ref.ezk"]["leaves"] == 90
     assert pending["s73.ref.ezk"]["content_sha256"] == (
-        "4c9cf4a6ce96d5c1e7e75c2243800eb402820946723a403557c2350cdb16cc37"
+        "f86fb8df06d48793b49a05bc154ba2cb5119a231a2f26fea797c5cc2ff3131f1"
     )
     assert all(
         item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])

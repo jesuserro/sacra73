@@ -4,7 +4,7 @@
 
 - Supported reference identity for Ezekiel (`s73.ref.ezk`) with synthetic regression coverage. Private revision-1 proposal, evidence, observatory and historical v0.6.8 reproduction remain outside the repository; editorial review is pending.
 - Added the v0.6.9 entry to `growth_v_bundle` for 38 reference outlines and three unchanged alternatives on the exact v0.6.8 scope (`prior_scope_sha256` `dbed262b…`, prior decision `S73-20261219-GROWTH-13`), with reference, fingerprint and observatory datasets 0.14.0 on approval and alternatives at 0.2.0. The v0.4.7 through v0.6.8 builds still reproduce their published bundles byte for byte.
-- Recorded pending candidate metadata in `releases/v0.6.9.json` (Ezekiel 1,273 units, 63 leaves, content digest `4c9cf4a6…`) while retaining every v0.6.8 dataset pointer, connection bundle, relational observatory and consolidation audit. No schema or dependency change beyond the package version.
+- Recorded pending candidate metadata in `releases/v0.6.9.json` (Ezekiel 1,273 units, 90 leaves, content digest `f86fb8df…`) while retaining every v0.6.8 dataset pointer, connection bundle, relational observatory and consolidation audit. Private revision-1 proposal refined after Director proofread; editorial review remains pending.
 
 See the [v0.6.9 notes](releases/v0.6.9.md).
 
