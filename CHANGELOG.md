@@ -2,9 +2,9 @@
 
 ## v0.6.18
 
-- Added `sacra73.full_canon_audit` for a reproducible machine audit over the pinned WEBC witness and cumulative v0.6.17 reference and alternative outlines: native order, manifest digests, bundle reproduction, and structural observatory v1 CSV parity, with editorial findings separated from machine PASS.
-- Recorded candidate audit metadata in `releases/v0.6.18.json`, `releases/v0.6.18-full-canon-audit.json` (**pending-independent-review**; proposed decision **S73-20261219-AUDIT-02** and CC0/Apache-2.0 terms only), `releases/v0.6.18-audit-report.json` and `releases/v0.6.18-audit-SHA256SUMS`, retaining every v0.6.17 dataset pointer, structure bundle, consolidation audit and connection block unchanged. Machine report may pass independently of distribution authorization.
-- Added focused release regression tests. No schema change or dependency pin change. Independent review, Dot binding, GitHub publication and canonical activation remain separate gates.
+- Added `sacra73.full_canon_audit` for a reproducible machine audit over the pinned WEBC witness and cumulative v0.6.17 reference and alternative outlines: native order, manifest digests, bundle reproduction, and structural observatory v1 CSV parity, with editorial sampling separated from machine PASS.
+- Bound Director-approved full-canon audit under [S73-20261219-AUDIT-02](releases/v0.6.18-full-canon-audit.json) with exact `v0.6.18-full-canon-audit.json`, reproducible machine report `9850b128…` and `releases/v0.6.18-audit-SHA256SUMS`, retaining every v0.6.17 dataset pointer, structure bundle, consolidation audit and connection block unchanged.
+- Added focused release regression tests. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.18 notes](releases/v0.6.18.md).
 

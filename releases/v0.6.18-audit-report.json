@@ -107,8 +107,8 @@
         "empty_numbered_locators_sample": [
           "ROM.16.25"
         ],
-        "leaf_ROM.14.13": "ROM.14.13–ROM.14.23",
-        "leaf_ROM.14.24": "ROM.14.24–ROM.14.26",
+        "leaf_ROM.14.13": "ROM.14.13-ROM.14.23",
+        "leaf_ROM.14.24": "ROM.14.24-ROM.14.26",
         "criterion": "witness-known empty and variant bridge ranges; not a full literary audit"
       },
       "REV_cross_chapter_bridge": {
@@ -119,7 +119,7 @@
             true
           ]
         ],
-        "criterion": "REV 10:1–11:14 spans retained as native-ordered coverage"
+        "criterion": "REV 10:1-11:14 spans retained as native-ordered coverage"
       }
     }
   },

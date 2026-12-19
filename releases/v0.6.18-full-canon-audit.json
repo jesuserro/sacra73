@@ -1,7 +1,9 @@
 {
-  "status": "pending-independent-review",
+  "status": "approved-scoped",
   "use": "audit-report",
+  "approved_by": "Sacra73 Director",
   "decision": "S73-20261219-AUDIT-02",
+  "reviewed_on": "2026-12-19",
   "scope": {
     "reference_outlines": 73,
     "alternative_outlines": 3,
@@ -17,19 +19,18 @@
     "audit_scope_outline_count": 76
   },
   "factual_summary": {
-    "proposed_factual_license": "CC0-1.0",
+    "license": "CC0-1.0",
     "reference_outlines_audited": 73,
     "alternative_outlines_audited": 3,
     "native_units": 35547,
     "terminal_leaves": 2768,
     "material_defects": 0,
     "machine_status": "pass",
-    "distribution_authorization": "pending-independent-review",
     "coverage": "complete native unit coverage per reference outline; terminal sequences equal pinned native order"
   },
   "rights": {
-    "proposed_factual_license": "CC0-1.0",
-    "proposed_documentation_license": "Apache-2.0"
+    "factual_license": "CC0-1.0",
+    "documentation_license": "Apache-2.0"
   },
   "acceptance_evidence": {
     "native_validation": "all 73 reference outlines resolve on the pinned WEBC witness with terminal sequences equal to native order; alternatives use separate structural resolution and manifest digests",
@@ -47,10 +48,9 @@
       "observatory-v1.svg": "8c8800e4db8aeb5876d6926fe390267b3d9603ce500be4da5f156a2661432365"
     }
   },
-  "reproducible_report_sha256": "c1a5be3509436228a0bd8826dc145bf96db97475b709635ff0494667fa131b94",
+  "reproducible_report_sha256": "9850b128292fae8648a9730babed8bf4a627c6a024ba2aa822e5cb423048c6b7",
   "limitations": [
     "No independent human scholarly certification and no total philological audit.",
-    "Machine pass does not authorize public distribution until independent review completes.",
     "Editorial sampling documents witness anchors and methodology limits only; locator and byte checks do not prove doctrinal quality.",
     "Identical Spanish/English root titles are not machine defects; see editorial_sampling.",
     "Biblical Connections and semantic layers remain partial, not exhaustive.",

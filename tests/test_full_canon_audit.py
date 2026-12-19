@@ -14,6 +14,17 @@ from sacra73 import webc
 ROOT = Path(__file__).resolve().parents[1]
 _PRIVATE = Path.home() / ".local/share/sacra73"
 SHA256 = re.compile(r"[0-9a-f]{64}")
+_DOT_AUDIT_JSON = _PRIVATE / "director-v06/v0618-review/dot-audit-1.json"
+_DOT_AUDIT_MD = _PRIVATE / "director-v06/v0618-review/dot-audit-1.md"
+PINNED_AUDIT_REPORT_SHA256 = (
+    "9850b128292fae8648a9730babed8bf4a627c6a024ba2aa822e5cb423048c6b7"
+)
+PINNED_AUDIT_MD_SHA256 = (
+    "34fde661c97f44168ec0bbda62a7ff4bc2b12e32c69334b72cf3f8cc79863f0f"
+)
+PINNED_APPROVAL_SHA256 = (
+    "2710a7e7b5329d85cdb396eca1fc2b74c84c9d13e596edddaa1801964ba7df7b"
+)
 
 
 def _v0617_audit_paths() -> (
@@ -41,7 +52,10 @@ def _v0617_audit_paths() -> (
 
 
 def test_published_audit_report_matches_expected_totals() -> None:
-    report = json.loads((ROOT / "releases/v0.6.18-audit-report.json").read_bytes())
+    report_path = ROOT / "releases/v0.6.18-audit-report.json"
+    report_bytes = report_path.read_bytes()
+    assert hashlib.sha256(report_bytes).hexdigest() == PINNED_AUDIT_REPORT_SHA256
+    report = json.loads(report_bytes)
     assert report["machine_status"] == "pass"
     assert report["publishable_pass"] is True
     assert report["material_defect_count"] == 0
@@ -152,13 +166,18 @@ def test_v0618_release_keeps_v0617_pointers_and_binds_audit() -> None:
         assert current[key] == previous[key], key
     assert "pending_candidates" not in current
     canon = current["full_canon_audit"]
-    assert canon["status"] == "pending-independent-review"
-    assert canon["distribution_authorization"] == "pending-independent-review"
+    assert canon["status"] == "approved-scoped"
+    assert "distribution_authorization" not in canon
     assert canon["machine_status"] == "pass"
     assert canon["decision"] == "S73-20261219-AUDIT-02"
     assert canon["material_defects"] == 0
     assert canon["publishable_pass"] is True
-    assert "reviewed_on" not in canon
+    assert canon["reviewed_on"] == "2026-12-19"
+    assert canon["factual_license"] == "CC0-1.0"
+    assert canon["documentation_license"] == "Apache-2.0"
+    assert canon["reproducible_report_sha256"] == PINNED_AUDIT_REPORT_SHA256
+    assert canon["audit_report_sha256"] == PINNED_AUDIT_REPORT_SHA256
+    assert canon["approval_sha256"] == PINNED_APPROVAL_SHA256
     assert canon["structure_manifest_sha256"] == audit.PINNED_MANIFEST_SHA256
     structure = previous["structure_bundle"]
     assert canon["structure_manifest_sha256"] == structure["manifest_sha256"]
@@ -166,18 +185,38 @@ def test_v0618_release_keeps_v0617_pointers_and_binds_audit() -> None:
     assert hashlib.sha256(approval).hexdigest() == canon["approval_sha256"]
     report = (ROOT / "releases" / canon["audit_report"]).read_bytes()
     assert hashlib.sha256(report).hexdigest() == canon["audit_report_sha256"]
+    markdown = (ROOT / "releases" / canon["audit_markdown"]).read_bytes()
+    assert hashlib.sha256(markdown).hexdigest() == PINNED_AUDIT_MD_SHA256
     record = json.loads(approval)
-    assert record["status"] == "pending-independent-review"
+    assert record["status"] == "approved-scoped"
+    assert record["approved_by"] == "Sacra73 Director"
     assert record["decision"] == "S73-20261219-AUDIT-02"
-    assert "approved_by" not in record
-    assert "reviewed_on" not in record
-    assert record["factual_summary"]["distribution_authorization"] == (
-        "pending-independent-review"
-    )
+    assert record["reviewed_on"] == "2026-12-19"
+    assert record["reproducible_report_sha256"] == PINNED_AUDIT_REPORT_SHA256
+    assert record["rights"]["factual_license"] == "CC0-1.0"
+    assert record["rights"]["documentation_license"] == "Apache-2.0"
+    assert record["factual_summary"]["license"] == "CC0-1.0"
     assert record["scope"]["bundle_manifest_revision_rows"] == 76
     assert record["scope"]["canonical_database_revision_rows_documented"] == 83
     assert "not re-hosted" in record["scope"]["observatory_distribution"].lower()
     assert obs.SHA256.fullmatch(record["scope"]["structural_observatory_v1_csv_sha256"])
+    sums_path = ROOT / "releases/v0.6.18-audit-SHA256SUMS"
+    for line in sums_path.read_text().splitlines():
+        digest, name = line.split(maxsplit=1)
+        payload = (ROOT / "releases" / name).read_bytes()
+        assert hashlib.sha256(payload).hexdigest() == digest
+        assert SHA256.fullmatch(digest)
+
+
+@pytest.mark.skipif(
+    not _DOT_AUDIT_JSON.is_file() or not _DOT_AUDIT_MD.is_file(),
+    reason="Dot independent review audit artifacts",
+)
+def test_bound_audit_report_matches_dot_independent_review_bytes() -> None:
+    report = (ROOT / "releases/v0.6.18-audit-report.json").read_bytes()
+    markdown = (ROOT / "releases/v0.6.18-audit-report.md").read_bytes()
+    assert report == _DOT_AUDIT_JSON.read_bytes()
+    assert markdown == _DOT_AUDIT_MD.read_bytes()
 
 
 @pytest.mark.skipif(_v0617_audit_paths() is None, reason="private v0.6.17 audit inputs")

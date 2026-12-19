@@ -2,7 +2,7 @@
   "software_version": "0.6.18",
   "database_schema_version": 4,
   "release_kind": "editorial full-canon audit",
-  "dataset_changes": "pending-independent-review full-canon audit report only; no new dataset distribution; all v0.6.17 dataset pointers, structure bundle, connections, observatory and consolidation audit retained",
+  "dataset_changes": "approved-scoped full-canon audit report only; no new dataset distribution; all v0.6.17 dataset pointers, structure bundle, connections, observatory and consolidation audit retained",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -777,9 +777,8 @@
     "reviewed_on": "2026-12-19"
   },
   "full_canon_audit": {
-    "status": "pending-independent-review",
+    "status": "approved-scoped",
     "use": "audit-report",
-    "distribution_authorization": "pending-independent-review",
     "machine_status": "pass",
     "reference_set": "cumulative v0.6.17 structure bundle",
     "reference_outlines": 73,
@@ -801,14 +800,15 @@
     "relational_observatory_links": 102,
     "material_defects": 0,
     "publishable_pass": true,
-    "reproducible_report_sha256": "c1a5be3509436228a0bd8826dc145bf96db97475b709635ff0494667fa131b94",
-    "proposed_factual_license": "CC0-1.0",
-    "proposed_documentation_license": "Apache-2.0",
+    "reproducible_report_sha256": "9850b128292fae8648a9730babed8bf4a627c6a024ba2aa822e5cb423048c6b7",
+    "factual_license": "CC0-1.0",
+    "documentation_license": "Apache-2.0",
     "decision": "S73-20261219-AUDIT-02",
     "approval": "v0.6.18-full-canon-audit.json",
-    "approval_sha256": "1a66177d47f82273eef75f92b09e000bba1c063cb494b612783417811815f414",
+    "approval_sha256": "2710a7e7b5329d85cdb396eca1fc2b74c84c9d13e596edddaa1801964ba7df7b",
     "audit_report": "v0.6.18-audit-report.json",
-    "audit_report_sha256": "c1a5be3509436228a0bd8826dc145bf96db97475b709635ff0494667fa131b94",
-    "audit_markdown": "v0.6.18-audit-report.md"
+    "audit_report_sha256": "9850b128292fae8648a9730babed8bf4a627c6a024ba2aa822e5cb423048c6b7",
+    "audit_markdown": "v0.6.18-audit-report.md",
+    "reviewed_on": "2026-12-19"
   }
 }
