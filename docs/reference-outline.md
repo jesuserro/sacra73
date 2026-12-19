@@ -168,6 +168,16 @@ contrasts as the text presents them. Sirach follows its instruction
 collections, wisdom hymn, ancestor praise and closing prayer in native
 order without imposing a single scheme across registers.
 
+The Director independently accepted the v0.6.7 Isaiah revision-1 proposal on
+2026-12-19. It covers 1,292 native units in 84 terminal sections without gaps
+or overlaps in the pinned witness, following six broad literary movements the
+text presents (Judah and Jerusalem; oracles against nations; woes before
+Assyria's end; Hezekiah narratives; comfort and servant speeches; worship and
+final vision) without speculative authorship labels. Scoped distribution is
+approved under [S73-20261219-GROWTH-12](../releases/v0.6.7-structure-approval.json);
+see [v0.6.7.md](../releases/v0.6.7.md). Release builders recognize
+`s73.ref.isa` for this wave.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

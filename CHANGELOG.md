@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.7
+
+- Supported reference identity for Isaiah (`s73.ref.isa`) with synthetic regression coverage. Private revision-1 proposal and evidence remain outside the repository; the outline is independently accepted.
+- Added the v0.6.7 entry to `growth_v_bundle` for 34 reference outlines and three unchanged alternatives on the exact v0.6.4 scope, with reference, fingerprint and observatory datasets 0.12.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7 through v0.6.4 builds still reproduce their published bundles byte for byte.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-12 (Isaiah 1,292 units, 84 leaves, content digest `d02d3306…`), retaining every v0.6.6 dataset pointer, connection bundle, relational observatory and consolidation audit. No schema or dependency change.
+- Recorded scoped distribution metadata and release pointers; GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.7 notes](releases/v0.6.7.md).
+
 ## v0.6.6
 
 - Director-approved consolidation audit (S73-20261219-AUDIT-01) over 33 reference outlines with independently verified 26 022 native units and 1 861 leaves, fingerprint method v1, structural observatory v1, four Gospel connection pilots and four-Gospel relational observatory display v2. Private per-book evidence remains outside the repository; the CC0-1.0 factual summary and Apache-2.0 audit documentation state evidence without proposal text. Partial connections coverage and no independent human scholarly certification are explicit. No material defects were found.
