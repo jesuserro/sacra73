@@ -147,7 +147,7 @@ wheels = [
 
 [[package]]
 name = "sacra73"
-version = "0.6.1"
+version = "0.6.2"
 source = { virtual = "." }
 dependencies = [
     { name = "psycopg", extra = ["binary"] },

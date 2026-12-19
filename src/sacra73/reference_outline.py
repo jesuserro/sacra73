@@ -47,6 +47,8 @@ SUPPORTED_REFERENCES = {
             "TOB",
             "JDT",
             "EST",
+            "1MA",
+            "2MA",
         )
     },
 }

@@ -53,7 +53,8 @@ The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
 `s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg`,
 `s73.ref.rut`, `s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki`, `s73.ref.2ki`,
 `s73.ref.1ch`, `s73.ref.2ch`, `s73.ref.ezr`, `s73.ref.neh`, `s73.ref.tob`,
-`s73.ref.jdt` or `s73.ref.est`, status `pending`, the WEBC witness tuple
+`s73.ref.jdt`, `s73.ref.est`, `s73.ref.1ma` or `s73.ref.2ma`, status
+`pending`, the WEBC witness tuple
 `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
@@ -124,6 +125,23 @@ edicts in ESG 3:13 and 8:13, the prayers in ESG 4:18–47 and the
 interpretation in ESG 10:4–14. Their titles identify them where the text
 makes them distinct. The witness skips ESG 4:6, 9:5 and 9:30, and the
 outline does not renumber them.
+
+The Director independently accepted the v0.6.2 1 and 2 Maccabees
+revision-1 proposals on 2026-12-19. They cover 1,479 native units in 133
+terminal sections: 1 Maccabees 924 units in 79 leaves and 2 Maccabees 555
+in 54. Both books contain only numbered units in the pinned witness, with
+no native gaps, and preserve its native order without gaps or overlaps.
+The two narratives are outlined independently. 1 Maccabees follows the
+persecution under Antiochus Epiphanes, Mattathias's revolt and the
+leadership of Judas, Jonathan and Simon. Titles name its letters,
+treaties and poems in their native position, and leaves split them from
+their narrative frame only where the text sets them apart. Its only
+cross-chapter leaf, 1MA 15:37–16:10, keeps Cendebaeus's raids with their
+defeat. 2 Maccabees keeps its two prefatory letters and the epitomist's
+preface and epilogue in native position. Its narrative runs from
+Heliodorus and the high-priestly crisis through the martyrdoms and
+Judas's victories under Antiochus Epiphanes, the campaigns under
+Antiochus Eupator, and Nicanor.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

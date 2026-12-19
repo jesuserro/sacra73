@@ -24,6 +24,7 @@ OUTLINES = (*ref.PILOTS, *expansion.NEW_REFERENCES, *NEW_REFERENCES, *old.ALTERN
 V046_SCOPE_SHA256 = "f9684718b9806c51d720f40a4b74ccf2dfb2811aebf942db0d80edee32b8322d"
 V046_DECISION = "S73-20261213-EXPANSION-03"
 COUNTS = {
+    2: "two",
     3: "three",
     4: "four",
     5: "five",
@@ -32,6 +33,7 @@ COUNTS = {
     21: "twenty-one",
     25: "twenty-five",
     28: "twenty-eight",
+    30: "thirty",
 }
 
 

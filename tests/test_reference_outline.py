@@ -101,6 +101,8 @@ def test_whole_units_in_source_order(
         "TOB",
         "JDT",
         "EST",
+        "1MA",
+        "2MA",
     ],
 )
 def test_expansion_proposal_resolves_without_extending_pilots(
