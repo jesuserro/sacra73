@@ -177,6 +177,16 @@ same limited editorial and factual rights apply; no new source wording,
 source notes or quarantined Navarra material is authorized. Historical
 scope records and release bytes remain unchanged.
 
+On 2026-12-19 the Director independently accepted 1 and 2 Maccabees
+revision 1 and approved only the exact cumulative 27-reference and
+three-alternative v0.6.2 distribution under
+[S73-20261219-GROWTH-09](../releases/v0.6.2-structure-approval.json). The
+reviewer was an AI in a separate session of the same model family as the
+author; the exact review identities and proposal digests are recorded. The
+same limited editorial and factual rights apply; no new source wording,
+source notes or quarantined Navarra material is authorized. Historical
+scope records and release bytes remain unchanged.
+
 ## Biblical connections pilot
 
 The v0.5.0 Matthew connections pilot is an original Sacra73 editorial

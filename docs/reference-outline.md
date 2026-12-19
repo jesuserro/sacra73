@@ -126,8 +126,8 @@ interpretation in ESG 10:4–14. Their titles identify them where the text
 makes them distinct. The witness skips ESG 4:6, 9:5 and 9:30, and the
 outline does not renumber them.
 
-The v0.6.2 revision-1 proposals for 1 and 2 Maccabees are pending
-independent editorial review. They cover 1,479 native units in 133
+The Director independently accepted the v0.6.2 1 and 2 Maccabees
+revision-1 proposals on 2026-12-19. They cover 1,479 native units in 133
 terminal sections: 1 Maccabees 924 units in 79 leaves and 2 Maccabees 555
 in 54. Both books contain only numbered units in the pinned witness, with
 no native gaps, and preserve its native order without gaps or overlaps.

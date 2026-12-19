@@ -2,9 +2,9 @@
 
 ## v0.6.2
 
-- Supported reference identities for 1 and 2 Maccabees (`s73.ref.1ma`, `s73.ref.2ma`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository, pending independent editorial review.
+- Supported reference identities for 1 and 2 Maccabees (`s73.ref.1ma`, `s73.ref.2ma`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; both are independently accepted.
 - Added the v0.6.2 entry to `growth_v_bundle` for 27 reference outlines and three unchanged alternatives on the exact v0.6.1 scope, with reference, fingerprint and observatory datasets 0.9.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7, v0.5.2, v0.5.4, v0.6.0 and v0.6.1 builds still reproduce their published bundles byte for byte.
-- Listed the 27-reference structure bundle as a pending private candidate, retaining every v0.6.1 dataset pointer and bundle. No schema or dependency change.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-09, retaining every v0.6.1 dataset pointer, connection bundle and relational observatory. No schema or dependency change.
 - Marked v0.6.1 as published in the roadmap.
 
 See the [v0.6.2 notes](releases/v0.6.2.md).
