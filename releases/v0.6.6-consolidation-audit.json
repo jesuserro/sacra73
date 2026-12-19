@@ -1,0 +1,49 @@
+{
+  "status": "approved-scoped",
+  "use": "audit-report",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261219-AUDIT-01",
+  "reviewed_on": "2026-12-19",
+  "scope": {
+    "reference_outlines": 33,
+    "reference_set": "cumulative v0.6.4 structure bundle",
+    "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+    "fingerprint_method_sha256": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
+    "structure_manifest_sha256": "dcdb3a333abc386259835c0684ce514c7b4767eb22e7d927cb41428ff5734d01"
+  },
+  "factual_summary": {
+    "license": "CC0-1.0",
+    "reference_outlines_audited": 33,
+    "native_units": 26022,
+    "leaves": 1861,
+    "coverage": "complete native unit coverage per outline; no terminal gaps or overlaps detected",
+    "material_defects": 0
+  },
+  "rights": {
+    "factual_license": "CC0-1.0",
+    "documentation_license": "Apache-2.0"
+  },
+  "acceptance_evidence": {
+    "native_validation": "all 33 accepted reference outlines resolve on the pinned WEBC witness with stable IDs and hierarchy",
+    "structure_bundle": "sacra73.growth_v_bundle v0.6.4 reproduces the published v0.6.4 structure bundle byte-for-byte",
+    "structural_observatory_v1": "regenerated CSV matches the published v0.6.4 structural observatory v1",
+    "gospel_connections": "four accepted s73.xref.* revision-1 payloads unchanged under the pinned ACCEPTED registry",
+    "gospel_connections_coverage": "partial",
+    "relational_observatory_v2_four_gospels": {
+      "coverage": "partial",
+      "links": 102,
+      "mapped": 87,
+      "unresolved": 15,
+      "svg_sha256": "942ff651e95913f2825aafe8e0d836e34ae1ad9f94cf8f3ce1c2a81cbe7345f8",
+      "csv_sha256": "75be5a8040464623bf7eca3b9377f328392a51a42dd3d4c7029f28acf4f5599a"
+    },
+    "historic_payloads": "published v0.5.1 Matthew observatory v1 and v0.5.3 Matthew+Mark observatory v2 SVG/CSV unchanged"
+  },
+  "private_record_sha256": "f65ec334358f0d8c6473d176ebced0e3a1d19b9679942bffaacb8ec8f817170a",
+  "limitations": [
+    "No independent human scholarly certification.",
+    "Biblical Connections and the relational observatory remain partial, not exhaustive.",
+    "Private per-book proposal text and editorial titles are not distributed.",
+    "Density and thematic differences across books were audited, not normalized."
+  ]
+}
