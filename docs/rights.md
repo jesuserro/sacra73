@@ -219,11 +219,16 @@ source notes or quarantined Navarra material is authorized. Historical scope
 records and release bytes remain unchanged. GitHub release artifacts and
 canonical activation follow separate rehearsal and publication gates.
 
-The v0.6.8 candidate records pending editorial review for Jeremiah,
-Lamentations and Baruch on the exact v0.6.7 structure scope in
-`releases/v0.6.8.json`. No scoped rights decision accompanies this step;
-private proposals remain outside the repository until independent acceptance
-and a Director bundle build.
+On 2026-12-19 the Director independently accepted Jeremiah, Lamentations and
+Baruch revision 1 and approved only the exact cumulative 37-reference and
+three-alternative v0.6.8 distribution under
+[S73-20261219-GROWTH-13](../releases/v0.6.8-structure-approval.json). The
+reviewer was ChatGPT in a separate session from the Cursor Composer 2.5
+author; the exact review identities and proposal digests are recorded. The
+same limited editorial and factual rights apply; no new source wording,
+source notes or quarantined Navarra material is authorized. Historical scope
+records and release bytes remain unchanged. GitHub release artifacts and
+canonical activation follow separate rehearsal and publication gates.
 
 ## Biblical connections pilot
 

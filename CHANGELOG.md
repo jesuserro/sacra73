@@ -2,9 +2,9 @@
 
 ## v0.6.8
 
-- Supported reference identities for Jeremiah (`s73.ref.jer`), Lamentations (`s73.ref.lam`) and Baruch (`s73.ref.bar`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; editorial acceptance is still pending.
-- Added the v0.6.8 entry to `growth_v_bundle` for a private candidate on the exact v0.6.7 structure scope, reserving reference, fingerprint and observatory datasets 0.13.0 in `pending_candidates` while every v0.6.7 published pointer is retained. The v0.6.7 structure build still reproduces its Director-published bundle byte for byte.
-- Recorded pending structure digests for Jeremiah (1,364 units, 102 leaves), Lamentations (154 units, 11 leaves) and Baruch (213 units, 12 leaves) in `releases/v0.6.8.json`. No scoped rights decision, schema change or dependency pin change.
+- Bound Director-approved scoped distribution for Jeremiah, Lamentations and Baruch under [S73-20261219-GROWTH-13](releases/v0.6.8-structure-approval.json) with exact `v0.6.8-structure-approval.json`, manifest `74c4eaf795c5216e9b4eddb2cbfbc359c4c8f93fa166d15ffe676f02918871aa` and checksums `f21ba5dbc04bc220519758a43580db27b31a94c0ff3e881f6d3c852e33ca3a69`.
+- Promoted `structure_bundle` in `releases/v0.6.8.json` to approved-scoped 37-reference scope; appended reference, fingerprint and observatory datasets at 0.13.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0.
+- Renamed release regression to `test_v068_release_keeps_v067_pointers_and_binds_approval`. No schema change or dependency pin change.
 
 See the [v0.6.8 notes](releases/v0.6.8.md).
 

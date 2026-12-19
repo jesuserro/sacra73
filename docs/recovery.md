@@ -446,10 +446,20 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
 
 The reference, fingerprint and observatory datasets use version 0.13.0.
 The alternatives keep version 0.2.0 and the exact v0.6.7 alternative
-payload bytes. A private candidate records pending digests in
-`releases/v0.6.8.json`; no scoped rights decision or publication accompanies
-this step. The v0.6.7 Director build under `director-v06/v067-review/build2`
-must still reproduce byte for byte with the published reviews and prior scope.
+payload bytes. Scoped distribution is recorded in
+`releases/v0.6.8.json` and
+[../releases/v0.6.8-structure-approval.json](../releases/v0.6.8-structure-approval.json)
+under
+[S73-20261219-GROWTH-13](../releases/v0.6.8-structure-approval.json).
+Director build
+manifest for this release pins SHA-256
+`74c4eaf795c5216e9b4eddb2cbfbc359c4c8f93fa166d15ffe676f02918871aa` for
+`structure-manifest.json` and
+`f21ba5dbc04bc220519758a43580db27b31a94c0ff3e881f6d3c852e33ca3a69` for
+`SHA256SUMS` (51 files). GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The v0.6.7 Director build
+under `director-v06/v067-review/build2` must still reproduce byte for byte
+with the published reviews and prior scope.
 
 ## v0.6.5 Biblical Connections III (Luke and John)
 
