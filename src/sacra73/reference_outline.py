@@ -78,6 +78,10 @@ SUPPORTED_REFERENCES = {
             "2CO",
             "GAL",
             "EPH",
+            "PHP",
+            "COL",
+            "1TH",
+            "2TH",
         )
     },
 }

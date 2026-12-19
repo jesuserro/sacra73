@@ -285,6 +285,17 @@ quarantined Navarra material is authorized. Historical scope records and release
 bytes remain unchanged. GitHub release artifacts and canonical activation follow
 separate rehearsal and publication gates.
 
+On 2026-12-19 the Director independently accepted Philippians, Colossians and
+1–2 Thessalonians revision 1 and approved only the exact cumulative 60-reference
+and three-alternative v0.6.14 distribution under
+[S73-20261219-GROWTH-19](../releases/v0.6.14-structure-approval.json). The
+reviewer was ChatGPT Dot in a separate session from the Cursor Composer 2.5
+author; the exact review identities and proposal digests are recorded. The same
+limited editorial and factual rights apply; no new source wording, source notes or
+quarantined Navarra material is authorized. Historical scope records and release
+bytes remain unchanged. GitHub release artifacts and canonical activation follow
+separate rehearsal and publication gates.
+
 ## Biblical connections pilot
 
 The v0.5.0 Matthew connections pilot is an original Sacra73 editorial
