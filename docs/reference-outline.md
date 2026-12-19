@@ -158,6 +158,12 @@ title, motto, the Teacher's reflections and the epilogue without an
 imposed scheme. Song of Songs groups the lovers' poems by speaker changes
 and refrains as the text marks them, without allegorical titles.
 
+A private v0.6.4 candidate prepares Wisdom and Sirach revision-1
+proposals on the exact v0.6.3 scope: 436 native units in 33 leaves and
+1,384 units in 66 leaves (including one structural unit in Sirach 51),
+without gaps or overlaps in the pinned witness. Editorial acceptance and a
+scoped rights decision remain pending; see [v0.6.4.md](../releases/v0.6.4.md).
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 
