@@ -41,6 +41,12 @@ A link is proposed only when the source book's own wording supports it:
   is also recorded as a reference. Its target stays unresolved when no
   passage can be singled out.
 
+`relation` records how the source book's own wording introduces the link
+(quotation formula or named event). `resolution` and `confidence` record
+target certainty: a source may quote words (`explicit-quotation`) while the
+target stays `unresolved` with no confidence when no single native range is
+identified.
+
 Each dataset is read on its own. Mark's links are justified from Mark's
 wording and are not copied from the Matthew dataset.
 
@@ -77,8 +83,9 @@ immutable.
   ranges, witness, versification and proposal provenance.
 
 Each dataset has exactly one registered source book: `s73.xref.mat` for
-Matthew and `s73.xref.mrk` for Mark. Registration is the only model change
-for a new source book. The `004-connections` schema already accepts any
+Matthew, `s73.xref.mrk` for Mark, `s73.xref.luk` for Luke and
+`s73.xref.jhn` for John. Registration is the only model change for a new
+source book. The `004-connections` schema already accepts any
 `s73.xref.<book>` dataset, and an isolated database test loads a second
 dataset beside the first and reuses their shared endpoints.
 

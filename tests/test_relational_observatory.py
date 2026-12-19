@@ -38,6 +38,8 @@ BOOKS = [
         b"\\c 1\n\\p\n\\v 1 Zephyrine D.\n\\v 2 E.\n\\v 3 F.\n\\c 2\n\\p\n\\v 1 G.\n",
     ),
     book("MRK", 4, 48, b"\\c 1\n\\p\n\\v 1 Zephyrine H.\n\\v 2 I.\n"),
+    book("LUK", 5, 52, b"\\c 1\n\\p\n\\v 1 Zephyrine J.\n\\v 2 K.\n"),
+    book("JHN", 6, 53, b"\\c 1\n\\p\n\\v 1 Zephyrine L.\n\\v 2 M.\n"),
 ]
 
 
@@ -390,6 +392,7 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
     ]
     assert all("SOURCE_BOOKS" in line or line[1:].startswith("#") for line in changed)
     assert xref.SOURCE_BOOKS["s73.xref.mat"] == "MAT"
+    assert xref.SOURCE_BOOKS["s73.xref.jhn"] == "JHN"
 
 
 def test_release_keeps_dataset_pointers_and_binds_the_approval() -> None:
@@ -623,6 +626,86 @@ def test_multi_dataset_candidate_and_stage_bind_every_input(tmp_path: Path) -> N
     assert [files[n] for n in (obs.SVG, obs.CSV)] == [
         first[n] for n in (obs.SVG, obs.CSV)
     ]
+
+
+LUKE = xref.Proposal(
+    "s73.xref.luk",
+    1,
+    None,
+    "Fixture",
+    "Fixture proposer",
+    "Fixture model",
+    "Fixture methodology",
+    "partial",
+    (
+        mapped("LUK.1.1", "ISA.7.1", "high"),
+        unresolved("LUK.1.2", "secretclaimdelta", None),
+    ),
+)
+JOHN = xref.Proposal(
+    "s73.xref.jhn",
+    1,
+    None,
+    "Fixture",
+    "Fixture proposer",
+    "Fixture model",
+    "Fixture methodology",
+    "partial",
+    (
+        mapped("JHN.1.1", "ISA.7.1", "high"),
+        mapped("JHN.1.2", "JER.1.1", "medium", "explicit-reference"),
+    ),
+)
+LUKE_RAW = xref.payload(xref.validate(LUKE, BOOKS))["connections.json"]
+JOHN_RAW = xref.payload(xref.validate(JOHN, BOOKS))["connections.json"]
+LUKE_SHA = hashlib.sha256(LUKE_RAW).hexdigest()
+JOHN_SHA = hashlib.sha256(JOHN_RAW).hexdigest()
+FOUR_REGISTRY = {
+    **REGISTRY,
+    LUKE_SHA: {
+        "dataset": "s73.xref.luk",
+        "revision": 1,
+        "content_sha256": LUKE.digest(),
+        "coverage": "partial",
+        "decision": "S73-TEST-LUKE",
+    },
+    JOHN_SHA: {
+        "dataset": "s73.xref.jhn",
+        "revision": 1,
+        "content_sha256": JOHN.digest(),
+        "coverage": "partial",
+        "decision": "S73-TEST-JOHN",
+    },
+}
+
+
+def four() -> obs.View:
+    registry = obs.load_registry(json.dumps(FOUR_REGISTRY).encode())
+    return obs.multi(
+        [
+            data(),
+            obs.read_published(MARK_RAW, registry | ACCEPTED),
+            obs.read_published(LUKE_RAW, registry | ACCEPTED),
+            obs.read_published(JOHN_RAW, registry | ACCEPTED),
+        ]
+    )
+
+
+def test_four_gospel_display_v2_keeps_matthew_v1_and_pair_v2_exact() -> None:
+    view = four()
+    assert [x.source_book for x in view.inputs] == ["MAT", "MRK", "LUK", "JHN"]
+    files = obs.payload(view)
+    assert files == obs.payload(four())
+    assert obs.payload(data()) == obs.payload(obs.as_view(data()))
+    assert obs.payload(both()) == obs.payload(obs.multi([data(), both().inputs[1]]))
+    svg = files[obs.SVG].decode()
+    assert "4 of 73 canon books as source (MAT, MRK, LUK, JHN)" in svg
+    assert "decision S73-TEST-LUKE" in svg and "decision S73-TEST-JOHN" in svg
+    assert files[obs.CSV].decode().count("display_version") >= 1
+    table = [row.split(",") for row in files[obs.CSV].decode().splitlines()]
+    rows = [dict(zip(table[0], row, strict=True)) for row in table[1:]]
+    assert rows[-1]["links"] == "11"
+    assert {row["display_version"] for row in rows} == {"2"}
 
 
 def test_cli_projects_several_datasets_only_with_a_trusted_registry(

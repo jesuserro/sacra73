@@ -351,7 +351,12 @@ def test_release_preserves_historical_dataset_pointers() -> None:
 
 
 def test_mark_dataset_is_registered_with_the_same_gates() -> None:
-    assert xref.SOURCE_BOOKS == {"s73.xref.mat": "MAT", "s73.xref.mrk": "MRK"}
+    assert xref.SOURCE_BOOKS == {
+        "s73.xref.mat": "MAT",
+        "s73.xref.mrk": "MRK",
+        "s73.xref.luk": "LUK",
+        "s73.xref.jhn": "JHN",
+    }
     link = mapped("MRK.1.1", "MRK.1.2", ("ISA.7.1", "ISA.7.1"))
     mark = proposal(link, unresolved("alpha"), dataset="s73.xref.mrk")
     with pytest.raises(ValueError, match="source must lie in MRK"):
@@ -433,3 +438,37 @@ def test_v053_release_keeps_v052_pointers_and_binds_approvals() -> None:
         meta.content_sha256 for meta in obs.ACCEPTED.values()
     }
     assert bundles[1]["display_version"] == 2
+
+
+def test_v065_release_keeps_v064_pointers_and_records_pending_candidates() -> None:
+    previous = json.loads((ROOT / "releases/v0.6.4.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.6.5.json").read_bytes())
+    assert current["software_version"] == "0.6.5"
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
+        assert current[key] == previous[key], key
+    assert current["datasets"] == previous["datasets"]
+    pending = current["pending_candidates"]
+    assert [item["kind"] for item in pending] == [
+        "connections",
+        "connections",
+        "relational-observatory",
+    ]
+    assert all(item["status"] == "private-candidate" for item in pending)
+    assert [item["dataset"] for item in pending[:2]] == [
+        "s73.xref.luk",
+        "s73.xref.jhn",
+    ]
+    luk, jhn, obs_pending = pending
+    assert luk["revision"] == jhn["revision"] == 1
+    assert luk["payload_sha256"]["connections.json"] == luk["connections_sha256"]
+    assert jhn["payload_sha256"]["connections.json"] == jhn["connections_sha256"]
+    assert "manifest" not in luk and "manifest" not in jhn
+    assert obs_pending["display_version"] == 2
+    assert len(obs_pending["inputs"]) == 4
+    assert {x["dataset"] for x in obs_pending["inputs"]} == {
+        "s73.xref.mat",
+        "s73.xref.mrk",
+        "s73.xref.luk",
+        "s73.xref.jhn",
+    }
