@@ -1857,6 +1857,54 @@ def test_v067_release_keeps_v066_pointers_and_binds_approval() -> None:
     )
 
 
+def test_growth_v068_rejects_wrong_proposal_count(
+    inputs: Inputs, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert growth.COUNTS[40] == "forty"
+    version = "v0.6.8"
+    wave = growth_v.WAVES[version]
+    order = growth_v.outlines(version)
+    alternatives = len(bundle.ALTERNATIVES)
+    reference_count = len(order) - alternatives
+    prior = tmp_path / "prior-scope.json"
+    baseline = ref.json_bytes({"revisions": [], "decision": wave.prior_decision})
+    prior.write_bytes(baseline)
+    monkeypatch.setitem(
+        growth_v.WAVES,
+        version,
+        replace(wave, prior_scope_sha256=webc.digest(baseline)),
+    )
+    genesis = inputs.references[0].read_text()
+    references = []
+    for outline in order[: reference_count - 1]:
+        book = ref.SUPPORTED_REFERENCES[outline]
+        path = tmp_path / f"{book}-short.json"
+        path.write_text(
+            genesis.replace(ref.OUTLINE, outline).replace("GEN.", f"{book}.")
+        )
+        references.append(path)
+    reviews = tmp_path / "reviews.json"
+    reviews.write_bytes(
+        ref.json_bytes(
+            {
+                key: asdict(
+                    ref.Review("accepted", "0" * 64, "Independent", "2026-12-19")
+                )
+                for key in wave.new_references
+            }
+        )
+    )
+    with pytest.raises(PermissionError, match=r"forty proposals in v0\.6\.8 order"):
+        growth_v.build(
+            inputs.archive,
+            references,
+            inputs.alternatives,
+            reviews,
+            prior,
+            version,
+        )
+
+
 def test_v068_release_keeps_v067_pointers_and_lists_pending_structure() -> None:
     previous = json.loads((ROOT / "releases/v0.6.7.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.8.json").read_bytes())
