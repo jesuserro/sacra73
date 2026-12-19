@@ -98,8 +98,8 @@ without gaps or overlaps. Samuel follows the literary movements of the
 narrative; Kings retains the interleaved regnal order and identifies the
 Elijah and Elisha cycles.
 
-The v0.6.0 revision-1 proposals for 1 and 2 Chronicles, Ezra and Nehemiah
-are pending independent editorial review. They cover 2,450 native units in
+The Director independently accepted the v0.6.0 1 and 2 Chronicles, Ezra and
+Nehemiah revision-1 proposals on 2026-12-19. They cover 2,450 native units in
 190 terminal sections: 1 Chronicles 942 units in 70 leaves, 2 Chronicles
 822 in 65, Ezra 280 in 25 and Nehemiah 406 in 30. All four books contain
 only numbered units in the pinned witness and preserve its native order

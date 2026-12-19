@@ -2,9 +2,10 @@
 
 ## v0.6.0
 
-- Supported reference identities for 1 and 2 Chronicles, Ezra and Nehemiah (`s73.ref.1ch`, `s73.ref.2ch`, `s73.ref.ezr`, `s73.ref.neh`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository, pending independent editorial review.
+- Supported reference identities for 1 and 2 Chronicles, Ezra and Nehemiah (`s73.ref.1ch`, `s73.ref.2ch`, `s73.ref.ezr`, `s73.ref.neh`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; all four are independently accepted.
 - Added `growth_v_bundle` for 22 reference outlines and three unchanged alternatives on the exact v0.5.4 scope, with reference, fingerprint and observatory datasets 0.7.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7, v0.5.2 and v0.5.4 builders still reproduce their published bundles byte for byte.
-- Listed the 22-reference structure bundle as a pending private candidate, retaining every v0.5.4 dataset pointer and bundle. No schema or dependency change.
+- Made `growth_v_bundle` a table-driven builder for the v0.6.x growth releases, selected with `--version`; the historic builders are unchanged.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-07, retaining every v0.5.4 dataset pointer, connection bundle and relational observatory. No schema or dependency change.
 - Replaced the v0.6.0 and v0.6.1 roadmap rows with the approved v0.6.x editorial growth plan through the v0.6.6 consolidation audit. The semantic pilot and semantic observatory are deferred beyond v0.6.6.
 
 See the [v0.6.0 notes](releases/v0.6.0.md).
