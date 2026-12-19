@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -27,6 +28,23 @@ PINNED_APPROVAL_SHA256 = (
 )
 
 
+def _audit_report_per_book(report: dict[str, object]) -> list[dict[str, object]]:
+    per_book_raw: object = report["per_book"]
+    assert isinstance(per_book_raw, list)
+    per_book = cast(list[object], per_book_raw)
+    rows: list[dict[str, object]] = []
+    for item in per_book:
+        assert isinstance(item, dict)
+        rows.append(cast(dict[str, object], item))
+    return rows
+
+
+def _audit_report_material_defect_count(report: dict[str, object]) -> int:
+    count = report["material_defect_count"]
+    assert isinstance(count, int)
+    return count
+
+
 def _v0617_audit_paths() -> (
     tuple[Path, tuple[Path, ...], tuple[Path, ...], Path, Path, Path] | None
 ):
@@ -41,13 +59,17 @@ def _v0617_audit_paths() -> (
     if not all(path.exists() for path in required):
         return None
     cfg = json.loads((_PRIVATE / "director-v06/inputs.json").read_text())["v0.6.17"]
+    reviews_path = cfg["reviews"]
+    prior_scope_file = cfg["prior_scope_file"]
+    if not isinstance(reviews_path, str) or not isinstance(prior_scope_file, str):
+        return None
     return (
         _PRIVATE / f"webc/{webc.DIGEST}.zip",
         tuple(Path(p) for p in cfg["references"]),
         tuple(Path(p) for p in cfg["alternatives"]),
         _PRIVATE / "director-v06/v0617-review/build2",
-        Path(cfg["reviews"]),
-        ROOT / cfg["prior_scope_file"],
+        Path(reviews_path),
+        ROOT / prior_scope_file,
     )
 
 
@@ -140,13 +162,15 @@ def test_wrong_manifest_sha_fails_machine_pass() -> None:
     )
     assert report["machine_status"] == "fail"
     assert report["publishable_pass"] is False
+    per_book = _audit_report_per_book(report)
+    defect_count = _audit_report_material_defect_count(report)
     assert (
         any(
             row.get("machine_status") == "fail"
             or not row.get("manifest_digest_match", True)
-            for row in report["per_book"]
+            for row in per_book
         )
-        or report["material_defect_count"] > 0
+        or defect_count > 0
     )
 
 
