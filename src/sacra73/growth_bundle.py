@@ -28,6 +28,7 @@ COUNTS = {
     3: "three",
     4: "four",
     5: "five",
+    6: "six",
     14: "fourteen",
     17: "seventeen",
     21: "twenty-one",
@@ -39,6 +40,7 @@ COUNTS = {
     37: "thirty-seven",
     40: "forty",
     41: "forty-one",
+    47: "forty-seven",
 }
 
 

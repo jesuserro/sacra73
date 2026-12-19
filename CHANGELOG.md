@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.10
+
+- Added supported reference identities for Hosea, Joel, Amos, Obadiah, Jonah and Micah (`s73.ref.hos` through `s73.ref.mic`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; independent editorial review is pending.
+- Recorded `releases/v0.6.10.json` as a pending-private structure candidate on the exact v0.6.9 approved scope, copying every published dataset pointer, connection bundle, relational observatory and consolidation audit. Planned reference, fingerprint and observatory datasets at 0.15.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 44 reference outlines and three unchanged alternatives, with `test_v0610_release_keeps_v069_pointers_and_lists_pending_structure` and wrong-count regression at forty-seven proposals. Historical v0.6.9 bundle byte reproduction is verified from private inputs. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.10 notes](releases/v0.6.10.md).
+
 ## v0.6.9
 
 - Bound Director-approved scoped distribution for Ezekiel under [S73-20261219-GROWTH-14](releases/v0.6.9-structure-approval.json) with exact `v0.6.9-structure-approval.json`, manifest `08e03e6181135c0f0416725a9a641dc9a23bc325f1088b0f40355c85c5567c67` and checksums `f586324010b5638bbadcaf01ca23fd27a2a5a83e4dc2cd560ab05b1e0c6bd141`.
