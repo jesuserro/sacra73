@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Prepare or verify the private v0.6.0 cumulative reference bundle."""
+"""Prepare or verify a private v0.6.x cumulative reference bundle."""
 
 import argparse
+from dataclasses import dataclass
 from pathlib import Path
 
 from sacra73 import editorial_bundle as editorial
@@ -12,18 +13,68 @@ from sacra73 import growth_iv_bundle as growth_iv
 from sacra73 import reference_outline as ref
 from sacra73 import structure_bundle as old
 
-NEW_REFERENCES = ("s73.ref.1ch", "s73.ref.2ch", "s73.ref.ezr", "s73.ref.neh")
-OUTLINES = (
+
+@dataclass(frozen=True)
+class Wave:
+    """One release in the v0.6.x growth series, added to its exact prior scope."""
+
+    new_references: tuple[str, ...]
+    prior_version: str
+    prior_scope_sha256: str
+    prior_decision: str
+    dataset_version: str
+    notice_title: str
+
+
+# References and decisions fixed by the historic builders, in release order.
+HISTORIC_REFERENCES = (
     *ref.PILOTS,
     *expansion.NEW_REFERENCES,
     *growth.NEW_REFERENCES,
     *growth_iii.NEW_REFERENCES,
     *growth_iv.NEW_REFERENCES,
-    *NEW_REFERENCES,
-    *old.ALTERNATIVES,
 )
-V054_SCOPE_SHA256 = "76f2c4dc61687d942c30961a6cfab40c5aa7790ad523765fd5eb954965667a3b"
-V054_DECISION = "S73-20261218-GROWTH-06"
+HISTORIC_DECISIONS = (
+    old.DECISION,
+    expansion.V045_DECISION,
+    growth.V046_DECISION,
+    growth_iii.V047_DECISION,
+    growth_iv.V052_DECISION,
+)
+
+# Release order matters: each wave builds on every earlier entry.
+WAVES = {
+    "v0.6.0": Wave(
+        new_references=("s73.ref.1ch", "s73.ref.2ch", "s73.ref.ezr", "s73.ref.neh"),
+        prior_version="v0.5.4",
+        prior_scope_sha256=(
+            "76f2c4dc61687d942c30961a6cfab40c5aa7790ad523765fd5eb954965667a3b"
+        ),
+        prior_decision="S73-20261218-GROWTH-06",
+        dataset_version="0.7.0",
+        notice_title="Reference Outline Growth V candidate",
+    ),
+}
+LATEST = list(WAVES)[-1]
+
+
+def _through(version: str) -> list[Wave]:
+    if version not in WAVES:
+        raise ValueError(f"unknown v0.6.x growth release: {version}")
+    keys = list(WAVES)
+    return [WAVES[key] for key in keys[: keys.index(version) + 1]]
+
+
+def outlines(version: str = LATEST) -> tuple[str, ...]:
+    """Return the cumulative reference and alternative order for a release."""
+    added = (key for wave in _through(version) for key in wave.new_references)
+    return (*HISTORIC_REFERENCES, *added, *old.ALTERNATIVES)
+
+
+def previous_decisions(version: str = LATEST) -> tuple[str, ...]:
+    """Return every decision a new scope for this release must not reuse."""
+    waves = _through(version)
+    return (*HISTORIC_DECISIONS, *(wave.prior_decision for wave in waves))
 
 
 def build(
@@ -32,20 +83,22 @@ def build(
     alternatives: list[Path],
     review_path: Path,
     prior_scope: Path,
+    version: str = LATEST,
 ) -> tuple[dict[str, bytes], list[dict[str, object]]]:
+    wave = _through(version)[-1]
     return growth.build_cumulative(
         archive,
         references,
         alternatives,
         review_path,
         prior_scope,
-        outlines=OUTLINES,
-        new_references=NEW_REFERENCES,
-        prior_scope_sha256=V054_SCOPE_SHA256,
-        prior_version="v0.5.4",
-        version="v0.6.0",
-        dataset_version="0.7.0",
-        notice_title="Reference Outline Growth V candidate",
+        outlines=outlines(version),
+        new_references=wave.new_references,
+        prior_scope_sha256=wave.prior_scope_sha256,
+        prior_version=wave.prior_version,
+        version=version,
+        dataset_version=wave.dataset_version,
+        notice_title=wave.notice_title,
     )
 
 
@@ -54,46 +107,54 @@ def verify_scope(
     out: Path,
     files: dict[str, bytes],
     revisions: list[dict[str, object]],
+    version: str = LATEST,
 ) -> None:
     editorial.verify_distribution_scope(
         scope_path,
         files,
         revisions,
-        previous_decisions=(
-            old.DECISION,
-            expansion.V045_DECISION,
-            growth.V046_DECISION,
-            growth_iii.V047_DECISION,
-            growth_iv.V052_DECISION,
-            V054_DECISION,
-        ),
-        version="v0.6.0",
+        previous_decisions=previous_decisions(version),
+        version=version,
     )
     editorial.verify_files(out, files)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv: list[str] | None = None) -> None:
+    versions = argparse.ArgumentParser(add_help=False)
+    versions.add_argument("--version", choices=list(WAVES), default=LATEST)
+    known, _ = versions.parse_known_args(argv)
+    version = str(known.version)
+    order = outlines(version)
+    alternatives = len(old.ALTERNATIVES)
+
+    parser = argparse.ArgumentParser(description=__doc__, parents=[versions])
     parser.add_argument("archive", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--reference", type=Path, nargs=22, required=True)
-    parser.add_argument("--alternative", type=Path, nargs=3, required=True)
+    parser.add_argument(
+        "--reference", type=Path, nargs=len(order) - alternatives, required=True
+    )
+    parser.add_argument("--alternative", type=Path, nargs=alternatives, required=True)
     parser.add_argument(
         "--review",
         type=Path,
         required=True,
-        help="exact reviews for the four new references",
+        help="exact reviews for the new references of the selected release",
     )
     parser.add_argument("--prior-scope", type=Path, required=True)
     parser.add_argument("--verify-scope", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     files, revisions = build(
-        args.archive, args.reference, args.alternative, args.review, args.prior_scope
+        args.archive,
+        args.reference,
+        args.alternative,
+        args.review,
+        args.prior_scope,
+        version,
     )
     if args.verify_scope is None:
         editorial.stage(args.out, files)
     else:
-        verify_scope(args.verify_scope, args.out, files, revisions)
+        verify_scope(args.verify_scope, args.out, files, revisions, version)
 
 
 if __name__ == "__main__":
