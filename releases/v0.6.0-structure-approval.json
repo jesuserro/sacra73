@@ -1,0 +1,273 @@
+{
+  "status": "approved-scoped",
+  "use": "public-distribution",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261219-GROWTH-07",
+  "witness": [
+    "webc",
+    "eng-web-c",
+    "2026-12-07",
+    "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b"
+  ],
+  "revisions": [
+    {
+      "outline": "s73.ref.gen",
+      "revision": 1,
+      "content_sha256": "718a387b9ba644862c9002b8f8c58152a79b31a2f2b0823089f396cc5bcb6327",
+      "predecessor_sha256": null,
+      "reviewer": "Claude Sonnet 5.5 (S73 session director, AI)",
+      "reviewed_on": "2026-12-12"
+    },
+    {
+      "outline": "s73.ref.jhn",
+      "revision": 2,
+      "content_sha256": "3df7f601d4e3c3f7be6ade92070a9cd7b09534e0de2019770a8d6edcaf2b08d9",
+      "predecessor_sha256": "35d62e0c89db7ce8dfe32cd8899e99a550815102af821bbb618ef4334c557e0b",
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.psa",
+      "revision": 2,
+      "content_sha256": "472f874a24b15ca0f58de7d1150e913a38d4be58e6d32807f748b00434f6686a",
+      "predecessor_sha256": "d2c08ded0f2a621f1a6b0a7be081612ba3d249602de3fd0e388b9f5b973d3701",
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.dan",
+      "revision": 2,
+      "content_sha256": "696ce3d09328f776e9422b9de474d7a5a08bbb99e179ec1f076c6dc5baf6a2fd",
+      "predecessor_sha256": "0b258ed2cc62af0f8c3d1fb0c803632e93c3629ecb468632c63683bb79a4875f",
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.exo",
+      "revision": 1,
+      "content_sha256": "d0d2bacd0e66cd46509e0bdeddf0d988a1db0c7931bfe25dbc870f9c6b7c8842",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.mat",
+      "revision": 1,
+      "content_sha256": "8f23aeb4c5df843d30ab42319603b351506c29659df9a17d51bc22ab6550112e",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.lev",
+      "revision": 1,
+      "content_sha256": "339ba6ba64744c297d5e34eaff042cf173bc3776e963ff56506bd8c0137eded8",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.num",
+      "revision": 1,
+      "content_sha256": "1c1defd4b17e66a5766d5a5561ed4c11f19ae084d95748ccb3d577b9cb8d2135",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.deu",
+      "revision": 1,
+      "content_sha256": "d590ab933250cb23034dc0dbc90f75beeaa4c24934d8c725af0959ef383c60b7",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.mrk",
+      "revision": 1,
+      "content_sha256": "cd6072e7a77c5172ab139184546044da313b630f11dbd56b10f6aed7b0472932",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.luk",
+      "revision": 1,
+      "content_sha256": "9a7a684c3d42a00ee1eb397162464f0b58f3cf41826d8770be1930fda9ba893f",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.ref.jos",
+      "revision": 1,
+      "content_sha256": "50d421c557d129a4e9fa5d4a89b63457f5f948de3eb0d51a31b93e7a5fe78acd",
+      "predecessor_sha256": null,
+      "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.jdg",
+      "revision": 1,
+      "content_sha256": "709cecfb89012d778a58cd66464b0bb3bd5667e54751448ecb3c9dd58cb91bb7",
+      "predecessor_sha256": null,
+      "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.rut",
+      "revision": 1,
+      "content_sha256": "7394dcbf6dfb5e34bc8a9664f7531373b603575cb6d0363894381df7541b769c",
+      "predecessor_sha256": null,
+      "reviewer": "Claude Opus 5.5 (S73 v0.5 Director t3z, separate session, AI)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.1sa",
+      "revision": 1,
+      "content_sha256": "b706b01ebfa97c9a9779d1d7cf2c35f9a4a31f5c794498ac8a63f01e3a833ca0",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT (Sacra73 Director, independent AI reviewer)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.2sa",
+      "revision": 1,
+      "content_sha256": "654a7a3befb1f971e19ff016f1bb6516540afa12ae35bf3ea394e38ecfc99b17",
+      "predecessor_sha256": null,
+      "reviewer": "ChatGPT (Sacra73 Director, independent AI reviewer)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.1ki",
+      "revision": 1,
+      "content_sha256": "89e9367a9f405b1d8167650b9c66514e727afc0dab068ef67c9da78f9cbfe41e",
+      "predecessor_sha256": null,
+      "reviewer": "Cursor (Sacra73 Director, Claude Sonnet 5 Thinking High, independent AI reviewer)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.2ki",
+      "revision": 1,
+      "content_sha256": "0b9682c7d4b243d6ae5e84737fcc33a1cdcb6f6051ee868024103519c81157c7",
+      "predecessor_sha256": null,
+      "reviewer": "Cursor (Sacra73 Director, Claude Sonnet 5 Thinking High, independent AI reviewer)",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "outline": "s73.ref.1ch",
+      "revision": 1,
+      "content_sha256": "7af84ab59aa88d3aab37f27cfe4595e380e9e1aca99dbd22f950901eab850da1",
+      "predecessor_sha256": null,
+      "reviewer": "Claude (Sacra73 Director independent reviewer session, Claude Opus 5.5; same model family as author)",
+      "reviewed_on": "2026-12-19"
+    },
+    {
+      "outline": "s73.ref.2ch",
+      "revision": 1,
+      "content_sha256": "ae19b5b0d7aac80ffa6d1be6480f51d2d4097de82274ee4962efb4b455a735e8",
+      "predecessor_sha256": null,
+      "reviewer": "Claude (Sacra73 Director independent reviewer session, Claude Opus 5.5; same model family as author)",
+      "reviewed_on": "2026-12-19"
+    },
+    {
+      "outline": "s73.ref.ezr",
+      "revision": 1,
+      "content_sha256": "776547d6c4c3fbf2f4772125ef16f068a6d94912769a1cbadfbcbd8a7101c538",
+      "predecessor_sha256": null,
+      "reviewer": "Claude (Sacra73 Director independent reviewer session, Claude Opus 5.5; same model family as author)",
+      "reviewed_on": "2026-12-19"
+    },
+    {
+      "outline": "s73.ref.neh",
+      "revision": 1,
+      "content_sha256": "b27e82760ba9962e7200c6218f0f07b6f03af2c4d95f3e93ce991fe82e277cf7",
+      "predecessor_sha256": null,
+      "reviewer": "Claude (Sacra73 Director independent reviewer session, Claude Opus 5.5; same model family as author)",
+      "reviewed_on": "2026-12-19"
+    },
+    {
+      "outline": "s73.alt.gen.narrative-of-promise",
+      "revision": 2,
+      "content_sha256": "525d06dd2b5489914344e1ae115d2d84bb2b0887a5d76a045ecb4c92c040843f",
+      "predecessor_sha256": "7b503459ddbed809d007c22001456294e291725dff4c42b4574644b6e572c511",
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.alt.jhn.signs",
+      "revision": 2,
+      "content_sha256": "05ec86a97c244b7fa3dc341cff86053b0e244e81c808c72b2d968e80bc53c42f",
+      "predecessor_sha256": "8d1ad289a14928f7cb67fbf04ee115d29cc83d7883d539ec0e1dce730479d0e7",
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    },
+    {
+      "outline": "s73.alt.psa.theme-refuge",
+      "revision": 2,
+      "content_sha256": "4cca839e410c285343bc8de5677bdd083d75b19702880beac1f0ba018f1ff2b9",
+      "predecessor_sha256": "e0a40694fc51c0086f942fbfdce03ae77f8cce13b019a3ba0d4d135f33357c3f",
+      "reviewer": "ChatGPT Director (AI)",
+      "reviewed_on": "2026-12-13"
+    }
+  ],
+  "fingerprint_method_sha256": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
+  "formats": [
+    "JSON",
+    "Markdown",
+    "SVG",
+    "CSV",
+    "TXT",
+    "SHA256SUMS"
+  ],
+  "fields": [
+    "outline IDs, hierarchy, original editorial titles and native locators",
+    "outline kinds and revision identities",
+    "fingerprint method, coverage and structural metrics",
+    "fingerprint and observatory projections",
+    "review identities, attribution, manifest metadata and checksums"
+  ],
+  "rights": {
+    "editorial": "CC-BY-4.0 where Sacra73 holds rights",
+    "factual": "CC0-1.0 where rights permit",
+    "publisher_terms": "https://ebible.org/eng-web-c/copyright.htm"
+  },
+  "sha256": {
+    "023664ce7e37a04925ce4bd1edf5b8008c5e0f4e741561a68af8fa52904242d4.json": "f99bc30077c6d7b0e42fb3e8a1ab2b4a338b5886e93033cc3e87cec69280d0d5",
+    "02f949861ae9e4e9c538408919eda89a875484624d7732ff31fa3030bf7a50c6.json": "342470d2d1831d9f0a4adcacf9f96f784c5fac510b83cca5b65c683582fd01b5",
+    "0d9b90836a77aa7ca810ca612527fba9b7eef37716e4fc17d157e103e2213fc5.json": "09ed3dfcd203ddd1ccf052b5ee4ad6523450fc0687740497b072adf06c9250ce",
+    "144c28cf509832bdb7effbdd6644049fc4f9e6480c3b32c02835a12c790e1c5e.json": "4385da620227345d26bdd2e9ed90a0ff2ec17fd416c432da297e375160f54465",
+    "145152cd9c22413a2670f3d83680f0f36ed2334a14d9f2cb2c3ac1be8808f5d0.json": "be83b98f4c6a27f635e2910c8eb02d11f40f10fe239eeaedc0e25e58a435d264",
+    "1ef760ce34ddcedcdc2caa4a83ebf351a77af10af0b90998813a344c0790384e.json": "8c61fb1841b75db6c6640bb2d35b2f326d90f1e490e7e2e1ac1761d49e5dcc79",
+    "2fd22e478e78c99d17ab2c1cd5926bcb20119812ae635f11c260c88224fec5e9.json": "a16f7f1ca22101e5abb72dd5005e92b9490a0393ee31239ccf886e0041852836",
+    "315dc09cc49f50f3c026f6fe4cc787af5c5dc4618c29d81e96691587ad3a0e7e.json": "75c9423860008e44c8c1112490044e6c4283d0891caba77d7d14959bddd871ed",
+    "38bd98dab1c933bb5aae15eeb3e6749914323c19c8cc30cd299a1219d64431fa.json": "afa69f1346437b06d2a0610c9a6f895938c1d6040cde40fa8e0249fc1b9c2175",
+    "578ca1ab488c7c85f5a3fcd2a24b3d790fd373902d93b32b5118537bcaa8ccac.json": "049cf028ab68dbe49fb566ef9d4161fe7a49d431d4be0658f1213bc7cb68548e",
+    "68a1e9941db778964ef84e9ea773ac66d3a00d937bc2606a10e4618c309aab88.json": "4da736833b78075167cf2ed89ba43585488423870bd1f09762060966ff94241c",
+    "6977976156a446ef77d87020f7471fcdae6ea8324024a6c4e564c1e986c05c9b.json": "44a1abcc78742fb7b639c690f742e732c88c0591ba4e53964f8cf6ac90dac6be",
+    "7395bce65b4d1ec6afa67051e3def823393ad3ae0edf78dee0e08f5f78e23d61.json": "fa5dc6e90ec90fb0e5c272b75da0b6a5bc38510c9318be2e70aa6427adc31f2b",
+    "7919001ab2237939437fd054db37c93f85c7170f81f42170dd08f769b81bb688.json": "93af26edba1862f140974f07feb65d005ab0f75a945d42dc8c7c61c0d0216f0c",
+    "7c1989903d5e0776829ceba283a1bda4fa65a36a7e1d1d65f3cf646eea99f39b.json": "183c347c2dd57cd1e701e5179702806544a3f582f554d358471a75dac51e8105",
+    "96180e14678ad17c6e40b190c005eb0b4df534408fa5ec609ba5287425003c0f.json": "34414b15ea8bfb4d30aafb6ed365861d0fc6112fb8175f9e14de00b5fda0058b",
+    "9923ed17b8c01fadea1c8488acd0ddfbb16f4ce051c43a91fc1b571ac75c0dfd.json": "da0c2fa6d96a3d60edb90ac76f7610e1a67f9836e0fb0bcbc26c64550056d5c9",
+    "a43eb337391bfc2d07916eb9a4dc4e0081e893cfe3021308e9222cab475cc723.json": "c8601f77b253f305fa8c080b1860fd38cc01aed64256a68b36f97d9fc6fb9db1",
+    "a821e690a568697b41d7351570fa155d38987c81efb2238f905cc6fd9bbd3a2d.json": "155f6792a943945140aadde8dc449ccf3e7dc3a413ef3ba07f1270155e5c2884",
+    "c800e38ec29e03458f3fe86a58d21b42105a4d19f21daf0161ce057c46e24f3b.json": "49f94b643c5e9efde140317a4b2234cb93bb372f82d5d39df16dc0fcc4d1edb0",
+    "c8b4ca1a983553bba4df76775805151bd6c9867f39bbec2303ceb506ebe60a9f.json": "867f41fdc024cf2a6b18d7a7d99a6b1b91d8ccc73da4f3b2fa968e06b01cdc58",
+    "c8cda8d54d77c9cb3dcb9ff9063c2f9c4c7e9ed769e3c0f22d0a71da529e8d99.json": "d5d4d9d15e04332a2d407ae1ef208680c203db1dd2a716006d487547aa0ee961",
+    "da6db7689b16bed00ce3bdcc8d5f5b8c16f552c3c4dc05f7b538186863aecc47.json": "65e213743ff2742f5f87cd3232e880eead39a41d93bbf4f28db9e8b01ce103ff",
+    "e6ff4e2bffa04ef10110a53c1583831893d81ced8814f25663d0e229f02acb71.json": "59489dadae8e2e6cad65e3c0244988185b7c2c17bb6f8ee4809e5be04b43526f",
+    "f0fef92de59ce901c6e6b18ef3486d7756bc703de2a738b617386b252ed578a2.json": "001459338f9d906ba77503e068ad2be25fad187f1ac8a5bd5048add3c73b1ffc",
+    "s73.fp.structure-v1.json": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
+    "reference-outline.json": "d89d29f48bcac0b2ea163310e64d2614bebdeaca95ba71f88cdc203cdf9475d5",
+    "reference-outline.md": "bd2ab301b2aed00377cffa0c929228d3e18941526b48fd092b96823a182a207f",
+    "alternative-outlines.json": "eb39bb3cf403778c3900438ed534ce7b19d67177d1767a8a07ac5050588f9d2c",
+    "alternative-outlines.md": "a365560bfea9265c5b09563439f0d1f785f46659f852c9268f351509c13589f3",
+    "fingerprints.svg": "fe3e9377eb25d73864f3f3b77eaa61f9347a3eefb7ea69358c481d034cb773e9",
+    "observatory-v1.svg": "1133bb6695478620a375fb856eb34c391df4daf8dbec66af0dd96f95e9ee1d09",
+    "observatory-v1.csv": "8645d8b49496adc966869e09687864ae230939bf92cb8c18ce42c664a1e6e37f",
+    "NOTICE.txt": "5524db009ef92cb23ecca0fa3b87cf44f598d782863e3580fdf98e081bb63ea0",
+    "structure-manifest.json": "4c4f8c142fd245dabf516054ca1f2ebe7d25b56c13ca20e41d248b74b1e5ae50",
+    "SHA256SUMS": "5ab436bc9b29b66f5f30a277d2b0e29608d98bb02c2fc3273e39fa95e4a18f49"
+  }
+}

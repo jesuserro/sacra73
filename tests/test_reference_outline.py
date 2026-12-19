@@ -94,6 +94,10 @@ def test_whole_units_in_source_order(
         "2SA",
         "1KI",
         "2KI",
+        "1CH",
+        "2CH",
+        "EZR",
+        "NEH",
     ],
 )
 def test_expansion_proposal_resolves_without_extending_pilots(
