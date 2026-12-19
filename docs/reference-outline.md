@@ -143,8 +143,8 @@ Heliodorus and the high-priestly crisis through the martyrdoms and
 Judas's victories under Antiochus Epiphanes, the campaigns under
 Antiochus Eupator, and Nicanor.
 
-The Director independent coverage review accepted the v0.6.3 Job, Proverbs,
-Ecclesiastes and Song of Songs revision-1 proposals on 2026-12-19. They
+The Director independently accepted the v0.6.3 Job, Proverbs, Ecclesiastes
+and Song of Songs revision-1 proposals on 2026-12-19. They
 cover 2,324 native units in 159 terminal sections: Job 1,070 units in 63
 leaves, Proverbs 915 in 52, Ecclesiastes 222 in 28 and Song of Songs 117
 in 16. All four books contain only numbered units in the pinned witness

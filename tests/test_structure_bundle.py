@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
 import re
-import tomllib
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -1527,27 +1526,23 @@ def test_v062_release_keeps_v061_pointers_and_binds_approval() -> None:
     )
 
 
-def test_v063_release_keeps_v062_pointers_and_lists_pending_structure() -> None:
+def test_v063_release_keeps_v062_pointers_and_binds_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.6.2.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.3.json").read_bytes())
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert current["software_version"] == project["project"]["version"] == "0.6.3"
+    assert current["software_version"] == "0.6.3"
     assert current["database_schema_version"] == previous["database_schema_version"]
-    for key in (
-        "connections_bundle",
-        "relational_observatory",
-        "structure_bundle",
-        "growth_bundles",
-        "datasets",
-    ):
+    for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
         assert current[key] == previous[key], key
-    assert "pending_candidates" not in previous
+    assert current["datasets"][:-3] == previous["datasets"]
+    assert "pending_candidates" not in current
     wave = growth_v.WAVES["v0.6.3"]
-    (structure,) = current["pending_candidates"]
-    assert structure["kind"] == "structure"
-    assert structure["status"] == "pending-private-candidate"
+    structure = current["structure_bundle"]
+    assert structure["status"] == "approved-scoped"
     assert structure["builder"] == growth_v.__name__
-    assert structure["manifest_url"] is None
+    assert structure["manifest_url"] == (
+        "https://github.com/jesuserro/sacra73/releases/download/v0.6.3/"
+        "structure-manifest.json"
+    )
     assert structure["prior_scope"] == previous["structure_bundle"]["approval"]
     assert structure["prior_scope_sha256"] == wave.prior_scope_sha256
     assert (
@@ -1564,14 +1559,9 @@ def test_v063_release_keeps_v062_pointers_and_lists_pending_structure() -> None:
         "0.10.0",
         "0.10.0",
     ]
-    assert [item["outline"] for item in structure["pending_references"]] == list(
+    assert [item["outline"] for item in structure["new_references"]] == list(
         wave.new_references
     )
-    assert all(
-        item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
-        for item in structure["pending_references"]
-    )
-    assert set(structure["editorial_review"]) == set(wave.new_references)
     scope = (ROOT / "releases" / structure["prior_scope"]).read_bytes()
     assert webc.digest(scope) == structure["prior_scope_sha256"]
     prior = json.loads(scope)
@@ -1579,6 +1569,28 @@ def test_v063_release_keeps_v062_pointers_and_lists_pending_structure() -> None:
         *growth_v.outlines("v0.6.3")[:27],
         *growth_v.outlines("v0.6.3")[31:],
     ]
+    approval = (ROOT / "releases" / structure["approval"]).read_bytes()
+    assert webc.digest(approval) == structure["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == structure["decision"] == "S73-20261219-GROWTH-10"
+    assert decision["decision"] not in growth_v.previous_decisions("v0.6.3")
+    assert decision["status"] == "approved-scoped"
+    assert decision["sha256"]["structure-manifest.json"] == structure["manifest_sha256"]
+    assert decision["sha256"]["SHA256SUMS"] == structure["checksums_sha256"]
+    assert [item["outline"] for item in decision["revisions"]] == list(
+        growth_v.outlines("v0.6.3")
+    )
+    assert decision["revisions"][:27] + decision["revisions"][31:] == prior["revisions"]
+    accepted = {item["outline"]: item for item in decision["revisions"]}
+    for item in structure["new_references"]:
+        for key in ("revision", "content_sha256", "reviewer", "reviewed_on"):
+            assert item[key] == accepted[item["outline"]][key]
+    assert all(
+        item["manifest_sha256"] == structure["manifest_sha256"]
+        and item["manifest"] == structure["manifest_url"]
+        and item["dataset_version"] == "0.10.0"
+        for item in current["datasets"][-3:]
+    )
 
 
 _PRIVATE = Path.home() / ".local/share/sacra73"
