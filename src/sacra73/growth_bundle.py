@@ -38,6 +38,7 @@ COUNTS = {
     36: "thirty-six",
     37: "thirty-seven",
     40: "forty",
+    41: "forty-one",
 }
 
 
