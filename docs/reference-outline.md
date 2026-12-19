@@ -268,6 +268,20 @@ Colossians and two in 1 Thessalonians). Scoped distribution is approved under
 [v0.6.14.md](../releases/v0.6.14.md). Release builders recognize `s73.ref.php`,
 `s73.ref.col`, `s73.ref.1th` and `s73.ref.2th` for this wave.
 
+The v0.6.15 writer prepared revision-1 proposals for 1–2 Timothy, Titus,
+Philemon and Hebrews on 2026-12-19. They cover 113, 83, 46, 25 and 303 native
+numbered units in 21, 16, 9, 6 and 41 terminal sections (93 sections in all;
+570 units) without gaps or overlaps in the pinned witness; none of the five books
+has structural units. 1 Timothy follows instruction against false teaching and
+church order; 2 Timothy exhorts faithfulness and God-breathed Scripture; Titus
+addresses elders and sound conduct in Crete; Philemon pleads for Onesimus;
+Hebrews follows the Son above the angels, the faithful high priest, covenant and
+sacrifice, perseverance and final exhortations without assuming Pauline authorship.
+No cross-chapter leaves are used. Scoped distribution is pending independent
+editorial acceptance; see [v0.6.15.md](../releases/v0.6.15.md). Release builders
+recognize `s73.ref.1ti`, `s73.ref.2ti`, `s73.ref.tit`, `s73.ref.phm` and
+`s73.ref.heb` for this wave once approved.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

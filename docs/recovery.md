@@ -515,6 +515,45 @@ follow separate rehearsal and publication gates. The Director build under
 `director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
 the published reviews and prior scope.
 
+## v0.6.15 Reference Outline Growth XVIII (1–2 Timothy, Titus, Philemon and Hebrews)
+
+Provide the revision-1 1–2 Timothy, Titus, Philemon and Hebrews reference
+inputs together with the 60 v0.6.14 reference inputs and the three original
+alternatives on the exact v0.6.14 structure scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.15 "$USFM_ARCHIVE" .webc/v0615-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
+  "$WISDOM_REF" "$SIRACH_REF" "$ISAIAH_REF" \
+  "$JEREMIAH_REF" "$LAMENTATIONS_REF" "$BARUCH_REF" "$EZEKIEL_REF" \
+  "$HOSEA_REF" "$JOEL_REF" "$AMOS_REF" "$OBADIAH_REF" "$JONAH_REF" "$MICAH_REF" \
+  "$NAHUM_REF" "$HABAKKUK_REF" "$ZEPHANIAH_REF" "$HAGGAI_REF" "$ZECHARIAH_REF" \
+  "$MALACHI_REF" "$ACTS_REF" "$ROMANS_REF" \
+  "$CORINTHIANS1_REF" "$CORINTHIANS2_REF" "$GALATIANS_REF" "$EPHESIANS_REF" \
+  "$PHILIPPIANS_REF" "$COLOSSIANS_REF" "$THESSALONIANS1_REF" "$THESSALONIANS2_REF" \
+  "$TIMOTHY1_REF" "$TIMOTHY2_REF" "$TITUS_REF" "$PHILEMON_REF" "$HEBREWS_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_XVIII_REVIEWS" --prior-scope releases/v0.6.14-structure-approval.json
+```
+
+After approval, the cumulative 65-reference and three-alternative bundle is
+scoped under a new structure decision. The technical manifest
+[../releases/v0.6.15.json](../releases/v0.6.15.json) records the pending-private
+candidate on the exact v0.6.14 approved scope until the Director binds distribution.
+Reference, fingerprint and observatory datasets are planned at version 0.20.0.
+Alternatives keep version 0.2.0 and the exact v0.6.14 alternative payload bytes.
+Private revision-1 proposals and evidence live under `director-v06/v0615-private`
+only. GitHub release artifacts and canonical activation follow separate rehearsal
+and publication gates.
+
 ## v0.6.14 Reference Outline Growth XVII (Philippians, Colossians and 1–2 Thessalonians)
 
 Provide the revision-1 Philippians, Colossians and 1–2 Thessalonians reference

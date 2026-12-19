@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.15
+
+- Added supported reference identities for 1–2 Timothy, Titus, Philemon and Hebrews (`s73.ref.1ti`, `s73.ref.2ti`, `s73.ref.tit`, `s73.ref.phm`, `s73.ref.heb`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository under `director-v06/v0615-private`.
+- Recorded `releases/v0.6.15.json` as a pending-private structure candidate on the exact v0.6.14 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.20.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 65 reference outlines and three unchanged alternatives, with `test_v0615_release_keeps_v0614_pointers_and_lists_pending_structure` and a wrong-count regression at sixty-eight proposals. Recomputed native coverage: 113, 83, 46, 25 and 303 numbered units (570 total), zero structural. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.15 notes](releases/v0.6.15.md).
+
 ## v0.6.14
 
 - Bound Director-approved scoped distribution for Philippians, Colossians and 1–2 Thessalonians under [S73-20261219-GROWTH-19](releases/v0.6.14-structure-approval.json) with exact `v0.6.14-structure-approval.json` (`1f1eb52f8cd8f3ab3c204b7170909cc4c3fa73f991c2001d46c2753d84398467`), manifest `854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5` and checksums `9e42d7eb8512574e285b0b6bad374d81cfb87a8e7cbe271d31815a694af807b1` (Director build verified twice at candidate HEAD `08a3ce8`).

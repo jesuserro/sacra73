@@ -82,6 +82,11 @@ SUPPORTED_REFERENCES = {
             "COL",
             "1TH",
             "2TH",
+            "1TI",
+            "2TI",
+            "TIT",
+            "PHM",
+            "HEB",
         )
     },
 }
