@@ -104,5 +104,3 @@ def test_reorder_is_deterministic(tmp_path: Path, source_dir: Path) -> None:
     pres.reorder_directory(source_dir, second)
     for name in pres.BOOK_ARTIFACTS:
         assert (first / name).read_bytes() == (second / name).read_bytes()
-
-
