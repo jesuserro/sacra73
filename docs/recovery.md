@@ -345,3 +345,40 @@ With a separate trusted v0.6.3 rights record, repeat the command with
 `--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7, v0.5.2, v0.5.4, v0.6.0,
 v0.6.1 and v0.6.2 commands above still reproduce their published bundles
 byte for byte.
+
+## Prepare the private v0.6.4 cumulative bundle
+
+After independent acceptance of the Wisdom and Sirach revision-1 references,
+provide their exact review records in one JSON object keyed by outline ID.
+Use the 31 v0.6.3 reference inputs and the three original alternatives with
+the exact v0.6.3 scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.4 "$USFM_ARCHIVE" .webc/v064-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
+  "$WISDOM_REF" "$SIRACH_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_IX_REVIEWS" --prior-scope releases/v0.6.3-structure-approval.json
+```
+
+The reference, fingerprint and observatory datasets use version 0.11.0.
+The alternatives keep version 0.2.0 and the exact v0.6.3 payload bytes.
+With a separate trusted v0.6.4 rights record, repeat the command with
+`--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7 through v0.6.3 commands above
+still reproduce their published bundles byte for byte.
+
+After approval, the exact scope record is
+`releases/v0.6.4-structure-approval.json` (SHA-256
+`7248aafe205785b0e42ffea5d1390ebaa777b8d247dd21be4b71da4592bfff09`). The
+Director build manifest for this release pins SHA-256
+`dcdb3a333abc386259835c0684ce514c7b4767eb22e7d927cb41428ff5734d01` for
+`structure-manifest.json` and `7dd914e91232eee61b64d9c064c3964ba40a97028401c69859225ac2f9fc7317`
+for `SHA256SUMS` (47 files).

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.4
+
+- Supported reference identities for Wisdom and Sirach (`s73.ref.wis`, `s73.ref.sir`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; both are independently accepted.
+- Added the v0.6.4 entry to `growth_v_bundle` for 33 reference outlines and three unchanged alternatives on the exact v0.6.3 scope, with reference, fingerprint and observatory datasets 0.11.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7 through v0.6.3 builds still reproduce their published bundles byte for byte.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-11, retaining every v0.6.3 dataset pointer, connection bundle and relational observatory. No schema or dependency change.
+- Marked v0.6.4 as published in the roadmap.
+
+See the [v0.6.4 notes](releases/v0.6.4.md).
+
 ## v0.6.3
 
 - Supported reference identities for Job, Proverbs, Ecclesiastes and Song of Songs (`s73.ref.job`, `s73.ref.pro`, `s73.ref.ecc`, `s73.ref.sng`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; all four are independently accepted.

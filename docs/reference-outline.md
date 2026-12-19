@@ -158,6 +158,16 @@ title, motto, the Teacher's reflections and the epilogue without an
 imposed scheme. Song of Songs groups the lovers' poems by speaker changes
 and refrains as the text marks them, without allegorical titles.
 
+The Director independently accepted the v0.6.4 Wisdom and Sirach
+revision-1 proposals on 2026-12-19. They cover 1,820 native units in 99
+terminal sections: Wisdom 436 units in 33 leaves and Sirach 1,384 units in
+66 leaves (including one structural unit in Sirach 51), without gaps or
+overlaps in the pinned witness. Wisdom keeps its argument on justice and
+immortality, royal exhortation, historical retrospectives and Exodus
+contrasts as the text presents them. Sirach follows its instruction
+collections, wisdom hymn, ancestor praise and closing prayer in native
+order without imposing a single scheme across registers.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

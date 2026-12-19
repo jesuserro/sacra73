@@ -53,6 +53,8 @@ SUPPORTED_REFERENCES = {
             "PRO",
             "ECC",
             "SNG",
+            "WIS",
+            "SIR",
         )
     },
 }
