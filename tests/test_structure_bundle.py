@@ -2297,18 +2297,30 @@ def test_v0610_release_keeps_v069_pointers_and_lists_pending_structure() -> None
     assert pending["s73.ref.hos"]["units"] == 197
     assert pending["s73.ref.hos"]["leaves"] == 19
     assert pending["s73.ref.hos"]["content_sha256"] == (
-        "4e20948a10ff830b68c1f263639c3d73f07a083da6cd836cfa9a45477dfe7d47"
+        "507d83af8d6a36a52dd3a16483972f24a2ed5fa95ab426fccf69647bf0bec553"
     )
     assert pending["s73.ref.jol"]["units"] == 73
     assert pending["s73.ref.jol"]["leaves"] == 10
+    assert pending["s73.ref.jol"]["content_sha256"] == (
+        "0f81c7b1bf1cb1696ae1f573f44843e31fd3a1dc784597800e7d0e3a65a233e5"
+    )
     assert pending["s73.ref.amo"]["units"] == 146
-    assert pending["s73.ref.amo"]["leaves"] == 21
+    assert pending["s73.ref.amo"]["leaves"] == 26
+    assert pending["s73.ref.amo"]["content_sha256"] == (
+        "91afffeaeeb8e874fba8e4342f829d5f787cbdb1159b4fc0a908bc8c843476a7"
+    )
     assert pending["s73.ref.oba"]["units"] == 21
     assert pending["s73.ref.oba"]["leaves"] == 4
     assert pending["s73.ref.jon"]["units"] == 48
-    assert pending["s73.ref.jon"]["leaves"] == 10
+    assert pending["s73.ref.jon"]["leaves"] == 9
+    assert pending["s73.ref.jon"]["content_sha256"] == (
+        "477d0da196dabc63d14760bc34d6ab85254d6ba262a87b30c9c5b365f0936546"
+    )
     assert pending["s73.ref.mic"]["units"] == 105
-    assert pending["s73.ref.mic"]["leaves"] == 15
+    assert pending["s73.ref.mic"]["leaves"] == 19
+    assert pending["s73.ref.mic"]["content_sha256"] == (
+        "fbd5ab71a8a6379274c2d81438604dda505d1e167d16cb09e562be0232d7e2de"
+    )
     assert all(
         item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
         for item in structure["pending_references"]
