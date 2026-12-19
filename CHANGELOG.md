@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.12
+
+- Bound Director-approved scoped distribution for Acts and Romans under [S73-20261219-GROWTH-17](releases/v0.6.12-structure-approval.json) with exact `v0.6.12-structure-approval.json` (`c244ef58e704bafb36eb8a9e94d04a6d086dfed02ab0b458bd7dc57cc87e089f`), manifest `fd8d319f374e02ecdfc23fc2b3773766766121c2ccf8a75a781ca35756be2126` and checksums `7c38931365070b7d44e8aac98649c199c2921d08d44a958a485976c1ca973912` (Director build verified twice at candidate HEAD `b7c585f`).
+- Promoted `structure_bundle` in `releases/v0.6.12.json` to the approved-scoped 52-reference scope (1441 new units, 113 terminal and 128 new sections, five cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.17.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0612_release_keeps_v0611_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.12 notes](releases/v0.6.12.md).
+
 ## v0.6.11
 
 - Bound Director-approved scoped distribution for Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi under [S73-20261219-GROWTH-16](releases/v0.6.11-structure-approval.json) with exact `v0.6.11-structure-approval.json` (`4bfa65791b9809fbf41fce77e1abbc1a75efb68fe302610479f848860325775c`), manifest `70e7af75f6c87dbbaf9abde39c987b03395661a012962bd5764bfc15361612f3` and checksums `792c28ba3d678c068de9614af58bc574884f369b81fcff378836641f90caf14e` (Director build verified twice at candidate HEAD `a3ea432`).

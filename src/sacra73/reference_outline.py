@@ -72,6 +72,8 @@ SUPPORTED_REFERENCES = {
             "HAG",
             "ZEC",
             "MAL",
+            "ACT",
+            "ROM",
         )
     },
 }
