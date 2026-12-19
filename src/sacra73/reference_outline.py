@@ -66,6 +66,12 @@ SUPPORTED_REFERENCES = {
             "OBA",
             "JON",
             "MIC",
+            "NAM",
+            "HAB",
+            "ZEP",
+            "HAG",
+            "ZEC",
+            "MAL",
         )
     },
 }
