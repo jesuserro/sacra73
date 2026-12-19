@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.16
+
+- Bound Director-approved scoped distribution for James, 1–2 Peter, 1–3 John and Jude under [S73-20261219-GROWTH-21](releases/v0.6.16-structure-approval.json) with exact `v0.6.16-structure-approval.json` (`7232f68afd9c6e3f23d7b2396eeba6cc2ec9c12e9726b3ef9fc62ca269989f3b`), manifest `a7d215578865e10a4ab1fedc66f8ef3fced72cd08a44cc133ae9411a9bcc3e80` and checksums `a6d84735dc17dc386ba324707b4feff6de0861ed892741a38d092e215534aefd` (Director build verified twice at candidate HEAD `54ce7b3`).
+- Promoted `structure_bundle` in `releases/v0.6.16.json` to the approved-scoped 72-reference scope (431 new units, 60 terminal leaves and 96 sections, zero cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.21.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0616_release_keeps_v0615_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.16 notes](releases/v0.6.16.md).
+
 ## v0.6.15
 
 - Bound Director-approved scoped distribution for 1–2 Timothy, Titus, Philemon and Hebrews under [S73-20261219-GROWTH-20](releases/v0.6.15-structure-approval.json) with exact `v0.6.15-structure-approval.json` (`fd6dbb6714632a5f9f972631ee13978a76f5fb7b509d0b491cc4b84a827494f9`), manifest `249fc8a1774e4b5d573ea42579f9cc1be361c26274ab81c78255ba6f67b4cbea` and checksums `86962eb8588a921632698716ba8d035ce1860e8feacab25d23b94c0b155d761c` (Director build verified twice at candidate HEAD `f7ae52d`).

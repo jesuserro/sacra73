@@ -48,6 +48,8 @@ COUNTS = {
     60: "sixty",
     63: "sixty-three",
     68: "sixty-eight",
+    72: "seventy-two",
+    75: "seventy-five",
 }
 
 
