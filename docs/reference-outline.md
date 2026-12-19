@@ -65,6 +65,14 @@ same sections get revised titles.
 Release builders use the reference identities specified for their respective
 releases.
 
+The default public whole-Bible index uses Catholic presentation order per
+[Catechism §120](https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html) in
+[v0.6.19](../releases/v0.6.19.md): reorder complete book blocks only, with
+**1–2 Maccabees** immediately after **Esther** and the **Malachi → Matthew →
+Mark → Luke → John → Acts** transition. Editorial content retains v0.6.17
+provenance. Reproduce with `sacra73.reference_presentation` from a source
+directory containing the historical v0.6.17 outline bytes.
+
 Each leaf needs inclusive `start` and `end` native locators such as
 `GEN.1.1` and `GEN.1.31`. Resolve labels exactly, including any bridge,
 segment suffix or structural locator. A cross-chapter leaf needs a
