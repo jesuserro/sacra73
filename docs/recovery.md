@@ -541,13 +541,19 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
   --review "$GROWTH_XV_REVIEWS" --prior-scope releases/v0.6.11-structure-approval.json
 ```
 
-The reference, fingerprint and observatory datasets use version 0.17.0. The
-alternatives keep version 0.2.0 and the exact v0.6.11 alternative payload
-bytes. Scoped distribution awaits independent editorial acceptance recorded in
-`releases/v0.6.12.json` and a structure-approval decision. Private proposals,
-reviews and Director build evidence belong under `director-v06/v0612-private` and
-`director-v06/v0612-review`. GitHub release artifacts and canonical activation
-follow separate rehearsal and publication gates.
+After approval, the cumulative 52-reference and three-alternative bundle is
+scoped in [../releases/v0.6.12-structure-approval.json](../releases/v0.6.12-structure-approval.json).
+The technical manifest [../releases/v0.6.12.json](../releases/v0.6.12.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.17.0. Alternatives keep
+version 0.2.0 and the exact v0.6.11 alternative payload bytes. Expected manifest
+`fd8d319f374e02ecdfc23fc2b3773766766121c2ccf8a75a781ca35756be2126` and checksums
+`7c38931365070b7d44e8aac98649c199c2921d08d44a958a485976c1ca973912`
+(66 files). Payloads are distributed on the GitHub v0.6.12 release, not under the
+`releases/` source tree. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The Director build under
+`director-v06/v0612-review/build2` (66 files) must reproduce byte for byte with
+the published reviews and prior scope.
 
 ## v0.6.11 Reference Outline Growth XIV (Nahum through Malachi)
 

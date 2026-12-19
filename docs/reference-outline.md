@@ -225,15 +225,19 @@ Malachi 2:17–3:5 and 3:13–4:3). Scoped distribution is approved under
 `s73.ref.hab`, `s73.ref.zep`, `s73.ref.hag`, `s73.ref.zec` and `s73.ref.mal`
 for this wave.
 
-Acts and Romans revision-1 proposals for v0.6.12 are under private Director
-review. They cover 1007 and 434 native units in 75 and 37 terminal sections
-without gaps or overlaps in the pinned witness. Acts preserves the narrative
+The Director independently accepted the v0.6.12 Acts and Romans revision-1
+proposals on 2026-12-19. They cover 1007 and 434 native units in 75 and 38
+terminal sections (82 and 46 new sections) without gaps or overlaps in the
+pinned witness; neither book has structural units. Acts preserves the narrative
 movement from Jerusalem through Judea and Samaria, the Gentile missions, the
 Jerusalem council, Paul's journeys, his trials and the preaching in Rome.
-Romans preserves the argument in blocks 5–8, 9–11 and 12–15, including WEBC
-native variants at Romans 14:24–14:26 and 16:25 without relabelling verses.
-Release builders recognize `s73.ref.act` and `s73.ref.rom` for the pending
-[v0.6.12.md](../releases/v0.6.12.md) candidate once independently accepted.
+Romans preserves the argument in blocks 5–8, 9–11 and 12–15, with the WEBC
+doxology at Romans 14:24–14:26 and an empty witness marker at 16:25 without
+relabelling verses. Five cross-chapter leaves are used (four in Acts and one in
+Romans). Scoped distribution is approved under
+[S73-20261219-GROWTH-17](../releases/v0.6.12-structure-approval.json); see
+[v0.6.12.md](../releases/v0.6.12.md). Release builders recognize `s73.ref.act`
+and `s73.ref.rom` for this wave.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
