@@ -382,3 +382,20 @@ Director build manifest for this release pins SHA-256
 `dcdb3a333abc386259835c0684ce514c7b4767eb22e7d927cb41428ff5734d01` for
 `structure-manifest.json` and `7dd914e91232eee61b64d9c064c3964ba40a97028401c69859225ac2f9fc7317`
 for `SHA256SUMS` (47 files).
+
+## v0.6.5 Biblical Connections III (Luke and John)
+
+After approval, Luke and John revision 1 and the four-Gospel observatory are
+scoped in `releases/v0.6.5-luke-connections-approval.json`,
+`releases/v0.6.5-john-connections-approval.json` and
+`releases/v0.6.5-observatory-approval.json`. The technical manifest
+`releases/v0.6.5.json` maps prefixed release asset names to bundle SHA-256
+values. Payloads are distributed on the GitHub v0.6.5 release, not under the
+`releases/` source tree.
+
+Regeneration uses the pinned `ACCEPTED` registry in
+`sacra73.relational_observatory` plus the published Matthew and Mark connection
+bytes. Display v1 (Matthew alone) and display v2 (Matthew and Mark) must still
+match the v0.5.1 and v0.5.3 approved hashes recorded in `growth_bundles`.
+Database activation and export follow the same rollback-first rehearsal policy
+as prior connection waves; canonical apply remains Director-owned.

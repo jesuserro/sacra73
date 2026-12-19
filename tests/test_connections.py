@@ -351,7 +351,12 @@ def test_release_preserves_historical_dataset_pointers() -> None:
 
 
 def test_mark_dataset_is_registered_with_the_same_gates() -> None:
-    assert xref.SOURCE_BOOKS == {"s73.xref.mat": "MAT", "s73.xref.mrk": "MRK"}
+    assert xref.SOURCE_BOOKS == {
+        "s73.xref.mat": "MAT",
+        "s73.xref.mrk": "MRK",
+        "s73.xref.luk": "LUK",
+        "s73.xref.jhn": "JHN",
+    }
     link = mapped("MRK.1.1", "MRK.1.2", ("ISA.7.1", "ISA.7.1"))
     mark = proposal(link, unresolved("alpha"), dataset="s73.xref.mrk")
     with pytest.raises(ValueError, match="source must lie in MRK"):
@@ -433,3 +438,44 @@ def test_v053_release_keeps_v052_pointers_and_binds_approvals() -> None:
         meta.content_sha256 for meta in obs.ACCEPTED.values()
     }
     assert bundles[1]["display_version"] == 2
+
+
+def test_v065_release_keeps_v064_pointers_and_binds_approvals() -> None:
+    previous = json.loads((ROOT / "releases/v0.6.4.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.6.5.json").read_bytes())
+    assert current["software_version"] == "0.6.5"
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    for key in ("connections_bundle", "relational_observatory", "structure_bundle"):
+        assert current[key] == previous[key], key
+    assert current["datasets"][:-3] == previous["datasets"]
+    assert "pending_candidates" not in current
+    bundles = current["growth_bundles"]
+    assert len(bundles) == len(previous["growth_bundles"]) + 3
+    assert bundles[:2] == previous["growth_bundles"]
+    assert [item["kind"] for item in bundles[2:]] == [
+        "connections",
+        "connections",
+        "relational-observatory",
+    ]
+    names: set[str] = set()
+    for item, added in zip(bundles[2:], current["datasets"][-3:], strict=True):
+        assert item["status"] == "approved-scoped"
+        approval = (ROOT / "releases" / item["approval"]).read_bytes()
+        assert hashlib.sha256(approval).hexdigest() == item["approval_sha256"]
+        decision = json.loads(approval)
+        assert decision["decision"] == item["decision"]
+        assets = item["assets"]
+        manifest = [a for a in assets.values() if a["bundle_name"] == "manifest.json"]
+        assert [a["sha256"] for a in manifest] == [added["manifest_sha256"]]
+        payload = {a["bundle_name"]: a["sha256"] for a in assets.values()}
+        for name, sha in decision["payload_sha256"].items():
+            assert payload[name] == sha
+        assert not names & set(assets)
+        names |= set(assets)
+    assert bundles[2]["dataset"] == "s73.xref.luk"
+    assert bundles[3]["dataset"] == "s73.xref.jhn"
+    assert bundles[2]["content_sha256"] in {
+        meta.content_sha256 for meta in obs.ACCEPTED.values()
+    }
+    assert bundles[4]["display_version"] == 2
+    assert len(bundles[4]["inputs"]) == 4

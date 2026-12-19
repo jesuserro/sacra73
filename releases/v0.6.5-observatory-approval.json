@@ -1,0 +1,71 @@
+{
+  "status": "approved",
+  "method": "s73.obs.relational",
+  "method_version": 1,
+  "method_sha256": "fc1b9d8f1c94563b8ad09fdd075882b66d544cc147cd97117b70c099c35806de",
+  "display_version": 2,
+  "inputs": [
+    {
+      "dataset": "s73.xref.mat",
+      "revision": 1,
+      "content_sha256": "50287ec3ef0307f5b890f2b47caa27032ab1ae88e0536d7f817d071515cbf83f",
+      "connections_sha256": "11b088088a1983b35cc6efc7d1d50dcbc6f042c9f733e0a5691cc5d9c5ba49d2",
+      "coverage": "partial",
+      "decision": "S73-20261218-CONNECTIONS-01",
+      "source_book": "MAT"
+    },
+    {
+      "dataset": "s73.xref.mrk",
+      "revision": 1,
+      "content_sha256": "f5af9cef2acb6c9ea0552222b8e69816282485b237475efc4e3ed95a6afa87fa",
+      "connections_sha256": "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092",
+      "coverage": "partial",
+      "decision": "S73-20261218-CONNECTIONS-02",
+      "source_book": "MRK"
+    },
+    {
+      "dataset": "s73.xref.luk",
+      "revision": 1,
+      "content_sha256": "83ec4b5fa3330249b165f59cb206eb12aad7b4786349f18e6b52d5783bea2548",
+      "connections_sha256": "4217839b7868dc9a6b90b16515ae2fe4e91a96819af85b8f71fcfa8e27ab1611",
+      "coverage": "partial",
+      "decision": "S73-20261219-CONNECTIONS-03",
+      "source_book": "LUK"
+    },
+    {
+      "dataset": "s73.xref.jhn",
+      "revision": 1,
+      "content_sha256": "27b806ef263a4e024b12677ee4d60384a3fac92c4457ea10bf53c2a50a762331",
+      "connections_sha256": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
+      "coverage": "partial",
+      "decision": "S73-20261219-CONNECTIONS-04",
+      "source_book": "JHN"
+    }
+  ],
+  "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+  "formats": [
+    "svg",
+    "csv"
+  ],
+  "fields": [
+    "source-book-sections",
+    "target-book-link-counts",
+    "relation-counts",
+    "confidence-counts",
+    "resolution-counts",
+    "unit-counts",
+    "link-ids",
+    "native-locators",
+    "input-digests-and-decisions"
+  ],
+  "payload_sha256": {
+    "relational-observatory.svg": "942ff651e95913f2825aafe8e0d836e34ae1ad9f94cf8f3ce1c2a81cbe7345f8",
+    "relational-observatory.csv": "75be5a8040464623bf7eca3b9377f328392a51a42dd3d4c7029f28acf4f5599a",
+    "NOTICE.txt": "fb348bc0ce401c2cde29da880dafc7f5ed6e981d07369b5a42f3c857721e8349"
+  },
+  "use": "public-distribution",
+  "design_license": "CC-BY-4.0",
+  "factual_license": "CC0-1.0",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261219-OBSERVATORY-03"
+}

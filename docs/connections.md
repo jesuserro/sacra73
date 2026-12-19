@@ -12,6 +12,16 @@ exact revision-1 digest after independent editorial review and approved its
 JSON and CSV distribution under
 [S73-20261218-CONNECTIONS-02](../releases/v0.5.3-mark-connections-approval.json).
 
+Version 0.6.5 adds Luke and John: datasets `s73.xref.luk` and `s73.xref.jhn`
+revision 1, with the same basis, model and gates. The Director accepted the
+exact revision-1 digests after independent editorial review and approved their
+JSON and CSV distribution under
+[S73-20261219-CONNECTIONS-03](../releases/v0.6.5-luke-connections-approval.json)
+and
+[S73-20261219-CONNECTIONS-04](../releases/v0.6.5-john-connections-approval.json).
+The four-Gospel relational observatory display is approved under
+[S73-20261219-OBSERVATORY-03](../releases/v0.6.5-observatory-approval.json).
+
 ## Source gate decision
 
 The Director recorded the source decision for this pilot on 2026-12-18.
@@ -40,6 +50,12 @@ A link is proposed only when the source book's own wording supports it:
   what is written that gives no words, such as "as it is written about him",
   is also recorded as a reference. Its target stays unresolved when no
   passage can be singled out.
+
+`relation` records how the source book's own wording introduces the link
+(quotation formula or named event). `resolution` and `confidence` record
+target certainty: a source may quote words (`explicit-quotation`) while the
+target stays `unresolved` with no confidence when no single native range is
+identified.
 
 Each dataset is read on its own. Mark's links are justified from Mark's
 wording and are not copied from the Matthew dataset.
@@ -77,8 +93,9 @@ immutable.
   ranges, witness, versification and proposal provenance.
 
 Each dataset has exactly one registered source book: `s73.xref.mat` for
-Matthew and `s73.xref.mrk` for Mark. Registration is the only model change
-for a new source book. The `004-connections` schema already accepts any
+Matthew, `s73.xref.mrk` for Mark, `s73.xref.luk` for Luke and
+`s73.xref.jhn` for John. Registration is the only model change for a new
+source book. The `004-connections` schema already accepts any
 `s73.xref.<book>` dataset, and an isolated database test loads a second
 dataset beside the first and reuses their shared endpoints.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.5
+
+- Registered Luke and John as connection source books (`s73.xref.luk`, `s73.xref.jhn`) with synthetic four-Gospel relational observatory regression; display v2 remains generic and method v1 is unchanged. Both revision-1 payloads were independently accepted.
+- Pinned Luke and John in `relational_observatory.ACCEPTED` and approved the exact connection and four-Gospel observatory bundles under S73-20261219-CONNECTIONS-03, S73-20261219-CONNECTIONS-04 and S73-20261219-OBSERVATORY-03, retaining every v0.6.4 dataset pointer, connection bundle, relational observatory and structure bundle. No schema or dependency change.
+- Marked v0.6.5 as published in the roadmap.
+
+See the [v0.6.5 notes](releases/v0.6.5.md).
+
 ## v0.6.4
 
 - Supported reference identities for Wisdom and Sirach (`s73.ref.wis`, `s73.ref.sir`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; both are independently accepted.
