@@ -2297,7 +2297,7 @@ def test_v0610_release_keeps_v069_pointers_and_lists_pending_structure() -> None
     assert pending["s73.ref.hos"]["units"] == 197
     assert pending["s73.ref.hos"]["leaves"] == 19
     assert pending["s73.ref.hos"]["content_sha256"] == (
-        "507d83af8d6a36a52dd3a16483972f24a2ed5fa95ab426fccf69647bf0bec553"
+        "a4f59ab9a0712f456af41f3c498b279c8e444fe0e3c2c5d0f069a854746b9b86"
     )
     assert pending["s73.ref.jol"]["units"] == 73
     assert pending["s73.ref.jol"]["leaves"] == 10
@@ -2307,14 +2307,14 @@ def test_v0610_release_keeps_v069_pointers_and_lists_pending_structure() -> None
     assert pending["s73.ref.amo"]["units"] == 146
     assert pending["s73.ref.amo"]["leaves"] == 26
     assert pending["s73.ref.amo"]["content_sha256"] == (
-        "91afffeaeeb8e874fba8e4342f829d5f787cbdb1159b4fc0a908bc8c843476a7"
+        "d693f54f39d0adb65d892464b01d505d2377ac69a8f0d6171488a28ced88d0fc"
     )
     assert pending["s73.ref.oba"]["units"] == 21
     assert pending["s73.ref.oba"]["leaves"] == 4
     assert pending["s73.ref.jon"]["units"] == 48
     assert pending["s73.ref.jon"]["leaves"] == 9
     assert pending["s73.ref.jon"]["content_sha256"] == (
-        "477d0da196dabc63d14760bc34d6ab85254d6ba262a87b30c9c5b365f0936546"
+        "fe0f59f682674a0c970a06cf5b90536d5250839ed171130c9ffbd3de69245b02"
     )
     assert pending["s73.ref.mic"]["units"] == 105
     assert pending["s73.ref.mic"]["leaves"] == 19
