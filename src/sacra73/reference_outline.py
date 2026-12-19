@@ -44,6 +44,9 @@ SUPPORTED_REFERENCES = {
             "2CH",
             "EZR",
             "NEH",
+            "TOB",
+            "JDT",
+            "EST",
         )
     },
 }

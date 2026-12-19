@@ -52,7 +52,8 @@ The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
 `s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`,
 `s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg`,
 `s73.ref.rut`, `s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki`, `s73.ref.2ki`,
-`s73.ref.1ch`, `s73.ref.2ch`, `s73.ref.ezr` or `s73.ref.neh`, status `pending`, the WEBC witness tuple
+`s73.ref.1ch`, `s73.ref.2ch`, `s73.ref.ezr`, `s73.ref.neh`, `s73.ref.tob`,
+`s73.ref.jdt` or `s73.ref.est`, status `pending`, the WEBC witness tuple
 `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
@@ -108,6 +109,21 @@ and tribe without dividing a list, and 2 Chronicles follows only the kings
 of Judah in its own order. Ezra keeps the correspondence of chapter 4 in
 its native position, and Nehemiah keeps its list of returnees separate
 from the parallel list in Ezra 2.
+
+The v0.6.1 revision-1 proposals for Tobit, Judith and Esther are pending
+independent editorial review. They cover 788 native units in 78 terminal
+sections: Tobit 244 units in 26 leaves, Judith 339 in 28 and Esther 205
+in 24. All three books contain only numbered units in the pinned witness
+and preserve its native order without gaps or overlaps. Tobit follows the
+trials, journey, marriage, return and Raphael's revelation to Tobit's hymn
+and testament. Judith keeps the campaign and siege in two navigable halves
+before Judith's own action. Esther has canonical identity `EST` and WEBC
+native book prefix `ESG`, like Daniel. Its Greek additions stay inside the
+native units that contain them, such as Mordecai's dream in ESG 1:1, the
+edicts in ESG 3:13 and 8:13, the prayers in ESG 4:18–47 and the
+interpretation in ESG 10:4–14. Their titles identify them where the text
+makes them distinct. The witness skips ESG 4:6, 9:5 and 9:30, and the
+outline does not renumber them.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
