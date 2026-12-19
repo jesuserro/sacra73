@@ -1192,8 +1192,9 @@ def test_growth_v_wave_table_is_cumulative_and_drives_the_cli(
         "v0.6.4",
         "v0.6.7",
         "v0.6.8",
+        "v0.6.9",
     ]
-    assert growth_v.LATEST == "v0.6.8"
+    assert growth_v.LATEST == "v0.6.9"
     v060 = growth_v.WAVES["v0.6.0"]
     assert v060.prior_version == "v0.5.4"
     assert v060.dataset_version == "0.7.0"
@@ -1352,7 +1353,6 @@ def test_growth_v_wave_table_is_cumulative_and_drives_the_cli(
     assert webc.digest(v067_scope) == v068.prior_scope_sha256
     assert json.loads(v067_scope)["decision"] == v068.prior_decision
     v068_order = growth_v.outlines("v0.6.8")
-    assert v068_order == growth_v.outlines()
     assert v068_order == (
         *order[: -len(bundle.ALTERNATIVES)],
         *v068.new_references,
@@ -1363,7 +1363,29 @@ def test_growth_v_wave_table_is_cumulative_and_drives_the_cli(
         *growth_v.previous_decisions("v0.6.7"),
         v068.prior_decision,
     )
-    assert growth_v.previous_decisions() == growth_v.previous_decisions("v0.6.8")
+
+    v069 = growth_v.WAVES["v0.6.9"]
+    assert v069.new_references == ("s73.ref.ezk",)
+    assert ref.SUPPORTED_REFERENCES[v069.new_references[0]] == "EZK"
+    assert v069.prior_version == "v0.6.8"
+    assert v069.dataset_version == "0.14.0"
+    assert v069.notice_title == "Reference Outline Growth XII candidate"
+    v068_scope = (ROOT / "releases/v0.6.8-structure-approval.json").read_bytes()
+    assert webc.digest(v068_scope) == v069.prior_scope_sha256
+    assert json.loads(v068_scope)["decision"] == v069.prior_decision
+    v069_order = growth_v.outlines("v0.6.9")
+    assert v069_order == growth_v.outlines()
+    assert v069_order == (
+        *v068_order[: -len(bundle.ALTERNATIVES)],
+        *v069.new_references,
+        *bundle.ALTERNATIVES,
+    )
+    assert len(v069_order) == 41
+    assert growth_v.previous_decisions("v0.6.9") == (
+        *growth_v.previous_decisions("v0.6.8"),
+        v069.prior_decision,
+    )
+    assert growth_v.previous_decisions() == growth_v.previous_decisions("v0.6.9")
     for call in (growth_v.outlines, growth_v.previous_decisions):
         with pytest.raises(ValueError, match=r"unknown v0\.6\.x growth release"):
             call("v0.5.4")
@@ -1386,6 +1408,7 @@ def test_growth_v_wave_table_is_cumulative_and_drives_the_cli(
         ("v0.6.4", 33),
         ("v0.6.7", 34),
         ("v0.6.8", 37),
+        ("v0.6.9", 38),
     ):
         assert len(growth_v.outlines(version)) - len(bundle.ALTERNATIVES) == references
         selected = ["--version", version]
@@ -1425,7 +1448,18 @@ def test_growth_v_wave_table_is_cumulative_and_drives_the_cli(
     with pytest.raises(SystemExit):
         growth_v.main([*base, "--reference", *[str(missing)] * 36, *tail])
     with pytest.raises(FileNotFoundError):
-        growth_v.main([*base, "--reference", *[str(missing)] * 37, *tail])
+        growth_v.main([*base, "--reference", *[str(missing)] * 38, *tail])
+    with pytest.raises(FileNotFoundError):
+        growth_v.main(
+            [
+                *base,
+                "--version",
+                "v0.6.8",
+                "--reference",
+                *[str(missing)] * 37,
+                *tail,
+            ]
+        )
     with pytest.raises(FileNotFoundError):
         growth_v.main(
             [
@@ -1908,8 +1942,7 @@ def test_growth_v068_rejects_wrong_proposal_count(
 def test_v068_release_keeps_v067_pointers_and_binds_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.6.7.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.8.json").read_bytes())
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    assert current["software_version"] == project["project"]["version"] == "0.6.8"
+    assert current["software_version"] == "0.6.8"
     assert current["database_schema_version"] == previous["database_schema_version"]
     for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
         assert current[key] == previous[key], key
@@ -1986,6 +2019,114 @@ def test_v068_release_keeps_v067_pointers_and_binds_approval() -> None:
         and item["manifest"] == structure["manifest_url"]
         and item["dataset_version"] == "0.13.0"
         for item in current["datasets"][-3:]
+    )
+
+
+def test_growth_v069_rejects_wrong_proposal_count(
+    inputs: Inputs, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert growth.COUNTS[41] == "forty-one"
+    version = "v0.6.9"
+    wave = growth_v.WAVES[version]
+    order = growth_v.outlines(version)
+    alternatives = len(bundle.ALTERNATIVES)
+    reference_count = len(order) - alternatives
+    prior = tmp_path / "prior-scope.json"
+    baseline = ref.json_bytes({"revisions": [], "decision": wave.prior_decision})
+    prior.write_bytes(baseline)
+    monkeypatch.setitem(
+        growth_v.WAVES,
+        version,
+        replace(wave, prior_scope_sha256=webc.digest(baseline)),
+    )
+    genesis = inputs.references[0].read_text()
+    references: list[Path] = []
+    for outline in order[: reference_count - 1]:
+        book = ref.SUPPORTED_REFERENCES[outline]
+        path = tmp_path / f"{book}-short.json"
+        path.write_text(
+            genesis.replace(ref.OUTLINE, outline).replace("GEN.", f"{book}.")
+        )
+        references.append(path)
+    reviews = tmp_path / "reviews.json"
+    reviews.write_bytes(
+        ref.json_bytes(
+            {
+                key: asdict(
+                    ref.Review("accepted", "0" * 64, "Independent", "2026-12-19")
+                )
+                for key in wave.new_references
+            }
+        )
+    )
+    with pytest.raises(PermissionError, match=r"forty-one proposals in v0\.6\.9 order"):
+        growth_v.build(
+            inputs.archive,
+            references,
+            inputs.alternatives,
+            reviews,
+            prior,
+            version,
+        )
+
+
+def test_v069_release_keeps_v068_pointers_and_lists_pending_structure() -> None:
+    previous = json.loads((ROOT / "releases/v0.6.8.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.6.9.json").read_bytes())
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert current["software_version"] == project["project"]["version"] == "0.6.9"
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    for key in (
+        "connections_bundle",
+        "relational_observatory",
+        "structure_bundle",
+        "growth_bundles",
+        "datasets",
+        "consolidation_audit",
+    ):
+        assert current[key] == previous[key], key
+    assert "pending_candidates" not in previous
+    wave = growth_v.WAVES["v0.6.9"]
+    (structure,) = current["pending_candidates"]
+    assert structure["kind"] == "structure"
+    assert structure["status"] == "pending-private-candidate"
+    assert structure["builder"] == growth_v.__name__
+    assert structure["manifest_url"] is None
+    assert structure["prior_scope"] == previous["structure_bundle"]["approval"]
+    assert structure["prior_scope_sha256"] == wave.prior_scope_sha256
+    assert (
+        structure["prior_scope_sha256"]
+        == previous["structure_bundle"]["approval_sha256"]
+    )
+    assert structure["prior_decision"] == wave.prior_decision
+    assert structure["prior_decision"] == previous["structure_bundle"]["decision"]
+    assert structure["witness_sha256"] == ref.WITNESS[-1]
+    assert structure["fingerprint_method_sha256"] == bundle.METHOD_SHA256
+    assert [item["dataset_version"] for item in structure["datasets"]] == [
+        "0.14.0",
+        "0.2.0",
+        "0.14.0",
+        "0.14.0",
+    ]
+    assert [item["outline"] for item in structure["pending_references"]] == list(
+        wave.new_references
+    )
+    pending = {item["outline"]: item for item in structure["pending_references"]}
+    assert pending["s73.ref.ezk"]["units"] == 1273
+    assert pending["s73.ref.ezk"]["leaves"] == 63
+    assert pending["s73.ref.ezk"]["content_sha256"] == (
+        "4c9cf4a6ce96d5c1e7e75c2243800eb402820946723a403557c2350cdb16cc37"
+    )
+    assert all(
+        item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
+        for item in structure["pending_references"]
+    )
+    assert set(structure["editorial_review"]) == set(wave.new_references)
+    scope = (ROOT / "releases" / structure["prior_scope"]).read_bytes()
+    assert webc.digest(scope) == structure["prior_scope_sha256"]
+    prior = json.loads(scope)
+    assert [item["outline"] for item in prior["revisions"]] == list(
+        growth_v.outlines("v0.6.8")
     )
 
 

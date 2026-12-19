@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.9
+
+- Supported reference identity for Ezekiel (`s73.ref.ezk`) with synthetic regression coverage. Private revision-1 proposal, evidence, observatory and historical v0.6.8 reproduction remain outside the repository; editorial review is pending.
+- Added the v0.6.9 entry to `growth_v_bundle` for 38 reference outlines and three unchanged alternatives on the exact v0.6.8 scope (`prior_scope_sha256` `dbed262b…`, prior decision `S73-20261219-GROWTH-13`), with reference, fingerprint and observatory datasets 0.14.0 on approval and alternatives at 0.2.0. The v0.4.7 through v0.6.8 builds still reproduce their published bundles byte for byte.
+- Recorded pending candidate metadata in `releases/v0.6.9.json` (Ezekiel 1,273 units, 63 leaves, content digest `4c9cf4a6…`) while retaining every v0.6.8 dataset pointer, connection bundle, relational observatory and consolidation audit. No schema or dependency change beyond the package version.
+
+See the [v0.6.9 notes](releases/v0.6.9.md).
+
 ## v0.6.8
 
 - Bound Director-approved scoped distribution for Jeremiah, Lamentations and Baruch under [S73-20261219-GROWTH-13](releases/v0.6.8-structure-approval.json) with exact `v0.6.8-structure-approval.json`, manifest `74c4eaf795c5216e9b4eddb2cbfbc359c4c8f93fa166d15ffe676f02918871aa` and checksums `f21ba5dbc04bc220519758a43580db27b31a94c0ff3e881f6d3c852e33ca3a69`.

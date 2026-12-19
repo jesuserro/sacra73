@@ -59,6 +59,7 @@ SUPPORTED_REFERENCES = {
             "JER",
             "LAM",
             "BAR",
+            "EZK",
         )
     },
 }
