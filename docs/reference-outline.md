@@ -110,8 +110,8 @@ of Judah in its own order. Ezra keeps the correspondence of chapter 4 in
 its native position, and Nehemiah keeps its list of returnees separate
 from the parallel list in Ezra 2.
 
-The v0.6.1 revision-1 proposals for Tobit, Judith and Esther are pending
-independent editorial review. They cover 788 native units in 78 terminal
+The Director independently accepted the v0.6.1 Tobit, Judith and Esther
+revision-1 proposals on 2026-12-19. They cover 788 native units in 78 terminal
 sections: Tobit 244 units in 26 leaves, Judith 339 in 28 and Esther 205
 in 24. All three books contain only numbered units in the pinned witness
 and preserve its native order without gaps or overlaps. Tobit follows the

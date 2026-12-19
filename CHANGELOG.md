@@ -2,9 +2,9 @@
 
 ## v0.6.1
 
-- Supported reference identities for Tobit, Judith and Esther (`s73.ref.tob`, `s73.ref.jdt`, `s73.ref.est`) with synthetic regression coverage, including Esther's canonical `EST` identity over native `ESG` locators. Private revision-1 proposals and evidence remain outside the repository, pending independent editorial review.
+- Supported reference identities for Tobit, Judith and Esther (`s73.ref.tob`, `s73.ref.jdt`, `s73.ref.est`) with synthetic regression coverage, including Esther's canonical `EST` identity over native `ESG` locators. Private revision-1 proposals and evidence remain outside the repository; all three are independently accepted.
 - Added the v0.6.1 entry to `growth_v_bundle` for 25 reference outlines and three unchanged alternatives on the exact v0.6.0 scope, with reference, fingerprint and observatory datasets 0.8.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7, v0.5.2, v0.5.4 and v0.6.0 builds still reproduce their published bundles byte for byte.
-- Listed the 25-reference structure bundle as a pending private candidate, retaining every v0.6.0 dataset pointer and bundle. No schema or dependency change.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-08, retaining every v0.6.0 dataset pointer, connection bundle and relational observatory. No schema or dependency change.
 - Marked v0.6.0 as published in the roadmap.
 
 See the [v0.6.1 notes](releases/v0.6.1.md).
