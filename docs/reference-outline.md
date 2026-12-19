@@ -143,6 +143,21 @@ Heliodorus and the high-priestly crisis through the martyrdoms and
 Judas's victories under Antiochus Epiphanes, the campaigns under
 Antiochus Eupator, and Nicanor.
 
+The Director independent coverage review accepted the v0.6.3 Job, Proverbs,
+Ecclesiastes and Song of Songs revision-1 proposals on 2026-12-19. They
+cover 2,324 native units in 159 terminal sections: Job 1,070 units in 63
+leaves, Proverbs 915 in 52, Ecclesiastes 222 in 28 and Song of Songs 117
+in 16. All four books contain only numbered units in the pinned witness
+and preserve its native order without gaps or overlaps. Job keeps its
+prose frame, the three dialogue cycles with Eliphaz, Bildad and Zophar in
+the shape the witness presents, the wisdom poem, Job's final defence,
+Elihu and the LORD's speeches. Proverbs follows the collections the text
+marks (instructions 1–9, Solomon's proverbs, words of the wise, Hezekiah's
+collection, Agur, Lemuel and the capable wife). Ecclesiastes keeps the
+title, motto, the Teacher's reflections and the epilogue without an
+imposed scheme. Song of Songs groups the lovers' poems by speaker changes
+and refrains as the text marks them, without allegorical titles.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

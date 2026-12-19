@@ -103,6 +103,10 @@ def test_whole_units_in_source_order(
         "EST",
         "1MA",
         "2MA",
+        "JOB",
+        "PRO",
+        "ECC",
+        "SNG",
     ],
 )
 def test_expansion_proposal_resolves_without_extending_pilots(

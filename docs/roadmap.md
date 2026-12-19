@@ -28,8 +28,8 @@ its artifacts are separate gates.
 | v0.5.4 | Published. Samuel and Kings. Original 1 and 2 Samuel and 1 and 2 Kings reference outlines (revision 1), independently reviewed and published in the cumulative 18-reference bundle under a scoped rights decision. |
 | v0.6.0 | Published. Chronicles, Ezra and Nehemiah. Original 1 and 2 Chronicles, Ezra and Nehemiah reference outlines (revision 1), independently reviewed and published in the cumulative 22-reference bundle under a scoped rights decision. |
 | v0.6.1 | Published. Tobit, Judith and Esther. Original reference outlines, independently reviewed and published in the cumulative 25-reference bundle under a scoped rights decision. |
-| v0.6.2 | 1 and 2 Maccabees. Original reference outlines, independently reviewed and published in the cumulative 27-reference bundle under a scoped rights decision. |
-| v0.6.3 | Job, Proverbs, Ecclesiastes and Song of Songs. Original reference outlines, independently reviewed, for the cumulative 31-reference bundle under a scoped rights decision. |
+| v0.6.2 | Published. 1 and 2 Maccabees. Original reference outlines, independently reviewed and published in the cumulative 27-reference bundle under a scoped rights decision. |
+| v0.6.3 | Job, Proverbs, Ecclesiastes and Song of Songs. Original reference outlines, independently reviewed by Director coverage review, for the cumulative 31-reference bundle under a scoped rights decision. |
 | v0.6.4 | Wisdom and Sirach. Original reference outlines, independently reviewed, for the cumulative 33-reference bundle under a scoped rights decision. |
 | v0.6.5 | [Biblical Connections III](connections.md). Explicit citation pilots from Luke and John under the same evidence and rights gates, and a relational observatory over the four Gospels. |
 | v0.6.6 | Consolidation audit of all 33 reference outlines: titles, boundaries, coverage and method consistency through scoped proposals and independent review. |
