@@ -1785,7 +1785,7 @@ def test_v067_release_keeps_v066_pointers_and_lists_pending_structure() -> None:
     )
     pending = {item["outline"]: item for item in structure["pending_references"]}
     assert pending["s73.ref.isa"]["units"] == 1292
-    assert pending["s73.ref.isa"]["leaves"] == 74
+    assert pending["s73.ref.isa"]["leaves"] == 83
     assert all(
         item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
         for item in structure["pending_references"]
