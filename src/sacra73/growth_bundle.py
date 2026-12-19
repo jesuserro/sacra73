@@ -49,7 +49,9 @@ COUNTS = {
     63: "sixty-three",
     68: "sixty-eight",
     72: "seventy-two",
+    73: "seventy-three",
     75: "seventy-five",
+    76: "seventy-six",
 }
 
 

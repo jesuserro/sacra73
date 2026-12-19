@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.6.17
+
+- Prepared Revelation reference outline Growth XX candidate: `s73.ref.rev` revision 1
+  on the exact v0.6.16 scope (`7232f68afd9c6e3f23d7b2396eeba6cc2ec9c12e9726b3ef9fc62ca269989f3b`).
+  Pending digest `90ad475a574f1af6aec7dc0392d80522905beed30360e7316257a4cf7b76f939` reflects
+  Director title pass on ten section IDs (ranges unchanged); native coverage recomputed at 404 numbered units, 41 terminal leaves and 51
+  sections with zero structural units and one justified cross-chapter leaf
+  (`REV.10.1`–`REV.11.14`). Private revision-1 proposal, preview, coverage and
+  fingerprint evidence live under `director-v06/v0617-private/`; editorial review
+  is pending in `director-v06/v0617-review/reviews.json`.
+- Added `growth_v_bundle` v0.6.17 wave (dataset 0.22.0) and pending
+  `releases/v0.6.17.json` manifest while retaining every approved v0.6.16 pointer,
+  connections, observatory and consolidation audit. Alternatives remain 0.2.0. No
+  schema change or dependency pin change. GitHub publication and canonical
+  activation remain separate gates.
+
+See the [v0.6.17 notes](releases/v0.6.17.md).
+
 ## v0.6.16
 
 - Bound Director-approved scoped distribution for James, 1–2 Peter, 1–3 John and Jude under [S73-20261219-GROWTH-21](releases/v0.6.16-structure-approval.json) with exact `v0.6.16-structure-approval.json` (`7232f68afd9c6e3f23d7b2396eeba6cc2ec9c12e9726b3ef9fc62ca269989f3b`), manifest `a7d215578865e10a4ab1fedc66f8ef3fced72cd08a44cc133ae9411a9bcc3e80` and checksums `a6d84735dc17dc386ba324707b4feff6de0861ed892741a38d092e215534aefd` (Director build verified twice at candidate HEAD `54ce7b3`).
