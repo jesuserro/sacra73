@@ -225,6 +225,16 @@ Malachi 2:17–3:5 and 3:13–4:3). Scoped distribution is approved under
 `s73.ref.hab`, `s73.ref.zep`, `s73.ref.hag`, `s73.ref.zec` and `s73.ref.mal`
 for this wave.
 
+Acts and Romans revision-1 proposals for v0.6.12 are under private Director
+review. They cover 1007 and 434 native units in 75 and 37 terminal sections
+without gaps or overlaps in the pinned witness. Acts preserves the narrative
+movement from Jerusalem through Judea and Samaria, the Gentile missions, the
+Jerusalem council, Paul's journeys, his trials and the preaching in Rome.
+Romans preserves the argument in blocks 5–8, 9–11 and 12–15, including WEBC
+native variants at Romans 14:24–14:26 and 16:25 without relabelling verses.
+Release builders recognize `s73.ref.act` and `s73.ref.rom` for the pending
+[v0.6.12.md](../releases/v0.6.12.md) candidate once independently accepted.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

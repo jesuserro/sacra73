@@ -515,6 +515,40 @@ follow separate rehearsal and publication gates. The Director build under
 `director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
 the published reviews and prior scope.
 
+## v0.6.12 Reference Outline Growth XV (Acts and Romans)
+
+Provide the revision-1 Acts and Romans reference inputs together with the 50
+v0.6.11 reference inputs and the three original alternatives on the exact v0.6.11
+structure scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.12 "$USFM_ARCHIVE" .webc/v0612-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
+  "$WISDOM_REF" "$SIRACH_REF" "$ISAIAH_REF" \
+  "$JEREMIAH_REF" "$LAMENTATIONS_REF" "$BARUCH_REF" "$EZEKIEL_REF" \
+  "$HOSEA_REF" "$JOEL_REF" "$AMOS_REF" "$OBADIAH_REF" "$JONAH_REF" "$MICAH_REF" \
+  "$NAHUM_REF" "$HABAKKUK_REF" "$ZEPHANIAH_REF" "$HAGGAI_REF" "$ZECHARIAH_REF" \
+  "$MALACHI_REF" "$ACTS_REF" "$ROMANS_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_XV_REVIEWS" --prior-scope releases/v0.6.11-structure-approval.json
+```
+
+The reference, fingerprint and observatory datasets use version 0.17.0. The
+alternatives keep version 0.2.0 and the exact v0.6.11 alternative payload
+bytes. Scoped distribution awaits independent editorial acceptance recorded in
+`releases/v0.6.12.json` and a structure-approval decision. Private proposals,
+reviews and Director build evidence belong under `director-v06/v0612-private` and
+`director-v06/v0612-review`. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates.
+
 ## v0.6.11 Reference Outline Growth XIV (Nahum through Malachi)
 
 After approval, the cumulative 50-reference and three-alternative bundle is

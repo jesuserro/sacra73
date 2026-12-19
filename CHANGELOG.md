@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.12
+
+- Added supported reference identities for Acts and Romans (`s73.ref.act`, `s73.ref.rom`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; independent editorial review is pending.
+- Recorded `releases/v0.6.12.json` as a pending-private structure candidate on the exact v0.6.11 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.17.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 52 reference outlines and three unchanged alternatives, with `test_v0612_release_keeps_v0611_pointers_and_lists_pending_structure` and a wrong-count regression at fifty-five proposals. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.12 notes](releases/v0.6.12.md).
+
 ## v0.6.11
 
 - Bound Director-approved scoped distribution for Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi under [S73-20261219-GROWTH-16](releases/v0.6.11-structure-approval.json) with exact `v0.6.11-structure-approval.json` (`4bfa65791b9809fbf41fce77e1abbc1a75efb68fe302610479f848860325775c`), manifest `70e7af75f6c87dbbaf9abde39c987b03395661a012962bd5764bfc15361612f3` and checksums `792c28ba3d678c068de9614af58bc574884f369b81fcff378836641f90caf14e` (Director build verified twice at candidate HEAD `a3ea432`).
