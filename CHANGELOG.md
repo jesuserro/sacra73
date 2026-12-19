@@ -2,9 +2,9 @@
 
 ## v0.6.10
 
-- Added supported reference identities for Hosea, Joel, Amos, Obadiah, Jonah and Micah (`s73.ref.hos` through `s73.ref.mic`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; independent editorial review is pending.
-- Recorded `releases/v0.6.10.json` as a pending-private structure candidate on the exact v0.6.9 approved scope, copying every published dataset pointer, connection bundle, relational observatory and consolidation audit. Planned reference, fingerprint and observatory datasets at 0.15.0; alternatives remain 0.2.0.
-- Extended `growth_v_bundle` for 44 reference outlines and three unchanged alternatives, with `test_v0610_release_keeps_v069_pointers_and_lists_pending_structure` and wrong-count regression at forty-seven proposals. Historical v0.6.9 bundle byte reproduction is verified from private inputs. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+- Bound Director-approved scoped distribution for Hosea, Joel, Amos, Obadiah, Jonah and Micah under [S73-20261219-GROWTH-15](releases/v0.6.10-structure-approval.json) with exact `v0.6.10-structure-approval.json`, manifest `efa6978bd7ae0466bed8ae55255dff8643bdf03cbb7044ca2e219c2ae6536432` and checksums `f9f86898cfc57e1832282cbb54a03c525ba7ecf6a61177d9aa7891a3cc56d3c3` (Director build verified twice at rehearsed HEAD `2b4b378`).
+- Promoted `structure_bundle` in `releases/v0.6.10.json` to approved-scoped 44-reference scope; appended reference, fingerprint and observatory datasets at 0.15.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. Supported reference identities and `growth_v_bundle` wave metadata were recorded in the rehearsed candidate; no further `src/` change after that commit.
+- Renamed release regression to `test_v0610_release_keeps_v069_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.10 notes](releases/v0.6.10.md).
 

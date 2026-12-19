@@ -499,38 +499,21 @@ follow separate rehearsal and publication gates. The v0.6.8 Director build
 under `director-v06/v068-review/build2` (51 files) must still reproduce byte
 for byte with the published reviews and prior scope.
 
-## v0.6.10 Reference Outline Growth XIII (candidate: Hosea through Micah)
+## v0.6.10 Reference Outline Growth XIII (Hosea through Micah)
 
-Provide the six revision-1 minor-prophet reference inputs together with the
-38 v0.6.9 reference inputs and the three original alternatives on the exact
-v0.6.9 structure scope record.
-
-```sh
-PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
-  --version v0.6.10 "$USFM_ARCHIVE" .webc/v0610-release \
-  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
-  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
-  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
-  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
-  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
-  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
-  "$MACCABEES1_REF" "$MACCABEES2_REF" \
-  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
-  "$WISDOM_REF" "$SIRACH_REF" "$ISAIAH_REF" \
-  "$JEREMIAH_REF" "$LAMENTATIONS_REF" "$BARUCH_REF" "$EZEKIEL_REF" \
-  "$HOSEA_REF" "$JOEL_REF" "$AMOS_REF" "$OBADIAH_REF" "$JONAH_REF" "$MICAH_REF" \
-  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
-  --review "$GROWTH_XIII_REVIEWS" --prior-scope releases/v0.6.9-structure-approval.json
-```
-
-The reference, fingerprint and observatory datasets are planned at version
-0.15.0. The alternatives keep version 0.2.0 and the exact v0.6.9 alternative
-payload bytes. The pending candidate is recorded in
-[../releases/v0.6.10.json](../releases/v0.6.10.json) with `manifest_url` null
-until scoped approval. The v0.6.9 Director build under
-`director-v06/v069-review/build2` (52 files) must reproduce byte for byte with
-the published reviews and prior scope when rebuilt from private inputs under
-`director-v06/v0610-private/proposals/work/historical_repro.py`.
+After approval, the cumulative 44-reference and three-alternative bundle is
+scoped in [../releases/v0.6.10-structure-approval.json](../releases/v0.6.10-structure-approval.json).
+The technical manifest [../releases/v0.6.10.json](../releases/v0.6.10.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.15.0. Alternatives keep
+version 0.2.0 and the exact v0.6.9 alternative payload bytes. Expected manifest
+`efa6978bd7ae0466bed8ae55255dff8643bdf03cbb7044ca2e219c2ae6536432` and
+checksums `f9f86898cfc57e1832282cbb54a03c525ba7ecf6a61177d9aa7891a3cc56d3c3`
+(58 files). Payloads are distributed on the GitHub v0.6.10 release, not under the
+`releases/` source tree. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The Director build under
+`director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
+the published reviews and prior scope.
 
 ## v0.6.5 Biblical Connections III (Luke and John)
 
