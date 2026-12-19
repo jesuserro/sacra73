@@ -254,18 +254,19 @@ Scoped distribution is approved under
 [v0.6.13.md](../releases/v0.6.13.md). Release builders recognize `s73.ref.1co`,
 `s73.ref.2co`, `s73.ref.gal` and `s73.ref.eph` for this wave.
 
-Revision-1 proposals for Philippians, Colossians and 1–2 Thessalonians are
-pending independent editorial review for v0.6.14. They cover 104, 95, 89 and 47
-native numbered units in 18, 15, 10 and 8 terminal sections (335 units in all)
-without gaps or overlaps in the pinned witness; none of the four books has
-structural units. Philippians follows partnership in the gospel, Christ's
-humility and final exhortations; Colossians follows the Christ-hymn, fullness in
-Christ and new life; 1 Thessalonians follows thanksgiving, holiness and hope amid
-grief; 2 Thessalonians follows consolation in suffering, the day of the Lord and
-communal conduct. Three cross-chapter leaves are used (one in Colossians and two
-in 1 Thessalonians). See [v0.6.14.md](../releases/v0.6.14.md). Release builders
-recognize `s73.ref.php`, `s73.ref.col`, `s73.ref.1th` and `s73.ref.2th` for this
-wave.
+The Director independently accepted the v0.6.14 Philippians, Colossians and
+1–2 Thessalonians revision-1 proposals on 2026-12-19. They cover 104, 95, 89 and
+47 native numbered units in 18, 15, 10 and 8 terminal sections (80 sections in
+all; 335 units) without gaps or overlaps in the pinned witness; none of the four
+books has structural units. Philippians follows partnership in the gospel,
+Christ's humility and final exhortations; Colossians follows the Christ-hymn,
+fullness in Christ and new life; 1 Thessalonians follows thanksgiving, holiness
+and hope amid grief; 2 Thessalonians follows consolation in suffering, the day of
+the Lord and communal conduct. Three cross-chapter leaves are used (one in
+Colossians and two in 1 Thessalonians). Scoped distribution is approved under
+[S73-20261219-GROWTH-19](../releases/v0.6.14-structure-approval.json); see
+[v0.6.14.md](../releases/v0.6.14.md). Release builders recognize `s73.ref.php`,
+`s73.ref.col`, `s73.ref.1th` and `s73.ref.2th` for this wave.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

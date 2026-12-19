@@ -2,9 +2,9 @@
 
 ## v0.6.14
 
-- Added supported reference identities for Philippians, Colossians and 1–2 Thessalonians (`s73.ref.php`, `s73.ref.col`, `s73.ref.1th`, `s73.ref.2th`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository under `director-v06/v0614-private`.
-- Recorded `releases/v0.6.14.json` as a pending-private structure candidate on the exact v0.6.13 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.19.0; alternatives remain 0.2.0.
-- Extended `growth_v_bundle` for 60 reference outlines and three unchanged alternatives, with `test_v0614_release_keeps_v0613_pointers_and_lists_pending_structure` and a wrong-count regression at sixty proposals. Pending digests reflect Director proofread titles on existing section IDs. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+- Bound Director-approved scoped distribution for Philippians, Colossians and 1–2 Thessalonians under [S73-20261219-GROWTH-19](releases/v0.6.14-structure-approval.json) with exact `v0.6.14-structure-approval.json` (`1f1eb52f8cd8f3ab3c204b7170909cc4c3fa73f991c2001d46c2753d84398467`), manifest `854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5` and checksums `9e42d7eb8512574e285b0b6bad374d81cfb87a8e7cbe271d31815a694af807b1` (Director build verified twice at candidate HEAD `08a3ce8`).
+- Promoted `structure_bundle` in `releases/v0.6.14.json` to the approved-scoped 60-reference scope (335 new units, 51 terminal and 80 sections, three cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.19.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0614_release_keeps_v0613_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.14 notes](releases/v0.6.14.md).
 

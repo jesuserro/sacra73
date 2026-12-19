@@ -544,14 +544,18 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
 ```
 
 After approval, the cumulative 60-reference and three-alternative bundle is
-scoped in a `v0.6.14-structure-approval.json` under `releases/`. The technical
-manifest [../releases/v0.6.14.json](../releases/v0.6.14.json) records the
-pending-private candidate until Director binding. Reference, fingerprint and
-observatory datasets use version 0.19.0 when approved. Alternatives keep
-version 0.2.0 and the exact v0.6.13 alternative payload bytes. Payloads are
-distributed on the GitHub v0.6.14 release, not under the `releases/` source
-tree. GitHub release artifacts and canonical activation follow separate
-rehearsal and publication gates.
+scoped in [../releases/v0.6.14-structure-approval.json](../releases/v0.6.14-structure-approval.json).
+The technical manifest [../releases/v0.6.14.json](../releases/v0.6.14.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.19.0. Alternatives keep
+version 0.2.0 and the exact v0.6.13 alternative payload bytes. Expected manifest
+`854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5` and checksums
+`9e42d7eb8512574e285b0b6bad374d81cfb87a8e7cbe271d31815a694af807b1`
+(74 files). Payloads are distributed on the GitHub v0.6.14 release, not under the
+`releases/` source tree. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The Director build under
+`director-v06/v0614-review/build1` and `build2` (74 files each) must reproduce
+byte for byte with the published reviews and prior scope.
 
 ## v0.6.13 Reference Outline Growth XVI (1–2 Corinthians, Galatians and Ephesians)
 

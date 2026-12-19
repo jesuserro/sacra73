@@ -2,7 +2,7 @@
   "software_version": "0.6.14",
   "database_schema_version": 4,
   "release_kind": "reference outline growth",
-  "dataset_changes": "approved-scoped 1–2 Corinthians, Galatians and Ephesians reference outlines revision 1; alternatives unchanged; all prior dataset pointers, connections, observatory and consolidation audit retained",
+  "dataset_changes": "approved-scoped Philippians, Colossians and 1–2 Thessalonians reference outlines revision 1; alternatives unchanged; all prior dataset pointers, connections, observatory and consolidation audit retained",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -394,6 +394,24 @@
       "dataset_version": "0.18.0",
       "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.6.13/structure-manifest.json",
       "manifest_sha256": "715872e7b9ac33f7ca8ea67ff56fcb874efd43cc726bdea02b3cec77b13d85c2"
+    },
+    {
+      "dataset_id": "s73-reference-outlines",
+      "dataset_version": "0.19.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.6.14/structure-manifest.json",
+      "manifest_sha256": "854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5"
+    },
+    {
+      "dataset_id": "s73-structural-fingerprints",
+      "dataset_version": "0.19.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.6.14/structure-manifest.json",
+      "manifest_sha256": "854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5"
+    },
+    {
+      "dataset_id": "s73-structural-observatory",
+      "dataset_version": "0.19.0",
+      "manifest": "https://github.com/jesuserro/sacra73/releases/download/v0.6.14/structure-manifest.json",
+      "manifest_sha256": "854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5"
     }
   ],
   "connections_bundle": {
@@ -436,16 +454,16 @@
     "status": "approved-scoped",
     "builder": "sacra73.growth_v_bundle",
     "manifest_name": "structure-manifest.json",
-    "manifest_url": "https://github.com/jesuserro/sacra73/releases/download/v0.6.13/structure-manifest.json",
-    "prior_scope": "v0.6.12-structure-approval.json",
-    "prior_scope_sha256": "c244ef58e704bafb36eb8a9e94d04a6d086dfed02ab0b458bd7dc57cc87e089f",
-    "prior_decision": "S73-20261219-GROWTH-17",
+    "manifest_url": "https://github.com/jesuserro/sacra73/releases/download/v0.6.14/structure-manifest.json",
+    "prior_scope": "v0.6.13-structure-approval.json",
+    "prior_scope_sha256": "4ffad9e215dc8061adff592ed96a50a042138ceafc2c350a8abd3ced5074c201",
+    "prior_decision": "S73-20261219-GROWTH-18",
     "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
     "fingerprint_method_sha256": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
     "datasets": [
       {
         "dataset_id": "s73-reference-outlines",
-        "dataset_version": "0.18.0"
+        "dataset_version": "0.19.0"
       },
       {
         "dataset_id": "s73-alternative-outlines",
@@ -453,56 +471,56 @@
       },
       {
         "dataset_id": "s73-structural-fingerprints",
-        "dataset_version": "0.18.0"
+        "dataset_version": "0.19.0"
       },
       {
         "dataset_id": "s73-structural-observatory",
-        "dataset_version": "0.18.0"
+        "dataset_version": "0.19.0"
       }
     ],
-    "manifest_sha256": "715872e7b9ac33f7ca8ea67ff56fcb874efd43cc726bdea02b3cec77b13d85c2",
-    "checksums_sha256": "5f6c13a41d94e1c1ab3fe18774025ddf6886e93724a2dd97b7597451fbfab271",
+    "manifest_sha256": "854ad3c02104f6ed1042a22f3017f8dff27630ee76a00d8b9d3177e336f0aab5",
+    "checksums_sha256": "9e42d7eb8512574e285b0b6bad374d81cfb87a8e7cbe271d31815a694af807b1",
     "new_references": [
       {
-        "outline": "s73.ref.1co",
+        "outline": "s73.ref.php",
         "revision": 1,
-        "content_sha256": "218aa515b1d04a85bb1e7b05ca373cd10cfdc45c183bb2308efe8d2598aca939",
-        "units": 437,
-        "leaves": 34,
+        "content_sha256": "9fcd4a35fd7f81939c3362ee83cc9a5f6dd748c4be41bed64cb707e0ae635ee2",
+        "units": 104,
+        "leaves": 18,
         "reviewer": "ChatGPT Dot (Sacra73 Director, independent of Cursor Composer 2.5 author)",
         "reviewed_on": "2026-12-19"
       },
       {
-        "outline": "s73.ref.2co",
+        "outline": "s73.ref.col",
         "revision": 1,
-        "content_sha256": "893450e8f5a4883bf970b819d5bad8ec5cc44e24be7fd61ab2021556495399fd",
-        "units": 257,
-        "leaves": 22,
+        "content_sha256": "77ae89c4ca7476cb8a1f0c238c872f531746247e43b2d3333eb103b9014bd650",
+        "units": 95,
+        "leaves": 15,
         "reviewer": "ChatGPT Dot (Sacra73 Director, independent of Cursor Composer 2.5 author)",
         "reviewed_on": "2026-12-19"
       },
       {
-        "outline": "s73.ref.gal",
+        "outline": "s73.ref.1th",
         "revision": 1,
-        "content_sha256": "a70feafcb399bce12e5e34674e5162a813ce5b456fb357924d3caca4dcee028a",
-        "units": 149,
-        "leaves": 14,
+        "content_sha256": "41c92467f5e3ad7796918495a924fad386a1c544ab12601949489b48750e3e5a",
+        "units": 89,
+        "leaves": 10,
         "reviewer": "ChatGPT Dot (Sacra73 Director, independent of Cursor Composer 2.5 author)",
         "reviewed_on": "2026-12-19"
       },
       {
-        "outline": "s73.ref.eph",
+        "outline": "s73.ref.2th",
         "revision": 1,
-        "content_sha256": "25682d5bc4e70b5f78482de98329f691f90978bc039b9528a1fd49eeda3fe02e",
-        "units": 155,
-        "leaves": 14,
+        "content_sha256": "be92c23edec91edcdb4f5480499e891692da9fba69bcd385e84e3424127d545f",
+        "units": 47,
+        "leaves": 8,
         "reviewer": "ChatGPT Dot (Sacra73 Director, independent of Cursor Composer 2.5 author)",
         "reviewed_on": "2026-12-19"
       }
     ],
-    "decision": "S73-20261219-GROWTH-18",
-    "approval": "v0.6.13-structure-approval.json",
-    "approval_sha256": "4ffad9e215dc8061adff592ed96a50a042138ceafc2c350a8abd3ced5074c201"
+    "decision": "S73-20261219-GROWTH-19",
+    "approval": "v0.6.14-structure-approval.json",
+    "approval_sha256": "1f1eb52f8cd8f3ab3c204b7170909cc4c3fa73f991c2001d46c2753d84398467"
   },
   "growth_bundles": [
     {
@@ -730,74 +748,5 @@
     "approval": "v0.6.6-consolidation-audit.json",
     "approval_sha256": "54b6f93807513563d4d7171456fecc0f0a88d2909a13f4dbd0dcf6f9944ff93c",
     "reviewed_on": "2026-12-19"
-  },
-  "pending_candidates": [
-    {
-      "kind": "structure",
-      "status": "pending-private-candidate",
-      "builder": "sacra73.growth_v_bundle",
-      "manifest_name": "structure-manifest.json",
-      "manifest_url": null,
-      "prior_scope": "v0.6.13-structure-approval.json",
-      "prior_scope_sha256": "4ffad9e215dc8061adff592ed96a50a042138ceafc2c350a8abd3ced5074c201",
-      "prior_decision": "S73-20261219-GROWTH-18",
-      "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
-      "fingerprint_method_sha256": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
-      "datasets": [
-        {
-          "dataset_id": "s73-reference-outlines",
-          "dataset_version": "0.19.0"
-        },
-        {
-          "dataset_id": "s73-alternative-outlines",
-          "dataset_version": "0.2.0"
-        },
-        {
-          "dataset_id": "s73-structural-fingerprints",
-          "dataset_version": "0.19.0"
-        },
-        {
-          "dataset_id": "s73-structural-observatory",
-          "dataset_version": "0.19.0"
-        }
-      ],
-      "pending_references": [
-        {
-          "outline": "s73.ref.php",
-          "revision": 1,
-          "content_sha256": "9fcd4a35fd7f81939c3362ee83cc9a5f6dd748c4be41bed64cb707e0ae635ee2",
-          "units": 104,
-          "leaves": 18
-        },
-        {
-          "outline": "s73.ref.col",
-          "revision": 1,
-          "content_sha256": "77ae89c4ca7476cb8a1f0c238c872f531746247e43b2d3333eb103b9014bd650",
-          "units": 95,
-          "leaves": 15
-        },
-        {
-          "outline": "s73.ref.1th",
-          "revision": 1,
-          "content_sha256": "41c92467f5e3ad7796918495a924fad386a1c544ab12601949489b48750e3e5a",
-          "units": 89,
-          "leaves": 10
-        },
-        {
-          "outline": "s73.ref.2th",
-          "revision": 1,
-          "content_sha256": "be92c23edec91edcdb4f5480499e891692da9fba69bcd385e84e3424127d545f",
-          "units": 47,
-          "leaves": 8
-        }
-      ],
-      "editorial_review": {
-        "s73.ref.php": "pending independent editorial review",
-        "s73.ref.col": "pending independent editorial review",
-        "s73.ref.1th": "pending independent editorial review",
-        "s73.ref.2th": "pending independent editorial review"
-      },
-      "public_export": "denied pending independent editorial acceptance, rights decision and Director bundle build"
-    }
-  ]
+  }
 }
