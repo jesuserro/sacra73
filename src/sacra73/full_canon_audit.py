@@ -562,9 +562,7 @@ def run(inputs: AuditInputs) -> dict[str, object]:
         material.extend(found)
 
     totals = witness_totals(books)
-    reference_rows = [
-        row for row in per_book if row.get("outline_kind") == "reference"
-    ]
+    reference_rows = [row for row in per_book if row.get("outline_kind") == "reference"]
     leaves = sum(int(row.get("leaves", 0)) for row in reference_rows)
     sections = sum(int(row.get("sections", 0)) for row in reference_rows)
 
