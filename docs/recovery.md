@@ -515,6 +515,19 @@ follow separate rehearsal and publication gates. The Director build under
 `director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
 the published reviews and prior scope.
 
+## v0.6.11 Reference Outline Growth XIV (candidate: Nahum through Malachi)
+
+Provide the six revision-1 inputs together with the 44 v0.6.10 reference inputs
+and the three original alternatives on the exact v0.6.10 structure scope record
+(`--version v0.6.11`, `--prior-scope releases/v0.6.10-structure-approval.json`,
+the same `--reference`/`--alternative`/`--review` form as v0.6.10 with the six
+new references last). Planned reference, fingerprint and observatory datasets
+are at 0.16.0; alternatives keep 0.2.0 and exact bytes. The pending candidate is
+recorded in [../releases/v0.6.11.json](../releases/v0.6.11.json) with
+`manifest_url` null until scoped approval. The v0.6.10 Director build under
+`director-v06/v0610-review/build2` must reproduce byte for byte from private
+inputs.
+
 ## v0.6.5 Biblical Connections III (Luke and John)
 
 After approval, Luke and John revision 1 and the four-Gospel observatory are

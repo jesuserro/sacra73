@@ -212,6 +212,15 @@ Scoped distribution is approved under
 `s73.ref.jol`, `s73.ref.amo`, `s73.ref.oba`, `s73.ref.jon` and `s73.ref.mic`
 for this wave.
 
+A private revision-1 candidate covers Nahum, Habakkuk, Zephaniah, Haggai,
+Zechariah and Malachi for v0.6.11 (460 native units in 79 terminal sections in
+the pinned witness; no structural units). Zechariah distinguishes the call to
+return, the night visions, the crowning of Joshua, the fasting question and the
+two oracles; Malachi keeps native 4:1–6. Independent editorial review is
+pending. See [v0.6.11.md](../releases/v0.6.11.md). Release builders recognize
+`s73.ref.nam`, `s73.ref.hab`, `s73.ref.zep`, `s73.ref.hag`, `s73.ref.zec` and
+`s73.ref.mal` for this wave.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 

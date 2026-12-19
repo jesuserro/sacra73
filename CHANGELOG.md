@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.11
+
+- Added supported reference identities for Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (`s73.ref.nam`, `hab`, `zep`, `hag`, `zec`, `mal`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; independent editorial review is pending.
+- Recorded `releases/v0.6.11.json` as a pending-private structure candidate on the exact v0.6.10 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.16.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 50 reference outlines and three unchanged alternatives, with `test_v0611_release_keeps_v0610_pointers_and_lists_pending_structure` and a wrong-count regression at fifty-three proposals. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.11 notes](releases/v0.6.11.md).
+
 ## v0.6.10
 
 - Bound Director-approved scoped distribution for Hosea, Joel, Amos, Obadiah, Jonah and Micah under [S73-20261219-GROWTH-15](releases/v0.6.10-structure-approval.json) with exact `v0.6.10-structure-approval.json`, manifest `efa6978bd7ae0466bed8ae55255dff8643bdf03cbb7044ca2e219c2ae6536432` and checksums `f9f86898cfc57e1832282cbb54a03c525ba7ecf6a61177d9aa7891a3cc56d3c3` (Director build verified twice at rehearsed HEAD `2b4b378`).
