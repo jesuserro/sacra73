@@ -383,6 +383,35 @@ Director build manifest for this release pins SHA-256
 `structure-manifest.json` and `7dd914e91232eee61b64d9c064c3964ba40a97028401c69859225ac2f9fc7317`
 for `SHA256SUMS` (47 files).
 
+## v0.6.7 Reference Outline Growth X (Isaiah, candidate)
+
+Provide the exact Isaiah revision-1 proposal with the 33 v0.6.4 reference
+inputs and the three original alternatives on the exact v0.6.4 structure
+scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.7 "$USFM_ARCHIVE" .webc/v067-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
+  "$WISDOM_REF" "$SIRACH_REF" "$ISAIAH_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_X_REVIEWS" --prior-scope releases/v0.6.4-structure-approval.json
+```
+
+The reference, fingerprint and observatory datasets use version 0.12.0.
+The alternatives keep version 0.2.0 and the exact v0.6.4 alternative
+payload bytes. A private candidate records pending digests in
+`releases/v0.6.7.json`; no scoped rights decision or publication accompanies
+this step. The v0.6.4 Director build under `director-v06/v064-review/build1`
+must still reproduce byte for byte with the published reviews and prior scope.
+
 ## v0.6.5 Biblical Connections III (Luke and John)
 
 After approval, Luke and John revision 1 and the four-Gospel observatory are
