@@ -219,6 +219,12 @@ source notes or quarantined Navarra material is authorized. Historical scope
 records and release bytes remain unchanged. GitHub release artifacts and
 canonical activation follow separate rehearsal and publication gates.
 
+The v0.6.8 candidate records pending editorial review for Jeremiah,
+Lamentations and Baruch on the exact v0.6.7 structure scope in
+`releases/v0.6.8.json`. No scoped rights decision accompanies this step;
+private proposals remain outside the repository until independent acceptance
+and a Director bundle build.
+
 ## Biblical connections pilot
 
 The v0.5.0 Matthew connections pilot is an original Sacra73 editorial

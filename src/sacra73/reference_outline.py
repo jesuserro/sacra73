@@ -56,6 +56,9 @@ SUPPORTED_REFERENCES = {
             "WIS",
             "SIR",
             "ISA",
+            "JER",
+            "LAM",
+            "BAR",
         )
     },
 }
