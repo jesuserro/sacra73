@@ -41,7 +41,7 @@ its artifacts are separate gates.
 | v0.6.12 | Approved-scoped. Acts and Romans (52 references); [GROWTH-17](../releases/v0.6.12-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.13 | Approved-scoped. 1–2 Corinthians, Galatians and Ephesians (56 references); [GROWTH-18](../releases/v0.6.13-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.14 | Approved-scoped. Philippians, Colossians and 1–2 Thessalonians (60 references); [GROWTH-19](../releases/v0.6.14-structure-approval.json). GitHub publication and canonical activation are separate gates. |
-| v0.6.15 | Pending-private candidate. 1–2 Timothy, Titus, Philemon and Hebrews (65 references). |
+| v0.6.15 | Approved-scoped. 1–2 Timothy, Titus, Philemon and Hebrews (65 references); [GROWTH-20](../releases/v0.6.15-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.16 | James, 1–2 Peter and 1–2–3 John and Jude (72). |
 | v0.6.17 | Revelation (73 reference outlines). |
 | v0.6.18 | Full-canon editorial consistency and coverage audit, structural observatory over all 73 references, published scope and hashes; no forced revision. Consider semantic pilot v0.7 only after operator decision. |

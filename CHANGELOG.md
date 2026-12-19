@@ -2,9 +2,9 @@
 
 ## v0.6.15
 
-- Added supported reference identities for 1–2 Timothy, Titus, Philemon and Hebrews (`s73.ref.1ti`, `s73.ref.2ti`, `s73.ref.tit`, `s73.ref.phm`, `s73.ref.heb`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository under `director-v06/v0615-private`.
-- Recorded `releases/v0.6.15.json` as a pending-private structure candidate on the exact v0.6.14 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.20.0; alternatives remain 0.2.0.
-- Extended `growth_v_bundle` for 65 reference outlines and three unchanged alternatives, with `test_v0615_release_keeps_v0614_pointers_and_lists_pending_structure` and a wrong-count regression at sixty-eight proposals. Recomputed native coverage: 113, 83, 46, 25 and 303 numbered units (570 total), zero structural. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+- Bound Director-approved scoped distribution for 1–2 Timothy, Titus, Philemon and Hebrews under [S73-20261219-GROWTH-20](releases/v0.6.15-structure-approval.json) with exact `v0.6.15-structure-approval.json` (`fd6dbb6714632a5f9f972631ee13978a76f5fb7b509d0b491cc4b84a827494f9`), manifest `249fc8a1774e4b5d573ea42579f9cc1be361c26274ab81c78255ba6f67b4cbea` and checksums `86962eb8588a921632698716ba8d035ce1860e8feacab25d23b94c0b155d761c` (Director build verified twice at candidate HEAD `f7ae52d`).
+- Promoted `structure_bundle` in `releases/v0.6.15.json` to the approved-scoped 65-reference scope (570 new units, 93 leaves and 119 sections, zero cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.20.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0615_release_keeps_v0614_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.15 notes](releases/v0.6.15.md).
 

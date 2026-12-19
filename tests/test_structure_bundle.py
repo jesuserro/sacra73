@@ -2804,28 +2804,25 @@ def test_growth_v0615_rejects_wrong_proposal_count(
         )
 
 
-def test_v0615_release_keeps_v0614_pointers_and_lists_pending_structure() -> None:
+def test_v0615_release_keeps_v0614_pointers_and_binds_approval() -> None:
     previous = json.loads((ROOT / "releases/v0.6.14.json").read_bytes())
     current = json.loads((ROOT / "releases/v0.6.15.json").read_bytes())
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert current["software_version"] == project["project"]["version"] == "0.6.15"
     assert current["database_schema_version"] == previous["database_schema_version"]
-    for key in (
-        "connections_bundle",
-        "relational_observatory",
-        "structure_bundle",
-        "growth_bundles",
-        "datasets",
-        "consolidation_audit",
-    ):
+    for key in ("connections_bundle", "relational_observatory", "growth_bundles"):
         assert current[key] == previous[key], key
-    assert "pending_candidates" not in previous
+    assert current["consolidation_audit"] == previous["consolidation_audit"]
+    assert current["datasets"][:-3] == previous["datasets"]
+    assert "pending_candidates" not in current
     wave = growth_v.WAVES["v0.6.15"]
-    (structure,) = current["pending_candidates"]
-    assert structure["kind"] == "structure"
-    assert structure["status"] == "pending-private-candidate"
+    structure = current["structure_bundle"]
+    assert structure["status"] == "approved-scoped"
     assert structure["builder"] == growth_v.__name__
-    assert structure["manifest_url"] is None
+    assert structure["manifest_url"] == (
+        "https://github.com/jesuserro/sacra73/releases/download/v0.6.15/"
+        "structure-manifest.json"
+    )
     assert structure["prior_scope"] == previous["structure_bundle"]["approval"]
     assert structure["prior_scope_sha256"] == wave.prior_scope_sha256
     assert (
@@ -2842,45 +2839,62 @@ def test_v0615_release_keeps_v0614_pointers_and_lists_pending_structure() -> Non
         "0.20.0",
         "0.20.0",
     ]
-    assert [item["outline"] for item in structure["pending_references"]] == list(
+    assert [item["outline"] for item in structure["new_references"]] == list(
         wave.new_references
     )
-    pending = {item["outline"]: item for item in structure["pending_references"]}
-    assert pending["s73.ref.1ti"]["units"] == 113
-    assert pending["s73.ref.1ti"]["leaves"] == 21
-    assert pending["s73.ref.1ti"]["content_sha256"] == (
+    accepted = {item["outline"]: item for item in structure["new_references"]}
+    assert accepted["s73.ref.1ti"]["content_sha256"] == (
         "01deb9b7cca4b8cb44f8099b07fe49f1046d5ac18f36d16a70425408e3e2ac1e"
     )
-    assert pending["s73.ref.2ti"]["units"] == 83
-    assert pending["s73.ref.2ti"]["leaves"] == 16
-    assert pending["s73.ref.2ti"]["content_sha256"] == (
+    assert accepted["s73.ref.1ti"]["units"] == 113
+    assert accepted["s73.ref.1ti"]["leaves"] == 21
+    assert accepted["s73.ref.2ti"]["content_sha256"] == (
         "c05f86d3759f029142a763d9d46600726790c903ef6307d8994ed73a74d4ae03"
     )
-    assert pending["s73.ref.tit"]["units"] == 46
-    assert pending["s73.ref.tit"]["leaves"] == 9
-    assert pending["s73.ref.tit"]["content_sha256"] == (
+    assert accepted["s73.ref.2ti"]["units"] == 83
+    assert accepted["s73.ref.2ti"]["leaves"] == 16
+    assert accepted["s73.ref.tit"]["content_sha256"] == (
         "5f548f1ffa305016e1f7a1faab763a891b44ff3be926e3a7ce3a6bcb5641335a"
     )
-    assert pending["s73.ref.phm"]["units"] == 25
-    assert pending["s73.ref.phm"]["leaves"] == 6
-    assert pending["s73.ref.phm"]["content_sha256"] == (
+    assert accepted["s73.ref.tit"]["units"] == 46
+    assert accepted["s73.ref.tit"]["leaves"] == 9
+    assert accepted["s73.ref.phm"]["content_sha256"] == (
         "c0b172bd1b5e2166ebb6d0ec3c57d7609b1532b630803ca2b34534934298d019"
     )
-    assert pending["s73.ref.heb"]["units"] == 303
-    assert pending["s73.ref.heb"]["leaves"] == 41
-    assert pending["s73.ref.heb"]["content_sha256"] == (
+    assert accepted["s73.ref.phm"]["units"] == 25
+    assert accepted["s73.ref.phm"]["leaves"] == 6
+    assert accepted["s73.ref.heb"]["content_sha256"] == (
         "8d9e78c92d24ac98aaa36271f55bb23da3d51fc3ede6e0502fbcc0bee4faa1b1"
     )
-    assert all(
-        item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
-        for item in structure["pending_references"]
-    )
-    assert set(structure["editorial_review"]) == set(wave.new_references)
+    assert accepted["s73.ref.heb"]["units"] == 303
+    assert accepted["s73.ref.heb"]["leaves"] == 41
     scope = (ROOT / "releases" / structure["prior_scope"]).read_bytes()
     assert webc.digest(scope) == structure["prior_scope_sha256"]
     prior = json.loads(scope)
     assert [item["outline"] for item in prior["revisions"]] == list(
         growth_v.outlines("v0.6.14")
+    )
+    approval = (ROOT / "releases" / structure["approval"]).read_bytes()
+    assert webc.digest(approval) == structure["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == structure["decision"] == "S73-20261219-GROWTH-20"
+    assert decision["decision"] not in growth_v.previous_decisions("v0.6.15")
+    assert decision["status"] == "approved-scoped"
+    assert decision["sha256"]["structure-manifest.json"] == structure["manifest_sha256"]
+    assert decision["sha256"]["SHA256SUMS"] == structure["checksums_sha256"]
+    assert [item["outline"] for item in decision["revisions"]] == list(
+        growth_v.outlines("v0.6.15")
+    )
+    assert decision["revisions"][:60] + decision["revisions"][65:] == prior["revisions"]
+    reviewed = {item["outline"]: item for item in decision["revisions"]}
+    for item in structure["new_references"]:
+        for key in ("revision", "content_sha256", "reviewer", "reviewed_on"):
+            assert item[key] == reviewed[item["outline"]][key]
+    assert all(
+        item["manifest_sha256"] == structure["manifest_sha256"]
+        and item["manifest"] == structure["manifest_url"]
+        and item["dataset_version"] == "0.20.0"
+        for item in current["datasets"][-3:]
     )
 
 
