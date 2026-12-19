@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.3
+
+- Supported reference identities for Job, Proverbs, Ecclesiastes and Song of Songs (`s73.ref.job`, `s73.ref.pro`, `s73.ref.ecc`, `s73.ref.sng`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; all four are independently accepted.
+- Added the v0.6.3 entry to `growth_v_bundle` for 31 reference outlines and three unchanged alternatives on the exact v0.6.2 scope, with reference, fingerprint and observatory datasets 0.10.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7, v0.5.2, v0.5.4, v0.6.0, v0.6.1 and v0.6.2 builds still reproduce their published bundles byte for byte.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-10, retaining every v0.6.2 dataset pointer, connection bundle and relational observatory. No schema or dependency change.
+- Marked v0.6.2 as published in the roadmap.
+
+See the [v0.6.3 notes](releases/v0.6.3.md).
+
 ## v0.6.2
 
 - Supported reference identities for 1 and 2 Maccabees (`s73.ref.1ma`, `s73.ref.2ma`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; both are independently accepted.

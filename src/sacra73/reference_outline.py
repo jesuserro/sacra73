@@ -49,6 +49,10 @@ SUPPORTED_REFERENCES = {
             "EST",
             "1MA",
             "2MA",
+            "JOB",
+            "PRO",
+            "ECC",
+            "SNG",
         )
     },
 }
