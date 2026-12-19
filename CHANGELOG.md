@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.14
+
+- Added supported reference identities for Philippians, Colossians and 1–2 Thessalonians (`s73.ref.php`, `s73.ref.col`, `s73.ref.1th`, `s73.ref.2th`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository under `director-v06/v0614-private`.
+- Recorded `releases/v0.6.14.json` as a pending-private structure candidate on the exact v0.6.13 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.19.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 60 reference outlines and three unchanged alternatives, with `test_v0614_release_keeps_v0613_pointers_and_lists_pending_structure` and a wrong-count regression at sixty proposals. Pending digests reflect Director proofread titles on existing section IDs. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.14 notes](releases/v0.6.14.md).
+
 ## v0.6.13
 
 - Bound Director-approved scoped distribution for 1–2 Corinthians, Galatians and Ephesians under [S73-20261219-GROWTH-18](releases/v0.6.13-structure-approval.json) with exact `v0.6.13-structure-approval.json` (`4ffad9e215dc8061adff592ed96a50a042138ceafc2c350a8abd3ced5074c201`), manifest `715872e7b9ac33f7ca8ea67ff56fcb874efd43cc726bdea02b3cec77b13d85c2` and checksums `5f6c13a41d94e1c1ab3fe18774025ddf6886e93724a2dd97b7597451fbfab271` (Director build verified twice at candidate HEAD `84b5717`).
