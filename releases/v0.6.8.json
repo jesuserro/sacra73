@@ -630,23 +630,23 @@
         {
           "outline": "s73.ref.jer",
           "revision": 1,
-          "content_sha256": "e4245a9026f00ca034408304e6f031dfbc4635a28cadaa42fcd0ee8a00681ee9",
+          "content_sha256": "dffe83bd2004801991124467b9ebba3e77db9a664713f2faeb9e8562d653ab28",
           "units": 1364,
-          "leaves": 87
+          "leaves": 102
         },
         {
           "outline": "s73.ref.lam",
           "revision": 1,
-          "content_sha256": "1a99d79438248579d7ab072d3f16c5ca74d6060ee8f33e9610b0c39d3c0268b7",
+          "content_sha256": "22007cd76d4f985e615b99aced7d0c4b2da6106b500298e3d2a96988bb380a25",
           "units": 154,
-          "leaves": 26
+          "leaves": 11
         },
         {
           "outline": "s73.ref.bar",
           "revision": 1,
-          "content_sha256": "31e3542628375d428a63f0ad975233236464c90b74d73e73f6c32cf2155442a9",
+          "content_sha256": "2fc1c902b5ae0b6600db067b42fda31582602d5880d9f657a609ec83c55e4dd1",
           "units": 213,
-          "leaves": 20
+          "leaves": 12
         }
       ],
       "editorial_review": {

@@ -1900,11 +1900,11 @@ def test_v068_release_keeps_v067_pointers_and_lists_pending_structure() -> None:
     )
     pending = {item["outline"]: item for item in structure["pending_references"]}
     assert pending["s73.ref.jer"]["units"] == 1364
-    assert pending["s73.ref.jer"]["leaves"] == 87
+    assert pending["s73.ref.jer"]["leaves"] == 102
     assert pending["s73.ref.lam"]["units"] == 154
-    assert pending["s73.ref.lam"]["leaves"] == 26
+    assert pending["s73.ref.lam"]["leaves"] == 11
     assert pending["s73.ref.bar"]["units"] == 213
-    assert pending["s73.ref.bar"]["leaves"] == 20
+    assert pending["s73.ref.bar"]["leaves"] == 12
     assert all(
         item["revision"] == 1 and re.fullmatch(r"[0-9a-f]{64}", item["content_sha256"])
         for item in structure["pending_references"]

@@ -4,7 +4,7 @@
 
 - Supported reference identities for Jeremiah (`s73.ref.jer`), Lamentations (`s73.ref.lam`) and Baruch (`s73.ref.bar`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; editorial acceptance is still pending.
 - Added the v0.6.8 entry to `growth_v_bundle` for a private candidate on the exact v0.6.7 structure scope, reserving reference, fingerprint and observatory datasets 0.13.0 in `pending_candidates` while every v0.6.7 published pointer is retained. The v0.6.7 structure build still reproduces its Director-published bundle byte for byte.
-- Recorded pending structure digests for Jeremiah (1,364 units, 87 leaves), Lamentations (154 units, 26 leaves) and Baruch (213 units, 20 leaves) in `releases/v0.6.8.json`. No scoped rights decision, schema change or dependency pin change.
+- Recorded pending structure digests for Jeremiah (1,364 units, 102 leaves), Lamentations (154 units, 11 leaves) and Baruch (213 units, 12 leaves) in `releases/v0.6.8.json`. No scoped rights decision, schema change or dependency pin change.
 
 See the [v0.6.8 notes](releases/v0.6.8.md).
 
