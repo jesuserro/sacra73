@@ -288,3 +288,31 @@ The alternatives keep version 0.2.0 and the exact v0.6.0 payload bytes.
 With a separate trusted v0.6.1 rights record, repeat the command with
 `--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7, v0.5.2, v0.5.4 and v0.6.0
 commands above still reproduce their published bundles byte for byte.
+
+## Prepare the private v0.6.2 cumulative bundle
+
+After independent acceptance of the 1 and 2 Maccabees revision-1
+references, provide their exact review records in one JSON object keyed by
+outline ID. Use the 25 v0.6.1 reference inputs and the three original
+alternatives with the exact v0.6.1 scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.2 "$USFM_ARCHIVE" .webc/v062-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_VII_REVIEWS" --prior-scope releases/v0.6.1-structure-approval.json
+```
+
+The reference, fingerprint and observatory datasets use version 0.9.0.
+The alternatives keep version 0.2.0 and the exact v0.6.1 payload bytes.
+With a separate trusted v0.6.2 rights record, repeat the command with
+`--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7, v0.5.2, v0.5.4, v0.6.0 and
+v0.6.1 commands above still reproduce their published bundles byte for
+byte.
