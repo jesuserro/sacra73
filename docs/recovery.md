@@ -383,11 +383,12 @@ Director build manifest for this release pins SHA-256
 `structure-manifest.json` and `7dd914e91232eee61b64d9c064c3964ba40a97028401c69859225ac2f9fc7317`
 for `SHA256SUMS` (47 files).
 
-## v0.6.7 Reference Outline Growth X (Isaiah, candidate)
+## v0.6.7 Reference Outline Growth X (Isaiah)
 
-Provide the exact Isaiah revision-1 proposal with the 33 v0.6.4 reference
-inputs and the three original alternatives on the exact v0.6.4 structure
-scope record.
+After independent acceptance of the Isaiah revision-1 reference, provide its
+exact review record in one JSON object keyed by outline ID together with the
+33 v0.6.4 reference inputs and the three original alternatives on the exact
+v0.6.4 structure scope record.
 
 ```sh
 PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
@@ -407,10 +408,18 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
 
 The reference, fingerprint and observatory datasets use version 0.12.0.
 The alternatives keep version 0.2.0 and the exact v0.6.4 alternative
-payload bytes. A private candidate records pending digests in
-`releases/v0.6.7.json`; no scoped rights decision or publication accompanies
-this step. The v0.6.4 Director build under `director-v06/v064-review/build1`
-must still reproduce byte for byte with the published reviews and prior scope.
+payload bytes. With a separate trusted v0.6.7 rights record, repeat the
+command with `--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7 through v0.6.4
+commands above still reproduce their published bundles byte for byte.
+
+After approval, the exact scope record is
+`releases/v0.6.7-structure-approval.json` (SHA-256
+`974b4c08d9b1c7357a77904bd042534e11954e3f63ef1ddb9faa73f6774c6678`). The
+Director build manifest for this release pins SHA-256
+`bac45a9ea5d155ab26453ebf7499e6a8f81ac63414d9bf6fbb21b22508e2484a` for
+`structure-manifest.json` and `03e4700bf322d3f357f44ec06f82bc024aa502ded69528040080d2de384c6b6d`
+for `SHA256SUMS` (48 files). GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates.
 
 ## v0.6.5 Biblical Connections III (Luke and John)
 
