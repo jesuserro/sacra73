@@ -94,6 +94,7 @@ SUPPORTED_REFERENCES = {
             "2JN",
             "3JN",
             "JUD",
+            "REV",
         )
     },
 }

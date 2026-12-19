@@ -43,7 +43,7 @@ its artifacts are separate gates.
 | v0.6.14 | Approved-scoped. Philippians, Colossians and 1–2 Thessalonians (60 references); [GROWTH-19](../releases/v0.6.14-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.15 | Approved-scoped. 1–2 Timothy, Titus, Philemon and Hebrews (65 references); [GROWTH-20](../releases/v0.6.15-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.16 | Approved-scoped. James, 1–2 Peter, 1–3 John and Jude (72 references); [GROWTH-21](../releases/v0.6.16-structure-approval.json). GitHub publication and canonical activation are separate gates. |
-| v0.6.17 | Revelation (73 reference outlines). |
+| v0.6.17 | Approved-scoped. Revelation (73 reference outlines); [GROWTH-22](../releases/v0.6.17-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.18 | Full-canon editorial consistency and coverage audit, structural observatory over all 73 references, published scope and hashes; no forced revision. Consider semantic pilot v0.7 only after operator decision. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |

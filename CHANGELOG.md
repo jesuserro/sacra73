@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.17
+
+- Bound Director-approved scoped distribution for Revelation under [S73-20261219-GROWTH-22](releases/v0.6.17-structure-approval.json) with exact `v0.6.17-structure-approval.json` (`5f944bbccb95f6b3994918d2b5339636f23d8e29c873486eb5f5e4796ebea3f2`), manifest `e2531d61376cebc6eebeb49c67b3eafe5c88be7845fd05fe7004eea1cf2749ac` and checksums `ac9c8b05ffdfd941ac669ef918dbbe7b0260baa73de85a8769338374a932f4bc` (Director build verified twice at candidate HEAD `eb3d46d`).
+- Promoted `structure_bundle` in `releases/v0.6.17.json` to the approved-scoped 73-reference scope (404 new units, 41 terminal leaves and 51 sections, one justified cross-chapter leaf); appended reference, fingerprint and observatory datasets at 0.22.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0617_release_keeps_v0616_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.17 notes](releases/v0.6.17.md).
+
 ## v0.6.16
 
 - Bound Director-approved scoped distribution for James, 1–2 Peter, 1–3 John and Jude under [S73-20261219-GROWTH-21](releases/v0.6.16-structure-approval.json) with exact `v0.6.16-structure-approval.json` (`7232f68afd9c6e3f23d7b2396eeba6cc2ec9c12e9726b3ef9fc62ca269989f3b`), manifest `a7d215578865e10a4ab1fedc66f8ef3fced72cd08a44cc133ae9411a9bcc3e80` and checksums `a6d84735dc17dc386ba324707b4feff6de0861ed892741a38d092e215534aefd` (Director build verified twice at candidate HEAD `54ce7b3`).

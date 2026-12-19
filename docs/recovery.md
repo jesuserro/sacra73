@@ -515,6 +515,51 @@ follow separate rehearsal and publication gates. The Director build under
 `director-v06/v0610-review/build2` (58 files) must reproduce byte for byte with
 the published reviews and prior scope.
 
+## v0.6.17 Reference Outline Growth XX (Revelation)
+
+Provide the revision-1 Revelation reference input together with the 72 v0.6.16
+reference inputs and the three original alternatives on the exact v0.6.16
+structure scope record.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
+  --version v0.6.17 "$USFM_ARCHIVE" .webc/v0617-release \
+  --reference "$GENESIS_REF" "$JOHN_REF_R2" "$PSALMS_REF_R2" "$DANIEL_REF_R2" \
+  "$EXODUS_REF" "$MATTHEW_REF" "$LEVITICUS_REF" "$NUMBERS_REF" "$DEUTERONOMY_REF" \
+  "$MARK_REF" "$LUKE_REF" "$JOSHUA_REF" "$JUDGES_REF" "$RUTH_REF" \
+  "$SAMUEL1_REF" "$SAMUEL2_REF" "$KINGS1_REF" "$KINGS2_REF" \
+  "$CHRONICLES1_REF" "$CHRONICLES2_REF" "$EZRA_REF" "$NEHEMIAH_REF" \
+  "$TOBIT_REF" "$JUDITH_REF" "$ESTHER_REF" \
+  "$MACCABEES1_REF" "$MACCABEES2_REF" \
+  "$JOB_REF" "$PROVERBS_REF" "$ECCLESIASTES_REF" "$SONG_OF_SONGS_REF" \
+  "$WISDOM_REF" "$SIRACH_REF" "$ISAIAH_REF" \
+  "$JEREMIAH_REF" "$LAMENTATIONS_REF" "$BARUCH_REF" "$EZEKIEL_REF" \
+  "$HOSEA_REF" "$JOEL_REF" "$AMOS_REF" "$OBADIAH_REF" "$JONAH_REF" "$MICAH_REF" \
+  "$NAHUM_REF" "$HABAKKUK_REF" "$ZEPHANIAH_REF" "$HAGGAI_REF" "$ZECHARIAH_REF" \
+  "$MALACHI_REF" "$ACTS_REF" "$ROMANS_REF" \
+  "$CORINTHIANS1_REF" "$CORINTHIANS2_REF" "$GALATIANS_REF" "$EPHESIANS_REF" \
+  "$PHILIPPIANS_REF" "$COLOSSIANS_REF" "$THESSALONIANS1_REF" "$THESSALONIANS2_REF" \
+  "$TIMOTHY1_REF" "$TIMOTHY2_REF" "$TITUS_REF" "$PHILEMON_REF" "$HEBREWS_REF" \
+  "$JAMES_REF" "$PETER1_REF" "$PETER2_REF" "$JOHN1_REF" "$JOHN2_REF" "$JOHN3_REF" \
+  "$JUDE_REF" "$REVELATION_REF" \
+  --alternative "$GENESIS_ALT_R2" "$JOHN_ALT_R2" "$PSALMS_ALT_R2" \
+  --review "$GROWTH_XX_REVIEWS" --prior-scope releases/v0.6.16-structure-approval.json
+```
+
+After approval, the cumulative 73-reference and three-alternative bundle is
+scoped in [../releases/v0.6.17-structure-approval.json](../releases/v0.6.17-structure-approval.json).
+The technical manifest [../releases/v0.6.17.json](../releases/v0.6.17.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.22.0. Alternatives keep
+version 0.2.0 and the exact v0.6.16 alternative payload bytes. Expected manifest
+`e2531d61376cebc6eebeb49c67b3eafe5c88be7845fd05fe7004eea1cf2749ac` and checksums
+`ac9c8b05ffdfd941ac669ef918dbbe7b0260baa73de85a8769338374a932f4bc`
+(87 files). Payloads are distributed on the GitHub v0.6.17 release, not under the
+`releases/` source tree. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The Director build under
+`director-v06/v0617-review/build1` and `build2` (87 files each) must reproduce
+byte for byte with the published reviews and prior scope.
+
 ## v0.6.16 Reference Outline Growth XIX (James, 1–2 Peter, 1–3 John and Jude)
 
 Provide the revision-1 James, 1–2 Peter, 1–3 John and Jude reference inputs
