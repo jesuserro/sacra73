@@ -2,9 +2,10 @@
 
 ## v0.6.4
 
-- Supported reference identities for Wisdom and Sirach (`s73.ref.wis`, `s73.ref.sir`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; editorial acceptance is still pending.
-- Added the v0.6.4 entry to `growth_v_bundle` for a private candidate on the exact v0.6.3 scope, reserving reference, fingerprint and observatory datasets 0.11.0 in `pending_candidates` while published pointers stay at v0.6.3. The v0.4.7 through v0.6.3 builds still reproduce their published bundles byte for byte.
-- Recorded pending structure digests for Wisdom (436 units, 33 leaves) and Sirach (1,384 units, 66 leaves) in `releases/v0.6.4.json`. No scoped rights decision, schema change or dependency change.
+- Supported reference identities for Wisdom and Sirach (`s73.ref.wis`, `s73.ref.sir`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository; both are independently accepted.
+- Added the v0.6.4 entry to `growth_v_bundle` for 33 reference outlines and three unchanged alternatives on the exact v0.6.3 scope, with reference, fingerprint and observatory datasets 0.11.0 and alternatives at 0.2.0 with exact bytes. The v0.4.7 through v0.6.3 builds still reproduce their published bundles byte for byte.
+- Approved the exact cumulative bundle under S73-20261219-GROWTH-11, retaining every v0.6.3 dataset pointer, connection bundle and relational observatory. No schema or dependency change.
+- Marked v0.6.4 as published in the roadmap.
 
 See the [v0.6.4 notes](releases/v0.6.4.md).
 

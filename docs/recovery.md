@@ -374,3 +374,11 @@ The alternatives keep version 0.2.0 and the exact v0.6.3 payload bytes.
 With a separate trusted v0.6.4 rights record, repeat the command with
 `--verify-scope "$DIRECTOR_SCOPE"`. The v0.4.7 through v0.6.3 commands above
 still reproduce their published bundles byte for byte.
+
+After approval, the exact scope record is
+`releases/v0.6.4-structure-approval.json` (SHA-256
+`7248aafe205785b0e42ffea5d1390ebaa777b8d247dd21be4b71da4592bfff09`). The
+Director build manifest for this release pins SHA-256
+`dcdb3a333abc386259835c0684ce514c7b4767eb22e7d927cb41428ff5734d01` for
+`structure-manifest.json` and `7dd914e91232eee61b64d9c064c3964ba40a97028401c69859225ac2f9fc7317`
+for `SHA256SUMS` (47 files).
