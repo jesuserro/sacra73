@@ -2,19 +2,9 @@
 
 ## v0.6.17
 
-- Prepared Revelation reference outline Growth XX candidate: `s73.ref.rev` revision 1
-  on the exact v0.6.16 scope (`7232f68afd9c6e3f23d7b2396eeba6cc2ec9c12e9726b3ef9fc62ca269989f3b`).
-  Pending digest `90ad475a574f1af6aec7dc0392d80522905beed30360e7316257a4cf7b76f939` reflects
-  Director title pass on ten section IDs (ranges unchanged); native coverage recomputed at 404 numbered units, 41 terminal leaves and 51
-  sections with zero structural units and one justified cross-chapter leaf
-  (`REV.10.1`–`REV.11.14`). Private revision-1 proposal, preview, coverage and
-  fingerprint evidence live under `director-v06/v0617-private/`; editorial review
-  is pending in `director-v06/v0617-review/reviews.json`.
-- Added `growth_v_bundle` v0.6.17 wave (dataset 0.22.0) and pending
-  `releases/v0.6.17.json` manifest while retaining every approved v0.6.16 pointer,
-  connections, observatory and consolidation audit. Alternatives remain 0.2.0. No
-  schema change or dependency pin change. GitHub publication and canonical
-  activation remain separate gates.
+- Bound Director-approved scoped distribution for Revelation under [S73-20261219-GROWTH-22](releases/v0.6.17-structure-approval.json) with exact `v0.6.17-structure-approval.json` (`5f944bbccb95f6b3994918d2b5339636f23d8e29c873486eb5f5e4796ebea3f2`), manifest `e2531d61376cebc6eebeb49c67b3eafe5c88be7845fd05fe7004eea1cf2749ac` and checksums `ac9c8b05ffdfd941ac669ef918dbbe7b0260baa73de85a8769338374a932f4bc` (Director build verified twice at candidate HEAD `eb3d46d`).
+- Promoted `structure_bundle` in `releases/v0.6.17.json` to the approved-scoped 73-reference scope (404 new units, 41 terminal leaves and 51 sections, one justified cross-chapter leaf); appended reference, fingerprint and observatory datasets at 0.22.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0617_release_keeps_v0616_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.17 notes](releases/v0.6.17.md).
 

@@ -298,15 +298,17 @@ Scoped distribution is approved under
 `s73.ref.1pe`, `s73.ref.2pe`, `s73.ref.1jn`, `s73.ref.2jn`, `s73.ref.3jn` and
 `s73.ref.jud` for this wave.
 
-A pending v0.6.17 Revelation revision-1 proposal covers 404 native numbered units
-in 41 terminal leaves (51 sections in all) without gaps or overlaps in the pinned
-witness; Revelation has zero structural units. The outline distinguishes the
-inaugural vision, seven messages to the churches, the throne and seals, trumpets,
-signs and conflict, bowls, judgment on Babylon and final defeat, and new heavens
-with epilogue, without imposing a denominational chronology; one cross-chapter leaf
-joins the little scroll and two witnesses (`REV.10.1`–`REV.11.14`). Independent
-editorial review is pending. Release builders will recognize `s73.ref.rev` after
-scoped approval; see [v0.6.17.md](../releases/v0.6.17.md).
+The Director independently accepted the v0.6.17 Revelation revision-1 proposal on
+2026-12-19. It covers 404 native numbered units in 41 terminal leaves (51 sections
+in all) without gaps or overlaps in the pinned witness; Revelation has zero
+structural units. The outline distinguishes the inaugural vision, seven messages to
+the churches, the throne and seals, trumpets, signs and conflict, bowls, judgment on
+Babylon and final defeat, and new heavens with epilogue, without imposing a
+denominational chronology; one cross-chapter leaf joins the little scroll and two
+witnesses (`REV.10.1`–`REV.11.14`). Scoped distribution is approved under
+[S73-20261219-GROWTH-22](../releases/v0.6.17-structure-approval.json); see
+[v0.6.17.md](../releases/v0.6.17.md). Release builders recognize `s73.ref.rev` for
+this wave.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
