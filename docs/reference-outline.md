@@ -189,12 +189,14 @@ distribution is approved under
 [v0.6.8.md](../releases/v0.6.8.md). Release builders recognize `s73.ref.jer`,
 `s73.ref.lam` and `s73.ref.bar` for this wave.
 
-A private revision-1 Ezekiel proposal is prepared for independent editorial
-review under v0.6.9. It covers 1,273 native units in 63 terminal sections in
-the pinned witness, following vision, sign-act, oracle and restoration
-movements the book presents without external outline sources. Distribution
-remains pending; see [v0.6.9.md](../releases/v0.6.9.md). Release builders
-recognize `s73.ref.ezk` for this wave.
+The Director independently accepted the v0.6.9 Ezekiel revision-1 proposal on
+2026-12-19. It covers 1,273 native units in 90 terminal sections without gaps
+or overlaps in the pinned witness, following vision, sign-act, oracle and
+restoration movements the book presents without external outline sources.
+Scoped distribution is approved under
+[S73-20261219-GROWTH-14](../releases/v0.6.9-structure-approval.json); see
+[v0.6.9.md](../releases/v0.6.9.md). Release builders recognize `s73.ref.ezk`
+for this wave.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

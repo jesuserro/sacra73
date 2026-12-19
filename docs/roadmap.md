@@ -35,7 +35,7 @@ its artifacts are separate gates.
 | v0.6.6 | Approved. Editorial consolidation audit of all 33 reference outlines (26 022 native units, 1 861 leaves), fingerprint v1, structural observatory v1 and four-Gospel connections/relational observatory under scoped decision S73-20261219-AUDIT-01. Audit report only; no new dataset distribution (see [v0.6.6 notes](../releases/v0.6.6.md)). |
 | v0.6.7 | Approved (scoped). Isaiah reference outline (revision 1), independently reviewed and approved in the cumulative 34-reference bundle under S73-20261219-GROWTH-12; release rehearsal and GitHub publication are separate gates. |
 | v0.6.8 | Approved-scoped. Jeremiah, Lamentations and Baruch (37 references); [GROWTH-13](../releases/v0.6.8-structure-approval.json). |
-| v0.6.9 | Candidate. Ezekiel reference outline revision 1 (38 references); private proposal and `pending_candidates` until scoped approval. |
+| v0.6.9 | Approved-scoped. Ezekiel reference outline revision 1 (38 references); [GROWTH-14](../releases/v0.6.9-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.10 | Hosea, Joel, Amos, Obadiah, Jonah and Micah (44). |
 | v0.6.11 | Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (50; all 46 OT books and 4 Gospels). |
 | v0.6.12 | Acts and Romans (52). |
