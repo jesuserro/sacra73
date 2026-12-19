@@ -32,7 +32,19 @@ its artifacts are separate gates.
 | v0.6.3 | Published. Job, Proverbs, Ecclesiastes and Song of Songs. Original reference outlines, independently reviewed and approved in the cumulative 31-reference bundle under a scoped rights decision. |
 | v0.6.4 | Published. Wisdom and Sirach. Original reference outlines, independently reviewed and approved in the cumulative 33-reference bundle under a scoped rights decision. |
 | v0.6.5 | Published. [Biblical Connections III](connections.md). Luke and John connection pilots and a four-Gospel relational observatory, independently reviewed and approved under scoped rights decisions. |
-| v0.6.6 | Consolidation audit of all 33 reference outlines: titles, boundaries, coverage and method consistency through scoped proposals and independent review. |
+| v0.6.6 | Approved. Editorial consolidation audit of all 33 reference outlines (26 022 native units, 1 861 leaves), fingerprint v1, structural observatory v1 and four-Gospel connections/relational observatory under scoped decision S73-20261219-AUDIT-01. Audit report only; no new dataset distribution (see [v0.6.6 notes](../releases/v0.6.6.md)). |
+| v0.6.7 | Isaiah (34 reference outlines). |
+| v0.6.8 | Jeremiah, Lamentations and Baruch (37). |
+| v0.6.9 | Ezekiel (38; Daniel already covered). |
+| v0.6.10 | Hosea, Joel, Amos, Obadiah, Jonah and Micah (44). |
+| v0.6.11 | Nahum, Habakkuk, Zephaniah, Haggai, Zechariah and Malachi (50; all 46 OT books and 4 Gospels). |
+| v0.6.12 | Acts and Romans (52). |
+| v0.6.13 | 1–2 Corinthians, Galatians and Ephesians (56). |
+| v0.6.14 | Philippians, Colossians and 1–2 Thessalonians (60). |
+| v0.6.15 | 1–2 Timothy, Titus, Philemon and Hebrews (65). |
+| v0.6.16 | James, 1–2 Peter and 1–2–3 John and Jude (72). |
+| v0.6.17 | Revelation (73 reference outlines). |
+| v0.6.18 | Full-canon editorial consistency and coverage audit, structural observatory over all 73 references, published scope and hashes; no forced revision. Consider semantic pilot v0.7 only after operator decision. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |

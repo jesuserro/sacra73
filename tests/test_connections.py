@@ -479,3 +479,64 @@ def test_v065_release_keeps_v064_pointers_and_binds_approvals() -> None:
     }
     assert bundles[4]["display_version"] == 2
     assert len(bundles[4]["inputs"]) == 4
+
+
+def test_v066_release_keeps_v065_pointers_and_binds_audit_approval() -> None:
+    previous = json.loads((ROOT / "releases/v0.6.5.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.6.6.json").read_bytes())
+    assert current["software_version"] == "0.6.6"
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    for key in (
+        "connections_bundle",
+        "relational_observatory",
+        "structure_bundle",
+        "growth_bundles",
+    ):
+        assert current[key] == previous[key], key
+    assert current["datasets"] == previous["datasets"]
+    assert "pending_candidates" not in current
+    audit = current["consolidation_audit"]
+    assert audit["status"] == "approved-scoped"
+    assert audit["decision"] == "S73-20261219-AUDIT-01"
+    assert audit["material_defects"] == 0
+    assert audit["reference_outlines"] == 33
+    assert audit["native_units"] == 26022
+    assert audit["leaves"] == 1861
+    assert audit["gospel_connections_coverage"] == "partial"
+    assert audit["relational_observatory_coverage"] == "partial"
+    assert audit["factual_license"] == "CC0-1.0"
+    prior_structure = previous["structure_bundle"]
+    structure_manifest = prior_structure["manifest_sha256"]
+    assert obs.SHA256.fullmatch(structure_manifest)
+    assert audit["structure_manifest_sha256"] == structure_manifest
+    assert audit["witness_sha256"] == prior_structure["witness_sha256"]
+    assert (
+        audit["fingerprint_method_sha256"]
+        == prior_structure["fingerprint_method_sha256"]
+    )
+    assert audit["relational_observatory_links"] == 102
+    assert audit["relational_observatory_mapped"] == 87
+    assert audit["relational_observatory_unresolved"] == 15
+    approval = (ROOT / "releases" / audit["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == audit["approval_sha256"]
+    assert obs.SHA256.fullmatch(audit["approval_sha256"])
+    record = json.loads(approval)
+    assert record["decision"] == audit["decision"]
+    assert record["status"] == "approved-scoped"
+    scope = record["scope"]
+    assert scope["structure_manifest_sha256"] == structure_manifest
+    assert obs.SHA256.fullmatch(scope["witness_sha256"])
+    assert obs.SHA256.fullmatch(scope["fingerprint_method_sha256"])
+    assert obs.SHA256.fullmatch(record["private_record_sha256"])
+    assert record["private_record_sha256"] == audit["private_summary_sha256"]
+    factual = record["factual_summary"]
+    assert factual["native_units"] == 26022
+    assert factual["leaves"] == 1861
+    assert factual["reference_outlines_audited"] == 33
+    obs_four = record["acceptance_evidence"]["relational_observatory_v2_four_gospels"]
+    obs_bundle = previous["growth_bundles"][-1]
+    for name, key in (("svg_sha256", obs.SVG), ("csv_sha256", obs.CSV)):
+        assert obs_four[name] == obs_bundle["assets"][key]["sha256"]
+        assert obs.SHA256.fullmatch(obs_four[name])
+    assert record["acceptance_evidence"]["gospel_connections_coverage"] == "partial"
+    assert "No independent human scholarly certification." in record["limitations"]

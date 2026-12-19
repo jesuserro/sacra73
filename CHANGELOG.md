@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.6
+
+- Director-approved consolidation audit (S73-20261219-AUDIT-01) over 33 reference outlines with independently verified 26 022 native units and 1 861 leaves, fingerprint method v1, structural observatory v1, four Gospel connection pilots and four-Gospel relational observatory display v2. Private per-book evidence remains outside the repository; the CC0-1.0 factual summary and Apache-2.0 audit documentation state evidence without proposal text. Partial connections coverage and no independent human scholarly certification are explicit. No material defects were found.
+- Added `releases/v0.6.6.json` and `releases/v0.6.6-consolidation-audit.json` retaining every v0.6.5 dataset pointer and approved bundle. No schema or dependency change.
+- Extended the roadmap with the operator-approved v0.6.7–v0.6.18 editorial growth plan; v0.7 semantics remain deferred until full reference coverage.
+
+See the [v0.6.6 notes](releases/v0.6.6.md).
+
 ## v0.6.5
 
 - Registered Luke and John as connection source books (`s73.xref.luk`, `s73.xref.jhn`) with synthetic four-Gospel relational observatory regression; display v2 remains generic and method v1 is unchanged. Both revision-1 payloads were independently accepted.
