@@ -98,6 +98,9 @@ def test_whole_units_in_source_order(
         "2CH",
         "EZR",
         "NEH",
+        "TOB",
+        "JDT",
+        "EST",
     ],
 )
 def test_expansion_proposal_resolves_without_extending_pilots(
@@ -272,3 +275,42 @@ def test_psalm_title_cannot_be_assigned_to_previous_leaf(
     )
     with pytest.raises(ValueError, match="whole psalm"):
         ref.resolve(replace(psalms, sections=misplaced), book)
+
+
+def test_esther_reference_resolves_native_greek_locators(
+    proposal: ref.Proposal,
+) -> None:
+    witness = webc.parse_book(
+        "esther.usfm",
+        b"\\id ESG fixture\n\\c 1\n\\v 1 [Dream.] Opening.\n\\v 2 Banquet.\n"
+        b"\\c 4\n\\v 5 Before.\n\\v 7 After a native gap.\n",
+        "ESG",
+        1,
+        1,
+    )
+    outline = "s73.ref.est"
+    part = f"{outline}.001"
+    sections = (
+        ref.Section(outline, None, "Ester", "Esther"),
+        ref.Section(part, outline, "Parte", "Part"),
+        ref.Section(f"{outline}.002", part, "Sueño", "Dream", "ESG.1.1", "ESG.1.2"),
+        ref.Section(f"{outline}.003", part, "Hueco", "Gap", "ESG.4.5", "ESG.4.7"),
+    )
+    esther = replace(proposal, outline=outline, sections=sections)
+    assert esther.book == "EST" == ref.witness_book(esther, [witness]).units[0].book
+    tree = ref.resolve(esther, witness)
+    assert [unit.locator for unit in tree[0].units] == [
+        "ESG.1.1",
+        "ESG.1.2",
+        "ESG.4.5",
+        "ESG.4.7",
+    ]
+    canonical = replace(
+        esther,
+        sections=tuple(
+            replace(section, start="EST.1.1") if section.start == "ESG.1.1" else section
+            for section in sections
+        ),
+    )
+    with pytest.raises(ValueError, match="invalid native locator"):
+        ref.resolve(canonical, witness)

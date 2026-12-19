@@ -31,6 +31,7 @@ COUNTS = {
     17: "seventeen",
     21: "twenty-one",
     25: "twenty-five",
+    28: "twenty-eight",
 }
 
 
