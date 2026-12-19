@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.16
+
+- Added supported reference identities for James, 1–2 Peter, 1–3 John and Jude (`s73.ref.jas`, `s73.ref.1pe`, `s73.ref.2pe`, `s73.ref.1jn`, `s73.ref.2jn`, `s73.ref.3jn`, `s73.ref.jud`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository under `director-v06/v0616-private`.
+- Recorded `releases/v0.6.16.json` as a pending-private structure candidate on the exact v0.6.15 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.21.0; alternatives remain 0.2.0.
+- Extended `growth_v_bundle` for 72 reference outlines and three unchanged alternatives, with `test_v0616_release_keeps_v0615_pointers_and_lists_pending_structure` and a wrong-count regression at seventy-five proposals. Recomputed native coverage: 108, 105, 61, 105, 13, 14 and 25 numbered units (431 total), 60 terminal leaves and 96 sections, zero structural. Director title pass on selected section IDs updates pending digests in `releases/v0.6.16.json`; private bytes stay under `director-v06/v0616-private`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.16 notes](releases/v0.6.16.md).
+
 ## v0.6.15
 
 - Bound Director-approved scoped distribution for 1–2 Timothy, Titus, Philemon and Hebrews under [S73-20261219-GROWTH-20](releases/v0.6.15-structure-approval.json) with exact `v0.6.15-structure-approval.json` (`fd6dbb6714632a5f9f972631ee13978a76f5fb7b509d0b491cc4b84a827494f9`), manifest `249fc8a1774e4b5d573ea42579f9cc1be361c26274ab81c78255ba6f67b4cbea` and checksums `86962eb8588a921632698716ba8d035ce1860e8feacab25d23b94c0b155d761c` (Director build verified twice at candidate HEAD `f7ae52d`).

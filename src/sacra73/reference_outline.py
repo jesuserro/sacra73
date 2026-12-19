@@ -87,6 +87,13 @@ SUPPORTED_REFERENCES = {
             "TIT",
             "PHM",
             "HEB",
+            "JAS",
+            "1PE",
+            "2PE",
+            "1JN",
+            "2JN",
+            "3JN",
+            "JUD",
         )
     },
 }
