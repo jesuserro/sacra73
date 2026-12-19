@@ -2,9 +2,9 @@
 
 ## v0.6.16
 
-- Added supported reference identities for James, 1–2 Peter, 1–3 John and Jude (`s73.ref.jas`, `s73.ref.1pe`, `s73.ref.2pe`, `s73.ref.1jn`, `s73.ref.2jn`, `s73.ref.3jn`, `s73.ref.jud`) with synthetic regression coverage. Private revision-1 proposals and evidence remain outside the repository under `director-v06/v0616-private`.
-- Recorded `releases/v0.6.16.json` as a pending-private structure candidate on the exact v0.6.15 approved scope, copying every published dataset pointer. Planned reference, fingerprint and observatory datasets at 0.21.0; alternatives remain 0.2.0.
-- Extended `growth_v_bundle` for 72 reference outlines and three unchanged alternatives, with `test_v0616_release_keeps_v0615_pointers_and_lists_pending_structure` and a wrong-count regression at seventy-five proposals. Recomputed native coverage: 108, 105, 61, 105, 13, 14 and 25 numbered units (431 total), 60 terminal leaves and 96 sections, zero structural. Director title pass on selected section IDs updates pending digests in `releases/v0.6.16.json`; private bytes stay under `director-v06/v0616-private`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+- Bound Director-approved scoped distribution for James, 1–2 Peter, 1–3 John and Jude under [S73-20261219-GROWTH-21](releases/v0.6.16-structure-approval.json) with exact `v0.6.16-structure-approval.json` (`7232f68afd9c6e3f23d7b2396eeba6cc2ec9c12e9726b3ef9fc62ca269989f3b`), manifest `a7d215578865e10a4ab1fedc66f8ef3fced72cd08a44cc133ae9411a9bcc3e80` and checksums `a6d84735dc17dc386ba324707b4feff6de0861ed892741a38d092e215534aefd` (Director build verified twice at candidate HEAD `54ce7b3`).
+- Promoted `structure_bundle` in `releases/v0.6.16.json` to the approved-scoped 72-reference scope (431 new units, 60 terminal leaves and 96 sections, zero cross-chapter leaves); appended reference, fingerprint and observatory datasets at 0.21.0 while retaining every prior pointer, connections, observatory and consolidation audit. Alternatives remain 0.2.0. No further `src/` change after the candidate commit.
+- Renamed release regression to `test_v0616_release_keeps_v0615_pointers_and_binds_approval`. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
 
 See the [v0.6.16 notes](releases/v0.6.16.md).
 

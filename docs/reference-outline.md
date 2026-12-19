@@ -283,19 +283,20 @@ see [v0.6.15.md](../releases/v0.6.15.md). Release builders recognize
 `s73.ref.1ti`, `s73.ref.2ti`, `s73.ref.tit`, `s73.ref.phm` and `s73.ref.heb`
 for this wave.
 
-A pending-private v0.6.16 candidate adds James, 1–2 Peter, 1–3 John and Jude
-revision-1 proposals on the exact v0.6.15 approved scope. They cover 108, 105,
-61, 105, 13, 14 and 25 native numbered units in 12, 14, 7, 14, 4, 4 and 5
-terminal leaves (96 sections in all; 431 units) without gaps or overlaps in
-the pinned witness; none of the seven books has structural units. James follows
-trials, lived faith and communal conduct; 1 Peter follows living hope and
-conduct amid suffering; 2 Peter follows exhortation, false teachers and the day
-of the Lord; 1 John follows fellowship, love and confession; 2 and 3 John give
-distinct hospitality counsel; Jude follows warning and closing exhortation. No
-cross-chapter leaves are used. Independent editorial review is pending. See
+The Director independently accepted the v0.6.16 James, 1–2 Peter, 1–3 John and
+Jude revision-1 proposals on 2026-12-19. They cover 108, 105, 61, 105, 13, 14 and
+25 native numbered units in 12, 14, 7, 14, 4, 4 and 5 terminal leaves (96
+sections in all; 431 units) without gaps or overlaps in the pinned witness; none of
+the seven books has structural units. James follows trials, lived faith and
+communal conduct; 1 Peter follows living hope and conduct amid suffering; 2 Peter
+follows exhortation, false teachers and the day of the Lord; 1 John follows
+fellowship, love and confession; 2 and 3 John give distinct hospitality counsel;
+Jude follows warning and closing exhortation. No cross-chapter leaves are used.
+Scoped distribution is approved under
+[S73-20261219-GROWTH-21](../releases/v0.6.16-structure-approval.json); see
 [v0.6.16.md](../releases/v0.6.16.md). Release builders recognize `s73.ref.jas`,
 `s73.ref.1pe`, `s73.ref.2pe`, `s73.ref.1jn`, `s73.ref.2jn`, `s73.ref.3jn` and
-`s73.ref.jud` for this wave when the Director binds scoped distribution.
+`s73.ref.jud` for this wave.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

@@ -546,15 +546,19 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.growth_v_bundle \
   --review "$GROWTH_XIX_REVIEWS" --prior-scope releases/v0.6.15-structure-approval.json
 ```
 
-The pending-private candidate is recorded in
-[../releases/v0.6.16.json](../releases/v0.6.16.json). Private revision-1
-proposals, previews, coverage evidence and fingerprints live under
-`director-v06/v0616-private` only. After approval, the cumulative 72-reference
-and three-alternative bundle will be scoped in a new structure-approval record.
-Reference, fingerprint and observatory datasets are planned at version 0.21.0.
-Alternatives keep version 0.2.0 and the exact v0.6.15 alternative payload bytes.
-GitHub release artifacts and canonical activation follow separate rehearsal and
-publication gates.
+After approval, the cumulative 72-reference and three-alternative bundle is
+scoped in [../releases/v0.6.16-structure-approval.json](../releases/v0.6.16-structure-approval.json).
+The technical manifest [../releases/v0.6.16.json](../releases/v0.6.16.json)
+maps prefixed release asset names to bundle SHA-256 values. Reference,
+fingerprint and observatory datasets use version 0.21.0. Alternatives keep
+version 0.2.0 and the exact v0.6.15 alternative payload bytes. Expected manifest
+`a7d215578865e10a4ab1fedc66f8ef3fced72cd08a44cc133ae9411a9bcc3e80` and checksums
+`a6d84735dc17dc386ba324707b4feff6de0861ed892741a38d092e215534aefd`
+(86 files). Payloads are distributed on the GitHub v0.6.16 release, not under the
+`releases/` source tree. GitHub release artifacts and canonical activation
+follow separate rehearsal and publication gates. The Director build under
+`director-v06/v0616-review/build1` and `build2` (86 files each) must reproduce
+byte for byte with the published reviews and prior scope.
 
 ## v0.6.15 Reference Outline Growth XVIII (1–2 Timothy, Titus, Philemon and Hebrews)
 
