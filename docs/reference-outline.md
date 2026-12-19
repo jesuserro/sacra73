@@ -212,6 +212,19 @@ Scoped distribution is approved under
 `s73.ref.jol`, `s73.ref.amo`, `s73.ref.oba`, `s73.ref.jon` and `s73.ref.mic`
 for this wave.
 
+The Director independently accepted the v0.6.11 Nahum, Habakkuk, Zephaniah,
+Haggai, Zechariah and Malachi revision-1 proposals on 2026-12-19. They cover 460
+native units in 79 terminal sections (106 new sections) without gaps or overlaps
+in the pinned witness; none of these books has structural units. Zechariah
+distinguishes the call to return, the night visions, the crowning of Joshua, the
+fasting question and the two oracles; Malachi keeps native 4:1–6. Four
+cross-chapter leaves are used (Habakkuk 1:12–2:1, Zechariah 12:10–13:1,
+Malachi 2:17–3:5 and 3:13–4:3). Scoped distribution is approved under
+[S73-20261219-GROWTH-16](../releases/v0.6.11-structure-approval.json); see
+[v0.6.11.md](../releases/v0.6.11.md). Release builders recognize `s73.ref.nam`,
+`s73.ref.hab`, `s73.ref.zep`, `s73.ref.hag`, `s73.ref.zec` and `s73.ref.mal`
+for this wave.
+
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.
 
