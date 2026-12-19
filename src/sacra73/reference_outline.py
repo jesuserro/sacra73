@@ -40,6 +40,10 @@ SUPPORTED_REFERENCES = {
             "2SA",
             "1KI",
             "2KI",
+            "1CH",
+            "2CH",
+            "EZR",
+            "NEH",
         )
     },
 }

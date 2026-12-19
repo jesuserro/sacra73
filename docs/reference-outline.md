@@ -51,8 +51,8 @@ outline.
 The proposal identifies one of `s73.ref.gen`, `s73.ref.jhn`, `s73.ref.psa`,
 `s73.ref.dan`, `s73.ref.exo`, `s73.ref.mat`, `s73.ref.lev`, `s73.ref.num`,
 `s73.ref.deu`, `s73.ref.mrk`, `s73.ref.luk`, `s73.ref.jos`, `s73.ref.jdg`,
-`s73.ref.rut`, `s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki` or `s73.ref.2ki`,
-status `pending`, the WEBC witness tuple
+`s73.ref.rut`, `s73.ref.1sa`, `s73.ref.2sa`, `s73.ref.1ki`, `s73.ref.2ki`,
+`s73.ref.1ch`, `s73.ref.2ch`, `s73.ref.ezr` or `s73.ref.neh`, status `pending`, the WEBC witness tuple
 `[edition, source, source revision, USFM SHA-256]`, a positive
 revision number and a `predecessor_sha256` of the preceding accepted proposal
 (`null` for revision 1). The `sections` array is in preorder. Each section
@@ -97,6 +97,17 @@ in 72 and 2 Kings 719 in 70. All four preserve the pinned native order
 without gaps or overlaps. Samuel follows the literary movements of the
 narrative; Kings retains the interleaved regnal order and identifies the
 Elijah and Elisha cycles.
+
+The v0.6.0 revision-1 proposals for 1 and 2 Chronicles, Ezra and Nehemiah
+are pending independent editorial review. They cover 2,450 native units in
+190 terminal sections: 1 Chronicles 942 units in 70 leaves, 2 Chronicles
+822 in 65, Ezra 280 in 25 and Nehemiah 406 in 30. All four books contain
+only numbered units in the pinned witness and preserve its native order
+without gaps or overlaps. The Chronicles genealogies are grouped by lineage
+and tribe without dividing a list, and 2 Chronicles follows only the kings
+of Judah in its own order. Ezra keeps the correspondence of chapter 4 in
+its native position, and Nehemiah keeps its list of returnees separate
+from the parallel list in Ezra 2.
 
 The preview writes a Markdown tree to stdout and coverage metrics and the
 content digest to stderr.

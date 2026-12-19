@@ -25,9 +25,14 @@ its artifacts are separate gates.
 | v0.5.1 | [Relational Observatory I](connections.md). Project accepted connections as a private, versioned SVG and CSV with traceable inputs, visible unresolved links and stated partial coverage. Publish the v1 outputs under a scoped rights decision. |
 | v0.5.2 | Joshua, Judges and Ruth. Original reference outlines, independently reviewed and published in the cumulative 14-reference bundle under a scoped rights decision. |
 | v0.5.3 | [Biblical Connections II](connections.md). Add Mark as a second source book under the same evidence and rights gates. Project accepted datasets together in relational observatory display v2, keeping display v1 reproducible. Both are published under scoped rights decisions. |
-| v0.5.4 | Samuel and Kings. Original 1 and 2 Samuel and 1 and 2 Kings reference outlines (revision 1), independently reviewed and published in the cumulative 18-reference bundle under a scoped rights decision. |
-| v0.6.0 | Semantic pilot. Develop sourced thematic or semantic assertions with passage-level evidence and independent review. |
-| v0.6.1 | Semantic Observatory. Expose reviewed assertions with evidence, scope and coverage. |
+| v0.5.4 | Published. Samuel and Kings. Original 1 and 2 Samuel and 1 and 2 Kings reference outlines (revision 1), independently reviewed and published in the cumulative 18-reference bundle under a scoped rights decision. |
+| v0.6.0 | Chronicles, Ezra and Nehemiah. Original 1 and 2 Chronicles, Ezra and Nehemiah reference outlines (revision 1), independently reviewed, for the cumulative 22-reference bundle under a scoped rights decision. |
+| v0.6.1 | Tobit, Judith and Esther. Original reference outlines, independently reviewed, for the cumulative 25-reference bundle under a scoped rights decision. |
+| v0.6.2 | 1 and 2 Maccabees. Original reference outlines, independently reviewed, for the cumulative 27-reference bundle under a scoped rights decision. |
+| v0.6.3 | Job, Proverbs, Ecclesiastes and Song of Songs. Original reference outlines, independently reviewed, for the cumulative 31-reference bundle under a scoped rights decision. |
+| v0.6.4 | Wisdom and Sirach. Original reference outlines, independently reviewed, for the cumulative 33-reference bundle under a scoped rights decision. |
+| v0.6.5 | [Biblical Connections III](connections.md). Explicit citation pilots from Luke and John under the same evidence and rights gates, and a relational observatory over the four Gospels. |
+| v0.6.6 | Consolidation audit of all 33 reference outlines: titles, boundaries, coverage and method consistency through scoped proposals and independent review. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
@@ -39,6 +44,8 @@ its artifacts are separate gates.
 
 The four approved fronts are editorial growth, structural observation,
 biblical connections and relational observation, and semantic knowledge.
+The semantic pilot and semantic observatory, previously planned as v0.6.0
+and v0.6.1, are deferred beyond v0.6.6.
 The later study and exploration experience remains outside this scope. New editions are deferred, including Torres Amat and the Clementine
 Vulgate. Multiedition structural consensus is also deferred. It requires
 verified mappings, explicit missing data and review of source dependencies.
