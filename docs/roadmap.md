@@ -45,6 +45,7 @@ its artifacts are separate gates.
 | v0.6.16 | Approved-scoped. James, 1–2 Peter, 1–3 John and Jude (72 references); [GROWTH-21](../releases/v0.6.16-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.17 | Approved-scoped. Revelation (73 reference outlines); [GROWTH-22](../releases/v0.6.17-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.18 | Approved. Full-canon editorial audit (**73** references, **35 547** native positions); [AUDIT-02](../releases/v0.6.18-full-canon-audit.json) and [machine report](../releases/v0.6.18-audit-report.json). Audit-only; no forced revision. GitHub publication is a separate gate. Consider semantic pilot v0.7 only after operator decision. |
+| v0.6.19 | Pending independent review. Catholic presentation order for the default whole-Bible `reference-outline.md` and `reference-outline.json` only; [candidate](../releases/v0.6.19-reference-presentation.json). Reorder-only; v0.6.17 editorial content and v0.6.18 audit pointers retained. GitHub publication is a separate gate. |
 | v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |

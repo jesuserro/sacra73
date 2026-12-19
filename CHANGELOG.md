@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.19
+
+- Added `sacra73.reference_presentation` to deterministically reorder the approved v0.6.17 whole-Bible `reference-outline.md` and `reference-outline.json` into Catholic presentation order while preserving each book block exactly.
+- Recorded pending-independent-review presentation metadata in [v0.6.19-reference-presentation.json](releases/v0.6.19-reference-presentation.json) (`6b7e2a274f82b93141fbe36ca9bae0c88eb92eb5eaad151e666eaa123fee164f`) and [v0.6.19.json](releases/v0.6.19.json), retaining every v0.6.18 dataset pointer, structure bundle and audit block unchanged.
+- Added focused presentation regression tests. No schema change or dependency pin change. GitHub publication and canonical activation remain separate gates.
+
+See the [v0.6.19 notes](releases/v0.6.19.md).
+
 ## v0.6.18
 
 - Added `sacra73.full_canon_audit` for a reproducible machine audit over the pinned WEBC witness and cumulative v0.6.17 reference and alternative outlines: native order, manifest digests, bundle reproduction, and structural observatory v1 CSV parity, with editorial sampling separated from machine PASS.
