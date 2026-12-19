@@ -2,9 +2,10 @@
 
 **Sacred Scripture. Living Tradition.**
 
-Sacra73 (S73), formerly CatholicBible, is an independent open Catholic
-Scripture knowledge platform in development, with no official Church
-affiliation. Its scope is the 73 books of the Catholic canon. It will
+Sacra73 (S73), formerly CatholicBible, is an independent, open Scripture
+study project with a traditionalist Roman Catholic editorial perspective.
+It has no official Church affiliation or endorsement. Its scope is the 73
+books of the Catholic canon. It will
 represent existing Scripture editions and structured relationships in
 PostgreSQL 19 and publish reviewed releases for static delivery. The project
 does not produce a new Bible translation.
