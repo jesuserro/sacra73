@@ -1,0 +1,59 @@
+{
+  "status": "approved-scoped",
+  "use": "audit-report",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261219-AUDIT-02",
+  "reviewed_on": "2026-12-19",
+  "scope": {
+    "reference_outlines": 73,
+    "alternative_outlines": 3,
+    "reference_set": "cumulative v0.6.17 structure bundle",
+    "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+    "fingerprint_method_sha256": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
+    "structure_manifest_sha256": "e2531d61376cebc6eebeb49c67b3eafe5c88be7845fd05fe7004eea1cf2749ac",
+    "structural_observatory_v1_csv_sha256": "9ef9c0b4d79c6ba30c7f7461a9482f39bb003126dc5c75b49a16a2d09151d04f",
+    "structural_observatory_v1_svg_sha256": "8c8800e4db8aeb5876d6926fe390267b3d9603ce500be4da5f156a2661432365",
+    "observatory_distribution": "published in v0.6.17 structure bundle; not re-hosted",
+    "bundle_manifest_revision_rows": 76,
+    "canonical_database_revision_rows_documented": 83,
+    "audit_scope_outline_count": 76
+  },
+  "factual_summary": {
+    "license": "CC0-1.0",
+    "reference_outlines_audited": 73,
+    "alternative_outlines_audited": 3,
+    "native_units": 35547,
+    "terminal_leaves": 2768,
+    "material_defects": 0,
+    "machine_status": "pass",
+    "coverage": "complete native unit coverage per reference outline; terminal sequences equal pinned native order"
+  },
+  "rights": {
+    "factual_license": "CC0-1.0",
+    "documentation_license": "Apache-2.0"
+  },
+  "acceptance_evidence": {
+    "native_validation": "all 73 reference outlines resolve on the pinned WEBC witness with terminal sequences equal to native order; alternatives use separate structural resolution and manifest digests",
+    "structure_bundle_reproduces_published_v0617": true,
+    "structural_observatory_v1_csv_reproduces_published": true,
+    "published_observatory_assets": "observatory-v1.csv and observatory-v1.svg already distributed in the v0.6.17 structure bundle; not re-hosted for this audit",
+    "consolidation_audit_retained": "v0.6.6-consolidation-audit.json (33-outline scope) unchanged",
+    "gospel_connections_coverage": "partial",
+    "relational_observatory_coverage": "partial",
+    "reproducible_audit_report": "releases/v0.6.18-audit-report.json",
+    "reproducible_audit_markdown": "releases/v0.6.18-audit-report.md",
+    "machine_status": "pass",
+    "published_structural_observatory_v1": {
+      "observatory-v1.csv": "9ef9c0b4d79c6ba30c7f7461a9482f39bb003126dc5c75b49a16a2d09151d04f",
+      "observatory-v1.svg": "8c8800e4db8aeb5876d6926fe390267b3d9603ce500be4da5f156a2661432365"
+    }
+  },
+  "reproducible_report_sha256": "9850b128292fae8648a9730babed8bf4a627c6a024ba2aa822e5cb423048c6b7",
+  "limitations": [
+    "No independent human scholarly certification and no total philological audit.",
+    "Editorial sampling documents witness anchors and methodology limits only; locator and byte checks do not prove doctrinal quality.",
+    "Identical Spanish/English root titles are not machine defects; see editorial_sampling.",
+    "Biblical Connections and semantic layers remain partial, not exhaustive.",
+    "Private per-book proposal text and editorial titles are not distributed."
+  ]
+}
