@@ -1,0 +1,16 @@
+---
+import Study from '../../../layouts/Study.astro';
+import IndexSelector from '../../../components/IndexSelector.astro';
+import IndexTree from '../../../components/IndexTree.astro';
+import { nativeIndex } from '../../../indexes';
+const books = nativeIndex();
+---
+<Study title="Native outline · WEBC">
+  <h1>Índices</h1>
+  <IndexSelector />
+  <section lang="en">
+    <h2>WEBC · English</h2>
+    <p class="intro">73 books · 151 native outline entries (139 structural anchors, 10 headings and 2 introductions). Inferred ranges are identified individually.</p>
+    <IndexTree nodes={books} readingLabel="Read · WEBC" />
+  </section>
+</Study>

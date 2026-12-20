@@ -1,0 +1,24 @@
+---
+import { detailedChapters } from '../../../deep';
+import { synthetic } from '../../../profile';
+export function getStaticPaths() {
+  return detailedChapters.map(({ book, chapter }) => ({
+    params: { book: book.code.toLowerCase(), chapter: chapter.label },
+    props: { book, chapter },
+  }));
+}
+const { book, chapter } = Astro.props;
+const destination = chapter.fichaUrl;
+---
+<!doctype html>
+<html lang="es" data-s73-mode={synthetic ? 'synthetic' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    {synthetic && <meta name="s73-build" content="synthetic" />}
+    <title>{book.es} {chapter.label} · Sacra73</title>
+  </head>
+  <body><p><a href={destination}>Ir a la ficha de {book.es} {chapter.label}</a></p></body>
+</html>

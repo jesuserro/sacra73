@@ -1,0 +1,15 @@
+---
+import PartList from './PartList.astro';
+import type { deepBooks } from '../deep';
+interface Props { chapter: (typeof deepBooks)[number]['chapters'][number] }
+const { chapter } = Astro.props;
+---
+<section class="chapter-structure" aria-label="Estructura principal">
+  {chapter.parts.length ? <>
+    <h2>Estructura principal</h2>
+    {chapter.editorial ? <p class="muted">{chapter.editorial.intro}</p> :
+      <p class="muted">{chapter.ficha?.editorial_parts ? "Propuesta editorial S73 contrastada con el texto Torres nativo. Los rangos no figuran en el argumento impreso: son editoriales. Subdivisiones editoriales con numeración de versículos nativa." : "Divisiones y encabezados impresos registrados en la ficha. Las referencias conservan la numeración nativa."}</p>}
+    <PartList parts={chapter.parts} />
+    {chapter.editorial && <p class="muted">{chapter.editorial.note}</p>}
+  </> : <p class="muted">Sin estructura interna documentada.</p>}
+</section>

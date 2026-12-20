@@ -1,0 +1,29 @@
+---
+import Study from '../layouts/Study.astro';
+import { metrics, bookUrl } from '../study';
+const books = [{ code: 'SNG', name: 'Cantar de los Cantares' }, { code: 'PRO', name: 'Proverbios' }];
+---
+<Study title="Explore">
+  <p class="eyebrow">Text measurements · Torres Amat</p>
+  <h1>Explore the text</h1>
+  <p class="intro">Compare Cantar de los Cantares and Proverbios using the same edition and its native numbered verse units.</p>
+  <section class="section">
+    <h2>Chapter count and verse length</h2>
+    <div class="cards">
+      {books.map(book => {
+        const values = metrics(book.code);
+        return <article class="card">
+          <h3 lang="es">{book.name}</h3>
+          <dl class="metrics">
+            <div><dt>Chapters</dt><dd>{values.chapters}</dd></div>
+            <div><dt>Numbered verse units</dt><dd>{values.verses}</dd></div>
+            <div><dt>Mean characters per unit</dt><dd>{values.mean}</dd></div>
+            <div><dt>Shortest–longest (characters)</dt><dd>{values.min}–{values.max}</dd></div>
+          </dl>
+          <a href={bookUrl('torres', book.code)}>Read this book →</a>
+        </article>;
+      })}
+    </div>
+    <p class="notice">Method: count native chapters and numbered verse units; count Unicode code points in each verbatim wording string, including spaces and punctuation; calculate the arithmetic mean rounded to one decimal. These are descriptive text measurements, not thematic similarity or measures of editorial depth.</p>
+  </section>
+</Study>

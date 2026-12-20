@@ -1,0 +1,53 @@
+.ficha-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.ficha-list li { padding: .7rem 1rem; border: 1px solid var(--line); background: var(--white); border-radius: .25rem; }
+.ficha-list small { display: block; color: var(--muted); }
+.coverage-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.coverage-totals div { padding: 1rem; border: 1px solid var(--line); background: var(--white); border-radius: .25rem; }
+.coverage-totals dd { margin: .25rem 0 0; font: 2rem Georgia, serif; }
+.deep-books details { border-bottom: 1px solid var(--line); padding: .8rem 0; }
+.deep-books summary { cursor: pointer; padding: .5rem; }
+.deep-books summary:focus-visible { outline: 3px solid #925b22; }
+.deep-books summary span { color: var(--muted); margin-left: .75rem; font-size: .9rem; }
+.deep-books details:target { background: var(--white); }
+.deep-chapters { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .5rem; }
+.deep-chapters > li { padding: .6rem; border: 1px solid var(--line); border-radius: .25rem; display: grid; font-size: .88rem; }
+.deep-chapters > li[data-ficha="true"] { border-color: var(--accent); background: var(--white); }
+.deep-chapters small { color: var(--muted); }
+.ficha { max-width: 48rem; margin: auto; }
+.ficha-layers { padding: 0; list-style: none; }
+.ficha-layer { padding: 1.2rem 0; border-top: 1px solid var(--line); }
+.layer-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.layer-title h3 { margin: 0; }
+.layer-origin, .layer-evidence { color: var(--muted); font-size: .88rem; }
+.layer-evidence { margin: .3rem 0; }
+.layer-transcription { font: 1.2rem/1.65 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.layer-locators { font-size: .9rem; overflow-wrap: anywhere; }
+@media (max-width: 36rem) {
+  .coverage-totals { grid-template-columns: 1fr; }
+  .deep-books summary span { display: block; margin-left: 1rem; }
+}
+
+/* Chapter structures */
+.deep-chapters > li[data-ficha="true"] { grid-column: 1 / -1; padding: 0 .75rem; font-size: 1rem; }
+.deep-books .deep-chapter { border: 0; padding: .25rem 0; }
+.deep-chapters > li[data-ficha="false"] summary span { display: block; margin-left: 1rem; }
+.deep-chapters > li[data-ficha="false"] .chapter-structure { margin: .25rem .5rem; }
+.chapter-actions { margin: .25rem .5rem 1rem; }
+.chapter-structure { margin: 1rem 0; }
+.chapter-structure h2 { font-size: 1.4rem; }
+.chapter-structure p { font-size: .9rem; margin: .5rem 0; }
+.deep-parts { padding-left: 1.75rem; margin: .75rem 0; }
+.deep-parts li, .deep-chapters .deep-parts li { display: list-item; padding: 0; font-size: 1rem; border: 0; border-top: 1px solid var(--line); }
+.deep-parts li:last-child { border-bottom: 1px solid var(--line); }
+.deep-parts a { display: flex; flex-wrap: wrap; gap: .15rem 1rem; padding: .65rem .25rem; align-items: baseline; }
+.part-range { min-width: 6rem; font-variant-numeric: tabular-nums; font-weight: 650; }
+.ficha-sources, .documentary-summary { border-top: 1px solid var(--line); padding-top: 1rem; }
+.ficha-sources summary, .documentary-summary summary { cursor: pointer; padding: .5rem 0; color: var(--muted); }
+.ficha-sources summary:focus-visible, .documentary-summary summary:focus-visible { outline: 3px solid var(--accent); }
+.documentary-summary { color: var(--muted); font-size: .9rem; }
+.documentary-summary .coverage-totals dd { font-size: 1.3rem; }
+
+.part-evidence { display: block; color: var(--muted); padding: 0 .25rem .5rem; }
+.deep-parts details { margin-left: .5rem; }
+.deep-parts summary { cursor: pointer; }
+.deep-parts summary:focus-visible { outline: 3px solid var(--accent); }

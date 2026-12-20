@@ -1,0 +1,51 @@
+---
+import "../../../deep.css";
+import Study from "../../../layouts/Study.astro";
+import { detailedChapters, bookSlug, deepBookId, tierLabels } from "../../../deep";
+import ChapterStructure from "../../../components/ChapterStructure.astro";
+export function getStaticPaths() {
+  return detailedChapters.map(({ book, chapter }) => ({
+    params: { book: bookSlug(book.es), chapter: chapter.label },
+    props: { book, chapter },
+  }));
+}
+const { book, chapter } = Astro.props;
+const ficha = chapter.ficha!;
+---
+<Study title={`Ficha · ${book.es} ${chapter.label}`}>
+  <article class="ficha" lang="es" data-ficha-key={chapter.key}>
+    <a class="back" href={`/deep/torres/#${deepBookId(book.code)}`}>← Índice profundo · {book.es}</a>
+    <p class="eyebrow">Torres Amat · Ficha detallada</p>
+    <h1>{book.es} {chapter.label}</h1>
+    <p class="muted">{chapter.key} · vv. {chapter.nativeRange} · {tierLabels[chapter.tier]}</p>
+    <ChapterStructure chapter={chapter} />
+    <div class="actions"><a class="button primary" href={chapter.chapterUrl}>Leer capítulo nativo →</a></div>
+    <details class="ficha-sources"><summary>Fuentes y cotejo</summary>
+      <p class="muted">{chapter.key} · Cobertura: {tierLabels[chapter.tier]}</p>
+      <p class="notice">Impreso de Barcelona 1883–1884 y testimonio digital Emendatio 1.0.0. Los estados de cotejo y las dudas se muestran tal como quedaron registrados. Ficha privada.</p>
+      {ficha.printed_references.length > 0 && <p class="muted">Referencia impresa: {ficha.printed_references.join(' · ')}</p>}
+      <h2>Capas registradas</h2>
+      <ol class="ficha-layers">
+        {chapter.layers.map(layer => (
+          <li class="ficha-layer" data-layer-kind={layer.kind}>
+            <div class="layer-title"><h3>{layer.label}</h3><span class="layer-origin">{layer.in_digital_usfm ? 'Digital USFM' : 'Facsímil impreso'}</span></div>
+            {layer.transcription && <p class="layer-transcription">{layer.transcription}</p>}
+            {layer.description && <p class="layer-description">{layer.description}</p>}
+            {layer.start && <p class="layer-locators">
+              {layer.verse_range && <span>Versículos {layer.verse_range} · </span>}
+              {layer.start.href ? <a href={layer.start.href}>{layer.start.label}</a> : <span>{layer.start.label}</span>}
+              {layer.end && <> – {layer.end.href ? <a href={layer.end.href}>{layer.end.label}</a> : <span>{layer.end.label}</span>}</>}
+            </p>}
+            {layer.kind === 'chapter_label' && <p><a href={chapter.chapterUrl}>{chapter.key}</a></p>}
+            {layer.facsimile && <p class="layer-evidence">{layer.facsimile}</p>}
+            {layer.note_body_facsimile && <p class="layer-evidence">Localización del cuerpo de la nota: {layer.note_body_facsimile}</p>}
+            {layer.crosschecked && <p class="layer-evidence">{layer.crosschecked}</p>}
+            {layer.source && <p class="layer-evidence">Fuente digital: {layer.source}</p>}
+          </li>
+        ))}
+      </ol>
+      {ficha.observations && <section class="notice"><h2>Observaciones registradas</h2><p>{ficha.observations}</p></section>}
+    </details>
+    <p><a href={chapter.chapterUrl}>Volver al texto de {book.es} {chapter.label} →</a></p>
+  </article>
+</Study>

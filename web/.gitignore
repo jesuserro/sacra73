@@ -1,0 +1,9 @@
+/dist/
+/.astro/
+/node_modules/
+
+/test/recursive-fixture/.astro/
+/test/recursive-fixture/node_modules/
+
+__pycache__/
+*.pyc

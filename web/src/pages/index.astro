@@ -1,0 +1,33 @@
+---
+import Study from '../layouts/Study.astro';
+---
+<Study title="Sagrada Escritura">
+  <section class="search-home">
+    <h1>Sagrada Escritura</h1>
+    <p class="muted">Busca y lee los 73 libros de la Biblia católica.</p>
+    <form id="search-form">
+      <label for="query">Versículo o frase</label>
+      <div class="query-row">
+        <input id="query" type="search" placeholder="Juan 3:16" autocomplete="off" disabled />
+        <button id="search-button" class="button primary" disabled>Buscar</button>
+      </div>
+      <label for="edition">Edición</label>
+      <select id="edition" disabled>
+        <option value="torres">Torres Amat · Español</option>
+        <option value="webc">World English Bible Catholic · Inglés</option>
+      </select>
+    </form>
+    <form id="passage-form">
+      <div class="passage-fields">
+        <div><label for="book">Libro</label><select id="book" disabled></select></div>
+        <div><label for="chapter">Capítulo</label><select id="chapter" disabled></select></div>
+        <div><label for="verse">Versículo</label><select id="verse" disabled></select></div>
+      </div>
+      <button id="passage-button" class="button" disabled>Ir al pasaje</button>
+    </form>
+    <noscript><p>La búsqueda necesita JavaScript. Puedes <a href="/read/">leer por libro y edición</a> y elegir el capítulo en el lector.</p></noscript>
+    <p id="search-status" role="status" aria-live="polite"></p>
+    <ol id="search-results" class="search-results"></ol>
+  </section>
+  <script is:inline src="/home-search.js" defer></script>
+</Study>

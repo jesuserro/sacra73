@@ -1,0 +1,63 @@
+---
+import '../../../deep.css';
+import Study from '../../../layouts/Study.astro';
+import IndexSelector from '../../../components/IndexSelector.astro';
+import ChapterStructure from '../../../components/ChapterStructure.astro';
+import { deepBooks, detailedChapters, deepBookId, tierCounts, tierLabels, extensionCount } from '../../../deep';
+const allChapters = deepBooks.flatMap(book => book.chapters);
+const printedCount = allChapters.filter(chapter => chapter.parts.some(part => part.kind.startsWith('printed_'))).length;
+const editorialCount = allChapters.filter(chapter => chapter.parts.some(part => part.kind === 'editorial')).length;
+const formatCount = (count: number) => new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(count);
+---
+<Study title="Índice profundo · Torres Amat">
+  <div lang="es">
+    <a class="back" href="/read/">← Lectura de la Biblia</a>
+    <p class="eyebrow">Torres Amat · numeración Vulgata</p>
+    <h1>Índice profundo</h1>
+    <IndexSelector />
+    <p class="intro">Navega por los {formatCount(deepBooks.length)} libros y sus {formatCount(allChapters.length)} capítulos nativos. Consulta las fichas detalladas disponibles del impreso de 1883–1884.</p>
+    <section class="section">
+      <h2>Todos los libros</h2>
+      <p class="muted">Abre un libro para consultar cada capítulo, su nivel de cobertura y la ficha cuando existe.</p>
+      <div class="deep-books">
+        {deepBooks.map(book => (
+          <details id={deepBookId(book.code)} data-book={book.code} open={book.ficheCount > 0}>
+            <summary><strong>{book.es}</strong><span>{book.chapters.length} cap. · {book.ficheCount} fichas</span></summary>
+            <p class="muted">Identificador nativo {book.native} · <a href={book.reader}>Leer libro</a></p>
+            <ul class="deep-chapters">
+              {book.chapters.map(chapter => (
+                <li data-deep-chapter={chapter.key} data-tier={chapter.tier} data-ficha={String(Boolean(chapter.ficha))}>
+                  <details class="deep-chapter">
+                    <summary><strong>Cap. {chapter.label} · vv. {chapter.nativeRange}</strong><span>{tierLabels[chapter.tier]}{chapter.parts.length ? ` · ${chapter.parts.length} partes` : ''}</span></summary>
+                    <p class="chapter-actions"><a href={chapter.chapterUrl}>Leer capítulo completo</a>{chapter.ficha && <> · <a href={chapter.fichaUrl}>Ficha disponible</a></>}</p>
+                    {!chapter.ficha && <p class="muted chapter-actions">Sin ficha detallada.</p>}
+                    <ChapterStructure chapter={chapter} />
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <h2>{formatCount(detailedChapters.length)} fichas disponibles</h2>
+      <p class="muted">{formatCount(allChapters.length - detailedChapters.length)} capítulos sin ficha detallada. Estructura impresa en {formatCount(printedCount)} capítulos y propuesta editorial en {formatCount(editorialCount)}. Las fichas conservan los estados de revisión registrados.</p>
+      {extensionCount > 0 && <p class="muted">13 fichas P2 · {extensionCount} fichas adicionales con cotejo puntual de cabecera. Los niveles documentales P2 se conservan.</p>}
+      <ul class="ficha-list">
+        {detailedChapters.map(({ book, chapter }) => (
+          <li><a href={chapter.fichaUrl}>{book.es} {chapter.label}</a><small>{chapter.key}</small></li>
+        ))}
+      </ul>
+    </section>
+    <details class="section documentary-summary">
+      <summary>Cobertura documental</summary>
+      <dl class="coverage-totals">
+        <div><dt>{tierLabels.facsimile_visual}</dt><dd>{tierCounts.facsimile_visual}</dd></div>
+        <div><dt>{tierLabels.ocr_concordant}</dt><dd>{tierCounts.ocr_concordant}</dd></div>
+        <div><dt>{tierLabels.pending}</dt><dd>{tierCounts.pending}</dd></div>
+      </dl>
+      <p class="notice">Los tres niveles describen la cobertura registrada en P2. El nivel OCR concordante expresa concordancia de encabezados y no implica cotejo visual. La disponibilidad de una ficha es un dato independiente; los candidatos pendientes conservan su nivel.</p>
+    </details>
+  </div>
+</Study>

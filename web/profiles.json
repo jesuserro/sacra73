@@ -1,0 +1,83 @@
+{
+  "private": {
+    "label": "Private study build from pinned operator inputs",
+    "sha256": {
+      "S73_PAYLOAD": "ccbd29001afd6c71dbd2b84c708fb98a3227cbd37c108af5ad7a715ed0bc397b",
+      "S73_CANONICAL_OUTLINE": "94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b",
+      "S73_WEBC_OUTLINE": "a65b3859f2c54032e4a66cd47d63f2de4e958162e03398b523163806f7bebdd3",
+      "S73_WEBC_USFM": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+      "S73_DEEP_INDEX": "cc9dc84e91d5cacc2ff0534c8fb50d4ae1ad539bcf604be682a797eb26254a48",
+      "S73_DEEP_EDITORIAL": "698cfe87b63426d3f6d75f63c55f9dc17b42a4f3183cdfcab255365e16206a46"
+    },
+    "pages": 178,
+    "witness_counts": {
+      "torres": [1334, 35807, 0],
+      "webc": [1328, 35408, 139]
+    },
+    "canonical": { "nodes": 3401, "depth": 4 },
+    "native": {
+      "sections": 151,
+      "links": 149,
+      "markers": 257,
+      "headings": 12,
+      "heading_sha256": ["DAG:s1:16586", "dd1ddc1d332659c82cdcb4e50367fc4b4b11acd1b24d331c5f6d7ebd214289b9"]
+    },
+    "deep": {
+      "chapters": 1334,
+      "tiers": { "facsimile_visual": 17, "ocr_concordant": 760, "pending": 557 },
+      "fichas": [
+        "ESG.16", "JHN.1", "PRO.5", "PRO.14", "PRO.15", "PRO.16", "PSA.22",
+        "PSA.135", "SNG.1", "SNG.4", "SNG.5", "SNG.6", "SNG.8"
+      ],
+      "editorial": ["JHN.1"],
+      "layers": 93,
+      "structured": 6,
+      "parts": { "editorial": 3, "printed_internal_section": 10, "printed_section_heading": 1 },
+      "units": { "editorial": 51, "printed_internal_section": 63, "printed_section_heading": 12 }
+    },
+    "extension": {
+      "sha256": "80c7a27008a2ac1c4cbf44f1ccda9960344521a7320260800279d9305b03b621",
+      "fichas": ["JHN.2", "JHN.3", "JHN.4", "SNG.2", "SNG.3", "SNG.7"],
+      "layers": 27,
+      "structured": 6,
+      "subdivisions": 4,
+      "parts": { "editorial": 8, "printed_internal_section": 3, "printed_section_heading": 1 },
+      "units": { "editorial": 126, "printed_internal_section": 17, "printed_section_heading": 13 }
+    }
+  },
+  "synthetic": {
+    "label": "Public synthetic sample from invented fixtures; not Scripture",
+    "sha256": {
+      "S73_PAYLOAD": "972b9689682ac469379e6dd990b965e6aef7a9b7454c683e7b43fc250cb48c4c",
+      "S73_CANONICAL_OUTLINE": "709160d22ff973b5d7dbbfda685ba55f6923066546fedc2840c865606f956806",
+      "S73_WEBC_OUTLINE": "096e1b6b97e87f10899ab79829d29bdd312b04188939ee7b679f7587adfb4b18",
+      "S73_WEBC_USFM": "4fbd336d14e140327c5f345027d5bc7a7cf127ec369e09e2f2e9b7b1d614e8cf",
+      "S73_DEEP_INDEX": "5af1e550281edfc782407ea7b4c44953831ac8c6b884ac1f30215ca528a4c3ae",
+      "S73_DEEP_EDITORIAL": "cbca8f928974682ea0d7a54dd973466769790753f949e6daf292f74bd3f99172"
+    },
+    "pages": 160,
+    "witness_counts": {
+      "torres": [96, 198, 0],
+      "webc": [96, 198, 2]
+    },
+    "canonical": { "nodes": 148, "depth": 4 },
+    "native": {
+      "sections": 4,
+      "links": 3,
+      "markers": 4,
+      "headings": 3,
+      "heading_sha256": ["PSA:ms1:1", "db3dd56a72338c22eb73001fe4771a1cb9ddacd8271992c4a5823a87b1205a48"]
+    },
+    "deep": {
+      "chapters": 96,
+      "tiers": { "facsimile_visual": 32, "ocr_concordant": 32, "pending": 32 },
+      "fichas": ["ESG.1", "JHN.1", "PSA.22", "SNG.1"],
+      "editorial": ["JHN.1"],
+      "layers": 7,
+      "structured": 3,
+      "parts": { "editorial": 3, "printed_internal_section": 2, "printed_section_heading": 1 },
+      "units": { "editorial": 6, "printed_internal_section": 4, "printed_section_heading": 1 }
+    },
+    "extension": null
+  }
+}

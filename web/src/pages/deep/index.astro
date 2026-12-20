@@ -1,0 +1,14 @@
+---
+import Study from '../../layouts/Study.astro';
+import IndexSelector from '../../components/IndexSelector.astro';
+import IndexTree from '../../components/IndexTree.astro';
+import { canonicalIndex } from '../../indexes';
+const books = canonicalIndex();
+---
+<Study title="Índice canónico · Sacra73">
+  <h1>Índices</h1>
+  <IndexSelector />
+  <h2>Sacra73 · Índice canónico</h2>
+  <p class="intro">73 libros · 3.401 nodos del índice editorial aprobado v0.6.19. Títulos en español y lectura WEBC · inglés, con numeración WEBC.</p>
+  <IndexTree nodes={books} readingLabel="Leer · WEBC · inglés" />
+</Study>

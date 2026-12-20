@@ -1,0 +1,12 @@
+{
+  "name": "@sacra73/private-study",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "build": "astro build",
+    "test": "python3 test/verify.py"
+  },
+  "dependencies": { "astro": "7.4.13" }
+}
