@@ -30,7 +30,9 @@ A synthetic page always has `data-s73-mode="synthetic"` on `<html>`,
 `<meta name="s73-build" content="synthetic">`, a `[MUESTRA SINTÉTICA]` title
 prefix and a visible banner, and all its wording starts with `[SINTÉTICO]`.
 A private page carries none of these markers; the private output is
-byte-identical to the validated private preview.
+byte-identical to the validated private preview. Every build also writes one
+non-HTML file, `/version.json` (see *Preview identity*); HTML page counts are
+unchanged.
 
 ## Public synthetic gate
 
@@ -64,6 +66,49 @@ additionally checks, without Node, that the fixtures are deterministic and
 match their pins, that all fixture wording is marked, that the private pins
 are unchanged and that `web/` contains only the reviewed files and no private
 paths.
+
+## Preview identity
+
+Opt-in only. Supply **both** values explicitly at build time; nothing is read
+from Git, the clock or paths, so the default build stays reproducible.
+
+| Variable | Format |
+| --- | --- |
+| `S73_PREVIEW_COMMIT` | Full 40-character lowercase hex commit |
+| `S73_PREVIEW_BUILD_ID` | 1–64 of `[A-Za-z0-9._-]`, starting alphanumeric (may carry a UTC timestamp, e.g. `20261220T101500Z-1`) |
+
+Setting only one, or a malformed value, fails the build. `src/preview.ts` is
+the single parser; `node test/preview.mjs` tests it offline.
+
+- With neither: `/version.json` is
+  `{"schema":"s73-preview-identity/1","preview":null}` and no page has a marker.
+- With both: `/version.json` carries `{"commit","build_id"}` and the home page
+  (only) has `<meta name="s73-preview" content="<commit> <build_id>">`. No
+  visible UI changes.
+
+`npm test` checks both against the same variables (or their absence).
+
+### Private loopback verification (fail closed)
+
+Serve the built site on `127.0.0.1` only, then compare against the expected
+commit **and** build ID (two builds of one commit differ only by build ID):
+
+```sh
+python3 - "$PORT" "$EXPECTED_COMMIT" "$EXPECTED_BUILD_ID" <<'PY'
+import json, re, sys, urllib.request
+port, commit, build = sys.argv[1:]
+get = lambda p: urllib.request.urlopen(f"http://127.0.0.1:{port}{p}", timeout=5).read().decode()
+served = json.loads(get("/version.json"))["preview"] or {}
+marker = re.findall(r'<meta name="s73-preview" content="([^"]*)"', get("/"))
+ok = served == {"commit": commit, "build_id": build} and marker == [f"{commit} {build}"]
+print("FRESH" if ok else "HOLD"); sys.exit(0 if ok else 1)
+PY
+```
+
+Anything other than `FRESH` (missing or unmarked `/version.json`, wrong commit,
+wrong build ID, missing home marker, or a home marker that disagrees with
+`/version.json` because files are mixed) is **HOLD**: do not claim a fresh
+preview link.
 
 ## Private reproduction
 
