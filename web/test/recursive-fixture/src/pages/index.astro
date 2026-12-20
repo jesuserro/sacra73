@@ -1,0 +1,14 @@
+---
+import PartList from '../../../../src/components/PartList.astro';
+import '../../../../src/deep.css';
+import type { Part } from '../../../../src/deep';
+const parts: Part[] = [{
+  title: 'Parte de prueba', kind: 'fixture', start: 'a', end: 'd', range: '1–4', href: '#a',
+  children: [{
+    title: 'Hijo de prueba', kind: 'fixture', start: 'b', end: 'c', range: '2–3', href: '#b',
+    children: [{ title: 'Nieto de prueba', kind: 'fixture', start: 'c', range: 'Ancla: v. 3', href: '#c' }],
+  }],
+}];
+---
+<html lang="es"><head><meta charset="utf-8" /><title>Fixture recursivo</title></head>
+<body><PartList parts={parts} /><p id="a">a</p><p id="b">b</p><p id="c">c</p><p id="d">d</p></body></html>

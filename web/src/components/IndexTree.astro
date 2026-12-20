@@ -1,0 +1,23 @@
+---
+import type { IndexNode } from '../indexes';
+interface Props { nodes: IndexNode[]; level?: number; readingLabel: string }
+const { nodes, level = 1, readingLabel } = Astro.props;
+---
+<ul class={level === 1 ? 'index-tree' : undefined}>
+  {nodes.map(node => (
+    <li id={node.id} data-index-node={node.id} data-level={level} data-book={node.book}>
+      {node.children.length ? (
+        <details id={node.book && node.id !== 'book-' + node.book.toLowerCase() ? 'book-' + node.book.toLowerCase() : undefined}>
+          <summary><span class="index-title">{node.title}</span>{node.range && <> · <span class="index-range">{node.range}</span></>}{node.note && <> · <small class="muted">{node.note}</small></>}</summary>
+          {node.href && <a class="index-reading" href={node.href}>{readingLabel}</a>}
+          <Astro.self nodes={node.children} level={level + 1} readingLabel={readingLabel} />
+        </details>
+      ) : (
+        <>
+          {node.href ? <a class="index-reading" href={node.href}><strong class="index-title">{node.title}</strong>{node.range && <> · <span class="index-range">{node.range}</span></>}</a> : <strong class="index-title">{node.title}</strong>}
+          {node.note && <small class="muted">{node.note}</small>}
+        </>
+      )}
+    </li>
+  ))}
+</ul>

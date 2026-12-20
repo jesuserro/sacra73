@@ -1,0 +1,42 @@
+---
+import '../study.css';
+import { synthetic } from '../profile';
+const { title } = Astro.props;
+const path = Astro.url.pathname;
+const home = path === '/';
+const deepFicha = path.startsWith('/indice-profundo/');
+const spanish = home || path.startsWith('/deep/') || deepFicha;
+const current = (prefix: string) => path === prefix ? 'page' : path.startsWith(prefix) ? 'location' : undefined;
+const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  + (home ? "; script-src 'self'; connect-src 'self'" : '');
+---
+<!doctype html>
+<html lang={spanish ? "es" : "en"} data-s73-mode={synthetic ? 'synthetic' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    {synthetic && <meta name="s73-build" content="synthetic" />}
+    <title>{synthetic ? `[MUESTRA SINTÉTICA] ${title}` : title} · Sacra73</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">{spanish ? "Saltar al contenido" : "Skip to content"}</a>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Navegación principal" lang="es">
+        <a class="brand" href="/" aria-label="Sacra73 · Inicio" aria-current={home ? 'page' : undefined}>Sacra<span>73</span></a>
+        <a href="/read/" aria-current={current('/read/')}>Leer</a>
+        <a href="/deep/" aria-current={deepFicha ? 'location' : current('/deep/')}>Índice profundo</a>
+        <a href="/explore/" aria-current={current('/explore/')}>Explorar</a>
+      </nav>
+      <span class="private" lang="es">Vista privada</span>
+    </header>
+    {synthetic && <p class="synthetic-banner" role="note" lang="es" style="margin:0;padding:.6rem 1rem;background:#fff3c4;color:#4a3500;border-bottom:2px solid #b58900;font-weight:700;text-align:center">MUESTRA SINTÉTICA · Datos inventados para pruebas públicas. No es texto bíblico, ni Torres Amat, ni WEBC, ni el índice privado.</p>}
+    <main id="main"><slot /></main>
+    <footer lang="en">
+      <p><strong>Sacra73</strong> · Independent Scripture study from a traditionalist Roman Catholic editorial perspective. No official Church affiliation or endorsement.</p>
+      <p>Torres Amat, Barcelona 1883–1884, digital revision 1.0.0, Reverdin Fides / Emendatio. World English Bible Catholic, eBible.org, 2026-12-07.</p>
+      <p>Private local study only. Web distribution and combined edition rights require separate approval. Edition-native numbering is preserved.</p>
+    </footer>
+  </body>
+</html>

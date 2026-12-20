@@ -1,0 +1,16 @@
+---
+import type { Part } from '../deep';
+interface Props { parts: Part[] }
+const { parts } = Astro.props;
+---
+<ol class="deep-parts">
+  {parts.map(part => (
+    <li data-part-kind={part.kind} data-start={part.start} data-end={part.end}>
+      <a href={part.href}><span class="part-range">{part.range}</span><span>{part.title}</span></a>
+      {part.evidence && <small class="part-evidence">{part.evidence}</small>}
+      {part.children?.length ? (
+        <details><summary>Subdivisiones ({part.children.length})</summary><Astro.self parts={part.children} /></details>
+      ) : null}
+    </li>
+  ))}
+</ol>

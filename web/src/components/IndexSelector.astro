@@ -1,0 +1,11 @@
+---
+import '../index.css';
+const views = [
+  ['/deep/', 'Sacra73 · Índice canónico'],
+  ['/deep/webc/', 'WEBC · English'],
+  ['/deep/torres/', 'Torres Amat · Español'],
+];
+---
+<nav class="index-selector" aria-label="Vistas de índices">
+  {views.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+</nav>

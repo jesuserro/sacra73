@@ -1,0 +1,46 @@
+---
+import Study from '../../../layouts/Study.astro';
+import { catalogue, editions, editionKeys, witnesses, bookUrl, chapterId } from '../../../study';
+import type { Edition } from '../../../study';
+
+export function getStaticPaths() {
+  return editionKeys.flatMap(edition => catalogue.map(meta => ({
+    params: { edition, book: meta.code.toLowerCase() },
+    props: { edition, meta, book: witnesses[edition].get(meta.code)! },
+  })));
+}
+const { edition, meta, book } = Astro.props;
+const info = editions[edition as Edition];
+const other = edition === 'torres' ? 'webc' : 'torres';
+const index = catalogue.findIndex(item => item.code === meta.code);
+const previous = catalogue[index - 1];
+const next = catalogue[index + 1];
+const name = edition === 'torres' ? meta.es : meta.en;
+---
+<Study title={`${name} · ${info.name}`}>
+  <a class="back" href="/read/">← All 73 books</a>
+  <p class="eyebrow">{info.name} · {info.revision}</p>
+  <h1 lang={info.lang}>{name}</h1>
+  <p class="native-title" lang={info.lang}>{book.title}</p>
+  <p class="muted">Native book {book.native} · {info.versification} · {book.chapters.length} chapters</p>
+  <div class="actions"><a class="button" href={bookUrl(other, meta.code)}>Open {editions[other].name} edition →</a>{edition === 'torres' && <a class="button" href={`/deep/#book-${meta.code.toLowerCase()}`} lang="es">Índice profundo →</a>}</div>
+  {meta.code === 'PSA' && <aside class="notice">The reviewed chapter example pairs <a href="/read/torres/psa/#chapter-22">Torres Psalm 22</a> with <a href="/read/webc/psa/#chapter-23">WEBC Psalm 23</a>. Verse equivalence has not been established.</aside>}
+  <nav aria-label="Chapters" class="chapter-nav" id="chapters">
+    <h2>Chapters</h2>
+    <div class="chapter-links">{book.chapters.map(chapter => <a href={`#${chapterId(chapter.label)}`} aria-label={`Chapter ${chapter.label}`}>{chapter.label}</a>)}</div>
+  </nav>
+  <article class="reader" lang={info.lang}>
+    {book.chapters.map(chapter => (
+      <section class="chapter" id={chapterId(chapter.label)}>
+        <div class="chapter-header"><h2>{edition === 'torres' ? 'Capítulo' : 'Chapter'} {chapter.label}</h2><a href="#chapters" lang="en">Chapters ↑</a></div>
+        {chapter.structural.length > 0 && <p class="muted" lang="en">Native structural units</p>}
+        {chapter.structural.map(unit => <p class="structural" id={unit.locator}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p>)}
+        {chapter.verses.map(verse => <p class="verse" id={verse.locator}><a class="verse-number" href={`#${verse.locator}`} aria-label={`${verse.locator} permalink`}>{verse.label}</a><span class="wording">{verse.wording}</span></p>)}
+      </section>
+    ))}
+  </article>
+  <nav class="book-pagination" aria-label="Adjacent books">
+    {previous && <a class="button" href={bookUrl(edition, previous.code)}>← {previous[info.lang]}</a>}
+    {next && <a class="button" href={bookUrl(edition, next.code)}>{next[info.lang]} →</a>}
+  </nav>
+</Study>
