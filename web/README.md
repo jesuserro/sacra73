@@ -29,10 +29,9 @@ input hashes, so an input can never satisfy the other profile.
 A synthetic page always has `data-s73-mode="synthetic"` on `<html>`,
 `<meta name="s73-build" content="synthetic">`, a `[MUESTRA SINTÉTICA]` title
 prefix and a visible banner, and all its wording starts with `[SINTÉTICO]`.
-A private page carries none of these markers; the private output is
-byte-identical to the validated private preview. Every build also writes one
-non-HTML file, `/version.json` (see *Preview identity*); HTML page counts are
-unchanged.
+A private page carries none of these synthetic markers. Every build writes
+`/version.json` (see *Preview identity*); the optional identity adds only a
+home-page marker and does not change the HTML page count.
 
 ## Public synthetic gate
 
@@ -149,7 +148,7 @@ S73_TEST_SITE="$S73_PRIVATE_OUT/site" npm test
 ```
 
 `S73_PRIVATE_OUT` is a private directory outside Git. With the extension the
-site has 196 files (190 HTML pages); omit `S73_DEEP_EXTENSION` for the
+site has 197 files (190 HTML pages); omit `S73_DEEP_EXTENSION` for the
 13-ficha build (178 pages). The verifier checks all pages, local links,
 verbatim units, search assets, the 3,401 canonical nodes, 151 native entries,
 1,334 chapter rows, coverage tiers and fichas against the pinned inputs, and
