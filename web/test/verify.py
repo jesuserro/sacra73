@@ -247,10 +247,11 @@ def main():
               if path.is_file() and path.suffix != ".html"}
     stylesheets = {href.removeprefix("/") for page in pages.values() for href in page.stylesheets}
     assert all(path.startswith("_astro/") and path.endswith(".css") for path in stylesheets)
-    assert assets == stylesheets | {"home-search.js"} | {
+    assert assets == stylesheets | {"home-search.js", "version.json"} | {
         f"search/{edition}/{kind}.json" for edition in ("torres", "webc")
         for kind in ("index", "text")
     }
+    verify_preview(root)
     verify_search(root, source, catalogue, pages)
     verify_deep(pages, source, catalogue, aliases)
     from verify_indexes import verify
@@ -274,6 +275,20 @@ def verify_mode(root):
             flat = [text for book in wordings for chapter in book for text in chapter]
             assert flat and all(text.startswith("[SINTÉTICO] ") for text in flat), edition
     print(f"Build profile {MODE}: {PROFILE['label']}.")
+
+
+def verify_preview(root):
+    """/version.json and the home marker carry the same explicitly supplied identity, or none."""
+    commit = os.environ.get("S73_PREVIEW_COMMIT")
+    build = os.environ.get("S73_PREVIEW_BUILD_ID")
+    expected = {"commit": commit, "build_id": build} if commit or build else None
+    served = json.loads((root / "version.json").read_bytes())
+    assert served == {"schema": "s73-preview-identity/1", "preview": expected}, "version.json identity"
+    for path in root.rglob("index.html"):
+        markers = re.findall(r'<meta name="s73-preview" content="([^"]*)"', path.read_text(encoding="utf-8"))
+        home = path == root / "index.html"
+        assert markers == ([f"{commit} {build}"] if expected and home else []), path
+    print("Preview identity: " + (f"commit {commit}, build {build}" if expected else "none (unmarked)") + ".")
 
 
 def verify_search(root, source, catalogue, pages):
