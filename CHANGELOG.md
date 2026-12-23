@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.1
+
+- Fixed Torres reader links to the edition-specific deep index (#49). The global index remains canonical.
+- Added native chapter heading and argument display, generic editorial citations and selectable two-book comparison.
+- Retained the existing private and synthetic profiles and all dataset pointers. Preview identity remains opt-in.
+
+See the [v0.7.1 notes](releases/v0.7.1.md).
+
 ## v0.7.0
 
 - Added the static Astro study web under `web/` (home search, two-edition reader, three-index selector and comparison) as code only, with `web/profiles.json` pinning every input digest and expected count.

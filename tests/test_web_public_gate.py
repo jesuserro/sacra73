@@ -22,6 +22,7 @@ PUBLISHED = {
     "package.json",
     "profiles.json",
     "public/home-search.js",
+    "public/explore.js",
     "scripts/project_deep.py",
     "scripts/project_editorial.py",
     "scripts/synthetic_fixtures.py",
@@ -30,6 +31,7 @@ PUBLISHED = {
     "src/components/IndexSelector.astro",
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
+    "src/citation.ts",
     "src/deep.css",
     "src/deep.ts",
     "src/index.css",
@@ -57,6 +59,7 @@ PUBLISHED = {
     "test/juan-extension-browser.mjs",
     "test/juan-one-browser.mjs",
     "test/preview.mjs",
+    "test/consolidation-browser.mjs",
     "test/recursive-fixture/src/pages/index.astro",
     "test/verify.py",
     "test/verify_indexes.py",
@@ -179,3 +182,25 @@ def test_v070_release_keeps_v0619_blocks_and_is_code_only() -> None:
         "e4455fd6fc458c4f409de3b26c28544d0ad323c3"
     )
     assert "/home/" not in json.dumps(current)
+
+
+def test_v071_release_retains_datasets_and_profile_counts() -> None:
+    previous = json.loads((ROOT / "releases/v0.7.0.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.7.1.json").read_bytes())
+    assert current["software_version"] == "0.7.1"
+    assert set(previous) == set(current)
+    assert {key for key in previous if previous[key] != current[key]} == {
+        "software_version",
+        "dataset_changes",
+        "study_web",
+    }
+    study = current["study_web"]
+    assert study["scope"] == "code only"
+    assert study["public_profile"] == previous["study_web"]["public_profile"]
+    private = study["private_profile"]
+    assert private["html_pages"] == 178
+    assert private["html_pages_with_extension"] == 190
+    assert (
+        private["baseline_preview_revision"]
+        == previous["study_web"]["private_profile"]["reproduces_preview_revision"]
+    )

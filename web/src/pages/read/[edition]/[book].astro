@@ -23,7 +23,7 @@ const name = edition === 'torres' ? meta.es : meta.en;
   <h1 lang={info.lang}>{name}</h1>
   <p class="native-title" lang={info.lang}>{book.title}</p>
   <p class="muted">Native book {book.native} · {info.versification} · {book.chapters.length} chapters</p>
-  <div class="actions"><a class="button" href={bookUrl(other, meta.code)}>Open {editions[other].name} edition →</a>{edition === 'torres' && <a class="button" href={`/deep/#book-${meta.code.toLowerCase()}`} lang="es">Índice profundo →</a>}</div>
+  <div class="actions"><a class="button" href={bookUrl(other, meta.code)}>Open {editions[other].name} edition →</a>{edition === 'torres' && <a class="button" href={`/deep/torres/#book-${meta.code.toLowerCase()}`} lang="es">Índice profundo →</a>}</div>
   {meta.code === 'PSA' && <aside class="notice">The reviewed chapter example pairs <a href="/read/torres/psa/#chapter-22">Torres Psalm 22</a> with <a href="/read/webc/psa/#chapter-23">WEBC Psalm 23</a>. Verse equivalence has not been established.</aside>}
   <nav aria-label="Chapters" class="chapter-nav" id="chapters">
     <h2>Chapters</h2>

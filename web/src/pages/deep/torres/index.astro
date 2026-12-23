@@ -31,6 +31,12 @@ const formatCount = (count: number) => new Intl.NumberFormat('es-ES', { useGroup
                     <summary><strong>Cap. {chapter.label} · vv. {chapter.nativeRange}</strong><span>{tierLabels[chapter.tier]}{chapter.parts.length ? ` · ${chapter.parts.length} partes` : ''}</span></summary>
                     <p class="chapter-actions"><a href={chapter.chapterUrl}>Leer capítulo completo</a>{chapter.ficha && <> · <a href={chapter.fichaUrl}>Ficha disponible</a></>}</p>
                     {!chapter.ficha && <p class="muted chapter-actions">Sin ficha detallada.</p>}
+                    {chapter.layers?.some(layer => ['chapter_label', 'printed_chapter_argument'].includes(layer.kind) && layer.transcription) &&
+                      <section class="chapter-native-index" aria-label="Índice nativo">
+                        {chapter.layers.filter(layer => ['chapter_label', 'printed_chapter_argument'].includes(layer.kind) && layer.transcription).map(layer => (
+                          <div data-native-kind={layer.kind}><h2>{layer.label}</h2><p>{layer.transcription}</p></div>
+                        ))}
+                      </section>}
                     <ChapterStructure chapter={chapter} />
                   </details>
                 </li>

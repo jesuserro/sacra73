@@ -31,9 +31,11 @@ def pinned(variable, digest=None):
 
 
 class Page(HTMLParser):
-    def __init__(self, path, home=False):
+    def __init__(self, path, home=False, explore=False):
         super().__init__(convert_charrefs=True)
         self.home = home
+        self.explore = explore
+        self.comparison_books = None
         self.scripts = []
         self.stylesheets = []
         self.in_script = False
@@ -64,7 +66,9 @@ class Page(HTMLParser):
         attrs = dict(attributes)
         assert tag not in {"iframe", "object", "embed"}
         if tag == "script":
-            assert self.home and attrs == {"src": "/home-search.js", "defer": None}
+            assert (self.home and attrs == {"src": "/home-search.js", "defer": None}) or (
+                self.explore and attrs == {"src": "/explore.js", "defer": None}
+            )
             self.scripts.append(attrs["src"])
             self.in_script = True
         if tag == "link":
@@ -81,6 +85,8 @@ class Page(HTMLParser):
                 assert not target.scheme and not target.netloc
         assert "srcset" not in attrs
         assert not any(key.startswith("on") for key in attrs)
+        if attrs.get("id") == "comparison":
+            self.comparison_books = json.loads(attrs["data-books"])
         if "id" in attrs:
             identifier = attrs["id"]
             assert identifier not in self.ids
@@ -177,7 +183,7 @@ def main():
     assert bool(source.get("synthetic")) == (MODE == "synthetic")
     root = Path(os.environ.get("S73_TEST_SITE", "dist"))
     pages = {
-        "/" + str(path.relative_to(root)).removesuffix("index.html"): Page(path, path == root / "index.html")
+        "/" + str(path.relative_to(root)).removesuffix("index.html"): Page(path, path == root / "index.html", path == root / "explore/index.html")
         for path in root.rglob("index.html")
     }
     extra_count = len(EXTENSION["fichas"]) if EXTENSION else 0
@@ -204,8 +210,8 @@ def main():
     assert catalogue[45:51] == ["MAL", "MAT", "MRK", "LUK", "JHN", "ACT"]
     for route, page in pages.items():
         csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-        assert page.csp == csp + ("; script-src 'self'; connect-src 'self'" if route == "/" else "")
-        assert page.scripts == (["/home-search.js"] if route == "/" else [])
+        assert page.csp == csp + ("; script-src 'self'; connect-src 'self'" if route == "/" else "; script-src 'self'" if route == "/explore/" else "")
+        assert page.scripts == (["/home-search.js"] if route == "/" else ["/explore.js"] if route == "/explore/" else [])
         assert page.site_links == [
             (prefix, "page" if prefix == route else "location"
              if prefix != "/" and (route.startswith(prefix) or
@@ -243,11 +249,29 @@ def main():
     assert "/read/torres/psa/#chapter-22" in pages["/read/webc/psa/"].links
     assert "/read/webc/psa/#chapter-23" in pages["/read/torres/psa/"].links
     assert {"/read/torres/sng/", "/read/torres/pro/"} <= set(pages["/explore/"].links)
+    comparison = pages["/explore/"].comparison_books
+    assert [book["code"] for book in comparison] == catalogue
+    torres = {
+        {"ESG": "EST", "DAG": "DAN"}.get(book["code"], book["code"]): book
+        for book in source["witnesses"]["torres"]["corpus"]["books"]
+    }
+    for item in comparison:
+        book = torres[item["code"]]
+        units = [unit for chapter in book["chapters"] for unit in chapter["verses"]]
+        lengths = [len(unit["wording"]) for unit in units]
+        assert item["chapters"] == len(book["chapters"])
+        assert item["verses"] == len(units)
+        assert item["min"] == min(lengths) and item["max"] == max(lengths)
+        assert abs(float(item["mean"]) - sum(lengths) / len(lengths)) <= 0.050000001
+        assert item["minLocator"] == units[lengths.index(min(lengths))]["locator"]
+        assert item["maxLocator"] == units[lengths.index(max(lengths))]["locator"]
+        assert item["url"] == f"/read/torres/{item['code'].lower()}/"
+        assert {item["minLocator"], item["maxLocator"]} <= pages[item["url"]].ids
     assets = {str(path.relative_to(root)) for path in root.rglob("*")
               if path.is_file() and path.suffix != ".html"}
     stylesheets = {href.removeprefix("/") for page in pages.values() for href in page.stylesheets}
     assert all(path.startswith("_astro/") and path.endswith(".css") for path in stylesheets)
-    assert assets == stylesheets | {"home-search.js", "version.json"} | {
+    assert assets == stylesheets | {"home-search.js", "explore.js", "version.json"} | {
         f"search/{edition}/{kind}.json" for edition in ("torres", "webc")
         for kind in ("index", "text")
     }
@@ -359,7 +383,7 @@ def verify_deep(pages, source, catalogue, aliases):
         native = book["code"]
         code = {"ESG": "EST", "DAG": "DAN"}.get(native, native).lower()
         reader = f"/read/torres/{code}/"
-        assert f"/deep/#book-{code}" in pages[reader].links
+        assert f"/deep/torres/#book-{code}" in pages[reader].links
         for chapter in book["chapters"]:
             label = chapter["label"]
             key = f"{native}.{label}"
@@ -422,6 +446,9 @@ def verify_deep(pages, source, catalogue, aliases):
                     return flat
                 expected_parts = partition(ficha["editorial_parts"], 0, len(verses) - 1)
                 subdivision_count += len(child_parts)
+            for layer in ficha["paratext"]:
+                if layer["kind"] in {"chapter_label", "printed_chapter_argument"} and layer.get("transcription"):
+                    assert layer["transcription"] in row["text"], key
             assert row["parts"] == expected_parts
             page = pages[route]
             assert page.parts == expected_parts
@@ -451,7 +478,7 @@ def verify_deep(pages, source, catalogue, aliases):
                 if not end:
                     display = f"Ancla: v. {display}"
                 expected_ranges.append(
-                    f"{citation or ('Jn' if native == 'JHN' else 'Cant')} {label}:{display}"
+                    f"{citation or {'JHN': 'Jn', 'SNG': 'Cant', 'ACT': 'Act'}.get(native, native)} {label}:{display}"
                     if kind == "editorial" else display
                 )
             assert row["part_ranges"] == page.part_ranges == expected_ranges, key

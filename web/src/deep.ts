@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { catalogue, witnesses, bookUrl, chapterId } from './study';
+import { chapterCitation } from './citation';
 import { pinnedJson, profile, synthetic } from './profile';
 
 export const tierLabels = {
@@ -165,7 +166,7 @@ export const deepBooks = catalogue.map(meta => {
           next = end + 1;
           return {
             ...part(range.title, 'editorial', range.start, range.end),
-            range: `${book.native === 'JHN' ? 'Jn' : 'Cant'} ${chapter.label}:${chapter.verses[start].label}–${chapter.verses[end].label}`,
+            range: chapterCitation(book.native, chapter.label, chapter.verses[start].label, chapter.verses[end].label),
             children: range.children ? editorialParts(range.children, start, end) : undefined,
           };
         });
