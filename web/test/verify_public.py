@@ -16,6 +16,12 @@ from verify_indexes import Tree
 WEB = Path(__file__).resolve().parents[1]
 PROFILE = json.loads((WEB / 'profiles.json').read_bytes())['public']
 EXTERNAL = {
+    'mailto:hello@jesuserro.com',
+    'https://www.aepd.es/',
+    'https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en',
+    'https://vercel.com/legal/privacy-notice',
+    'https://vercel.com/docs/security/compliance',
+    'https://neon.com/security',
     'https://ebible.org/eng-web-c/copyright.htm',
     'https://github.com/jesuserro/sacra73/releases/tag/v0.3.0',
     'https://github.com/jesuserro/sacra73/releases/tag/v0.6.19',
@@ -59,6 +65,7 @@ class Page(HTMLParser):
         self.capture = None
         self.book_order = []
         self.meta = {}
+        self.csp = None
         self.downloads = []
         self.feed(path.read_text(encoding='utf-8'))
 
@@ -75,8 +82,10 @@ class Page(HTMLParser):
             assert attrs == {'lang': 'es', 'data-s73-mode': 'public'}
         if tag == 'meta' and 'name' in attrs:
             self.meta[attrs['name']] = attrs['content']
+        if tag == 'meta' and attrs.get('http-equiv') == 'Content-Security-Policy':
+            self.csp = attrs['content']
         if tag == 'script':
-            assert attrs == {'src': '/home-search.js', 'defer': None}
+            assert attrs in ({'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             assert attrs.get('rel') == 'stylesheet'
@@ -146,7 +155,7 @@ def main():
     assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'home-search.js', 'version.json'}
+    paths = {'index.html', 'read/index.html', 'deep/index.html', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
@@ -155,6 +164,7 @@ def main():
     assert len(styles) == 1 and files == paths | styles, sorted(files ^ (paths | styles))
     assert not any(path.is_symlink() for path in root.rglob('*'))
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
+    assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
     pages = {}
     forbidden = ('Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]', 'iiif', 'archive.org', 'scarica',
                  '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD')
@@ -167,7 +177,10 @@ def main():
             assert set(page.links) >= EXTERNAL, path
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
-            assert page.scripts == (['/home-search.js'] if path == 'index.html' else [])
+            assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else [])
+            assert page.meta['referrer'] == 'no-referrer'
+            assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+                                "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
     assert len(pages) == PROFILE['pages'] == 149
     expected_downloads = [(slug, RELEASES + asset) for slug, asset in DOWNLOADS.items()]
     assert sorted(pages['/'].downloads) == sorted(expected_downloads), pages['/'].downloads

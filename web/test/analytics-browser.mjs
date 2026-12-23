@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: Apache-2.0
+// All requests are intercepted. The tracker is an operator-supplied public
+// script snapshot; the collector and GitHub downloads are simulated locally.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const { chromium } = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
+const site = process.env.S73_TEST_SITE;
+const tracker = await readFile(process.env.S73_UMAMI_TRACKER);
+const prod = 'https://sacra73.com';
+const analytics = 'https://analytics.jesuserro.com';
+const key = 's73.analytics.consent.v1';
+const website = '01dd6984-379a-4bc1-9ba0-a63e914a459a';
+const canary = 'PRIVATE_CANARY_987';
+const browser = await chromium.launch();
+
+async function setup(viewport, options = {}) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const requests = [];
+  const events = [];
+  let release;
+  const delay = options.delay ? new Promise(resolve => { release = resolve; }) : null;
+  if (options.saved !== undefined) await context.addInitScript(({ key, saved }) => {
+    try { localStorage.setItem(key, saved); } catch {}
+  }, { key, saved: options.saved });
+  if (options.init) await context.addInitScript(options.init);
+  await context.route('**/*', async route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.origin === analytics) {
+      requests.push(url.pathname);
+      assert.equal(req.headers().referer, undefined);
+      assert.equal(req.headers().cookie, undefined);
+      if (url.pathname === '/script.js') {
+        if (delay) await delay;
+        if (options.block) return route.abort();
+        return route.fulfill({ contentType: 'application/javascript', body: tracker, headers: { 'access-control-allow-origin': '*' } });
+      }
+      assert.equal(url.pathname, '/api/send');
+      if (req.method() === 'OPTIONS') return route.fulfill({
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': 'POST',
+          'access-control-allow-headers': req.headers()['access-control-request-headers'],
+        },
+      });
+      assert.equal(req.method(), 'POST');
+      const body = req.postDataJSON();
+      assert(!JSON.stringify(body).includes(canary));
+      events.push(body);
+      return route.fulfill({ json: {}, headers: { 'access-control-allow-origin': '*' } });
+    }
+    if (url.origin === 'https://github.com') return route.fulfill({
+      body: 'mock download', headers: { 'content-disposition': 'attachment; filename="mock.json"' },
+    });
+    const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+    const type = path.endsWith('.html') ? 'text/html' : path.endsWith('.js') ? 'application/javascript'
+      : path.endsWith('.css') ? 'text/css' : 'application/json';
+    try {
+      let body = await readFile(join(site, path));
+      if (options.mode && path.endsWith('.html')) {
+        // Exercise the runtime profile guard even if the script were included.
+        body = body.toString().replace('data-s73-mode="public"', 'data-s73-mode="' + options.mode + '"');
+      }
+      return route.fulfill({ contentType: type, body });
+    } catch {
+      return route.fulfill({ status: 404, body: '' });
+    }
+  });
+  const page = await context.newPage();
+  const open = async (target = '/', tab = page, host = prod) => {
+    await tab.goto(host + target, { referer: 'https://private.example/' + canary });
+    await tab.waitForLoadState('networkidle');
+  };
+  const settle = () => page.waitForTimeout(300);
+  const none = async () => { await settle(); assert.deepEqual(requests, []); };
+  const accept = (tab = page) => tab.locator('#analytics-accept').click();
+  const reject = (tab = page) => tab.locator('#analytics-decline').click();
+  const change = (tab = page) => tab.locator('#analytics-change').click();
+  const expectEvents = async expected => {
+    await settle();
+    assert.deepEqual(events, expected);
+  };
+  return { context, page, requests, events, open, none, accept, reject, change, expectEvents, release, settle };
+}
+
+function event(url, title, material) {
+  return { type: 'event', payload: {
+    website, hostname: 'sacra73.com', url, title,
+    ...(material ? { name: 'download', data: { material } } : {}),
+  } };
+}
+
+try {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const s = await setup(viewport);
+    const { page, context } = s;
+    await s.open('/?q=' + canary + '#' + canary);
+    await page.locator('#query:enabled').waitFor();
+    await page.locator('#query').fill(canary);
+    await page.locator('#search-button').click();
+    await s.none();
+    assert(await page.locator('#analytics-notice').isVisible());
+    const sizes = await page.locator('#analytics-notice button').evaluateAll(buttons =>
+      buttons.map(button => [button.clientWidth, button.clientHeight, getComputedStyle(button).backgroundColor]));
+    assert.deepEqual(sizes[0], sizes[1]);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await s.reject();
+    await page.reload();
+    await s.none();
+    assert(await page.locator('#analytics-notice').isHidden());
+    await s.change();
+    await s.accept();
+    const expected = [event('/', 'Inicio')];
+    await s.expectEvents(expected);
+    assert.equal(s.requests.filter(path => path === '/script.js').length, 1);
+    // No implicit events, even when the exposed tracker API is called.
+    await page.evaluate(async () => {
+      location.hash = 'PRIVATE_CANARY_987';
+      await window.umami.track('download', { material: 'torres-amat-es' });
+      await window.umami.identify('PRIVATE_CANARY_987');
+      await window.umami.track({ website: 'PRIVATE_CANARY_987', url: location.href });
+    });
+    await s.expectEvents(expected);
+    for (const slug of ['torres-amat-es', 'webc-en', 'reference-outline-es']) {
+      const downloaded = page.waitForEvent('download');
+      await page.locator('[data-s73-download="' + slug + '"]').click();
+      await downloaded;
+      expected.push(event('/', 'Inicio', slug));
+      await s.expectEvents(expected);
+    }
+    const extra = page.waitForEvent('download');
+    await page.locator('[data-s73-download="torres-amat-es-manifest"]').click();
+    await extra;
+    await s.expectEvents(expected);
+    for (const [path, url, title] of [
+      ['/read/', '/read/', 'Lectura'],
+      ['/read/torres/jhn/', '/read/torres/', 'Torres Amat'],
+      ['/read/webc/jhn/', '/read/webc/', 'WEBC'],
+      ['/deep/', '/deep/', 'Índice canónico'],
+    ]) {
+      await s.open(path + '?q=' + canary + '#chapter-3');
+      expected.push(event(url, title));
+      await s.expectEvents(expected);
+      await page.evaluate(() => { location.hash = 'chapter-1'; });
+      await s.expectEvents(expected);
+    }
+    await s.open('/');
+    expected.push(event('/', 'Inicio'));
+    await s.expectEvents(expected);
+    const other = await context.newPage();
+    await s.open('/', other);
+    expected.push(event('/', 'Inicio'));
+    await s.expectEvents(expected);
+    await s.change(other);
+    await page.waitForFunction(() => document.getElementById('analytics-status').textContent.includes('desactivadas'));
+    const before = s.requests.length;
+    const revokedDownload = page.waitForEvent('download');
+    await page.locator('[data-s73-download="webc-en"]').click();
+    await revokedDownload;
+    await s.expectEvents(expected);
+    await s.open('/');
+    await s.expectEvents(expected);
+    assert.equal(s.requests.length, before);
+    await context.close();
+    console.log('Consent, three materials, five sections, canaries, cross-tab withdrawal:', viewport);
+  }
+
+  const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });
+  for (const [host, options] of [
+    ['http://localhost:8000', {}],
+    ['https://sacra73-preview.vercel.app', {}],
+    ['https://www.sacra73.com', {}],
+    [prod, { mode: 'private' }],
+    [prod, { mode: 'synthetic' }],
+    [prod, { init: () => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }) }],
+    [prod, { init: () => Object.defineProperty(navigator, 'doNotTrack', { value: '1' }) }],
+    [prod, { init: () => { Storage.prototype.setItem = () => { throw Error('unavailable'); }; } }],
+    [prod, { init: () => { Storage.prototype.getItem = () => { throw Error('unavailable'); }; } }],
+  ]) {
+    const s = await setup({ width: 390, height: 844 }, { saved: valid, ...options });
+    await s.open('/', s.page, host);
+    assert(await s.page.locator('#analytics-notice').isHidden());
+    await s.none();
+    await s.context.close();
+  }
+
+  for (const saved of [
+    'accepted',
+    '{broken',
+    JSON.stringify({ version: 2, choice: 'accepted', timestamp: Date.now() }),
+    JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() + 86400000 }),
+    ...['accepted', 'declined'].map(choice => JSON.stringify({
+      version: 1, choice, timestamp: Date.now() - 181 * 86400000,
+    })),
+  ]) {
+    const s = await setup({ width: 390, height: 844 }, { saved });
+    await s.open();
+    assert(await s.page.locator('#analytics-notice').isVisible());
+    await s.none();
+    await s.context.close();
+  }
+  const expiry = await setup({ width: 390, height: 844 });
+  await expiry.open();
+  await expiry.accept();
+  await expiry.expectEvents([event('/', 'Inicio')]);
+  await expiry.page.evaluate(key => {
+    const original = JSON.parse(localStorage.getItem(key));
+    assertStored(original);
+    function assertStored(value) {
+      if (value.version !== 1 || value.choice !== 'accepted' || !Number.isSafeInteger(value.timestamp)) throw Error('Invalid stored choice');
+    }
+    const now = Date.now();
+    Date.now = () => now + 181 * 86400000;
+  }, key);
+  const expiredDownload = expiry.page.waitForEvent('download');
+  await expiry.page.locator('[data-s73-download="webc-en"]').click();
+  await expiredDownload;
+  await expiry.expectEvents([event('/', 'Inicio')]);
+  await expiry.context.close();
+
+  const delayed = await setup({ width: 390, height: 844 }, { delay: true });
+  await delayed.open();
+  await delayed.accept();
+  await delayed.page.waitForFunction(() => Boolean(document.querySelector('script[data-website-id]')));
+  await delayed.change();
+  delayed.release();
+  await delayed.page.waitForLoadState('networkidle');
+  await delayed.expectEvents([]);
+  assert.deepEqual(delayed.requests, ['/script.js']);
+  await delayed.context.close();
+
+  const blocked = await setup({ width: 390, height: 844 }, { block: true });
+  await blocked.open();
+  await blocked.accept();
+  await blocked.expectEvents([]);
+  const download = blocked.page.waitForEvent('download');
+  await blocked.page.locator('[data-s73-download="webc-en"]').click();
+  await download;
+  await blocked.expectEvents([]);
+  await blocked.context.close();
+  console.log('Non-production, private/synthetic, DNT/GPC, storage failure, delayed and blocked tracker passed.');
+} finally {
+  await browser.close();
+}

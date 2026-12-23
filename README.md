@@ -51,6 +51,9 @@ Amat 1883–1884 edition (Emendatio 1.0.0) as the default Spanish reader and
 search, built from a sanitized, checksum-pinned corpus that
 `python -m sacra73.torres_public` reproduces from the publisher file. The
 canonical index and its WEBC links are unchanged.
+The [v0.8.2 release](releases/v0.8.2.md) adds optional public statistics
+with explicit consent and section-level pageviews and material-click counts.
+
 The [v0.8.1 release](releases/v0.8.1.md) adds direct links from the public
 home page to those already published Torres Amat, WEBC and canonical index
 files, with their licences, notices and checksums.

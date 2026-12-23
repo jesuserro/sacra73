@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.2
+
+- Added optional public Umami statistics with explicit local consent, footer withdrawal, DNT/GPC and storage failure safeguards.
+- Limited payloads to generic sections and clicks on three published materials. Added public privacy information and focused browser checks.
+
+See the [v0.8.2 notes](releases/v0.8.2.md).
+
 ## v0.8.1
 
 - Added a small download section below the public home search with direct immutable links to the already published Torres Amat (v0.8.0, CC0), WEBC (v0.3.0, Public Domain) and Sacra73 canonical index (v0.6.19, CC BY 4.0 / CC0) JSON files, with manifest, notice, checksum and release links.

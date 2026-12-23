@@ -2,7 +2,7 @@
 import Study from '../layouts/Study.astro';
 import { publicMode } from '../profile';
 // Public only: direct links to exact, already published release assets. The
-// data-s73-download slugs are stable identifiers; v0.8.1 attaches no tracking.
+// data-s73-download slugs are stable identifiers for consented material-click measurement.
 const release = (tag: string) => `https://github.com/jesuserro/sacra73/releases/download/${tag}/`;
 const downloads = [
   { slug: 'torres-amat-es', title: 'Torres Amat · Español', file: 'torres-amat-public.json.gz', format: 'JSON (gzip)', tag: 'v0.8.0',

@@ -50,6 +50,7 @@ PUBLISHED = {
     "src/pages/version.json.ts",
     "src/preview.ts",
     "src/profile.ts",
+    "src/public-site/assets/analytics.js",
     "src/public-corpus.ts",
     "src/public-search.ts",
     "src/study.css",
@@ -66,6 +67,7 @@ PUBLISHED = {
     "test/verify.py",
     "test/verify_public.py",
     "test/public-browser.mjs",
+    "test/analytics-browser.mjs",
     "test/public-profile.mjs",
     "test/verify_indexes.py",
 }
@@ -327,3 +329,32 @@ def test_v081_download_links_only() -> None:
         assert f"slug: '{item['slug']}'" in home
         assert f"tag: '{item['release']}'" in home
     assert '{publicMode && <section class="downloads"' in home
+
+
+def test_v082_analytics_only() -> None:
+    previous = json.loads((ROOT / "releases/v0.8.1.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.8.2.json").read_bytes())
+    assert current["software_version"] == "0.8.2"
+    assert set(previous) == set(current)
+    assert {key for key in previous if previous[key] != current[key]} == {
+        "software_version",
+        "release_kind",
+        "dataset_changes",
+        "study_web",
+    }
+    study, before = current["study_web"], previous["study_web"]
+    assert {key for key in before if before[key] != study[key]} == {"public_site"}
+    public = dict(study["public_site"])
+    analytics = public.pop("analytics")
+    assert analytics["material_slugs"] == [
+        item["slug"] for item in public["downloads"]["items"]
+    ]
+    assert analytics["sections"] == [
+        "/",
+        "/read/",
+        "/read/torres/",
+        "/read/webc/",
+        "/deep/",
+    ]
+    public["downloads"]["tracking"] = before["public_site"]["downloads"]["tracking"]
+    assert public == before["public_site"]

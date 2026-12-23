@@ -21,6 +21,20 @@ comparison. Private preview output remains operator-held. The v0.7.2 public WEBC
 site candidate has scoped web-format clearance and requires Director review.
 v0.8.0 adds the CC0 Torres Amat edition to the public profile as the Spanish
 default under S73-20261223-TORRES-01. Its publication also requires Director review.
+v0.8.2 adds optional Umami statistics on the exact HTTPS production origin.
+The build identity identifies the candidate bytes, while preview and localhost
+origins cannot activate analytics. Consent is stored locally for 180 days, withdrawal is
+available in the footer, and only generic section pageviews and three material
+click slugs are sent. Test with `S73_TEST_SITE` pointing to the public build,
+`S73_UMAMI_TRACKER` pointing to a locally saved public tracker script and
+`S73_PLAYWRIGHT` pointing to the installed Playwright module:
+
+```sh
+node test/analytics-browser.mjs
+```
+
+All test browser network requests are intercepted.
+
 v0.8.1 adds a public-only *Descargas* section below the home search. It links to
 the exact published Torres Amat (v0.8.0), WEBC (v0.3.0) and canonical index
 (v0.6.19) JSON assets and their manifest, notice, checksum and release pages.
