@@ -9,7 +9,7 @@ obligations. Review the cumulative diff and report the exact candidate SHA,
 commands, results, and anything unverified. Run the full local suite by
 choice, when explicitly requested, or when a local obligation requires it.
 
-Use Python 3.13.18, uv 0.13.13, Taplo 0.10.0, Actionlint 1.7.12,
+Use Python 3.13.18, uv 0.14.0, Taplo 0.10.0, Actionlint 1.7.12,
 Gitleaks 8.30.1, and OSV Scanner 2.7.1. Use matching host tools or place
 checksum-verified binaries in `.tools/bin/`. The [CI workflow](.github/workflows/check.yml)
 records the verified Linux x64 assets and digests. Use `uv lock` to regenerate
