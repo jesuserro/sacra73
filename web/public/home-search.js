@@ -55,7 +55,9 @@ function options(select, choices, previous) {
 
 const selectedBook = () => index.find(item => item.code === book.value);
 const selectedChapter = () => selectedBook()?.chapters.find(item => item.label === chapter.value);
-const displayName = (item, key = edition.value) => key === 'torres' ? item.es : item.en;
+const editionLanguage = () => edition.selectedOptions[0].dataset.lang;
+const publicMode = document.documentElement.dataset.s73Mode === 'public';
+const displayName = item => publicMode || editionLanguage() === 'es' ? item.es : item.en;
 const urlFor = (item, anchor) => item.url + '#' + anchor;
 
 function fillVerses(previous = '') {
@@ -89,7 +91,7 @@ async function changeEdition() {
     for (const control of [query, book, chapter, verse, searchButton, passageButton]) control.disabled = false;
     clearResults();
   } catch {
-    if (token === revision) clearResults('No se pudieron cargar los libros. Cambia de edición o recarga la página.');
+    if (token === revision) clearResults(publicMode ? 'No se pudieron cargar los libros. Recarga la página.' : 'No se pudieron cargar los libros. Cambia de edición o recarga la página.');
   }
 }
 
@@ -124,9 +126,10 @@ function reference(value) {
 
 function addResult(item, ch, unit, wording, needle) {
   const li = document.createElement('li');
-  li.lang = edition.value === 'torres' ? 'es' : 'en';
+  li.lang = editionLanguage();
   const link = document.createElement('a');
   link.href = urlFor(item, unit[1]);
+  if (publicMode) link.lang = 'es';
   link.textContent = displayName(item) + ' ' + ch.label + ':' + unit[0];
   const snippet = document.createElement('p');
   wording = wording.trim().replace(/\s+/g, ' ');

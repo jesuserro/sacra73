@@ -364,3 +364,21 @@ notice over Matthew and Mark revision 1 under
 [S73-20261218-OBSERVATORY-02](../releases/v0.5.3-observatory-approval.json).
 The reviewer was an AI in a separate session of the same model family as
 the author.
+
+## v0.7.2 public web-format approval
+
+On 2026-12-23 the operator authorized the first public website from already
+published materials. The Sacra73 Director recorded
+[S73-20261223-WEB-01](../releases/v0.7.2-web-format-approval.json),
+including the exact v0.3.0 WEBC corpus and manifest digests, v0.6.19 reference
+outline digest and published factual book metadata digest. Scope covers static
+HTML reader and canonical index and derived static search JSON only. The
+Director checked the publisher terms on that date. WEBC wording and native
+locators retain the published text and source sequence, with the eBible.org
+trademark and public-domain dedication; original Sacra73 structure is CC-BY-4.0
+where rights are held and factual data CC0 where permitted.
+
+The public profile excludes raw USFM, private editions and projections,
+unpublished headings, notes, deep fichas, comparisons, legacy and Navarra
+content. No new copyrighted content, dataset or schema change is authorized.
+Candidate output is subject to Director review before publication.

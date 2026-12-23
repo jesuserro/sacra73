@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { readFileSync } from 'node:fs';
-import { pinnedJson, synthetic } from './profile';
+import { createHash } from 'node:crypto';
+import { pinnedJson, synthetic, publicMode } from './profile';
+import { publicCorpus } from './public-corpus';
 
 export const editions = {
   torres: { name: 'Torres Amat', revision: 'Barcelona 1883–1884 · Emendatio 1.0.0', lang: 'es', versification: 'Vulgate 1.0.0' },
@@ -9,17 +11,21 @@ export const editions = {
 export type Edition = keyof typeof editions;
 type Verse = { label: string; locator: string; wording: string };
 type Structural = { locator: string; kind: string; marker: string; wording: string };
-type Chapter = { label: string; verses: Verse[]; structural: Structural[] };
+type Chapter = { label: string; verses: Verse[]; structural: Structural[]; order?: string[] };
 type Book = { code: string; native: string; title: string; chapters: Chapter[] };
 type SourceChapter = Omit<Chapter, 'structural'> & { structural?: Structural[] };
 type SourceBook = { code: string; native_usfm?: string; title_usfm_h?: string; chapters: SourceChapter[] };
 
-const source = pinnedJson('S73_PAYLOAD');
-if (source.reader_schema_version !== 1) throw new Error('Unexpected reader schema.');
-if (Boolean(source.synthetic) !== synthetic) throw new Error('Payload and build profile disagree.');
+const source = publicMode ? null : pinnedJson('S73_PAYLOAD');
+if (source && source.reader_schema_version !== 1) throw new Error('Unexpected reader schema.');
+if (source && Boolean(source.synthetic) !== synthetic) throw new Error('Payload and build profile disagree.');
 
-export const catalogue = readFileSync('../src/sacra73/books.tsv', 'utf8')
-  .trim().split('\n').map(line => {
+const catalogueBytes = readFileSync('../src/sacra73/books.tsv');
+if (publicMode && createHash('sha256').update(catalogueBytes).digest('hex') !==
+    'f1a5d4dae1dc3d08f010111683182b32c878933b133fe2a14da84eaca78dc5bd') {
+  throw new Error('Public factual catalogue checksum mismatch.');
+}
+export const catalogue = catalogueBytes.toString('utf8').trim().split('\n').map(line => {
     const [code, en, es] = line.split('\t');
     return { code, en, es };
   });
@@ -56,8 +62,18 @@ function project(edition: Edition): Map<string, Book> {
   return result;
 }
 
-export const witnesses = { torres: project('torres'), webc: project('webc') };
-export const editionKeys = Object.keys(editions) as Edition[];
+function publishedWitness(): Map<string, Book> {
+  return new Map(publicCorpus().map(book => {
+    const meta = catalogue.find(meta => meta.code === book.code);
+    if (!meta) throw new Error('Unknown published book.');
+    return [book.code, { ...book, title: meta.en }];
+  }));
+}
+
+export const witnesses = publicMode
+  ? { torres: new Map<string, Book>(), webc: publishedWitness() }
+  : { torres: project('torres'), webc: project('webc') };
+export const editionKeys: Edition[] = publicMode ? ['webc'] : ['torres', 'webc'];
 export const bookUrl = (edition: Edition, code: string) => `/read/${edition}/${code.toLowerCase()}/`;
 export const chapterId = (label: string) => `chapter-${label}`;
 

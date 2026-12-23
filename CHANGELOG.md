@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.2
+
+- Added the explicit public WEBC static build with Spanish passage and phrase search, all 73 books, native structural placement and the complete published Spanish canonical index.
+- Recorded [web-format approval](releases/v0.7.2-web-format-approval.json) for the exact published input digests, with visible attribution and public identity. Existing private and synthetic pins remain intact.
+- No dataset, database schema or dependency changes. Candidate website publication requires Director review.
+
+See the [v0.7.2 notes](releases/v0.7.2.md).
+
 ## v0.7.1
 
 - Fixed Torres reader links to the edition-specific deep index (#49). The global index remains canonical.

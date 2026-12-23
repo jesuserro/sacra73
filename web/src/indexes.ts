@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { execFileSync } from 'node:child_process';
 import { catalogue, witnesses, bookUrl } from './study';
-import { pinnedJson, profile } from './profile';
+import { pinnedJson, profile, publicMode } from './profile';
 
 export type IndexNode = {
   id: string;
@@ -40,7 +40,7 @@ function range(locators: string[]) {
 
 type Reference = { id: string; parent: string | null; titles: { es: string }; native_locators: string[] };
 export function canonicalIndex(): IndexNode[] {
-  const rows: Reference[] = pinnedJson('S73_CANONICAL_OUTLINE');
+  const rows: Reference[] = pinnedJson(publicMode ? 'S73_PUBLIC_REFERENCE' : 'S73_CANONICAL_OUTLINE');
   const nodes = new Map<string, IndexNode>();
   const roots: IndexNode[] = [];
   for (const row of rows) {

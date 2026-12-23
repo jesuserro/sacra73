@@ -17,25 +17,91 @@ Requirements: Node >=22.12 (validated on 24.22.3), npm, Python 3.13. Astro is
 pinned to 7.4.13 by `package-lock.json`.
 
 The v0.7.1 code consolidates navigation, native chapter labels and two-book
-comparison. Private preview output remains operator-held. The public WEBC
-site is planned for v0.7.2, subject to separate clearance.
+comparison. Private preview output remains operator-held. The v0.7.2 public WEBC
+site candidate has scoped web-format clearance and requires Director review.
 
 ## Build profiles
 
-`S73_MODE` selects one of two profiles in `profiles.json`. They have disjoint
-input hashes, so an input can never satisfy the other profile.
+`S73_MODE` selects one of three profiles in `profiles.json`. Public and private input variables are mutually exclusive. The released
+canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
+| Public WEBC site | `public` | Exact published WEBC JSON, manifest and reference JSON | 76 indexable pages |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
 A synthetic page always has `data-s73-mode="synthetic"` on `<html>`,
 `<meta name="s73-build" content="synthetic">`, a `[MUESTRA SINTÉTICA]` title
 prefix and a visible banner, and all its wording starts with `[SINTÉTICO]`.
-A private page carries none of these synthetic markers. Every build writes
+A private page carries none of these synthetic markers. A public page carries
+`data-s73-mode="public"` and `s73-build=public`. Private and synthetic pages
+retain `noindex, nofollow, noarchive`. Every build writes
 `/version.json` (see *Preview identity*); the optional identity adds only a
 home-page marker and does not change the HTML page count.
+
+## Public WEBC offline build
+
+Use a new empty directory outside Git for downloads and output. The three
+released files are the only external build inputs. The tracked factual book
+names are the exact published v0.1.1 revision. Download and verify before the
+build (a previously verified copy works offline).
+
+```sh
+export S73_PUBLIC_DIR=/path/outside/repo/published-inputs
+mkdir -p "$S73_PUBLIC_DIR"
+curl --fail --location --output "$S73_PUBLIC_DIR/webc.json.gz" https://github.com/jesuserro/sacra73/releases/download/v0.3.0/webc.json.gz
+curl --fail --location --output "$S73_PUBLIC_DIR/manifest.json" https://github.com/jesuserro/sacra73/releases/download/v0.3.0/manifest.json
+curl --fail --location --output "$S73_PUBLIC_DIR/reference-outline.json" https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.json
+(cd "$S73_PUBLIC_DIR" && sha256sum -c <<'SUMS'
+6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6  webc.json.gz
+03f2848fa9cbe7f1dc03d6457cafe97986752359e3be764caa8fd4b41f1e64f2  manifest.json
+94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b  reference-outline.json
+SUMS
+)
+```
+
+In a clean shell without private/synthetic input variables, run the following
+from the repository root with the locked npm packages already cached. The
+build checks all three hashes again and rejects conflicting inputs.
+
+```sh
+cd web
+export S73_MODE=public ASTRO_TELEMETRY_DISABLED=1
+export S73_PUBLIC_WEBC="$S73_PUBLIC_DIR/webc.json.gz"
+export S73_PUBLIC_MANIFEST="$S73_PUBLIC_DIR/manifest.json"
+export S73_PUBLIC_REFERENCE="$S73_PUBLIC_DIR/reference-outline.json"
+export S73_TEST_SITE=/path/outside/repo/public-site
+npm ci --offline --ignore-scripts --no-audit --no-fund
+npm run build -- --outDir "$S73_TEST_SITE"
+npm test
+node test/public-profile.mjs
+```
+
+For candidate identity, set both preview variables before the build and test.
+Generate the output checksum manifest beside the site directory, so it covers
+all deployed files without adding a route:
+
+```sh
+(cd "$S73_TEST_SITE" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$S73_TEST_SITE.sha256"
+```
+
+The site has home, reader list, 73 WEBC reader pages, canonical index, two
+numbered-verse search JSON files, the home script, stylesheet and version
+marker. All wording and structural positions in the reader are checked
+against the exact released source array. Phrase search matches numbered verse
+wording in English; Spanish and English reference aliases use native WEBC
+numbering. The canonical index retains all published Spanish titles and links.
+The public build never loads private route modules, raw USFM, unpublished
+headings, or the database. Its only supported edition is WEBC. The rights
+scope is specified in [S73-20261223-WEB-01](../releases/v0.7.2-web-format-approval.json).
+
+For desktop and mobile browser verification, serve the public candidate on
+loopback and use the existing Playwright installation as described below:
+
+```sh
+node test/public-browser.mjs
+```
 
 ## Public synthetic gate
 
@@ -190,7 +256,7 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 
 - The synthetic profile exercises code paths, not content. Private counts,
   wording and editorial decisions are verified only by the private build.
-- Web distribution of either edition, combined-edition distribution and any
-  generated page remain outside this release and need separate clearance; see
-  the [rights policy](../docs/rights.md).
+- Public web-format scope covers only the approved WEBC reader, canonical
+  index and derived static search assets. Private and combined-edition
+  distribution remain outside the scope; see the [rights policy](../docs/rights.md).
 - Canonical database activation is out of scope.

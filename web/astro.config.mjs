@@ -1,7 +1,32 @@
 import { defineConfig } from 'astro/config';
 
+// Only these entrypoints participate in the public build. Private route modules
+// (including their build-time input reads) are never loaded.
+const publicMode = process.env.S73_MODE === 'public';
+const publicRoutes = {
+  '/': './src/pages/index.astro',
+  '/read/': './src/pages/read/index.astro',
+  '/read/[edition]/[book]': './src/pages/read/[edition]/[book].astro',
+  '/deep/': './src/pages/deep/index.astro',
+  '/search/[edition]/[kind].json': './src/pages/search/[edition]/[kind].json.ts',
+  '/version.json': './src/pages/version.json.ts',
+  '/home-search.js': './src/public-search.ts',
+};
+
 export default defineConfig({
   output: 'static',
   server: { host: '127.0.0.1' },
   build: { format: 'directory' },
+  ...(publicMode ? {
+    srcDir: './src/public-site',
+    publicDir: './src/public-site/assets',
+    integrations: [{
+      name: 's73-public-routes',
+      hooks: { 'astro:config:setup': ({ injectRoute }) => {
+        for (const [pattern, entrypoint] of Object.entries(publicRoutes)) {
+          injectRoute({ pattern, entrypoint });
+        }
+      } },
+    }],
+  } : {}),
 });

@@ -1,20 +1,21 @@
 ---
 import Study from '../../layouts/Study.astro';
 import { catalogue, bookUrl } from '../../study';
+import { publicMode } from '../../profile';
 ---
-<Study title="Read">
-  <p class="eyebrow">Catholic canon · 73 books</p>
-  <h1>Read Scripture</h1>
-  <p class="intro">Choose a book and edition. Each reader retains its own chapter and verse numbering.</p>
-  {[[0, 46, 'Old Testament'], [46, 73, 'New Testament']].map(([start, end, title]) => (
+<Study title={publicMode ? "Leer" : "Read"}>
+  <p class="eyebrow">{publicMode ? "Canon católico · 73 libros" : "Catholic canon · 73 books"}</p>
+  <h1>{publicMode ? "Leer la Escritura" : "Read Scripture"}</h1>
+  <p class="intro">{publicMode ? "Elige un libro. WEBC · inglés, con numeración de la edición." : "Choose a book and edition. Each reader retains its own chapter and verse numbering."}</p>
+  {[[0, 46, publicMode ? 'Antiguo Testamento' : 'Old Testament'], [46, 73, publicMode ? 'Nuevo Testamento' : 'New Testament']].map(([start, end, title]) => (
     <section class="section">
       <h2>{title}</h2>
       <ol class="book-list" start={Number(start) + 1}>
         {catalogue.slice(Number(start), Number(end)).map(book => (
           <li data-book={book.code}>
-            <span class="book-name">{book.en} <small lang="es">{book.es}</small></span>
+            <span class="book-name">{publicMode ? book.es : book.en} <small lang={publicMode ? "en" : "es"}>{publicMode ? book.en : book.es}</small></span>
             <div class="edition-links">
-              <a href={bookUrl('torres', book.code)} aria-label={`Torres Amat: ${book.es}`}>Torres Amat</a>
+              {!publicMode && <a href={bookUrl('torres', book.code)} aria-label={`Torres Amat: ${book.es}`}>Torres Amat</a>}
               <a href={bookUrl('webc', book.code)} aria-label={`WEBC: ${book.en}`}>WEBC</a>
             </div>
           </li>

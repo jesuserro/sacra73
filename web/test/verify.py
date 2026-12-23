@@ -16,6 +16,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 MODE = os.environ.get("S73_MODE", "private")
+if MODE == "public" and __name__ == "__main__":
+    from verify_public import main as verify_public
+    verify_public()
+    raise SystemExit(0)
 PROFILES = json.loads((Path(__file__).resolve().parents[1] / "profiles.json").read_bytes())
 assert MODE in PROFILES, "S73_MODE must be private or synthetic"
 PROFILE = PROFILES[MODE]

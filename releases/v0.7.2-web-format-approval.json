@@ -1,0 +1,39 @@
+{
+  "decision": "S73-20261223-WEB-01",
+  "status": "approved-scoped",
+  "approved_by": "Sacra73 Director",
+  "approved_on": "2026-12-23",
+  "authority": "Operator authorization on 2026-12-23 to prepare the first public website using already published assets; candidate subject to Director review",
+  "formats": ["static HTML reader and canonical index", "derived static search JSON"],
+  "sources": {
+    "webc": {
+      "release": "v0.3.0",
+      "url": "https://github.com/jesuserro/sacra73/releases/download/v0.3.0/webc.json.gz",
+      "sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6",
+      "manifest_url": "https://github.com/jesuserro/sacra73/releases/download/v0.3.0/manifest.json",
+      "manifest_sha256": "03f2848fa9cbe7f1dc03d6457cafe97986752359e3be764caa8fd4b41f1e64f2",
+      "fields": ["canonical book", "native book", "chapter", "label", "locator", "wording", "unit_type", "marker", "array order"],
+      "rights": "Public Domain wording unchanged; World English Bible trademark of eBible.org; factual mapping CC0 where permitted",
+      "terms": "https://ebible.org/eng-web-c/copyright.htm",
+      "terms_reviewed_by": "Sacra73 Director",
+      "terms_reviewed_on": "2026-12-23"
+    },
+    "reference": {
+      "release": "v0.6.19",
+      "url": "https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.json",
+      "sha256": "94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b",
+      "fields": ["id", "parent", "titles.es", "native_locators", "array order"],
+      "rights": "Sacra73 original editorial structure CC-BY-4.0 to the extent rights are held; factual IDs and locators CC0 where permitted"
+    },
+    "book_names": {
+      "release": "v0.1.1",
+      "path": "src/sacra73/books.tsv",
+      "sha256": "f1a5d4dae1dc3d08f010111683182b32c878933b133fe2a14da84eaca78dc5bd",
+      "fields": ["canonical code", "English name", "Spanish name"],
+      "rights": "CC0-1.0 where permitted"
+    }
+  },
+  "coverage": {"books": 73, "chapters": 1328, "numbered_units": 35408, "structural_units": 139, "empty_numbered_units": 29, "ranges": 5, "canonical_nodes": 3401},
+  "excluded": ["raw source and USFM", "private edition and payloads", "native outlines and unpublished headings", "deep indexes, fichas, notes, extensions and comparisons", "legacy and Navarra content", "new copyrighted content", "database or schema changes"],
+  "publication": "Candidate outputs subject to Director review. No deployment, release publication, activation, domain or DNS authorization delegated to implementer."
+}
