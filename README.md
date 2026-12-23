@@ -46,6 +46,11 @@ checks. Published dataset releases retain their existing rights and formats.
 The [v0.7.2 public WEBC study site](releases/v0.7.2.md) builds from exact published
 assets under scoped web-format clearance. Candidate publication remains subject
 to Director review. See [offline reproduction](web/README.md).
+The [v0.8.0 public Spanish study site](releases/v0.8.0.md) adds the CC0 Torres
+Amat 1883–1884 edition (Emendatio 1.0.0) as the default Spanish reader and
+search, built from a sanitized, checksum-pinned corpus that
+`python -m sacra73.torres_public` reproduces from the publisher file. The
+canonical index and its WEBC links are unchanged.
 
 - English paths: [general index](en/index.md), [book list](en/books.md),
   [Genesis](en/Gn/index.md), [John](en/Jn/Jn-index.md)

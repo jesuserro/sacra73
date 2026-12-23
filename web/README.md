@@ -19,6 +19,8 @@ pinned to 7.4.13 by `package-lock.json`.
 The v0.7.1 code consolidates navigation, native chapter labels and two-book
 comparison. Private preview output remains operator-held. The v0.7.2 public WEBC
 site candidate has scoped web-format clearance and requires Director review.
+v0.8.0 adds the CC0 Torres Amat edition to the public profile as the Spanish
+default under S73-20261223-TORRES-01. Its publication also requires Director review.
 
 ## Build profiles
 
@@ -27,7 +29,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public WEBC site | `public` | Exact published WEBC JSON, manifest and reference JSON | 76 indexable pages |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, plus the Torres Amat public corpus and manifest | 149 indexable pages |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -40,9 +42,9 @@ retain `noindex, nofollow, noarchive`. Every build writes
 `/version.json` (see *Preview identity*); the optional identity adds only a
 home-page marker and does not change the HTML page count.
 
-## Public WEBC offline build
+## Public offline build
 
-Use a new empty directory outside Git for downloads and output. The three
+Use a new empty directory outside Git for downloads and output. The five
 released files are the only external build inputs. The tracked factual book
 names are the exact published v0.1.1 revision. Download and verify before the
 build (a previously verified copy works offline).
@@ -61,9 +63,31 @@ SUMS
 )
 ```
 
+The Torres Amat corpus is generated from the publisher file. Run this from the
+repository root after `uv sync --locked`:
+
+```sh
+curl --fail --location --output "$S73_PUBLIC_DIR/es-torres-amat-1884.json" https://emendatio.reverdin.eu/scarica/es-torres-amat-1884.json
+echo "b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a  $S73_PUBLIC_DIR/es-torres-amat-1884.json" | sha256sum -c
+PYTHONPATH=src uv run --no-sync python -m sacra73.torres_public "$S73_PUBLIC_DIR/es-torres-amat-1884.json" "$S73_PUBLIC_DIR/torres"
+```
+
+After publication, you can also download `torres-amat-public.json.gz`,
+`torres-amat-public-manifest.json`, `NOTICE.txt` and `SHA256SUMS` from
+`https://github.com/jesuserro/sacra73/releases/download/v0.8.0/`. Either way,
+the files must match:
+
+```sh
+(cd "$S73_PUBLIC_DIR/torres" && sha256sum -c <<'SUMS'
+9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1  torres-amat-public.json.gz
+27b589f7f9268b00ae0ae0bf3d52dda0e22a9e70300f193677c47b297da73546  torres-amat-public-manifest.json
+SUMS
+)
+```
+
 In a clean shell without private/synthetic input variables, run the following
 from the repository root with the locked npm packages already cached. The
-build checks all three hashes again and rejects conflicting inputs.
+build checks all five hashes again and rejects conflicting inputs.
 
 ```sh
 cd web
@@ -71,6 +95,8 @@ export S73_MODE=public ASTRO_TELEMETRY_DISABLED=1
 export S73_PUBLIC_WEBC="$S73_PUBLIC_DIR/webc.json.gz"
 export S73_PUBLIC_MANIFEST="$S73_PUBLIC_DIR/manifest.json"
 export S73_PUBLIC_REFERENCE="$S73_PUBLIC_DIR/reference-outline.json"
+export S73_PUBLIC_TORRES="$S73_PUBLIC_DIR/torres/torres-amat-public.json.gz"
+export S73_PUBLIC_TORRES_MANIFEST="$S73_PUBLIC_DIR/torres/torres-amat-public-manifest.json"
 export S73_TEST_SITE=/path/outside/repo/public-site
 npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build -- --outDir "$S73_TEST_SITE"
@@ -86,15 +112,20 @@ all deployed files without adding a route:
 (cd "$S73_TEST_SITE" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$S73_TEST_SITE.sha256"
 ```
 
-The site has home, reader list, 73 WEBC reader pages, canonical index, two
-numbered-verse search JSON files, the home script, stylesheet and version
-marker. All wording and structural positions in the reader are checked
-against the exact released source array. Phrase search matches numbered verse
-wording in English; Spanish and English reference aliases use native WEBC
-numbering. The canonical index retains all published Spanish titles and links.
-The public build never loads private route modules, raw USFM, unpublished
-headings, or the database. Its only supported edition is WEBC. The rights
-scope is specified in [S73-20261223-WEB-01](../releases/v0.7.2-web-format-approval.json).
+The site has a home page, the reader list, 73 Torres Amat and 73 WEBC reader
+pages, the canonical index, four numbered-verse search JSON files, the home
+script, the stylesheet and the version marker. The verifier checks all reader
+wording, labels, locators and structural positions against the exact pinned
+sources. Torres Amat is the default edition. Phrase search covers numbered
+verse wording in Spanish (Torres Amat) or English (WEBC). Reference aliases
+resolve to the native numbering of the selected edition. Switching editions
+keeps the book only. Each book page links to the same book in the other
+edition, with no implied chapter or verse equivalence. The canonical index
+keeps all published Spanish titles and WEBC links. The public build never loads
+private route modules, raw USFM or publisher files, unpublished headings, notes,
+facsimiles, deep or native indexes, or the database. The rights scope is set by
+[S73-20261223-WEB-01](../releases/v0.7.2-web-format-approval.json) and
+[S73-20261223-TORRES-01](../releases/v0.8.0-torres-public-approval.json).
 
 For desktop and mobile browser verification, serve the public candidate on
 loopback and use the existing Playwright installation as described below:
@@ -256,7 +287,7 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 
 - The synthetic profile exercises code paths, not content. Private counts,
   wording and editorial decisions are verified only by the private build.
-- Public web-format scope covers only the approved WEBC reader, canonical
-  index and derived static search assets. Private and combined-edition
+- Public scope covers only the approved Torres Amat and WEBC readers, the
+  canonical index and the derived static search assets. Private and combined-edition
   distribution remain outside the scope; see the [rights policy](../docs/rights.md).
 - Canonical database activation is out of scope.

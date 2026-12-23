@@ -1,0 +1,32 @@
+{
+  "decision": "S73-20261223-TORRES-01",
+  "status": "operator-authorized-scoped; Director review of exact files and rights required before publication",
+  "authority": "Operator approval on 2026-12-23 of S73 v0.8.0 only: first public Spanish Bible with the canonical index unchanged",
+  "decided_on": "2026-12-23",
+  "source_verification": "Director (ChatGPT Dot) verified the pinned publisher bytes, the official edition page and an exact 35,807/35,807 wording match with the prior private projection",
+  "formats": ["sanitized dataset JSON (gzip) with manifest, notice and checksums", "static HTML reader", "derived static search JSON"],
+  "sources": {
+    "torres": {
+      "edition_id": "es-torres-amat-1884",
+      "version": "1.0.0",
+      "licence": "CC0-1.0",
+      "edition_url": "https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/",
+      "source_url": "https://emendatio.reverdin.eu/scarica/es-torres-amat-1884.json",
+      "source_sha256": "b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a",
+      "attribution": "La Sagrada Biblia, translated by Félix Torres Amat; Barcelona, Montaner y Simón, 1883–1884. Transcription and collation: Emendatio (Reverdin Fides), 2026.",
+      "generator": "python -m sacra73.torres_public",
+      "dataset": "torres-amat-public.json.gz",
+      "dataset_sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+      "manifest": "torres-amat-public-manifest.json",
+      "manifest_sha256": "27b589f7f9268b00ae0ae0bf3d52dda0e22a9e70300f193677c47b297da73546",
+      "notice_sha256": "4fe957581d330ac7be15a567d2f3c19fbe0cbb9a69c5ecf213df39af8f736f86",
+      "fields": ["canonical book", "native book", "native book title", "chapter label", "verse label", "wording", "source order"],
+      "rights": "Publisher CC0-1.0 wording, labels and book titles unchanged; Sacra73 factual book mapping and metadata CC0-1.0 where permitted"
+    },
+    "unchanged": "S73-20261223-WEB-01 sources (v0.3.0 WEBC corpus and manifest, v0.6.19 reference outline, v0.1.1 book names) with identical digests"
+  },
+  "canonical_mapping": {"ESG": "EST", "DAG": "DAN", "basis": "book level only; no chapter or verse equivalence between editions"},
+  "coverage": {"books": 73, "chapters": 1334, "numbered_units": 35807, "structural_units": 0, "empty_numbered_units": 0},
+  "excluded": ["raw publisher file", "scans, facsimile images and IIIF pointers", "transcription notes, corrections and variants", "OCR, Scriptura, deep and native indexes, fichas and comparisons", "Navarra and legacy content", "private payloads, projections and paths", "third-party content beyond the CC0 edition text", "database or schema changes"],
+  "publication": "Candidate outputs subject to Director review. No deployment, release publication, upload, tag, activation, domain or DNS authorization delegated to implementer."
+}

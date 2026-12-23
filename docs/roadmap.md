@@ -49,8 +49,9 @@ its artifacts are separate gates.
 | v0.7.0 | [Study web code](../releases/v0.7.0.md). Synthetic checks and private dual-edition preview. Published datasets retain their existing scope. |
 | v0.7.1 | [Code-only consolidation](../releases/v0.7.1.md). Edition-specific navigation and reusable study interface improvements. Private preview and synthetic checks remain the two build profiles. |
 | v0.7.2 | [Public WEBC study site candidate](../releases/v0.7.2.md). Exact web-format rights cleared under S73-20261223-WEB-01; publication requires Director review. |
+| v0.8.0 | [Public first Spanish Bible](../releases/v0.8.0.md). CC0 Torres Amat 1883–1884 (Emendatio 1.0.0) reader and search as the Spanish default beside WEBC, from a reproducible sanitized corpus under S73-20261223-TORRES-01. The canonical index is unchanged. Native, deep, OCR and semantic layers are deferred to later reviewed versions; publication requires Director review. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
-| v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
+| Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
 | v0.10 | Multidimensional Fingerprints. Version and evaluate similarity methods and results. |
 | v0.11 | Astro Study. Extend the study interface with reviewed semantic projections. |
@@ -62,8 +63,8 @@ The four approved fronts are editorial growth, structural observation,
 biblical connections and relational observation, and semantic knowledge.
 The semantic pilot and semantic observatory, previously planned as v0.6.0
 and v0.6.1, are deferred beyond v0.6.6.
-The later study and exploration experience remains outside this scope. New editions are deferred, including Torres Amat and the Clementine
-Vulgate. Multiedition structural consensus is also deferred. It requires
+The later study and exploration experience remains outside this scope. Other new editions are deferred, including the Clementine Vulgate. Torres
+Amat enters the public reader in v0.8.0 without native or deep layers. Multiedition structural consensus is also deferred. It requires
 verified mappings, explicit missing data and review of source dependencies.
 Later work includes red-letter presentation, tradition sources, and an API or
 MCP interface.

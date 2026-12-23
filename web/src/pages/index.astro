@@ -5,7 +5,7 @@ import { publicMode } from '../profile';
 <Study title="Sagrada Escritura">
   <section class="search-home">
     <h1>Sagrada Escritura</h1>
-    <p class="muted">{publicMode ? "Busca pasajes por referencia en español o por frase en inglés. Lee los 73 libros de la Biblia católica en WEBC." : "Busca y lee los 73 libros de la Biblia católica."}</p>
+    <p class="muted">{publicMode ? "Busca pasajes por referencia o por frase en español (Torres Amat) o en inglés (WEBC). Lee los 73 libros de la Biblia católica en cada edición, con su propia numeración." : "Busca y lee los 73 libros de la Biblia católica."}</p>
     <form id="search-form">
       <label for="query">Versículo o frase</label>
       <div class="query-row">
@@ -14,7 +14,7 @@ import { publicMode } from '../profile';
       </div>
       <label for="edition">Edición</label>
       <select id="edition" disabled>
-        {!publicMode && <option value="torres" data-lang="es">Torres Amat · Español</option>}
+        <option value="torres" data-lang="es">Torres Amat · Español</option>
         <option value="webc" data-lang="en">World English Bible Catholic · Inglés</option>
       </select>
     </form>

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0
+
+- Added the CC0 Torres Amat 1883–1884 edition (Emendatio 1.0.0) to the explicit public profile as the default Spanish reader and search, with English WEBC search, book-level edition switching and native numbering for each edition.
+- Added `sacra73.torres_public`, which deterministically builds a sanitized, checksummed public corpus, manifest and notice from the pinned publisher JSON, and recorded the scoped [rights decision](releases/v0.8.0-torres-public-approval.json).
+- The canonical index (3,401 nodes, WEBC links), WEBC wording, private and synthetic profiles and all v0.7.2 dataset pointers are unchanged. No schema or dependency changes. Publication requires Director review.
+
+See the [v0.8.0 notes](releases/v0.8.0.md).
+
 ## v0.7.2
 
 - Added the explicit public WEBC static build with Spanish passage and phrase search, all 73 books, native structural placement and the complete published Spanish canonical index.

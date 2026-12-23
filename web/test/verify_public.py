@@ -22,13 +22,16 @@ EXTERNAL = {
     'https://github.com/jesuserro/sacra73/releases/tag/v0.1.1',
     'https://creativecommons.org/licenses/by/4.0/',
     'https://creativecommons.org/publicdomain/zero/1.0/',
+    'https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/',
+    'https://github.com/jesuserro/sacra73/releases/tag/v0.8.0',
 }
+GZIPPED = {'S73_PUBLIC_WEBC', 'S73_PUBLIC_TORRES'}
 
 
 def pinned(name):
     raw = Path(os.environ[name]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == PROFILE['sha256'][name], name
-    return json.loads(gzip.decompress(raw) if name == 'S73_PUBLIC_WEBC' else raw)
+    return json.loads(gzip.decompress(raw) if name in GZIPPED else raw)
 
 
 class Page(HTMLParser):
@@ -92,7 +95,13 @@ def main():
     source = pinned('S73_PUBLIC_WEBC')
     manifest = pinned('S73_PUBLIC_MANIFEST')
     reference = pinned('S73_PUBLIC_REFERENCE')
+    torres = pinned('S73_PUBLIC_TORRES')
+    torres_manifest = pinned('S73_PUBLIC_TORRES_MANIFEST')
     assert manifest['artifacts']['webc.json.gz']['sha256'] == PROFILE['sha256']['S73_PUBLIC_WEBC']
+    assert torres_manifest['artifacts']['torres-amat-public.json.gz']['sha256'] == PROFILE['sha256']['S73_PUBLIC_TORRES']
+    assert torres['schema'] == 's73-torres-public/1' and torres['edition']['licence'] == 'CC0-1.0'
+    assert torres['source']['sha256'] == torres_manifest['source']['sha256'] == (
+        'b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a')
     catalogue = dict((code, (en, es)) for code, en, es in (
         line.split('\t') for line in (WEB.parent / 'src/sacra73/books.tsv').read_text().splitlines()))
     canon = [row['id'].split('.')[-1].upper() for row in reference if row['parent'] is None]
@@ -109,18 +118,26 @@ def main():
     numbered = [unit for unit in locators.values() if unit['unit_type'] == 'numbered-verse']
     assert sum(unit['wording'] == '' for unit in numbered) == 29
     assert sum('-' in unit['label'] for unit in numbered) == 5
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'home-search.js', 'version.json',
-             'search/webc/index.json', 'search/webc/text.json'}
-    paths.update(f'read/webc/{code.lower()}/index.html' for code in canon)
+    torres_books = {book['code']: book for book in torres['books']}
+    assert len(torres['books']) == len(torres_books) == 73 and set(torres_books) == set(canon)
+    assert all(book['native'] == {'EST': 'ESG', 'DAN': 'DAG'}.get(code, code) for code, book in torres_books.items())
+    torres_chapters = [ch for book in torres['books'] for ch in book['chapters']]
+    torres_verses = [verse for ch in torres_chapters for verse in ch['verses']]
+    assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
+    assert all(wording for _, wording in torres_verses)
+    assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
+    paths = {'index.html', 'read/index.html', 'deep/index.html', 'home-search.js', 'version.json'}
+    for edition in ('torres', 'webc'):
+        paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
+        paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
     files = {str(path.relative_to(root)) for path in root.rglob('*') if path.is_file()}
     styles = {path for path in files if re.fullmatch(r'_astro/Study\.[\w-]+\.css', path)}
     assert len(styles) == 1 and files == paths | styles, sorted(files ^ (paths | styles))
     assert not any(path.is_symlink() for path in root.rglob('*'))
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     pages = {}
-    forbidden = ('Torres Amat', 'Emendatio', 'Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]',
-                 '/read/torres/', '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/',
-                 '/search/torres/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD')
+    forbidden = ('Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]', 'iiif', 'archive.org', 'scarica',
+                 '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD')
     for path in files:
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
@@ -131,7 +148,7 @@ def main():
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             assert page.scripts == (['/home-search.js'] if path == 'index.html' else [])
-    assert len(pages) == 76
+    assert len(pages) == PROFILE['pages'] == 149
     assert pages['/read/'].book_order == canon
     for url, page in pages.items():
         for link in page.links:
@@ -144,35 +161,52 @@ def main():
                 assert not parsed.fragment or parsed.fragment in pages[target].ids, (url, link)
             else:
                 assert target.lstrip('/') in files and not parsed.fragment, (url, link)
-    search_index = json.loads((root / 'search/webc/index.json').read_bytes())
-    search_text = json.loads((root / 'search/webc/text.json').read_bytes())
-    assert len(search_index) == len(search_text) == 73
-    expected_index, expected_text = [], []
-    for code in canon:
-        url = f'/read/webc/{code.lower()}/'
-        page = pages[url]
-        native = next(iter(books[code].values()))[0]['native_book']
-        en, es = catalogue[code]
-        chapters, text, expected_units = [], [], []
-        for label, units in books[code].items():
-            verses = [unit for unit in units if unit['unit_type'] == 'numbered-verse']
-            chapters.append({'label': label, 'anchor': 'chapter-' + label,
-                             'verses': [[unit['label'], unit['locator']] for unit in verses]})
-            text.append([unit['wording'] for unit in verses])
-            for unit in units:
-                verse = unit['unit_type'] == 'numbered-verse'
-                expected_units.append({'locator': unit['locator'], 'wording': unit['wording'],
-                                       'label': unit['label'] if verse else '',
-                                       'kind': '' if verse else unit['unit_type'] + ' · ' + unit['marker'],
-                                       'class': 'verse' if verse else 'structural'})
-        assert page.chapters == [ch['anchor'] for ch in chapters], code
-        assert len(page.units) == len(expected_units), code
-        for actual, expected in zip(page.units, expected_units, strict=True):
-            assert actual == expected, (code, expected['locator'])
-        expected_index.append({'code': code, 'en': en, 'es': es, 'native': native, 'url': url, 'chapters': chapters})
-        expected_text.append(text)
-    assert search_index == expected_index, 'Search locators or factual metadata differ'
-    assert search_text == expected_text, 'Search wording differs'
+    def check_edition(edition, chapters_of):
+        search_index = json.loads((root / f'search/{edition}/index.json').read_bytes())
+        search_text = json.loads((root / f'search/{edition}/text.json').read_bytes())
+        assert len(search_index) == len(search_text) == 73
+        expected_index, expected_text = [], []
+        for code in canon:
+            url = f'/read/{edition}/{code.lower()}/'
+            page = pages[url]
+            native, units_by_chapter = chapters_of(code)
+            en, es = catalogue[code]
+            chapters, text, expected_units = [], [], []
+            for label, units in units_by_chapter:
+                verses = [unit for unit in units if unit['unit_type'] == 'numbered-verse']
+                chapters.append({'label': label, 'anchor': 'chapter-' + label,
+                                 'verses': [[unit['label'], unit['locator']] for unit in verses]})
+                text.append([unit['wording'] for unit in verses])
+                for unit in units:
+                    verse = unit['unit_type'] == 'numbered-verse'
+                    expected_units.append({'locator': unit['locator'], 'wording': unit['wording'],
+                                           'label': unit['label'] if verse else '',
+                                           'kind': '' if verse else unit['unit_type'] + ' · ' + unit['marker'],
+                                           'class': 'verse' if verse else 'structural'})
+            assert page.chapters == [ch['anchor'] for ch in chapters], (edition, code)
+            assert len(page.units) == len(expected_units), (edition, code)
+            for actual, expected in zip(page.units, expected_units, strict=True):
+                assert actual == expected, (edition, code, expected['locator'])
+            other = 'webc' if edition == 'torres' else 'torres'
+            assert f'/read/{other}/{code.lower()}/' in page.links, (edition, code)
+            expected_index.append({'code': code, 'en': en, 'es': es, 'native': native, 'url': url, 'chapters': chapters})
+            expected_text.append(text)
+        assert search_index == expected_index, f'{edition} search locators or factual metadata differ'
+        assert search_text == expected_text, f'{edition} search wording differs'
+        return sum(len(page.units) for url, page in pages.items() if url.startswith(f'/read/{edition}/'))
+
+    def webc_chapters(code):
+        return next(iter(books[code].values()))[0]['native_book'], list(books[code].items())
+
+    def torres_chapters_of(code):
+        book = torres_books[code]
+        return book['native'], [(ch['label'], [
+            {'unit_type': 'numbered-verse', 'label': label, 'wording': wording, 'marker': '',
+             'locator': f"{book['native']}.{ch['label']}.{label}"} for label, wording in ch['verses']])
+            for ch in book['chapters']]
+
+    assert check_edition('webc', webc_chapters) == 35547
+    assert check_edition('torres', torres_chapters_of) == 35807
     tree = Tree(root / 'deep/index.html').nodes
     assert list(tree) == [row['id'] for row in reference] and len(tree) == 3401
     parents = {row['parent'] for row in reference}
@@ -193,7 +227,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 76 pages; 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 149 pages; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

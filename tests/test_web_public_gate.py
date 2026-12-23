@@ -233,11 +233,12 @@ def test_v072_public_format_scope_and_inputs_are_pinned() -> None:
     assert decision["approved_on"] == "2026-12-23"
     sources = decision["sources"]
     profile = profiles()["public"]
-    assert profile["sha256"] == {
+    # v0.8.0 adds Torres pins; the v0.7.2 WEBC and reference pins stay unchanged.
+    assert {
         "S73_PUBLIC_WEBC": sources["webc"]["sha256"],
         "S73_PUBLIC_MANIFEST": sources["webc"]["manifest_sha256"],
         "S73_PUBLIC_REFERENCE": sources["reference"]["sha256"],
-    }
+    }.items() <= profile["sha256"].items()
     assert (
         sources["reference"]["sha256"]
         == previous["reference_presentation"]["output_sha256"]["reference-outline.json"]
@@ -246,7 +247,50 @@ def test_v072_public_format_scope_and_inputs_are_pinned() -> None:
         hashlib.sha256((ROOT / "src/sacra73/books.tsv").read_bytes()).hexdigest()
         == (sources["book_names"]["sha256"])
     )
-    assert profile["pages"] == public["html_pages"] == 76
-    assert profile["witness_counts"] == {"webc": [1328, 35408, 139]}
+    assert public["html_pages"] == 76
+    assert profile["witness_counts"]["webc"] == [1328, 35408, 139]
+    assert profile["canonical"] == {"nodes": 3401, "depth": 4}
+    assert profile["extension"] is None
+
+
+def test_v080_public_torres_scope_and_pins() -> None:
+    previous = json.loads((ROOT / "releases/v0.7.2.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.8.0.json").read_bytes())
+    assert current["software_version"] == "0.8.0"
+    assert set(previous) == set(current)
+    assert {key for key in previous if previous[key] != current[key]} == {
+        "software_version",
+        "release_kind",
+        "dataset_changes",
+        "datasets",
+        "study_web",
+    }
+    assert current["datasets"][:-1] == previous["datasets"]
+    added = current["datasets"][-1]
+    assert added["dataset_id"] == "s73-torres-amat-public"
+    study = current["study_web"]
+    for key in ("private_profile", "public_profile"):
+        assert study[key] == previous["study_web"][key]
+    public = study["public_site"]
+    assert public["prior_approval"] == previous["study_web"]["public_site"]["approval"]
+    approval = (ROOT / "releases" / public["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == public["approval_sha256"]
+    torres = json.loads(approval)["sources"]["torres"]
+    assert torres["licence"] == "CC0-1.0"
+    assert torres["manifest_sha256"] == added["manifest_sha256"]
+    profile = profiles()["public"]
+    v072 = json.loads((ROOT / "releases/v0.7.2-web-format-approval.json").read_bytes())
+    assert profile["sha256"] == {
+        "S73_PUBLIC_WEBC": v072["sources"]["webc"]["sha256"],
+        "S73_PUBLIC_MANIFEST": v072["sources"]["webc"]["manifest_sha256"],
+        "S73_PUBLIC_REFERENCE": v072["sources"]["reference"]["sha256"],
+        "S73_PUBLIC_TORRES": torres["dataset_sha256"],
+        "S73_PUBLIC_TORRES_MANIFEST": torres["manifest_sha256"],
+    }
+    assert profile["pages"] == public["html_pages"] == 149
+    assert profile["witness_counts"] == {
+        "torres": [1334, 35807, 0],
+        "webc": [1328, 35408, 139],
+    }
     assert profile["canonical"] == {"nodes": 3401, "depth": 4}
     assert profile["extension"] is None

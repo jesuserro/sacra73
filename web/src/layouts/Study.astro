@@ -32,12 +32,13 @@ const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'non
         <a href="/deep/" aria-current={deepFicha ? 'location' : current('/deep/')}>{publicMode ? "Índice canónico" : "Índice profundo"}</a>
         {!publicMode && <a href="/explore/" aria-current={current('/explore/')}>Explorar</a>}
       </nav>
-      <span class="private" lang="es">{publicMode ? "Edición pública · WEBC" : "Vista privada"}</span>
+      <span class="private" lang="es">{publicMode ? "Edición pública · Torres Amat · WEBC" : "Vista privada"}</span>
     </header>
     {synthetic && <p class="synthetic-banner" role="note" lang="es" style="margin:0;padding:.6rem 1rem;background:#fff3c4;color:#4a3500;border-bottom:2px solid #b58900;font-weight:700;text-align:center">MUESTRA SINTÉTICA · Datos inventados para pruebas públicas. No es texto bíblico, ni Torres Amat, ni WEBC, ni el índice privado.</p>}
     <main id="main"><slot /></main>
     {publicMode ? <footer lang="es">
       <p><strong>Sacra73</strong> · Estudio independiente de la Escritura desde una perspectiva editorial católica romana tradicionalista. Sin afiliación ni respaldo oficial de la Iglesia.</p>
+      <p>Texto en español de <cite>La Sagrada Biblia</cite>, traducción de Félix Torres Amat, Barcelona, Montaner y Simón, 1883–1884. Transcripción y cotejo de Emendatio (Reverdin Fides), 2026, edición es-torres-amat-1884, versión 1.0.0, bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, conservado sin cambios con su numeración nativa. <a href="https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/">Edición del editor</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.8.0">Texto publicado v0.8.0</a>.</p>
       <p>Texto en inglés de World English Bible (Catholic), eBible.org, 2026-12-07. Texto de dominio público, conservado sin cambios. Sacra73 no presenta una traducción nueva. World English Bible es una marca de eBible.org. <a href="https://ebible.org/eng-web-c/copyright.htm">Términos del editor</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.3.0">Texto publicado v0.3.0</a>.</p>
       <p>Índice original de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> y datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.6.19">Índice publicado v0.6.19</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.1.1">Catálogo publicado v0.1.1</a>.</p>
     </footer> : <footer lang="en">

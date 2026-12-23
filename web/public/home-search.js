@@ -77,7 +77,8 @@ function clearResults(message = '') {
 async function changeEdition() {
   const token = ++revision;
   const key = edition.value;
-  const previous = [book.value, chapter.value, verse.selectedOptions[0]?.textContent];
+  // Public switches keep only the book: native chapter and verse numbers differ by edition.
+  const previous = publicMode ? [book.value] : [book.value, chapter.value, verse.selectedOptions[0]?.textContent];
   clearResults('Cargando libros…');
   for (const control of [query, book, chapter, verse, searchButton, passageButton]) control.disabled = true;
   try {
