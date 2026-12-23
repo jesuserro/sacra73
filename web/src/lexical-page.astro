@@ -39,14 +39,14 @@ const dec = (value: number) => value.toFixed(2).replace('.', ',');
   {sections.map(({ edition, rows, total, numbered, empty }) => (
     <details class="section lexical-edition" open={edition === 'torres'} id={`lexical-${edition}`} data-edition={edition} name="lexical-edition">
       <summary><strong>{editions[edition].name} · {edition === 'torres' ? 'Español' : 'English'}</strong></summary>
-      <p><data data-total="tokens" value={total}>{int(total)}</data> palabras · <data data-total="numbered" value={numbered}>{int(numbered)}</data> versículos ({empty} vacíos) · 73 libros</p>
+      <p><data data-lexical-total="tokens" value={total}>{int(total)}</data> palabras · <data data-lexical-total="numbered" value={numbered}>{int(numbered)}</data> versículos ({empty} vacíos) · 73 libros</p>
       <div class="atlas-grid">
         {rows.map((row, i) => <article class="atlas-card" data-lexical-book={row.code} data-numbered={row.numbered} data-empty={row.empty}>
           <h3>{catalogue[i].es} <small lang="en">{catalogue[i].en}</small></h3>
           <dl class="atlas-stats">
-            <div><dt>Palabras</dt><dd><data data-metric="total" value={row.total}>{int(row.total)}</data></dd></div>
-            <div><dt>Formas</dt><dd><data data-metric="distinct" value={row.distinct}>{int(row.distinct)}</data></dd></div>
-            <div><dt>Formas / palabras</dt><dd><data data-metric="percent" value={row.percent}>{dec(row.percent)} %</data></dd></div>
+            <div><dt>Palabras</dt><dd><data data-lexical-metric="total" value={row.total}>{int(row.total)}</data></dd></div>
+            <div><dt>Formas</dt><dd><data data-lexical-metric="distinct" value={row.distinct}>{int(row.distinct)}</data></dd></div>
+            <div><dt>Formas / palabras</dt><dd><data data-lexical-metric="percent" value={row.percent}>{dec(row.percent)} %</data></dd></div>
           </dl>
           <p>Más frecuentes · recuento (por 1.000)</p>
           <ol class="lexical-terms">{row.top.map(term => <li data-kind="top" data-form={term.form} data-count={term.count} data-rate={term.perThousand}><span lang={editions[edition].lang}>{term.form}</span> <span>{int(term.count)} ({dec(term.perThousand)})</span></li>)}</ol>

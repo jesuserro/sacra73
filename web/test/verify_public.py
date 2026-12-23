@@ -390,14 +390,14 @@ def check_lexical(path, canon, torres_books, numbered):
             a = dict(attrs)
             if tag == 'details' and 'data-edition' in a:
                 self.edition = self.editions[a['data-edition']] = {'attrs': a, 'rows': [], 'totals': {}}
-            if 'data-total' in a and self.edition is not None:
-                self.edition['totals'][a['data-total']] = int(a['value'])
+            if 'data-lexical-total' in a and self.edition is not None:
+                self.edition['totals'][a['data-lexical-total']] = int(a['value'])
             if 'data-lexical-book' in a:
                 self.row = {'attrs': a, 'metrics': {}, 'top': [], 'distinctive': [], 'links': []}
                 self.edition['rows'].append(self.row)
             if self.row is not None:
-                if 'data-metric' in a:
-                    self.row['metrics'][a['data-metric']] = float(a['value'])
+                if 'data-lexical-metric' in a:
+                    self.row['metrics'][a['data-lexical-metric']] = float(a['value'])
                 if 'data-kind' in a:
                     self.row[a['data-kind']].append(a)
                 if tag == 'a':
