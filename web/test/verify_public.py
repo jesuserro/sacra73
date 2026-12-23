@@ -95,8 +95,9 @@ def spanish(value, places=None, trim=True):
 
 
 class Page(HTMLParser):
-    def __init__(self, path, atlas_page=False, connections_page=False):
+    def __init__(self, path, atlas_page=False, connections_page=False, lexical_page=False):
         super().__init__(convert_charrefs=True)
+        self.lexical_page = lexical_page
         self.atlas_page = atlas_page
         self.connections_page = connections_page
         self.ids = set()
@@ -159,7 +160,9 @@ class Page(HTMLParser):
                     self.connections_page and attrs[key] in CONNECTIONS_EXTERNAL)))
         if tag == 'article' and 'data-atlas-book' in attrs:
             self.atlas.append({'code': attrs['data-atlas-book'], 'id': identifier, 'metrics': {}, 'links': []})
-        if tag == 'data':
+        if tag == 'data' and self.lexical_page:
+            assert set(attrs) in ({'value', 'data-lexical-metric'}, {'value', 'data-lexical-total'}), attrs
+        elif tag == 'data':
             assert set(attrs) in ({'value', 'data-metric'}, {'value', 'data-total'}), attrs
             target = self.atlas[-1]['metrics'] if 'data-metric' in attrs else self.totals
             key = attrs.get('data-metric') or attrs['data-total']
@@ -509,7 +512,7 @@ def main():
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
         if path.endswith('.html'):
-            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html')
+            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html')
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
             assert page.links.count('/atlas/') == (2 if path in ('atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
