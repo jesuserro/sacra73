@@ -6,7 +6,7 @@ import { publicMode } from '../../profile';
 <Study title={publicMode ? "Leer" : "Read"}>
   <p class="eyebrow">{publicMode ? "Canon católico · 73 libros" : "Catholic canon · 73 books"}</p>
   <h1>{publicMode ? "Leer la Escritura" : "Read Scripture"}</h1>
-  <p class="intro">{publicMode ? "Elige un libro. WEBC · inglés, con numeración de la edición." : "Choose a book and edition. Each reader retains its own chapter and verse numbering."}</p>
+  <p class="intro">{publicMode ? "Elige un libro y una edición: Torres Amat · español o WEBC · inglés. Cada edición conserva su propia numeración de capítulos y versículos." : "Choose a book and edition. Each reader retains its own chapter and verse numbering."}</p>
   {[[0, 46, publicMode ? 'Antiguo Testamento' : 'Old Testament'], [46, 73, publicMode ? 'Nuevo Testamento' : 'New Testament']].map(([start, end, title]) => (
     <section class="section">
       <h2>{title}</h2>
@@ -15,7 +15,7 @@ import { publicMode } from '../../profile';
           <li data-book={book.code}>
             <span class="book-name">{publicMode ? book.es : book.en} <small lang={publicMode ? "en" : "es"}>{publicMode ? book.en : book.es}</small></span>
             <div class="edition-links">
-              {!publicMode && <a href={bookUrl('torres', book.code)} aria-label={`Torres Amat: ${book.es}`}>Torres Amat</a>}
+              <a href={bookUrl('torres', book.code)} aria-label={`Torres Amat: ${book.es}`}>Torres Amat</a>
               <a href={bookUrl('webc', book.code)} aria-label={`WEBC: ${book.en}`}>WEBC</a>
             </div>
           </li>

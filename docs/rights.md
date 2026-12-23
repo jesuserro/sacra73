@@ -382,3 +382,31 @@ The public profile excludes raw USFM, private editions and projections,
 unpublished headings, notes, deep fichas, comparisons, legacy and Navarra
 content. No new copyrighted content, dataset or schema change is authorized.
 Candidate output is subject to Director review before publication.
+
+## v0.8.0 public Torres Amat approval
+
+On 2026-12-23 the operator approved S73 v0.8.0 only: the first public Spanish
+Bible with the canonical index unchanged. The Director verified the pinned
+publisher bytes, the official
+[Emendatio edition page](https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/)
+and an exact wording match with the earlier private projection.
+[S73-20261223-TORRES-01](../releases/v0.8.0-torres-public-approval.json) records
+the publisher file digest, the generated corpus, manifest and notice digests
+and the coverage: 73 books, 1,334 chapters and 35,807 numbered verses.
+
+The publisher dedicates edition `es-torres-amat-1884` version 1.0.0 to the
+public domain under CC0-1.0. The scope covers only its verse wording, native
+labels and book titles, reproduced unchanged and in source order, in a
+sanitized gzip JSON dataset with manifest, notice and checksums, in the static
+HTML reader and in derived static search JSON. Attribution names Félix Torres
+Amat, Montaner y Simón (Barcelona, 1883–1884) and the Emendatio transcription
+and collation (Reverdin Fides, 2026). Sacra73's factual book mapping (ESG to
+EST, DAG to DAN) and metadata are CC0-1.0 where permitted. Native chapter and
+verse numbering is retained, and no equivalence with WEBC is asserted.
+
+The raw publisher file, scans and IIIF pointers, transcription notes,
+corrections, variants, OCR, Scriptura, deep and native indexes, fichas,
+comparisons, Navarra, legacy content, private projections and third-party
+content remain excluded. The S73-20261223-WEB-01 scope is unchanged. No schema
+or database change is authorized. Publication requires Director review of the
+exact files.

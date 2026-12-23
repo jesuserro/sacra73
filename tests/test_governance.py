@@ -63,9 +63,10 @@ def test_source_manifest_denies_uncleared_material() -> None:
         ],
     }
     sources = manifest["sources"]
-    assert len(sources) == 8
+    assert len(sources) == 9
     assert {source["id"] for source in sources} == {
         "ebible-web-catholic",
+        "emendatio-torres-amat-1884",
         "douay-rheims",
         "navarra",
         "openbible",
@@ -76,7 +77,7 @@ def test_source_manifest_denies_uncleared_material() -> None:
     }
     paths: list[str] = []
     for source in sources:
-        if source["id"] == "ebible-web-catholic":
+        if source["id"] in {"ebible-web-catholic", "emendatio-torres-amat-1884"}:
             assert source["license_status"] == "verified-scoped-text"
             assert (
                 source["permission_status"]

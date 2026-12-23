@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pinnedJson, synthetic, publicMode } from './profile';
-import { publicCorpus } from './public-corpus';
+import { publicCorpus, publicTorres } from './public-corpus';
 
 export const editions = {
   torres: { name: 'Torres Amat', revision: 'Barcelona 1883–1884 · Emendatio 1.0.0', lang: 'es', versification: 'Vulgate 1.0.0' },
@@ -70,10 +70,17 @@ function publishedWitness(): Map<string, Book> {
   }));
 }
 
+// Torres keeps its own native book titles; ESG and DAG map to canonical codes only.
+function publishedTorres(): Map<string, Book> {
+  const books = new Map(publicTorres().map(book => [book.code, book]));
+  if (catalogue.some(meta => !books.has(meta.code))) throw new Error('Incomplete Torres witness.');
+  return books;
+}
+
 export const witnesses = publicMode
-  ? { torres: new Map<string, Book>(), webc: publishedWitness() }
+  ? { torres: publishedTorres(), webc: publishedWitness() }
   : { torres: project('torres'), webc: project('webc') };
-export const editionKeys: Edition[] = publicMode ? ['webc'] : ['torres', 'webc'];
+export const editionKeys: Edition[] = ['torres', 'webc'];
 export const bookUrl = (edition: Edition, code: string) => `/read/${edition}/${code.toLowerCase()}/`;
 export const chapterId = (label: string) => `chapter-${label}`;
 

@@ -61,6 +61,20 @@ review_status = "approved-scoped"
 quarantine = true
 
 [[sources]]
+id = "emendatio-torres-amat-1884"
+name = "Torres Amat 1883–1884, Emendatio transcription"
+source_id = "es-torres-amat-1884"
+source_revision = "1.0.0"
+source_sha256 = "b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a"
+terms = "https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/"
+status = "candidate"
+paths = []
+license_status = "verified-scoped-text"
+permission_status = "approved-scoped"
+review_status = "approved-scoped"
+quarantine = true
+
+[[sources]]
 id = "douay-rheims"
 name = "Douay-Rheims"
 status = "candidate"

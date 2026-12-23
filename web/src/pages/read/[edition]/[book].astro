@@ -17,6 +17,8 @@ const index = catalogue.findIndex(item => item.code === meta.code);
 const previous = catalogue[index - 1];
 const next = catalogue[index + 1];
 const name = edition === 'torres' ? meta.es : meta.en;
+const otherBook = witnesses[other].get(meta.code)!;
+const nativeOf = { [edition]: book.native, [other]: otherBook.native } as Record<Edition, string>;
 ---
 <Study title={`${publicMode ? meta.es : name} · ${info.name}`}>
   <a class="back" href="/read/">{publicMode ? "← Los 73 libros" : "← All 73 books"}</a>
@@ -25,6 +27,10 @@ const name = edition === 'torres' ? meta.es : meta.en;
   <p class="native-title" lang={info.lang}>{book.title}</p>
   <p class="muted">{publicMode ? "Libro nativo" : "Native book"} {book.native} · {info.versification} · {book.chapters.length} {publicMode ? "capítulos" : "chapters"}</p>
   {!publicMode && <div class="actions"><a class="button" href={bookUrl(other, meta.code)}>Open {editions[other].name} edition →</a>{edition === 'torres' && <a class="button" href={`/deep/torres/#book-${meta.code.toLowerCase()}`} lang="es">Índice profundo →</a>}</div>}
+  {publicMode && <div class="actions"><a class="button" href={bookUrl(other, meta.code)} lang="es">Abrir {meta.es} en {editions[other].name} · {other === 'torres' ? 'español' : 'inglés'} →</a></div>}
+  {publicMode && <p class="muted" lang="es">El cambio de edición abre el mismo libro. Cada edición conserva su propia numeración de capítulos y versículos; no se establece equivalencia entre ellas.</p>}
+  {publicMode && meta.code === 'PSA' && <aside class="notice" lang="es">Torres Amat sigue la versificación de la Vulgata y WEBC conserva la suya. Los números de salmo y de versículo no se corresponden necesariamente entre ediciones.</aside>}
+  {publicMode && (meta.code === 'EST' || meta.code === 'DAN') && <aside class="notice" lang="es">{meta.es}: cada edición conserva su propio orden y numeración nativos (Torres Amat {nativeOf.torres} · WEBC {nativeOf.webc}). No se establece correspondencia de capítulos ni versículos.</aside>}
   {!publicMode && meta.code === 'PSA' && <aside class="notice">The reviewed chapter example pairs <a href="/read/torres/psa/#chapter-22">Torres Psalm 22</a> with <a href="/read/webc/psa/#chapter-23">WEBC Psalm 23</a>. Verse equivalence has not been established.</aside>}
   <nav aria-label={publicMode ? "Capítulos" : "Chapters"} class="chapter-nav" id="chapters">
     <h2>{publicMode ? "Capítulos" : "Chapters"}</h2>
