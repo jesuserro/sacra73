@@ -7,6 +7,8 @@ import hashlib
 import json
 import os
 import re
+import math
+import unicodedata
 from collections import Counter, defaultdict
 from decimal import ROUND_HALF_EVEN, Decimal
 from fractions import Fraction
@@ -363,6 +365,94 @@ def check_connections(path, books, locators, catalogue):
     print('102 exact directed connections, evidence, native endpoints, order and provenance verified.')
 
 
+def check_lexical(path, canon, torres_books, numbered):
+    # Independent Unicode category scanner over the exact pinned verse records.
+    def forms(wording):
+        word = ''
+        for ch in unicodedata.normalize('NFC', unicodedata.normalize('NFC', wording).lower()):
+            category = unicodedata.category(ch)[0]
+            if category == 'L' or (category == 'M' and word):
+                word += ch
+            elif word:
+                yield word
+                word = ''
+        if word:
+            yield word
+
+    class Lexical(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.editions = {}
+            self.edition = None
+            self.row = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == 'details' and 'data-edition' in a:
+                self.edition = self.editions[a['data-edition']] = {'attrs': a, 'rows': [], 'totals': {}}
+            if 'data-total' in a and self.edition is not None:
+                self.edition['totals'][a['data-total']] = int(a['value'])
+            if 'data-lexical-book' in a:
+                self.row = {'attrs': a, 'metrics': {}, 'top': [], 'distinctive': [], 'links': []}
+                self.edition['rows'].append(self.row)
+            if self.row is not None:
+                if 'data-metric' in a:
+                    self.row['metrics'][a['data-metric']] = float(a['value'])
+                if 'data-kind' in a:
+                    self.row[a['data-kind']].append(a)
+                if tag == 'a':
+                    self.row['links'].append(a['href'])
+
+        def handle_endtag(self, tag):
+            if tag == 'article':
+                self.row = None
+
+    raw = path.read_text()
+    parser = Lexical()
+    parser.feed(raw)
+    assert 's73.lexical/1' in raw and 'CC0-1.0' in raw and 'Dominio público' in raw
+    for name in ('S73_PUBLIC_WEBC', 'S73_PUBLIC_MANIFEST', 'S73_PUBLIC_TORRES', 'S73_PUBLIC_TORRES_MANIFEST'):
+        assert PROFILE['sha256'][name] in raw
+    assert list(parser.editions) == ['torres', 'webc']
+    assert 'open' in parser.editions['torres']['attrs'] and 'open' not in parser.editions['webc']['attrs']
+    for edition, data in parser.editions.items():
+        texts = {code: [] for code in canon}
+        if edition == 'torres':
+            for code, book in torres_books.items():
+                texts[code] = [wording for ch in book['chapters'] for _, wording in ch['verses']]
+        else:
+            for unit in numbered:
+                texts[unit['book']].append(unit['wording'])
+        counts = {code: Counter(form for text in texts[code] for form in forms(text)) for code in canon}
+        corpus = sum(counts.values(), Counter())
+        total = corpus.total()
+        assert data['totals'] == {'tokens': total, 'numbered': sum(map(len, texts.values()))}
+        assert [row['attrs']['data-lexical-book'] for row in data['rows']] == canon
+        for code, row in zip(canon, data['rows'], strict=True):
+            freq = counts[code]
+            size = freq.total()
+            assert int(row['attrs']['data-numbered']) == len(texts[code])
+            assert int(row['attrs']['data-empty']) == texts[code].count('')
+            assert row['metrics']['total'] == size and row['metrics']['distinct'] == len(freq)
+            assert math.isclose(row['metrics']['percent'], 100 * len(freq) / size)
+            assert row['links'] == [f'/read/{edition}/{code.lower()}/']
+            def score(form):
+                return Fraction(freq[form] * (total - size + 1), size * (corpus[form] - freq[form] + 1))
+            def tie(form):
+                return form.encode('utf-16-be')
+            top = sorted(freq, key=lambda form: (-freq[form], tie(form)))[:8]
+            distinctive = sorted((form for form in freq if freq[form] >= 3 and score(form) > 1),
+                                 key=lambda form: (-score(form), tie(form)))[:8]
+            for kind, expected in [('top', top), ('distinctive', distinctive)]:
+                assert [term['data-form'] for term in row[kind]] == expected, (edition, code, kind)
+                for term, form in zip(row[kind], expected, strict=True):
+                    assert int(term['data-count']) == freq[form]
+                    assert math.isclose(float(term['data-rate']), 1000 * freq[form] / size)
+                    if kind == 'distinctive':
+                        assert math.isclose(float(term['data-score']), float(score(form)))
+        print(f'Lexical {edition}: 73 canonical books, {total} tokens, all rankings, counts, rates and reader links verified')
+
+
 def main():
     root = Path(os.environ['S73_TEST_SITE'])
     source = pinned('S73_PUBLIC_WEBC')
@@ -400,7 +490,7 @@ def main():
     assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
+    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
@@ -422,19 +512,22 @@ def main():
             page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html')
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
-            assert page.links.count('/atlas/') == (2 if path in ('atlas/similitud/index.html', 'atlas/conexiones/index.html') else 1), path  # one shared top-navigation link
+            assert page.links.count('/atlas/') == (2 if path in ('atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-    assert len(pages) == PROFILE['pages'] == 152
+    assert len(pages) == PROFILE['pages'] == 153
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
     assert pages['/atlas/'].links.count('/atlas/conexiones/') == 1
     assert all('/atlas/conexiones/' not in page.links for url, page in pages.items() if url != '/atlas/')
     check_connections(root / 'atlas/conexiones/index.html', books, locators, catalogue)
+    assert pages['/atlas/'].links.count('/atlas/huellas-lexicas/') == 1
+    assert all('/atlas/huellas-lexicas/' not in page.links for url, page in pages.items() if url != '/atlas/')
+    check_lexical(root / 'atlas/huellas-lexicas/index.html', canon, torres_books, numbered)
     sim = pages['/atlas/similitud/']
     assert pages['/atlas/'].links.count('/atlas/similitud/') == 1
     assert all('/atlas/similitud/' not in page.links and not page.sim_cells and not page.sim_rows and page.sim_meta is None
@@ -562,7 +655,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 152 pages; 5329 similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 153 pages; 5329 similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

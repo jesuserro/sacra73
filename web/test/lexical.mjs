@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+import assert from 'node:assert/strict';
+import { METHOD, tokens, frequencies, fingerprints } from '../src/lexical.ts';
+assert.equal(METHOD, 's73.lexical/1');
+assert.deepEqual(tokens("ÁRBOL árbol, co-op l’été 12 \u0301x — ñ n"), ['árbol', 'árbol', 'co', 'op', 'l', 'été', 'x', 'ñ', 'n']);
+const book = (code, ...wording) => ({ code, chapters: [{ verses: wording.map(wording => ({ wording })), structural: [{ wording: 'excluded' }] }] });
+const books = [book('A', 'z z z a a a ñ ñ común', ''), book('B', 'común común común otro otro otro'), book('C', '')];
+assert.deepEqual([...frequencies(books[0]).forms], [['z', 3], ['a', 3], ['ñ', 2], ['común', 1]]);
+const rows = fingerprints(books);
+assert.deepEqual(rows[0].top.map(t => t.form), ['a', 'z', 'ñ', 'común']);
+assert.deepEqual(rows[0].distinctive.map(t => t.form), ['a', 'z']);
+assert.equal(rows[0].distinctive[0].score, (3 / 9) / (1 / 7));
+assert.equal(rows[0].top[0].perThousand, 1000 * 3 / 9);
+assert.equal(rows[0].numbered, 2);
+assert.equal(rows[0].empty, 1);
+assert.equal(rows[2].total, 0);
+assert.equal(rows[2].percent, 0);
+assert.deepEqual(rows[2].top, []);
+assert.deepEqual(fingerprints(books), rows);
+assert.equal(fingerprints([book('D', 'a b c d e f g h i')])[0].top.length, 8);
+console.log('Lexical invented normalization, ranking, smoothing, empty and truncation checks passed.');

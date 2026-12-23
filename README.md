@@ -83,4 +83,6 @@ clearance required before inherited content can enter a release. The
 
 See [Contributing](CONTRIBUTING.md) to work on the project.
 
-The [v0.9.2 release](releases/v0.9.2.md) completes the Atlas with reviewed biblical connections from the four Gospels.
+The [v0.9.2 release](releases/v0.9.2.md) adds reviewed biblical connections from the four Gospels.
+
+The [v0.10.0 candidate](releases/v0.10.0.md) adds [lexical fingerprints](docs/lexical.md) for both public editions, pending Dot review.

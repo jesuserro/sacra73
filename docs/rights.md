@@ -438,3 +438,7 @@ review of the exact files.
 ## v0.9.2 biblical connections
 
 [S73-20261223-ATLAS-03](../releases/v0.9.2-atlas-web-approval.json) authorizes narrow public HTML display of the four pinned published connection arrays, original English editorial evidence attributed to Sacra73 (CC BY 4.0), and factual metadata (CC0). WEBC native links only. Director review precedes publication.
+
+## v0.10.0 lexical fingerprints
+
+The [pending scoped record](../releases/v0.10.0-lexical-scope.json) describes compact factual statistics from the two cleared corpora. Dot approval is pending. See [the method](lexical.md).
