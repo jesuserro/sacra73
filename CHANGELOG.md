@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.1
+
+- Added the public structural similarity heatmap and four-component pair comparison under S73-20261223-ATLAS-02. See [release notes](releases/v0.9.1.md).
+
 ## v0.9.0
 
 - Added the public Spanish structural atlas at `/atlas/`, with one top-navigation link. It summarizes 73 books, 35,547 WEBC native positions and 2,768 terminal units. It has 73 compact cards with per-book anchors and WEBC and book-level Torres Amat links.

@@ -1,0 +1,26 @@
+{
+  "decision": "S73-20261223-ATLAS-02",
+  "status": "operator-authorized-scoped; Director review of exact files and rights required before publication",
+  "authority": "Operator approved phase two of three, v0.9.1 only",
+  "decided_on": "2026-12-23",
+  "source": {
+    "variable": "S73_PUBLIC_OBSERVATORY",
+    "file": "observatory-v1.csv",
+    "sha256": "9ef9c0b4d79c6ba30c7f7461a9482f39bb003126dc5c75b49a16a2d09151d04f",
+    "release": "v0.6.17",
+    "audit": "v0.6.18"
+  },
+  "method": "s73.sim.structure/1",
+  "coverage": {
+    "books": 73,
+    "cells": 5329,
+    "diagonal": 73,
+    "unordered_distinct_pairs": 2628
+  },
+  "rights": {
+    "factual": "Original derived factual scores from public CC0 observatory CSV, CC0-1.0 where rights permit",
+    "original": "Sacra73 original display CC-BY-4.0"
+  },
+  "scope": "Public /atlas/similitud/ HTML and same-origin interaction, reference rows only; no CSV re-hosting, private fields, or connection data. Generic consented section visit only.",
+  "publication": "Director review required before publication"
+}

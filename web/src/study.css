@@ -155,3 +155,25 @@ footer p { margin: .35rem 0; }
 .atlas-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .6rem 0 0; }
 .atlas-links a { display: inline-block; padding: .25rem 0; }
 .atlas-source { font-size: .9rem; color: var(--muted); }
+
+/* Structural similarity matrix */
+.similarity-selectors, .similarity-components { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.similarity-selectors label { display: grid; gap: .3rem; min-width: 0; }
+.similarity-selectors select { width: 100%; font: inherit; padding: .5rem; }
+.similarity-score strong { font-size: 2rem; }
+.similarity-components > div { border: 1px solid #c5d5d7; border-radius: .4rem; padding: .65rem; }
+.similarity-components h4, .similarity-components p { margin: .25rem 0; }
+.similarity-legend { display: flex; gap: 0; max-width: 24rem; margin-bottom: 1rem; }
+.similarity-legend span { flex: 1; text-align: center; }
+.similarity-legend i { display: block; height: 1rem; border: 1px solid #82999d; }
+.similarity-scroll { max-width: 100%; max-height: 65vh; overflow: auto; border: 1px solid #82999d; }
+#similarity-matrix { border-collapse: separate; border-spacing: 1px; table-layout: fixed; width: max-content; }
+#similarity-matrix th { font-size: .7rem; background: #f4f3ee; color: #233238; padding: .2rem; }
+#similarity-matrix thead th { position: sticky; top: 0; z-index: 2; }
+#similarity-matrix th:first-child { position: sticky; left: 0; z-index: 1; }
+#similarity-matrix thead th:first-child { z-index: 3; }
+#similarity-matrix td { min-width: 1.65rem; width: 1.65rem; height: 1.65rem; cursor: pointer; }
+#similarity-matrix td:hover, #similarity-matrix .similarity-selected { outline: 3px solid #b14217; outline-offset: -3px; }
+.similarity-caption { text-align: left; padding: .3rem; }
+.similarity-digest { overflow-wrap: anywhere; }
+@media (max-width: 540px) { .similarity-components { grid-template-columns: 1fr; } }

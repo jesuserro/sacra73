@@ -61,7 +61,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, and the structural observatory v1 CSV | 150 indexable pages |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, and the structural observatory v1 CSV | 151 indexable pages |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -332,3 +332,7 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
   canonical index, the structural atlas and the derived static search assets. Private and combined-edition
   distribution remain outside the scope; see the [rights policy](../docs/rights.md).
 - Canonical database activation is out of scope.
+
+## Structural similarity
+
+Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas provider. See [method and scope](../releases/v0.9.1.md). Generic visits are consent-gated; selected pairs stay in the page.

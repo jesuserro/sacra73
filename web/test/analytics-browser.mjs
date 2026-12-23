@@ -107,6 +107,11 @@ try {
       buttons.map(button => [button.clientWidth, button.clientHeight, getComputedStyle(button).backgroundColor]));
     assert.deepEqual(sizes[0], sizes[1]);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await s.open('/atlas/similitud/');
+    await page.locator('#similarity-A').selectOption('MAT');
+    await page.locator('#similarity-B').selectOption('MRK');
+    await s.none();
+    await s.open('/');
     await s.reject();
     await page.reload();
     await s.none();
@@ -141,10 +146,17 @@ try {
       ['/read/webc/jhn/', '/read/webc/', 'WEBC'],
       ['/deep/', '/deep/', 'Índice canónico'],
       ['/atlas/', '/atlas/', 'Atlas estructural'],
+      ['/atlas/similitud/', '/atlas/similitud/', 'Similitud estructural'],
     ]) {
       await s.open(path + '?q=' + canary + '#chapter-3');
       expected.push(event(url, title));
       await s.expectEvents(expected);
+      if (path === '/atlas/similitud/') {
+        await page.locator('#similarity-A').selectOption('MAT');
+        await page.locator('#similarity-B').selectOption('MRK');
+        await page.locator('td[data-a=GEN][data-b=EXO]').click();
+        await s.expectEvents(expected);
+      }
       await page.evaluate(() => { location.hash = 'chapter-1'; });
       await s.expectEvents(expected);
     }
@@ -164,9 +176,13 @@ try {
     await s.expectEvents(expected);
     await s.open('/');
     await s.expectEvents(expected);
+    await s.open('/atlas/similitud/');
+    await page.locator('#similarity-A').selectOption('GEN');
+    await page.locator('#similarity-B').selectOption('EXO');
+    await s.expectEvents(expected);
     assert.equal(s.requests.length, before);
     await context.close();
-    console.log('Consent, three materials, six sections, canaries, cross-tab withdrawal:', viewport);
+    console.log('Consent, three materials, seven sections, canaries, cross-tab withdrawal:', viewport);
   }
 
   const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });

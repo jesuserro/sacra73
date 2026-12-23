@@ -53,6 +53,8 @@ search, built from a sanitized, checksum-pinned corpus that
 canonical index and its WEBC links are unchanged.
 The [v0.8.2 release](releases/v0.8.2.md) adds optional public statistics
 with explicit consent and section-level pageviews and material-click counts.
+The [v0.9.1 release](releases/v0.9.1.md) adds a public structural similarity heatmap over the 73 reference outlines.
+
 The [v0.9.0 release](releases/v0.9.0.md) adds a public structural atlas of
 the canonical index from the published structural observatory v1 values.
 
