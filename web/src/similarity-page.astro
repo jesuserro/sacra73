@@ -1,0 +1,68 @@
+---
+import Study from './layouts/Study.astro';
+import { publicAtlas } from './public-atlas';
+import { profile } from './profile';
+import { METHOD, features, similarity } from './similarity';
+const books = publicAtlas.books.map(b => ({ code: b.code, name: b.es, metrics: features(b.reference), q1: b.reference.leafUnits.q1, q3: b.reference.leafUnits.q3 }));
+const matrix = books.map(a => books.map(b => similarity(a.metrics, b.metrics)));
+const color = (score: number) => `hsl(190 55% ${96 - score * .65}%)`;
+---
+<Study title="Similitud estructural">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Similitud estructural</h1>
+  <p class="intro">Primera heurística descriptiva de los 73 esquemas de referencia de Sacra73 sobre las posiciones nativas de WEBC. Compara cuatro rasgos de su estructura. No mide similitud textual, semántica o teológica, probabilidad estadística ni equivalencia entre ediciones.</p>
+  <section id="similarity-detail" aria-labelledby="pair-title">
+    <h2 id="pair-title">Comparar dos libros</h2>
+    <div class="similarity-selectors">
+      {['A', 'B'].map((side, i) => <label>Libro {side}
+        <select id={`similarity-${side}`}>
+          {books.map((b, j) => <option value={b.code} selected={j === i}>{b.name}</option>)}
+        </select>
+      </label>)}
+    </div>
+    <div aria-live="polite" aria-atomic="true" id="similarity-result">
+      <h3 id="similarity-names">{books[0].name} · {books[1].name}</h3>
+      <p class="similarity-score"><strong id="similarity-score">{matrix[0][1].score.toFixed(1).replace('.', ',')}</strong> / 100</p>
+      <div class="similarity-components">
+        {[
+          ['Extensión', 'Posiciones nativas (menor / mayor).'],
+          ['Granularidad', 'Hojas por 100 posiciones (menor / mayor).'],
+          ['Profundidad', 'Nivel máximo (menor / mayor).'],
+          ['Distribución', 'Dispersión D = (Q3 − Q1) / (Q3 + Q1); similitud = 1 − |Dₐ − Dᵦ|.'],
+        ].map(([label, explanation], i) => <div>
+          <h4>{label}</h4><p>{explanation}</p>
+          <p data-detail={i}>{i === 3 ? `Q1/Q3: ${books[0].q1} / ${books[0].q3} · ${books[1].q1} / ${books[1].q3}` : `${books[0].metrics[i]} · ${books[1].metrics[i]}`} → { (matrix[0][1].components[i] * 100).toFixed(1).replace('.', ',')} / 100</p>
+        </div>)}
+      </div>
+    </div>
+    <p>Media aritmética de las cuatro similitudes × 100, con el mismo peso. Si ambos valores de un cociente son cero, su similitud es 1. Si Q1 + Q3 = 0, D = 0.</p>
+    <noscript>Activa JavaScript para consultar los detalles de cada par. Las puntuaciones están disponibles en las celdas del mapa.</noscript>
+  </section>
+  <h2>Mapa de calor</h2>
+  <p>73 × 73 celdas (5.329), incluidas 73 diagonales de valor 100 y 2.628 pares distintos sin ordenar. Selecciona una celda o usa los selectores de libros. Desplaza el mapa para ver todos los libros en orden canónico.</p>
+  <div class="similarity-legend" aria-label="Escala fija de cero a cien">
+    {[0, 25, 50, 75, 100].map(score => <span><i style={`background:${color(score)}`} aria-hidden="true"></i>{score}</span>)}
+  </div>
+  <div class="similarity-scroll" tabindex="0" role="region" aria-label="Mapa desplazable de similitud">
+    <table id="similarity-matrix" data-method={METHOD} data-source-sha256={profile.sha256.S73_PUBLIC_OBSERVATORY}>
+      <caption class="similarity-caption">Similitud estructural de los libros, de 0 a 100</caption>
+      <thead><tr><th scope="col">Libro</th>{books.map(b => <th scope="col" title={b.name} aria-label={b.name}>{b.code}</th>)}</tr></thead>
+      <tbody>{books.map((a, i) => <tr>
+        <th scope="row" data-book={a.code} data-name={a.name} data-metrics={JSON.stringify(a.metrics)} data-q1={a.q1} data-q3={a.q3} title={a.name} aria-label={a.name}>{a.code}</th>
+        {books.map((b, j) => {
+          const { score, components } = matrix[i][j];
+          return <td data-a={a.code} data-b={b.code} data-score={score} data-components={JSON.stringify(components)}
+            style={`background:${color(score)}`} title={`${a.name} · ${b.name}: ${score.toFixed(1).replace('.', ',')}`}
+            aria-label={`${a.name} · ${b.name}: ${score.toFixed(1).replace('.', ',')}`}></td>;
+        })}
+      </tr>)}</tbody>
+    </table>
+  </div>
+  <section class="section">
+    <h2>Fuente y método</h2>
+    <p>Método <code>{METHOD}</code>. Fuente: observatorio estructural v1, publicado en v0.6.17 y auditado en v0.6.18, 73 filas de referencia. Se conservan los valores originales para el cálculo y se redondean las puntuaciones solo al mostrarlas. <a href="/atlas/#atlas-source">Procedencia y licencias del atlas</a>.</p>
+    <p>SHA-256 del CSV <code class="similarity-digest">{profile.sha256.S73_PUBLIC_OBSERVATORY}</code></p>
+    <p>Resultados factuales derivados bajo CC0 donde se permiten; diseño original Sacra73 bajo CC BY 4.0. Decisión S73-20261223-ATLAS-02.</p>
+  </section>
+  <script is:inline src="/similarity.js" defer></script>
+</Study>

@@ -103,6 +103,10 @@ class Page(HTMLParser):
         self.csp = None
         self.downloads = []
         self.atlas = []
+        self.sim_rows = []
+        self.sim_cols = []
+        self.sim_cells = []
+        self.sim_meta = None
         self.totals = {}
         self.data = None
         self.feed(path.read_text(encoding='utf-8'))
@@ -122,8 +126,16 @@ class Page(HTMLParser):
             self.meta[attrs['name']] = attrs['content']
         if tag == 'meta' and attrs.get('http-equiv') == 'Content-Security-Policy':
             self.csp = attrs['content']
+        if tag == 'table' and identifier == 'similarity-matrix':
+            self.sim_meta = attrs
+        if tag == 'th' and 'data-book' in attrs:
+            self.sim_rows.append(attrs)
+        if tag == 'th' and attrs.get('scope') == 'col' and 'aria-label' in attrs:
+            self.sim_cols.append(attrs['aria-label'])
+        if tag == 'td' and 'data-score' in attrs:
+            self.sim_cells.append(attrs)
         if tag == 'script':
-            assert attrs in ({'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None})
+            assert attrs in ({'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             assert attrs.get('rel') == 'stylesheet'
@@ -285,7 +297,7 @@ def main():
     assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'home-search.js', 'analytics.js', 'version.json'}
+    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
@@ -295,6 +307,7 @@ def main():
     assert not any(path.is_symlink() for path in root.rglob('*'))
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
+    assert (root / 'similarity.js').read_bytes() == (WEB / 'src/public-site/assets/similarity.js').read_bytes()
     pages = {}
     forbidden = ('Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]', 'iiif', 'archive.org', 'scarica',
                  '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD',
@@ -306,16 +319,51 @@ def main():
             page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html')
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
-            assert page.links.count('/atlas/') == 1, path  # one shared top-navigation link
+            assert page.links.count('/atlas/') == (2 if path == 'atlas/similitud/index.html' else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
-            assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else [])
+            assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-    assert len(pages) == PROFILE['pages'] == 150
+    assert len(pages) == PROFILE['pages'] == 151
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
+    sim = pages['/atlas/similitud/']
+    assert pages['/atlas/'].links.count('/atlas/similitud/') == 1
+    assert all('/atlas/similitud/' not in page.links and not page.sim_cells and not page.sim_rows and page.sim_meta is None
+               for url, page in pages.items() if url not in ('/atlas/', '/atlas/similitud/'))
+    assert sim.sim_meta == {'id': 'similarity-matrix', 'data-method': 's73.sim.structure/1',
+                            'data-source-sha256': PROFILE['sha256']['S73_PUBLIC_OBSERVATORY']}
+    rows = {r['outline'].split('.')[-1].upper(): r for r in csv.DictReader(observatory.splitlines()) if r['outline_type'] == 'reference'}
+    assert [r['data-book'] for r in sim.sim_rows] == canon
+    assert sim.sim_cols == [catalogue[code][1] for code in canon]
+    assert [r['data-name'] for r in sim.sim_rows] == sim.sim_cols
+    def features(code):
+        r = rows[code]
+        q1, q3 = Fraction(r['leaf_units_q1']), Fraction(r['leaf_units_q3'])
+        return [Fraction(r[k]) for k in ('witness_units', 'leaves_per_100_witness_units', 'max_depth')] + [(q3-q1)/(q3+q1) if q3+q1 else 0]
+    for r in sim.sim_rows:
+        code = r['data-book']
+        assert all(abs(a-float(b)) < 1e-12 for a,b in zip(json.loads(r['data-metrics']), features(code), strict=True))
+        assert Fraction(r['data-q1']) == Fraction(rows[code]['leaf_units_q1'])
+        assert Fraction(r['data-q3']) == Fraction(rows[code]['leaf_units_q3'])
+    assert [(c['data-a'], c['data-b']) for c in sim.sim_cells] == [(a,b) for a in canon for b in canon]
+    scores = {}
+    for c in sim.sim_cells:
+        a,b = c['data-a'],c['data-b']
+        x,y = features(a),features(b)
+        components = [min(u,v)/max(u,v) if max(u,v) else 1 for u,v in zip(x[:3], y[:3])] + [1-abs(x[3]-y[3])]
+        score = float(c['data-score'])
+        assert all(0 <= actual <= 1 and abs(actual-float(expected)) < 1e-12 for actual,expected in zip(json.loads(c['data-components']),components,strict=True))
+        assert 0 <= score <= 100 and abs(score-float(sum(components)*25)) < 1e-10
+        assert 'tabindex' not in c
+        scores[a,b] = score
+    assert len(scores) == 5329 and all(scores[a,a] == 100 for a in canon)
+    assert all(scores[a,b] == scores[b,a] for a,b in scores)
+    assert len({tuple(sorted((a,b))) for a,b in scores if a != b}) == 2628
+    for a,b,expected in [('MAT','MRK',72.8),('MAT','LUK',83.5),('GEN','EXO',82.9)]:
+        assert abs(scores[a,b]-expected) < .1
     expected_downloads = [(slug, RELEASES + asset) for slug, asset in DOWNLOADS.items()]
     assert sorted(pages['/'].downloads) == sorted(expected_downloads), pages['/'].downloads
     assert len({slug for slug, _ in pages['/'].downloads}) == len(DOWNLOADS)
@@ -408,7 +456,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 150 pages; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 151 pages; 5329 similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

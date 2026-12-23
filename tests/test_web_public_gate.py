@@ -33,6 +33,11 @@ PUBLISHED = {
     "src/components/PartList.astro",
     "src/atlas-page.astro",
     "src/atlas.ts",
+    "src/public-atlas.ts",
+    "src/similarity.ts",
+    "src/similarity-page.astro",
+    "src/public-site/assets/similarity.js",
+    "test/similarity.mjs",
     "src/citation.ts",
     "src/deep.css",
     "src/deep.ts",
@@ -427,7 +432,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
     profile = data["public"]
     assert list(profile["sha256"]) == [*V080_PUBLIC_INPUTS, "S73_PUBLIC_OBSERVATORY"]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 150
+    assert profile["pages"] == 151
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -440,3 +445,25 @@ def test_v090_public_atlas_scope_and_pin() -> None:
     assert '{publicMode && <a href="/atlas/"' in layout
     tracker = (WEB / "src/public-site/assets/analytics.js").read_text(encoding="utf-8")
     assert "path === '/atlas/' ? ['/atlas/', 'Atlas estructural']" in tracker
+
+
+def test_v091_similarity_scope() -> None:
+    before = json.loads((ROOT / "releases/v0.9.0.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.9.1.json").read_bytes())
+    assert current["software_version"] == "0.9.1"
+    assert current["datasets"] == before["datasets"]
+    public = current["study_web"]["public_site"]
+    old = before["study_web"]["public_site"]
+    similarity = public.pop("similarity")
+    assert public["html_pages"] == 151
+    assert public["analytics"]["sections"].pop() == "/atlas/similitud/"
+    public["html_pages"] = 150
+    assert public == old
+    assert similarity["method"] == "s73.sim.structure/1"
+    assert similarity["input"]["sha256"] == OBSERVATORY_SHA256
+    assert similarity["cells"] == 5329
+    assert similarity["diagonal"] == 73
+    assert similarity["unordered_distinct_pairs"] == 2628
+    approval = (ROOT / "releases" / similarity["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == similarity["approval_sha256"]
+    assert json.loads(approval)["decision"] == "S73-20261223-ATLAS-02"

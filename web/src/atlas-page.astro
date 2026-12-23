@@ -2,18 +2,11 @@
 // Public only (injected by astro.config.mjs): structural atlas over the published
 // observatory v1 CSV. Private and synthetic builds never route to or load this page.
 import Study from './layouts/Study.astro';
-import { catalogue, witnesses, bookUrl } from './study';
-import { loadAtlas, formatInteger as int, formatDecimal as dec, type AtlasBook } from './atlas';
+import { bookUrl } from './study';
+import { formatInteger as int, formatDecimal as dec, type AtlasBook } from './atlas';
 
-const { books, totals } = loadAtlas(catalogue.map(({ code, es, en }) => {
-  const book = witnesses.webc.get(code)!;
-  return {
-    code, es, en,
-    chapters: book.chapters.length,
-    numbered: book.chapters.reduce((sum, chapter) => sum + chapter.verses.length, 0),
-    structural: book.chapters.reduce((sum, chapter) => sum + chapter.structural.length, 0),
-  };
-}));
+import { publicAtlas } from './public-atlas';
+const { books, totals } = publicAtlas;
 // Bar widths are presentation only; every displayed value comes from the CSV or WEBC counts.
 const maxPositions = Math.max(...books.map(book => book.positions));
 const maxDensity = Math.max(...books.map(book => Number(book.reference.leavesPer100)));
@@ -29,6 +22,8 @@ const groups: [string, AtlasBook[]][] = [
   <p class="eyebrow">Índice canónico Sacra73 · WEBC</p>
   <h1>Atlas estructural</h1>
   <p class="intro">La forma del índice canónico de Sacra73 en cada uno de los 73 libros: cuántas unidades editoriales terminales tiene, cuán profundas son y cuántas posiciones nativas de World English Bible Catholic (inglés) abarca cada una.</p>
+
+  <p><a class="button" href="/atlas/similitud/">Explorar similitud estructural entre libros</a></p>
 
   <dl class="atlas-summary">
     <div><dt>Libros canónicos</dt><dd><data value={totals.books} data-total="books">{totals.books}</data></dd>

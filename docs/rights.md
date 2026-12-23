@@ -430,3 +430,7 @@ similarity or theological inference is added. The CSV is not re-hosted or added
 to Git. Private and synthetic profiles do not load it. The S73-20261223-WEB-01
 and S73-20261223-TORRES-01 scopes are unchanged. Publication requires Director
 review of the exact files.
+
+## v0.9.1 structural similarity
+
+[S73-20261223-ATLAS-02](../releases/v0.9.1-atlas-web-approval.json) covers derived factual scores from the pinned public CC0 observatory CSV (CC0 where rights permit) and original Sacra73 display (CC BY 4.0). The scope is the 73 reference outlines over WEBC and the public similarity page. Director review of exact files precedes publication.
