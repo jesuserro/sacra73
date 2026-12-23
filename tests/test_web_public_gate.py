@@ -294,3 +294,36 @@ def test_v080_public_torres_scope_and_pins() -> None:
     }
     assert profile["canonical"] == {"nodes": 3401, "depth": 4}
     assert profile["extension"] is None
+
+
+def test_v081_download_links_only() -> None:
+    previous = json.loads((ROOT / "releases/v0.8.0.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.8.1.json").read_bytes())
+    assert current["software_version"] == "0.8.1"
+    assert set(previous) == set(current)
+    assert {key for key in previous if previous[key] != current[key]} == {
+        "software_version",
+        "release_kind",
+        "dataset_changes",
+        "study_web",
+    }
+    study, before = current["study_web"], previous["study_web"]
+    assert {key for key in before if before[key] != study[key]} == {"public_site"}
+    public = dict(study["public_site"])
+    downloads = public.pop("downloads")
+    assert public == before["public_site"]
+    profile = profiles()["public"]
+    assert profile["pages"] == 149
+    pins = {
+        "torres-amat-es": profile["sha256"]["S73_PUBLIC_TORRES"],
+        "webc-en": profile["sha256"]["S73_PUBLIC_WEBC"],
+        "reference-outline-es": profile["sha256"]["S73_PUBLIC_REFERENCE"],
+    }
+    assert {item["slug"]: item["sha256"] for item in downloads["items"]} == pins
+    base = "https://github.com/jesuserro/sacra73/releases/download/"
+    home = (WEB / "src/pages/index.astro").read_text(encoding="utf-8")
+    for item in downloads["items"]:
+        assert item["url"] == f"{base}{item['release']}/{item['url'].rsplit('/', 1)[1]}"
+        assert f"slug: '{item['slug']}'" in home
+        assert f"tag: '{item['release']}'" in home
+    assert '{publicMode && <section class="downloads"' in home

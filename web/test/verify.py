@@ -194,6 +194,7 @@ def main():
     base_fichas = len(PROFILE["deep"]["fichas"])
     assert len(pages) == PROFILE["pages"] + 2 * extra_count
     verify_mode(root)
+    assert not any("data-s73-download" in path.read_text() for path in root.rglob("index.html"))
     aliases = {}
     for route in list(pages):
         if route.startswith("/deep/") and route not in {"/deep/", "/deep/torres/", "/deep/webc/"}:

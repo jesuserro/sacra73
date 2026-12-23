@@ -1,6 +1,22 @@
 ---
 import Study from '../layouts/Study.astro';
 import { publicMode } from '../profile';
+// Public only: direct links to exact, already published release assets. The
+// data-s73-download slugs are stable identifiers; v0.8.1 attaches no tracking.
+const release = (tag: string) => `https://github.com/jesuserro/sacra73/releases/download/${tag}/`;
+const downloads = [
+  { slug: 'torres-amat-es', title: 'Torres Amat · Español', file: 'torres-amat-public.json.gz', format: 'JSON (gzip)', tag: 'v0.8.0',
+    licence: 'CC0 1.0',
+    extras: [['torres-amat-es-manifest', 'Manifiesto', 'torres-amat-public-manifest.json'],
+      ['torres-amat-es-notice', 'Aviso', 'NOTICE.txt'], ['torres-amat-es-sha256sums', 'SHA256SUMS', 'SHA256SUMS']] },
+  { slug: 'webc-en', title: 'World English Bible Catholic · Inglés', file: 'webc.json.gz', format: 'JSON (gzip)', tag: 'v0.3.0',
+    licence: 'texto de dominio público, sin cambios (World English Bible es una marca de eBible.org); metadatos factuales CC0 1.0',
+    extras: [['webc-en-manifest', 'Manifiesto', 'manifest.json'],
+      ['webc-en-notice', 'Aviso', 'NOTICE.txt'], ['webc-en-sha256sums', 'SHA256SUMS', 'SHA256SUMS']] },
+  { slug: 'reference-outline-es', title: 'Índice canónico Sacra73 · Español', file: 'reference-outline.json', format: 'JSON', tag: 'v0.6.19',
+    licence: 'estructura original CC BY 4.0; metadatos factuales CC0 1.0',
+    extras: [['reference-outline-es-sha256sums', 'SHA256SUMS', 'v0.6.19-reference-SHA256SUMS']] },
+];
 ---
 <Study title="Sagrada Escritura">
   <section class="search-home">
@@ -30,5 +46,16 @@ import { publicMode } from '../profile';
     <p id="search-status" role="status" aria-live="polite"></p>
     <ol id="search-results" class="search-results"></ol>
   </section>
+  {publicMode && <section class="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">Descargas</h2>
+    <ul>
+      {downloads.map(item => <li>
+        <a href={release(item.tag) + item.file} data-s73-download={item.slug}>{item.title}</a>
+        <span class="muted"> · {item.format} · {item.tag}</span>
+        <p class="muted">Licencia: {item.licence}.</p>
+        <p class="muted">{item.extras.map(([slug, label, file], i) => <>{i > 0 && ' · '}<a href={release(item.tag) + file} data-s73-download={slug}>{label}</a></>)} · <a href={`https://github.com/jesuserro/sacra73/releases/tag/${item.tag}`}>Publicación {item.tag}</a></p>
+      </li>)}
+    </ul>
+  </section>}
   <script is:inline src="/home-search.js" defer></script>
 </Study>

@@ -25,6 +25,20 @@ EXTERNAL = {
     'https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/',
     'https://github.com/jesuserro/sacra73/releases/tag/v0.8.0',
 }
+RELEASES = 'https://github.com/jesuserro/sacra73/releases/download/'
+# Home-only download links: stable slug -> immutable published release asset.
+DOWNLOADS = {
+    'torres-amat-es': 'v0.8.0/torres-amat-public.json.gz',
+    'torres-amat-es-manifest': 'v0.8.0/torres-amat-public-manifest.json',
+    'torres-amat-es-notice': 'v0.8.0/NOTICE.txt',
+    'torres-amat-es-sha256sums': 'v0.8.0/SHA256SUMS',
+    'webc-en': 'v0.3.0/webc.json.gz',
+    'webc-en-manifest': 'v0.3.0/manifest.json',
+    'webc-en-notice': 'v0.3.0/NOTICE.txt',
+    'webc-en-sha256sums': 'v0.3.0/SHA256SUMS',
+    'reference-outline-es': 'v0.6.19/reference-outline.json',
+    'reference-outline-es-sha256sums': 'v0.6.19/v0.6.19-reference-SHA256SUMS',
+}
 GZIPPED = {'S73_PUBLIC_WEBC', 'S73_PUBLIC_TORRES'}
 
 
@@ -45,6 +59,7 @@ class Page(HTMLParser):
         self.capture = None
         self.book_order = []
         self.meta = {}
+        self.downloads = []
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attributes):
@@ -65,10 +80,15 @@ class Page(HTMLParser):
             self.scripts.append(attrs['src'])
         if tag == 'link':
             assert attrs.get('rel') == 'stylesheet'
+        if 'data-s73-download' in attrs:
+            assert tag == 'a' and set(attrs) == {'href', 'data-s73-download'}, attrs
+            self.downloads.append((attrs['data-s73-download'], attrs['href']))
         for key in ('href', 'src', 'action', 'poster', 'formaction'):
             if key in attrs:
-                self.links.append(attrs[key])
-                assert not urlsplit(attrs[key]).netloc or (tag == 'a' and attrs[key] in EXTERNAL)
+                download = attrs[key].startswith(RELEASES) and attrs[key].removeprefix(RELEASES) in DOWNLOADS.values()
+                if not download:
+                    self.links.append(attrs[key])
+                assert not urlsplit(attrs[key]).netloc or (tag == 'a' and (attrs[key] in EXTERNAL or download))
         if tag == 'li' and 'data-book' in attrs and 'data-index-node' not in attrs:
             self.book_order.append(attrs['data-book'])
         cls = attrs.get('class')
@@ -149,6 +169,20 @@ def main():
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             assert page.scripts == (['/home-search.js'] if path == 'index.html' else [])
     assert len(pages) == PROFILE['pages'] == 149
+    expected_downloads = [(slug, RELEASES + asset) for slug, asset in DOWNLOADS.items()]
+    assert sorted(pages['/'].downloads) == sorted(expected_downloads), pages['/'].downloads
+    assert len({slug for slug, _ in pages['/'].downloads}) == len(DOWNLOADS)
+    assert all(not page.downloads for url, page in pages.items() if url != '/')
+    # Primary downloads are the assets whose digests the build pins (WEBC via its manifest above).
+    assert torres_manifest['artifacts']['torres-amat-public.json.gz']['url'] == RELEASES + DOWNLOADS['torres-amat-es']
+    sums = (WEB.parent / 'releases/v0.6.19-reference-SHA256SUMS').read_text().splitlines()
+    assert f"{PROFILE['sha256']['S73_PUBLIC_REFERENCE']}  reference-outline.json" in sums
+    home = (root / 'index.html').read_text(encoding='utf-8')
+    for licence in ('Licencia: CC0 1.0.',
+                    'Licencia: texto de dominio público, sin cambios (World English Bible es una marca de eBible.org); metadatos factuales CC0 1.0.',
+                    'Licencia: estructura original CC BY 4.0; metadatos factuales CC0 1.0.'):
+        assert home.count(licence) == 1, licence
+    assert home.count(RELEASES) == len(DOWNLOADS)
     assert pages['/read/'].book_order == canon
     for url, page in pages.items():
         for link in page.links:
@@ -227,7 +261,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 149 pages; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 149 pages; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

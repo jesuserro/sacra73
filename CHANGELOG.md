@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.1
+
+- Added a small download section below the public home search with direct immutable links to the already published Torres Amat (v0.8.0, CC0), WEBC (v0.3.0, Public Domain) and Sacra73 canonical index (v0.6.19, CC BY 4.0 / CC0) JSON files, with manifest, notice, checksum and release links.
+- Each download link has a stable `data-s73-download` slug; no tracking is added. Private and synthetic builds show no downloads.
+- The 149 public pages, reading, search, canonical navigation, dataset pointers and pins are unchanged. No schema or dependency changes. Publication requires Director review.
+
+See the [v0.8.1 notes](releases/v0.8.1.md).
+
 ## v0.8.0
 
 - Added the CC0 Torres Amat 1883–1884 edition (Emendatio 1.0.0) to the explicit public profile as the default Spanish reader and search, with English WEBC search, book-level edition switching and native numbering for each edition.
