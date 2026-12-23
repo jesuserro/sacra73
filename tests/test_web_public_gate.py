@@ -32,6 +32,8 @@ PUBLISHED = {
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
     "src/atlas-page.astro",
+    "src/connections-page.astro",
+    "src/public-connections.ts",
     "src/atlas.ts",
     "src/public-atlas.ts",
     "src/similarity.ts",
@@ -300,7 +302,8 @@ def test_v080_public_torres_scope_and_pins() -> None:
     v072 = json.loads((ROOT / "releases/v0.7.2-web-format-approval.json").read_bytes())
     v080_pins = {key: profile["sha256"][key] for key in V080_PUBLIC_INPUTS}
     assert set(profile["sha256"]) == set(V080_PUBLIC_INPUTS) | {
-        "S73_PUBLIC_OBSERVATORY"
+        "S73_PUBLIC_OBSERVATORY",
+        *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
     }
     assert v080_pins == {
         "S73_PUBLIC_WEBC": v072["sources"]["webc"]["sha256"],
@@ -430,9 +433,13 @@ def test_v090_public_atlas_scope_and_pin() -> None:
     # synthetic profiles never name it, so their builds reject it as a conflict.
     data = profiles()
     profile = data["public"]
-    assert list(profile["sha256"]) == [*V080_PUBLIC_INPUTS, "S73_PUBLIC_OBSERVATORY"]
+    assert list(profile["sha256"]) == [
+        *V080_PUBLIC_INPUTS,
+        "S73_PUBLIC_OBSERVATORY",
+        *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
+    ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 151
+    assert profile["pages"] == 152
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -467,3 +474,35 @@ def test_v091_similarity_scope() -> None:
     approval = (ROOT / "releases" / similarity["approval"]).read_bytes()
     assert hashlib.sha256(approval).hexdigest() == similarity["approval_sha256"]
     assert json.loads(approval)["decision"] == "S73-20261223-ATLAS-02"
+
+
+def test_v092_connections_scope() -> None:
+    before = json.loads((ROOT / "releases/v0.9.1.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.9.2.json").read_bytes())
+    assert current["software_version"] == "0.9.2"
+    assert current["datasets"] == before["datasets"]
+    public = current["study_web"]["public_site"]
+    connections = public.pop("connections")
+    assert public["html_pages"] == 152
+    assert public["analytics"]["sections"].pop() == "/atlas/conexiones/"
+    public["html_pages"] = 151
+    assert public == before["study_web"]["public_site"]
+    approval = (ROOT / "releases" / connections["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == connections["approval_sha256"]
+    assert json.loads(approval)["decision"] == "S73-20261223-ATLAS-03"
+    for source in connections["sources"]:
+        original = (ROOT / "releases" / source["approval"]).read_bytes()
+        assert hashlib.sha256(original).hexdigest() == source["approval_sha256"]
+        original_decision = json.loads(original)
+        assert original_decision["decision"] == source["decision"]
+        assert (
+            original_decision["payload_sha256"]["connections.json"] == source["sha256"]
+        )
+        assert original_decision["use"] == "public-distribution"
+        assert original_decision["editorial_license"] == "CC-BY-4.0"
+        assert original_decision["factual_license"] == "CC0-1.0"
+        assert profiles()["public"]["sha256"][source["variable"]] == source["sha256"]
+        assert all(
+            source["variable"] not in profiles()[mode]["sha256"]
+            for mode in ("private", "synthetic")
+        )

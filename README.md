@@ -82,3 +82,5 @@ clearance required before inherited content can enter a release. The
 [historical MIT notice](LICENSE) is preserved.
 
 See [Contributing](CONTRIBUTING.md) to work on the project.
+
+The [v0.9.2 release](releases/v0.9.2.md) completes the Atlas with reviewed biblical connections from the four Gospels.

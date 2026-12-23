@@ -1,0 +1,43 @@
+---
+import Study from './layouts/Study.astro';
+import { connections } from './public-connections';
+---
+<Study title="Conexiones bíblicas">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Conexiones bíblicas</h1>
+  <p class="intro">Relaciones dirigidas de un pasaje de origen a un pasaje de destino, revisadas editorialmente por Sacra73. La similitud estructural compara rasgos de los índices de libros; estas conexiones documentan citas y referencias explícitas entre pasajes.</p>
+  <p>102 conexiones · 87 con destino identificado · 15 sin resolver. 69 citas explícitas · 33 referencias explícitas. Confianza alta: 66; media: 21; sin determinar: 15.</p>
+  <p>La cobertura de origen es parcial y se limita a los cuatro Evangelios. Los demás libros pueden contener relaciones aún no recogidas. Los recuentos no miden importancia. Todos los enlaces de pasaje usan las posiciones nativas de WEBC (inglés), sin equivalencia de numeración con Torres Amat.</p>
+  <nav aria-label="Ir a un Evangelio">
+    <ul>{connections.map(group => <li><a href={`#connections-${group.code}`}>{group.name}</a> · {group.count}</li>)}</ul>
+  </nav>
+  <p>Evidencia editorial original en inglés, Sacra73 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Presentación aprobada bajo S73-20261223-ATLAS-03.</p>
+  {connections.map(group => <section class="section" id={`connections-${group.code}`} data-connections-book={group.code}>
+    <h2>{group.name}</h2>
+    <p>{group.count} conexiones · {group.mapped} identificadas · {group.count - group.mapped} sin resolver.</p>
+    <p>Procedencia: <a href={`https://github.com/jesuserro/sacra73/releases/tag/${group.release}`}>{group.release}</a> · {group.decision}</p>
+    <ol class="connections-list">
+      {group.rows.map(row => <li id={row.id} data-connection={row.id} data-relation={row.relation} data-resolution={row.resolution} data-confidence={row.confidence ?? 'unresolved'}>
+        <p><strong>{row.relation === 'explicit-quotation' ? 'Cita explícita' : 'Referencia explícita'}</strong> · {row.resolution === 'mapped' ? 'Destino identificado' : 'Sin resolver'} · Confianza {row.confidence === 'high' ? 'alta' : row.confidence === 'medium' ? 'media' : 'sin determinar'}</p>
+        <div class="connection-passage"><strong>Origen</strong> {row.source.label}
+          <a data-endpoint="source-start" href={row.source.href + '#' + row.source.first}>WEBC (EN) · inicio</a>
+          {row.source.first !== row.source.last && <a data-endpoint="source-end" href={row.source.href + '#' + row.source.last}>WEBC (EN) · fin</a>}
+        </div>
+        <div class="connection-passage"><strong>→ Destino</strong> {row.target ? <>
+          {row.target.label}
+          <a data-endpoint="target-start" href={row.target.href + '#' + row.target.first}>WEBC (EN) · inicio</a>
+          {row.target.first !== row.target.last && <a data-endpoint="target-end" href={row.target.href + '#' + row.target.last}>WEBC (EN) · fin</a>}
+        </> : <>Sin destino único{row.namedBook ? ` · Libro mencionado: ${row.namedBook}` : ''}</>}</div>
+        <details>
+          <summary>Evidencia editorial original (inglés)</summary>
+          <dl>
+            <dt>Fórmula · {row.evidence.formula_locator}</dt><dd lang="en" data-evidence="formula">{row.evidence.formula}</dd>
+            <dt>Correspondencia</dt><dd lang="en" data-evidence="correspondence">{row.evidence.correspondence}</dd>
+            <dt>Incertidumbre</dt><dd lang="en" data-evidence="uncertainty">{row.evidence.uncertainty}</dd>
+          </dl>
+          <small>{row.id}</small>
+        </details>
+      </li>)}
+    </ol>
+  </section>)}
+</Study>

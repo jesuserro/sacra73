@@ -61,7 +61,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, and the structural observatory v1 CSV | 151 indexable pages |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, and the structural observatory v1 CSV | 152 indexable pages |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -119,9 +119,11 @@ SUMS
 )
 ```
 
+Obtain the four published connection arrays from the releases and decisions listed in [the v0.9.2 approval](../releases/v0.9.2-atlas-web-approval.json). Keep them under the distinct local names below; their exact SHA-256 pins are in profiles.json.
+
 In a clean shell without private/synthetic input variables, run the following
 from the repository root with the locked npm packages already cached. The
-build checks all six hashes again and rejects conflicting inputs.
+build checks all ten hashes again and rejects conflicting inputs.
 
 ```sh
 cd web
@@ -132,6 +134,10 @@ export S73_PUBLIC_REFERENCE="$S73_PUBLIC_DIR/reference-outline.json"
 export S73_PUBLIC_TORRES="$S73_PUBLIC_DIR/torres/torres-amat-public.json.gz"
 export S73_PUBLIC_TORRES_MANIFEST="$S73_PUBLIC_DIR/torres/torres-amat-public-manifest.json"
 export S73_PUBLIC_OBSERVATORY="$S73_PUBLIC_DIR/observatory-v1.csv"
+export S73_PUBLIC_CONNECTIONS_MAT="$S73_PUBLIC_DIR/matthew-connections.json"
+export S73_PUBLIC_CONNECTIONS_MRK="$S73_PUBLIC_DIR/mark-connections.json"
+export S73_PUBLIC_CONNECTIONS_LUK="$S73_PUBLIC_DIR/luke-connections.json"
+export S73_PUBLIC_CONNECTIONS_JHN="$S73_PUBLIC_DIR/john-connections.json"
 export S73_TEST_SITE=/path/outside/repo/public-site
 npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build -- --outDir "$S73_TEST_SITE"
@@ -148,7 +154,7 @@ all deployed files without adding a route:
 ```
 
 The site has a home page, the reader list, 73 Torres Amat and 73 WEBC reader
-pages, the canonical index, the structural atlas, four numbered-verse search JSON files, the home
+pages, the canonical index, the structural atlas, structural similarity, biblical connections, four numbered-verse search JSON files, the home
 script, the stylesheet and the version marker. The verifier checks all reader
 wording, labels, locators and structural positions against the exact pinned
 sources. Torres Amat is the default edition. Phrase search covers numbered
@@ -336,3 +342,5 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 ## Structural similarity
 
 Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas provider. See [method and scope](../releases/v0.9.1.md). Generic visits are consent-gated; selected pairs stay in the page.
+
+Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 152 pages; no raw connection assets.

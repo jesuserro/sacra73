@@ -12,7 +12,8 @@
     : /^\/read\/webc\/[a-z0-9]+\/$/.test(path) ? ['/read/webc/', 'WEBC']
     : path === '/deep/' ? ['/deep/', 'Índice canónico']
     : path === '/atlas/' ? ['/atlas/', 'Atlas estructural']
-    : path === '/atlas/similitud/' ? ['/atlas/similitud/', 'Similitud estructural'] : null;
+    : path === '/atlas/similitud/' ? ['/atlas/similitud/', 'Similitud estructural']
+    : path === '/atlas/conexiones/' ? ['/atlas/conexiones/', 'Conexiones bíblicas'] : null;
   if (document.documentElement.dataset.s73Mode !== 'public' ||
       location.origin !== 'https://sacra73.com' || window.top !== window || !section) return;
 

@@ -107,6 +107,9 @@ try {
       buttons.map(button => [button.clientWidth, button.clientHeight, getComputedStyle(button).backgroundColor]));
     assert.deepEqual(sizes[0], sizes[1]);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await s.open('/atlas/conexiones/');
+    await page.locator('[data-connection] summary').first().click();
+    await s.none();
     await s.open('/atlas/similitud/');
     await page.locator('#similarity-A').selectOption('MAT');
     await page.locator('#similarity-B').selectOption('MRK');
@@ -147,6 +150,7 @@ try {
       ['/deep/', '/deep/', 'Índice canónico'],
       ['/atlas/', '/atlas/', 'Atlas estructural'],
       ['/atlas/similitud/', '/atlas/similitud/', 'Similitud estructural'],
+      ['/atlas/conexiones/', '/atlas/conexiones/', 'Conexiones bíblicas'],
     ]) {
       await s.open(path + '?q=' + canary + '#chapter-3');
       expected.push(event(url, title));
@@ -155,6 +159,11 @@ try {
         await page.locator('#similarity-A').selectOption('MAT');
         await page.locator('#similarity-B').selectOption('MRK');
         await page.locator('td[data-a=GEN][data-b=EXO]').click();
+        await s.expectEvents(expected);
+      }
+      if (path === '/atlas/conexiones/') {
+        await page.locator('[data-connection] summary').first().click();
+        await page.locator('a[href="#connections-JHN"]').click();
         await s.expectEvents(expected);
       }
       await page.evaluate(() => { location.hash = 'chapter-1'; });
@@ -180,9 +189,12 @@ try {
     await page.locator('#similarity-A').selectOption('GEN');
     await page.locator('#similarity-B').selectOption('EXO');
     await s.expectEvents(expected);
+    await s.open('/atlas/conexiones/');
+    await page.locator('[data-connection] summary').first().click();
+    await s.expectEvents(expected);
     assert.equal(s.requests.length, before);
     await context.close();
-    console.log('Consent, three materials, seven sections, canaries, cross-tab withdrawal:', viewport);
+    console.log('Consent, three materials, eight sections, canaries, cross-tab withdrawal:', viewport);
   }
 
   const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });

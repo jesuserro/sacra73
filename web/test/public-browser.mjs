@@ -229,10 +229,27 @@ try {
     if (process.env.S73_SCREENSHOTS) await page.screenshot({path: `${process.env.S73_SCREENSHOTS}/similarity-${viewport.width}.png`});
     await page.getByRole('link', {name: '← Atlas estructural'}).click();
     await page.waitForURL(base + '/atlas/');
+    await page.getByRole('link', {name: 'Explorar conexiones bíblicas revisadas'}).click();
+    await page.waitForURL(base + '/atlas/conexiones/');
+    assert.equal(await page.locator('[data-connection]').count(), 102);
+    assert.equal(await page.locator('[data-resolution=unresolved]').count(), 15);
+    assert.equal(await page.locator('[data-resolution=unresolved] [data-endpoint^=target]').count(), 0);
+    await noOverflow();
+    if (process.env.S73_SCREENSHOTS) await page.screenshot({path: `${process.env.S73_SCREENSHOTS}/connections-${viewport.width}.png`});
+    await page.getByRole('navigation', {name: 'Ir a un Evangelio'}).getByRole('link', {name: 'Juan'}).click();
+    await page.waitForURL(base + '/atlas/conexiones/#connections-JHN');
+    const unresolved = page.locator('#connections-JHN [data-resolution=unresolved]').first();
+    await unresolved.locator('summary').click();
+    assert(await unresolved.locator('[data-evidence=uncertainty]').isVisible());
+    const endpoint = page.locator('#connections-JHN [data-endpoint=source-start]').first();
+    const connectionHref = await endpoint.getAttribute('href');
+    await endpoint.click();
+    await page.waitForURL(base + connectionHref);
+    assert(await page.locator('[id="' + connectionHref.split('#')[1] + '"]').count());
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors, structural atlas (73 cards, jump list, layout, links) passed.`);
+    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors, structural atlas, similarity and 102 connections (jump, evidence, WEBC anchor, no overflow) passed.`);
   }
 } finally {
   await browser.close();
