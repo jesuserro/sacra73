@@ -40,6 +40,10 @@ ATLAS_EXTERNAL = {
     'https://github.com/jesuserro/sacra73/releases/tag/v0.6.18',
     'https://github.com/jesuserro/sacra73/blob/v0.6.17/docs/fingerprints.md',
 }
+CONNECTIONS_EXTERNAL = {
+    'https://github.com/jesuserro/sacra73/releases/tag/' + tag
+    for tag in ('v0.5.0', 'v0.5.3', 'v0.6.5')
+}
 OBSERVATORY_HEADER = ('outline,outline_type,witness_units,covered_units,leaf_count,leaves_per_100_witness_units,'
                       'max_depth,leaf_units_min,leaf_units_q1,leaf_units_median,leaf_units_q3,leaf_units_max')
 RELEASES = 'https://github.com/jesuserro/sacra73/releases/download/'
@@ -89,9 +93,10 @@ def spanish(value, places=None, trim=True):
 
 
 class Page(HTMLParser):
-    def __init__(self, path, atlas_page=False):
+    def __init__(self, path, atlas_page=False, connections_page=False):
         super().__init__(convert_charrefs=True)
         self.atlas_page = atlas_page
+        self.connections_page = connections_page
         self.ids = set()
         self.links = []
         self.scripts = []
@@ -148,7 +153,8 @@ class Page(HTMLParser):
                 if not download:
                     self.links.append(attrs[key])
                 assert not urlsplit(attrs[key]).netloc or (tag == 'a' and (attrs[key] in EXTERNAL or download or (
-                    self.atlas_page and attrs[key] in ATLAS_EXTERNAL)))
+                    self.atlas_page and attrs[key] in ATLAS_EXTERNAL) or (
+                    self.connections_page and attrs[key] in CONNECTIONS_EXTERNAL)))
         if tag == 'article' and 'data-atlas-book' in attrs:
             self.atlas.append({'code': attrs['data-atlas-book'], 'id': identifier, 'metrics': {}, 'links': []})
         if tag == 'data':
@@ -260,6 +266,103 @@ def check_atlas(page, observatory, canon, catalogue, books, reference):
     assert ATLAS_EXTERNAL <= set(page.links)
 
 
+
+class ConnectionPage(HTMLParser):
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.groups = []
+        self.row = None
+        self.field = None
+        self.feed(path.read_text(encoding='utf-8'))
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if 'data-connections-book' in attrs:
+            self.field = None
+            self.groups.append({'book': attrs['data-connections-book'], 'rows': [], 'text': '', 'links': []})
+        if 'data-connection' in attrs:
+            self.row = {'attrs': attrs, 'links': [], 'evidence': {}, 'text': ''}
+            self.groups[-1]['rows'].append(self.row)
+        if tag == 'a' and self.row is not None:
+            self.row['links'].append((attrs['data-endpoint'], attrs['href']))
+        elif tag == 'a' and self.groups and self.field != 'closed':
+            self.groups[-1]['links'].append(attrs['href'])
+        if 'data-evidence' in attrs:
+            assert attrs['lang'] == 'en'
+            self.field = attrs['data-evidence']
+            self.row['evidence'][self.field] = ''
+
+    def handle_endtag(self, tag):
+        if tag == 'dd':
+            self.field = None
+        if tag == 'li' and self.row is not None:
+            self.row = None
+        if tag == 'section' and self.groups:
+            self.field = 'closed'
+
+    def handle_data(self, data):
+        if self.row is not None:
+            self.row['text'] += data
+            if self.field in ('formula', 'correspondence', 'uncertainty'):
+                self.row['evidence'][self.field] += data
+        elif self.groups and self.field != 'closed':
+            self.groups[-1]['text'] += data
+
+
+def check_connections(path, books, locators, catalogue):
+    page = ConnectionPage(path)
+    specs = [('MAT', 24, 23, 'v0.5.0', '20261218', '01'),
+             ('MRK', 25, 20, 'v0.5.3', '20261218', '02'),
+             ('LUK', 30, 28, 'v0.6.5', '20261219', '03'),
+             ('JHN', 23, 16, 'v0.6.5', '20261219', '04')]
+    counts = Counter()
+    seen = set()
+    for group, (code, size, mapped, release, date, decision) in zip(page.groups, specs, strict=True):
+        expected = pinned('S73_PUBLIC_CONNECTIONS_' + code)
+        assert group['book'] == code
+        assert len(expected) == len(group['rows']) == size
+        assert sum(row['resolution'] == 'mapped' for row in expected) == mapped
+        assert f'S73-{date}-CONNECTIONS-{decision}' in group['text']
+        assert group['links'] == ['https://github.com/jesuserro/sacra73/releases/tag/' + release]
+        assert f'{size} conexiones' in group['text']
+        for row, rendered in zip(expected, group['rows'], strict=True):
+            assert row['id'] not in seen and row['direction'] == 'source-to-target'
+            seen.add(row['id'])
+            assert rendered['attrs'] == {
+                'id': row['id'], 'data-connection': row['id'], 'data-relation': row['relation'],
+                'data-resolution': row['resolution'], 'data-confidence': row['confidence'] or 'unresolved'}
+            assert rendered['evidence'] == {key: row['evidence'][key] for key in ('formula', 'correspondence', 'uncertainty')}
+            links = []
+            for side in ('source', 'target'):
+                passage = row[side]
+                if passage is None:
+                    assert side == 'target' and row['resolution'] == 'unresolved'
+                    assert 'Sin destino único' in rendered['text']
+                    if row['unresolved']['book']:
+                        assert catalogue[row['unresolved']['book']][1] in rendered['text']
+                    continue
+                start, end = passage['range']
+                canonical = locators[start]['book']
+                assert locators[end]['book'] == canonical
+                if side == 'source':
+                    assert canonical == code
+                    assert row['evidence']['formula_locator'] in passage['native_locators']
+                order = [unit['locator'] for units in books[canonical].values() for unit in units]
+                assert order.index(start) <= order.index(end)
+                assert order[order.index(start):order.index(end)+1] == passage['native_locators']
+                assert passage['passage'] == f's73.range/eng-web-c/2026-12-07/{start}..{end}'
+                assert (start if start == end else f'{start}–{end}') in rendered['text']
+                links.append((side + '-start', f'/read/webc/{canonical.lower()}/#{start}'))
+                if start != end:
+                    links.append((side + '-end', f'/read/webc/{canonical.lower()}/#{end}'))
+            assert rendered['links'] == links
+            counts.update([row['relation'], row['resolution'], row['confidence'] or 'unknown'])
+    assert len(seen) == 102
+    assert counts == {'explicit-quotation': 69, 'explicit-reference': 33, 'mapped': 87,
+                      'unresolved': 15, 'high': 66, 'medium': 21, 'unknown': 15}
+    print('102 exact directed connections, evidence, native endpoints, order and provenance verified.')
+
+
 def main():
     root = Path(os.environ['S73_TEST_SITE'])
     source = pinned('S73_PUBLIC_WEBC')
@@ -297,7 +400,7 @@ def main():
     assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
+    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
@@ -316,19 +419,22 @@ def main():
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
         if path.endswith('.html'):
-            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html')
+            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html')
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
-            assert page.links.count('/atlas/') == (2 if path == 'atlas/similitud/index.html' else 1), path  # one shared top-navigation link
+            assert page.links.count('/atlas/') == (2 if path in ('atlas/similitud/index.html', 'atlas/conexiones/index.html') else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-    assert len(pages) == PROFILE['pages'] == 151
+    assert len(pages) == PROFILE['pages'] == 152
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
+    assert pages['/atlas/'].links.count('/atlas/conexiones/') == 1
+    assert all('/atlas/conexiones/' not in page.links for url, page in pages.items() if url != '/atlas/')
+    check_connections(root / 'atlas/conexiones/index.html', books, locators, catalogue)
     sim = pages['/atlas/similitud/']
     assert pages['/atlas/'].links.count('/atlas/similitud/') == 1
     assert all('/atlas/similitud/' not in page.links and not page.sim_cells and not page.sim_rows and page.sim_meta is None
@@ -381,7 +487,7 @@ def main():
     assert pages['/read/'].book_order == canon
     for url, page in pages.items():
         for link in page.links:
-            if link in EXTERNAL or (url == '/atlas/' and link in ATLAS_EXTERNAL):
+            if link in EXTERNAL or (url == '/atlas/' and link in ATLAS_EXTERNAL) or (url == '/atlas/conexiones/' and link in CONNECTIONS_EXTERNAL):
                 continue
             parsed = urlsplit(link)
             assert not parsed.scheme and not parsed.netloc
@@ -456,7 +562,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 151 pages; 5329 similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 152 pages; 5329 similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

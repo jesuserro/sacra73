@@ -1,0 +1,66 @@
+{
+  "decision": "S73-20261223-ATLAS-03",
+  "status": "operator-authorized-scoped; Director review required before publication",
+  "authority": "Operator approved final phase v0.9.2",
+  "decided_on": "2026-12-23",
+  "sources": [
+    {
+      "variable": "S73_PUBLIC_CONNECTIONS_MAT",
+      "sha256": "11b088088a1983b35cc6efc7d1d50dcbc6f042c9f733e0a5691cc5d9c5ba49d2",
+      "release": "v0.5.0",
+      "decision": "S73-20261218-CONNECTIONS-01",
+      "approval": "v0.5.0-connections-approval.json",
+      "rows": 24,
+      "mapped": 23,
+      "unresolved": 1,
+      "approval_sha256": "c37b458dc22836f2156d2b6ef8ba7e8a89ddd8b1c40c2151e705aca8c6a65b02"
+    },
+    {
+      "variable": "S73_PUBLIC_CONNECTIONS_MRK",
+      "sha256": "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092",
+      "release": "v0.5.3",
+      "decision": "S73-20261218-CONNECTIONS-02",
+      "approval": "v0.5.3-mark-connections-approval.json",
+      "rows": 25,
+      "mapped": 20,
+      "unresolved": 5,
+      "approval_sha256": "3daf47119467536b02fb3354b924e550054c5dca387bbf8ca32442b468c3e1f3"
+    },
+    {
+      "variable": "S73_PUBLIC_CONNECTIONS_LUK",
+      "sha256": "4217839b7868dc9a6b90b16515ae2fe4e91a96819af85b8f71fcfa8e27ab1611",
+      "release": "v0.6.5",
+      "decision": "S73-20261219-CONNECTIONS-03",
+      "approval": "v0.6.5-luke-connections-approval.json",
+      "rows": 30,
+      "mapped": 28,
+      "unresolved": 2,
+      "approval_sha256": "afdbec5e1918c846d5d50d8a393968ee8f6aef64d5ec91691404ad74796796fb"
+    },
+    {
+      "variable": "S73_PUBLIC_CONNECTIONS_JHN",
+      "sha256": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
+      "release": "v0.6.5",
+      "decision": "S73-20261219-CONNECTIONS-04",
+      "approval": "v0.6.5-john-connections-approval.json",
+      "rows": 23,
+      "mapped": 16,
+      "unresolved": 7,
+      "approval_sha256": "8c1471f024cdee740ea8c46a6dc95e7a1eb54bfa2c20b9c05b95fbbbcbdc4000"
+    }
+  ],
+  "coverage": {
+    "rows": 102,
+    "mapped": 87,
+    "unresolved": 15,
+    "explicit_quotation": 69,
+    "explicit_reference": 33,
+    "high": 66,
+    "medium": 21
+  },
+  "rights": {
+    "factual": "CC0-1.0",
+    "editorial": "Sacra73 original English evidence CC-BY-4.0"
+  },
+  "scope": "Public /atlas/conexiones/ HTML only, exact reviewed evidence and WEBC native endpoints; no raw rehosting, other cross-reference notes or external compilations; generic consented section visit only."
+}

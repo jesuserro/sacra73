@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.2
+
+- Added reviewed directed biblical connections from the four Gospels under S73-20261223-ATLAS-03. See [release notes](releases/v0.9.2.md).
+
 ## v0.9.1
 
 - Added the public structural similarity heatmap and four-component pair comparison under S73-20261223-ATLAS-02. See [release notes](releases/v0.9.1.md).

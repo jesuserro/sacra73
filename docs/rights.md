@@ -434,3 +434,7 @@ review of the exact files.
 ## v0.9.1 structural similarity
 
 [S73-20261223-ATLAS-02](../releases/v0.9.1-atlas-web-approval.json) covers derived factual scores from the pinned public CC0 observatory CSV (CC0 where rights permit) and original Sacra73 display (CC BY 4.0). The scope is the 73 reference outlines over WEBC and the public similarity page. Director review of exact files precedes publication.
+
+## v0.9.2 biblical connections
+
+[S73-20261223-ATLAS-03](../releases/v0.9.2-atlas-web-approval.json) authorizes narrow public HTML display of the four pinned published connection arrays, original English editorial evidence attributed to Sacra73 (CC BY 4.0), and factual metadata (CC0). WEBC native links only. Director review precedes publication.

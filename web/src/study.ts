@@ -38,7 +38,7 @@ if (catalogue.length !== 73 || new Set(catalogue.map(book => book.code)).size !=
 }
 
 const canonicalAliases: Record<string, string> = { ESG: 'EST', DAG: 'DAN' };
-const canonicalCode = (code: string) => canonicalAliases[code] ?? code;
+export const canonicalCode = (code: string) => canonicalAliases[code] ?? code;
 
 function project(edition: Edition): Map<string, Book> {
   const books: SourceBook[] = source.witnesses[edition].corpus.books;

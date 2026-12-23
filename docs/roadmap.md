@@ -54,6 +54,7 @@ its artifacts are separate gates.
 | v0.8.2 | [Optional public statistics](../releases/v0.8.2.md). Explicit local consent, generic section visits and three material-click events. Verify blocked collection and exact corpus preservation before Director review. |
 | v0.9.0 | [Public structural atlas](../releases/v0.9.0.md). The `/atlas/` page shows the published v0.6.17 observatory v1 reference metrics over WEBC for 73 books under S73-20261223-ATLAS-01. Phase one of three; a heatmap follows in v0.9.1. Publication requires Director review. |
 | v0.9.1 | [Structural similarity heatmap](../releases/v0.9.1.md). Phase two, descriptive reference-outline comparison; publication requires Director review. |
+| v0.9.2 | [Biblical connections](../releases/v0.9.2.md). Final Atlas phase, reviewed directed passage links from four Gospels. Publication requires Director review. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
