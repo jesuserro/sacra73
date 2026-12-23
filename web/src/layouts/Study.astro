@@ -32,6 +32,7 @@ const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'non
         <a class="brand" href="/" aria-label="Sacra73 · Inicio" aria-current={home ? 'page' : undefined}>Sacra<span>73</span></a>
         <a href="/read/" aria-current={current('/read/')}>Leer</a>
         <a href="/deep/" aria-current={deepFicha ? 'location' : current('/deep/')}>{publicMode ? "Índice canónico" : "Índice profundo"}</a>
+        {publicMode && <a href="/atlas/" aria-current={current('/atlas/')}>Atlas</a>}
         {!publicMode && <a href="/explore/" aria-current={current('/explore/')}>Explorar</a>}
       </nav>
       <span class="private" lang="es">{publicMode ? "Edición pública · Torres Amat · WEBC" : "Vista privada"}</span>

@@ -8,6 +8,7 @@ const publicRoutes = {
   '/read/': './src/pages/read/index.astro',
   '/read/[edition]/[book]': './src/pages/read/[edition]/[book].astro',
   '/deep/': './src/pages/deep/index.astro',
+  '/atlas/': './src/atlas-page.astro',
   '/search/[edition]/[kind].json': './src/pages/search/[edition]/[kind].json.ts',
   '/version.json': './src/pages/version.json.ts',
   '/home-search.js': './src/public-search.ts',

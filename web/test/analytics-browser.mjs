@@ -140,6 +140,7 @@ try {
       ['/read/torres/jhn/', '/read/torres/', 'Torres Amat'],
       ['/read/webc/jhn/', '/read/webc/', 'WEBC'],
       ['/deep/', '/deep/', 'Índice canónico'],
+      ['/atlas/', '/atlas/', 'Atlas estructural'],
     ]) {
       await s.open(path + '?q=' + canary + '#chapter-3');
       expected.push(event(url, title));
@@ -165,7 +166,7 @@ try {
     await s.expectEvents(expected);
     assert.equal(s.requests.length, before);
     await context.close();
-    console.log('Consent, three materials, five sections, canaries, cross-tab withdrawal:', viewport);
+    console.log('Consent, three materials, six sections, canaries, cross-tab withdrawal:', viewport);
   }
 
   const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.0
+
+- Added the public Spanish structural atlas at `/atlas/`, with one top-navigation link. It summarizes 73 books, 35,547 WEBC native positions and 2,768 terminal units. It has 73 compact cards with per-book anchors and WEBC and book-level Torres Amat links.
+- Displayed the published v0.6.17 structural observatory v1 values without recalculation, pinned as `S73_PUBLIC_OBSERVATORY` and validated by a strict typed loader. Recorded scoped decision [S73-20261223-ATLAS-01](releases/v0.9.0-atlas-web-approval.json).
+- Added `/atlas/` as a generic consented analytics section only. Private and synthetic profiles, datasets, schema and dependencies are unchanged. Publication requires Director review.
+
+See the [v0.9.0 notes](releases/v0.9.0.md).
+
 ## v0.8.2
 
 - Added optional public Umami statistics with explicit local consent, footer withdrawal, DNT/GPC and storage failure safeguards.
