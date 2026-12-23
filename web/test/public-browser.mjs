@@ -17,6 +17,20 @@ function phrase(edition, code, chapterLabel, verseLabel) {
   const verse = index[book].chapters[chapter].verses.findIndex(([label]) => label === verseLabel);
   return text[book][chapter][verse].split(/\s+/).slice(0, 7).join(' ');
 }
+// Home-only direct links to immutable published release assets (no tracking in v0.8.1).
+const releases = 'https://github.com/jesuserro/sacra73/releases/download/';
+const downloads = {
+  'torres-amat-es': 'v0.8.0/torres-amat-public.json.gz',
+  'torres-amat-es-manifest': 'v0.8.0/torres-amat-public-manifest.json',
+  'torres-amat-es-notice': 'v0.8.0/NOTICE.txt',
+  'torres-amat-es-sha256sums': 'v0.8.0/SHA256SUMS',
+  'webc-en': 'v0.3.0/webc.json.gz',
+  'webc-en-manifest': 'v0.3.0/manifest.json',
+  'webc-en-notice': 'v0.3.0/NOTICE.txt',
+  'webc-en-sha256sums': 'v0.3.0/SHA256SUMS',
+  'reference-outline-es': 'v0.6.19/reference-outline.json',
+  'reference-outline-es-sha256sums': 'v0.6.19/v0.6.19-reference-SHA256SUMS',
+};
 const browser = await chromium.launch();
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -59,6 +73,29 @@ try {
       await result.first().click();
       await page.waitForURL(base + href);
     }
+
+    // Downloads: below the search, visible, exact hrefs, and no request on page load.
+    const external = [];
+    page.on('request', request => { if (!request.url().startsWith(base)) external.push(request.url()); });
+    await home();
+    const section = page.getByRole('region', { name: 'Descargas' });
+    await section.waitFor();
+    const searchBox = await page.locator('#passage-form').boundingBox();
+    const sectionBox = await section.boundingBox();
+    assert.ok(sectionBox.y > searchBox.y + searchBox.height);
+    const links = await page.locator('[data-s73-download]').evaluateAll(anchors =>
+      anchors.map(a => [a.dataset.s73Download, a.href, a.checkVisibility()]));
+    assert.deepEqual(links.map(([slug]) => slug).sort(), Object.keys(downloads).sort());
+    for (const [slug, href, visible] of links) {
+      assert.equal(href, releases + downloads[slug], slug);
+      assert.equal(visible, true, slug);
+    }
+    for (const name of ['Torres Amat · Español', 'World English Bible Catholic · Inglés', 'Índice canónico Sacra73 · Español']) {
+      assert.equal(await section.getByRole('link', { name, exact: true }).count(), 1, name);
+    }
+    assert.deepEqual(external, []);
+    await page.goto(base + '/read/');
+    assert.equal(await page.locator('[data-s73-download]').count(), 0);
 
     // Spanish default edition: references and phrases with Torres native numbering.
     await reference('torres', 'Juan 3:16', '/read/torres/jhn/#JHN.3.16');
@@ -127,7 +164,7 @@ try {
     await noOverflow();
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`Public browser ${viewport.width}x${viewport.height}: Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors passed.`);
+    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors passed.`);
   }
 } finally {
   await browser.close();

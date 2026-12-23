@@ -21,6 +21,10 @@ comparison. Private preview output remains operator-held. The v0.7.2 public WEBC
 site candidate has scoped web-format clearance and requires Director review.
 v0.8.0 adds the CC0 Torres Amat edition to the public profile as the Spanish
 default under S73-20261223-TORRES-01. Its publication also requires Director review.
+v0.8.1 adds a public-only *Descargas* section below the home search. It links to
+the exact published Torres Amat (v0.8.0), WEBC (v0.3.0) and canonical index
+(v0.6.19) JSON assets and their manifest, notice, checksum and release pages.
+Each download link carries a stable `data-s73-download` slug and no tracking.
 
 ## Build profiles
 

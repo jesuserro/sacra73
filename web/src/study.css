@@ -95,6 +95,11 @@ footer p { margin: .35rem 0; }
 .search-results { padding-left: 1.5rem; }
 .search-results li { padding: .65rem 0; border-top: 1px solid var(--line); }
 .search-results p { margin: .3rem 0; overflow-wrap: anywhere; }
+.downloads { max-width: 39rem; margin: 0 auto 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.downloads h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.downloads ul { list-style: none; margin: 0; padding: 0; }
+.downloads li { padding: .5rem 0; overflow-wrap: anywhere; }
+.downloads p { margin: .15rem 0; }
 @media (max-width: 36rem) {
   .site-header .site-nav { gap: .5rem 1rem; }
   .site-nav .brand { flex-basis: 100%; }
