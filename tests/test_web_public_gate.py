@@ -31,6 +31,8 @@ PUBLISHED = {
     "src/components/IndexSelector.astro",
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
+    "src/atlas-page.astro",
+    "src/atlas.ts",
     "src/citation.ts",
     "src/deep.css",
     "src/deep.ts",
@@ -68,6 +70,7 @@ PUBLISHED = {
     "test/verify_public.py",
     "test/public-browser.mjs",
     "test/analytics-browser.mjs",
+    "test/atlas.mjs",
     "test/public-profile.mjs",
     "test/verify_indexes.py",
 }
@@ -90,6 +93,14 @@ PRIVATE_SHA256 = {
         "698cfe87b63426d3f6d75f63c55f9dc17b42a4f3183cdfcab255365e16206a46"
     ),
 }
+V080_PUBLIC_INPUTS = (
+    "S73_PUBLIC_WEBC",
+    "S73_PUBLIC_MANIFEST",
+    "S73_PUBLIC_REFERENCE",
+    "S73_PUBLIC_TORRES",
+    "S73_PUBLIC_TORRES_MANIFEST",
+)
+OBSERVATORY_SHA256 = "9ef9c0b4d79c6ba30c7f7461a9482f39bb003126dc5c75b49a16a2d09151d04f"
 PRIVATE_EXTENSION_SHA256 = (
     "80c7a27008a2ac1c4cbf44f1ccda9960344521a7320260800279d9305b03b621"
 )
@@ -282,14 +293,18 @@ def test_v080_public_torres_scope_and_pins() -> None:
     assert torres["manifest_sha256"] == added["manifest_sha256"]
     profile = profiles()["public"]
     v072 = json.loads((ROOT / "releases/v0.7.2-web-format-approval.json").read_bytes())
-    assert profile["sha256"] == {
+    v080_pins = {key: profile["sha256"][key] for key in V080_PUBLIC_INPUTS}
+    assert set(profile["sha256"]) == set(V080_PUBLIC_INPUTS) | {
+        "S73_PUBLIC_OBSERVATORY"
+    }
+    assert v080_pins == {
         "S73_PUBLIC_WEBC": v072["sources"]["webc"]["sha256"],
         "S73_PUBLIC_MANIFEST": v072["sources"]["webc"]["manifest_sha256"],
         "S73_PUBLIC_REFERENCE": v072["sources"]["reference"]["sha256"],
         "S73_PUBLIC_TORRES": torres["dataset_sha256"],
         "S73_PUBLIC_TORRES_MANIFEST": torres["manifest_sha256"],
     }
-    assert profile["pages"] == public["html_pages"] == 149
+    assert public["html_pages"] == 149
     assert profile["witness_counts"] == {
         "torres": [1334, 35807, 0],
         "webc": [1328, 35408, 139],
@@ -315,7 +330,7 @@ def test_v081_download_links_only() -> None:
     downloads = public.pop("downloads")
     assert public == before["public_site"]
     profile = profiles()["public"]
-    assert profile["pages"] == 149
+    assert study["public_site"]["html_pages"] == 149
     pins = {
         "torres-amat-es": profile["sha256"]["S73_PUBLIC_TORRES"],
         "webc-en": profile["sha256"]["S73_PUBLIC_WEBC"],
@@ -358,3 +373,70 @@ def test_v082_analytics_only() -> None:
     ]
     public["downloads"]["tracking"] = before["public_site"]["downloads"]["tracking"]
     assert public == before["public_site"]
+
+
+def test_v090_public_atlas_scope_and_pin() -> None:
+    previous = json.loads((ROOT / "releases/v0.8.2.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.9.0.json").read_bytes())
+    assert current["software_version"] == "0.9.0"
+    assert set(previous) == set(current)
+    assert {key for key in previous if previous[key] != current[key]} == {
+        "software_version",
+        "release_kind",
+        "dataset_changes",
+        "study_web",
+    }
+    study, before = current["study_web"], previous["study_web"]
+    assert {key for key in before if before[key] != study[key]} == {"public_site"}
+    public = dict(study["public_site"])
+    atlas = public.pop("atlas")
+    assert public["html_pages"] == 150
+    assert public["analytics"]["sections"] == [
+        *before["public_site"]["analytics"]["sections"],
+        "/atlas/",
+    ]
+    assert public["analytics"]["events"] == ["download"]
+    public["html_pages"] = 149
+    public["analytics"] = before["public_site"]["analytics"]
+    assert public == before["public_site"]
+    # The observatory digest is the one published in v0.6.17 and audited in v0.6.18.
+    audit = json.loads((ROOT / "releases/v0.6.18-full-canon-audit.json").read_bytes())
+    v0617 = json.loads((ROOT / "releases/v0.6.17-structure-approval.json").read_bytes())
+    assert audit["scope"]["structural_observatory_v1_csv_sha256"] == OBSERVATORY_SHA256
+    assert OBSERVATORY_SHA256 in json.dumps(v0617)
+    assert (
+        audit["factual_summary"]["native_units"] == atlas["native_positions"] == 35547
+    )
+    assert (
+        audit["factual_summary"]["terminal_leaves"] == atlas["terminal_leaves"] == 2768
+    )
+    assert atlas["input"]["sha256"] == OBSERVATORY_SHA256
+    approval = (ROOT / "releases" / atlas["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == atlas["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == atlas["decision"] == "S73-20261223-ATLAS-01"
+    source = decision["sources"]["observatory"]
+    assert source["sha256"] == OBSERVATORY_SHA256
+    assert source["release_decision"] == v0617["decision"]
+    assert source["audit_decision"] == audit["decision"]
+    assert decision["coverage"]["native_positions"] == 35547
+    assert decision["coverage"]["structural_units"] == 139
+    # Public profile: the five prior pins plus only the observatory; private and
+    # synthetic profiles never name it, so their builds reject it as a conflict.
+    data = profiles()
+    profile = data["public"]
+    assert list(profile["sha256"]) == [*V080_PUBLIC_INPUTS, "S73_PUBLIC_OBSERVATORY"]
+    assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
+    assert profile["pages"] == 150
+    for mode in ("private", "synthetic"):
+        assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
+    # Only the public build injects the page; no observatory data is stored in Git.
+    config = (WEB / "astro.config.mjs").read_text(encoding="utf-8")
+    assert "'/atlas/': './src/atlas-page.astro'" in config
+    assert not (WEB / "src/pages/atlas.astro").exists()
+    assert not list(ROOT.glob("**/observatory-v1.csv"))
+    layout = (WEB / "src/layouts/Study.astro").read_text(encoding="utf-8")
+    assert layout.count('href="/atlas/"') == 1
+    assert '{publicMode && <a href="/atlas/"' in layout
+    tracker = (WEB / "src/public-site/assets/analytics.js").read_text(encoding="utf-8")
+    assert "path === '/atlas/' ? ['/atlas/', 'Atlas estructural']" in tracker

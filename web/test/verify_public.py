@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Verify the public candidate against released bytes, without printing text."""
 
+import csv
 import gzip
 import hashlib
 import json
 import os
 import re
 from collections import Counter, defaultdict
+from decimal import ROUND_HALF_EVEN, Decimal
+from fractions import Fraction
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -31,6 +34,14 @@ EXTERNAL = {
     'https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/',
     'https://github.com/jesuserro/sacra73/releases/tag/v0.8.0',
 }
+# External links allowed only on /atlas/ (source release, audit and method).
+ATLAS_EXTERNAL = {
+    'https://github.com/jesuserro/sacra73/releases/tag/v0.6.17',
+    'https://github.com/jesuserro/sacra73/releases/tag/v0.6.18',
+    'https://github.com/jesuserro/sacra73/blob/v0.6.17/docs/fingerprints.md',
+}
+OBSERVATORY_HEADER = ('outline,outline_type,witness_units,covered_units,leaf_count,leaves_per_100_witness_units,'
+                      'max_depth,leaf_units_min,leaf_units_q1,leaf_units_median,leaf_units_q3,leaf_units_max')
 RELEASES = 'https://github.com/jesuserro/sacra73/releases/download/'
 # Home-only download links: stable slug -> immutable published release asset.
 DOWNLOADS = {
@@ -51,12 +62,36 @@ GZIPPED = {'S73_PUBLIC_WEBC', 'S73_PUBLIC_TORRES'}
 def pinned(name):
     raw = Path(os.environ[name]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == PROFILE['sha256'][name], name
+    if name == 'S73_PUBLIC_OBSERVATORY':
+        return raw.decode('ascii')
     return json.loads(gzip.decompress(raw) if name in GZIPPED else raw)
 
 
+def six(value):
+    """Fingerprint v1 decimal string: six places, ties to even."""
+    return str((Decimal(value.numerator) / Decimal(value.denominator)).quantize(Decimal('0.000001'), ROUND_HALF_EVEN))
+
+
+def quantile(sizes, p):
+    position = p * (len(sizes) - 1)
+    low = int(position)
+    high = min(low + 1, len(sizes) - 1)
+    return sizes[low] + (sizes[high] - sizes[low]) * (position - low)
+
+
+def spanish(value, places=None, trim=True):
+    """Independent Spanish display: dot thousands, comma decimals, half-even rounding."""
+    number = Decimal(value) if places is None else Decimal(value).quantize(Decimal(1).scaleb(-places), ROUND_HALF_EVEN)
+    whole, _, fraction = f'{number:f}'.partition('.')
+    whole = f'{int(whole):,}'.replace(',', '.')
+    fraction = fraction.rstrip('0') if trim else fraction
+    return f'{whole},{fraction}' if fraction else whole
+
+
 class Page(HTMLParser):
-    def __init__(self, path):
+    def __init__(self, path, atlas_page=False):
         super().__init__(convert_charrefs=True)
+        self.atlas_page = atlas_page
         self.ids = set()
         self.links = []
         self.scripts = []
@@ -67,6 +102,9 @@ class Page(HTMLParser):
         self.meta = {}
         self.csp = None
         self.downloads = []
+        self.atlas = []
+        self.totals = {}
+        self.data = None
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attributes):
@@ -97,7 +135,18 @@ class Page(HTMLParser):
                 download = attrs[key].startswith(RELEASES) and attrs[key].removeprefix(RELEASES) in DOWNLOADS.values()
                 if not download:
                     self.links.append(attrs[key])
-                assert not urlsplit(attrs[key]).netloc or (tag == 'a' and (attrs[key] in EXTERNAL or download))
+                assert not urlsplit(attrs[key]).netloc or (tag == 'a' and (attrs[key] in EXTERNAL or download or (
+                    self.atlas_page and attrs[key] in ATLAS_EXTERNAL)))
+        if tag == 'article' and 'data-atlas-book' in attrs:
+            self.atlas.append({'code': attrs['data-atlas-book'], 'id': identifier, 'metrics': {}, 'links': []})
+        if tag == 'data':
+            assert set(attrs) in ({'value', 'data-metric'}, {'value', 'data-total'}), attrs
+            target = self.atlas[-1]['metrics'] if 'data-metric' in attrs else self.totals
+            key = attrs.get('data-metric') or attrs['data-total']
+            assert key not in target, key
+            target[key] = self.data = [attrs['value'], '']
+        if tag == 'a' and self.atlas and attrs['href'].startswith('/read/'):
+            self.atlas[-1]['links'].append((attrs['href'], attrs.get('aria-label')))
         if tag == 'li' and 'data-book' in attrs and 'data-index-node' not in attrs:
             self.book_order.append(attrs['data-book'])
         cls = attrs.get('class')
@@ -113,10 +162,90 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag in {'small', 'span', 'a', 'p'}:
             self.capture = None
+        if tag == 'data':
+            self.data = None
 
     def handle_data(self, data):
+        if self.data is not None:
+            self.data[1] += data
         if self.capture:
             self.units[-1][self.capture] += data
+
+
+def check_atlas(page, observatory, canon, catalogue, books, reference):
+    """Every atlas value equals the pinned CSV, the WEBC witness and the published outline."""
+    assert observatory.endswith('\n') and '\r' not in observatory and not observatory.endswith('\n\n')
+    lines = observatory.splitlines()
+    assert lines[0] == OBSERVATORY_HEADER
+    rows = list(csv.DictReader(lines))
+    assert len(rows) == 76 and all(len(row) == 12 and None not in row for row in rows)
+    references = [row for row in rows if row['outline_type'] == 'reference']
+    alternatives = [row for row in rows if row['outline_type'] == 'alternative']
+    assert len(references) == 73 and len(alternatives) == 3 and len({row['outline'] for row in rows}) == 76
+    by_code = {row['outline'].removeprefix('s73.ref.').upper(): row for row in references}
+    assert set(by_code) == set(canon) and all(row['outline'] == f"s73.ref.{code.lower()}" for code, row in by_code.items())
+    assert all(re.fullmatch(r's73\.alt\.[a-z0-9]{3}\.[a-z0-9-]+', row['outline']) for row in alternatives)
+    # Factual validation against the published v0.6.19 reference outline (not a display source).
+    parent = {row['id']: row['parent'] for row in reference}
+    children = Counter(row['parent'] for row in reference)
+    def depth(node):
+        level = 0
+        while parent[node]:
+            node, level = parent[node], level + 1
+        return level
+    def root(node):
+        while parent[node]:
+            node = parent[node]
+        return node
+    outline_nodes = defaultdict(list)
+    for row in reference:
+        outline_nodes[root(row['id'])].append(row)
+    native = {}
+    for code in canon:
+        units = [unit for chapter in books[code].values() for unit in chapter]
+        numbered = sum(unit['unit_type'] == 'numbered-verse' for unit in units)
+        native[code] = (len(books[code]), numbered, len(units) - numbered, len(units))
+    for row in alternatives:
+        code = row['outline'].split('.')[2].upper()
+        assert code in native and int(row['witness_units']) == native[code][3]
+        assert 0 < int(row['covered_units']) <= int(row['witness_units'])
+    assert page.book_order == [] and [card['code'] for card in page.atlas] == canon
+    totals = Counter()
+    for index, (card, code) in enumerate(zip(page.atlas, canon, strict=True)):
+        row = by_code[code]
+        chapters, numbered, structural, positions = native[code]
+        nodes = outline_nodes[row['outline']]
+        sizes = sorted(len(node['native_locators']) for node in nodes if not children[node['id']])
+        assert row['witness_units'] == row['covered_units'] == str(positions) == str(len(set(nodes[0]['native_locators'])))
+        assert row['leaf_count'] == str(len(sizes))
+        assert row['max_depth'] == str(max(depth(node['id']) for node in nodes))
+        assert row['leaves_per_100_witness_units'] == six(Fraction(len(sizes) * 100, positions))
+        assert row['leaf_units_min'] == str(sizes[0]) and row['leaf_units_max'] == str(sizes[-1])
+        for field, p in (('q1', Fraction(1, 4)), ('median', Fraction(1, 2)), ('q3', Fraction(3, 4))):
+            assert row[f'leaf_units_{field}'] == six(quantile(sizes, p)), (code, field)
+        expected = {
+            'chapters': (str(chapters), spanish(chapters)), 'numbered': (str(numbered), spanish(numbered)),
+            'structural': (str(structural), spanish(structural)), 'positions': (str(positions), spanish(positions)),
+            'leaves': (row['leaf_count'], spanish(row['leaf_count'])), 'depth': (row['max_depth'], row['max_depth']),
+            'density': (row['leaves_per_100_witness_units'], spanish(row['leaves_per_100_witness_units'], 2, trim=False)),
+            'min': (row['leaf_units_min'], spanish(row['leaf_units_min'])),
+            'q1': (row['leaf_units_q1'], spanish(row['leaf_units_q1'], 2)),
+            'median': (row['leaf_units_median'], spanish(row['leaf_units_median'], 2)),
+            'q3': (row['leaf_units_q3'], spanish(row['leaf_units_q3'], 2)),
+            'max': (row['leaf_units_max'], spanish(row['leaf_units_max'])),
+        }
+        assert {key: tuple(value) for key, value in card['metrics'].items()} == expected, code
+        assert card['id'] == code.lower()
+        en, es = catalogue[code]
+        assert card['links'] == [(f'/read/webc/{code.lower()}/', f'Leer {es} en WEBC · inglés'),
+                                 (f'/read/torres/{code.lower()}/', f'Leer {es} en Torres Amat · español (libro completo)')], code
+        assert f'#{code.lower()}' in page.links
+        totals.update(books=1, ot=index < 46, nt=index >= 46, positions=positions, numbered=numbered,
+                      structural=structural, leaves=int(row['leaf_count']))
+    assert dict(totals) == {'books': 73, 'ot': 46, 'nt': 27, 'positions': 35547, 'numbered': 35408,
+                            'structural': 139, 'leaves': 2768}
+    assert page.totals == {key: [str(value), spanish(value)] for key, value in totals.items()}
+    assert ATLAS_EXTERNAL <= set(page.links)
 
 
 def main():
@@ -126,6 +255,7 @@ def main():
     reference = pinned('S73_PUBLIC_REFERENCE')
     torres = pinned('S73_PUBLIC_TORRES')
     torres_manifest = pinned('S73_PUBLIC_TORRES_MANIFEST')
+    observatory = pinned('S73_PUBLIC_OBSERVATORY')
     assert manifest['artifacts']['webc.json.gz']['sha256'] == PROFILE['sha256']['S73_PUBLIC_WEBC']
     assert torres_manifest['artifacts']['torres-amat-public.json.gz']['sha256'] == PROFILE['sha256']['S73_PUBLIC_TORRES']
     assert torres['schema'] == 's73-torres-public/1' and torres['edition']['licence'] == 'CC0-1.0'
@@ -155,7 +285,7 @@ def main():
     assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'home-search.js', 'analytics.js', 'version.json'}
+    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
@@ -167,21 +297,25 @@ def main():
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
     pages = {}
     forbidden = ('Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]', 'iiif', 'archive.org', 'scarica',
-                 '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD')
+                 '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD',
+                 's73.alt.', 'S73_PUBLIC_')
     for path in files:
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
         if path.endswith('.html'):
-            page = pages['/' + path.removesuffix('index.html')] = Page(root / path)
+            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html')
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
+            assert page.links.count('/atlas/') == 1, path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-    assert len(pages) == PROFILE['pages'] == 149
+    assert len(pages) == PROFILE['pages'] == 150
+    assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
+    check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
     expected_downloads = [(slug, RELEASES + asset) for slug, asset in DOWNLOADS.items()]
     assert sorted(pages['/'].downloads) == sorted(expected_downloads), pages['/'].downloads
     assert len({slug for slug, _ in pages['/'].downloads}) == len(DOWNLOADS)
@@ -199,7 +333,7 @@ def main():
     assert pages['/read/'].book_order == canon
     for url, page in pages.items():
         for link in page.links:
-            if link in EXTERNAL:
+            if link in EXTERNAL or (url == '/atlas/' and link in ATLAS_EXTERNAL):
                 continue
             parsed = urlsplit(link)
             assert not parsed.scheme and not parsed.netloc
@@ -274,7 +408,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 149 pages; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 150 pages; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

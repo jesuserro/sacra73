@@ -162,9 +162,59 @@ try {
     await page.waitForURL(base + href);
     assert.equal(await page.evaluate(() => Boolean(document.getElementById(location.hash.slice(1)))), true);
     await noOverflow();
+
+    // Structural atlas: one shared nav link, 73 compact cards in canonical order, no extra requests.
+    await page.goto(base + '/read/');
+    const nav = page.getByRole('navigation', { name: 'Navegación principal' });
+    assert.equal(await nav.getByRole('link', { name: 'Atlas', exact: true }).count(), 1);
+    await nav.getByRole('link', { name: 'Atlas', exact: true }).click();
+    await page.waitForURL(base + '/atlas/');
+    assert.equal(await nav.getByRole('link', { name: 'Atlas', exact: true }).getAttribute('aria-current'), 'page');
+    const cards = page.locator('[data-atlas-book]');
+    assert.deepEqual(await cards.evaluateAll(items => items.map(item => item.dataset.atlasBook)),
+      assets.webc.index.map(item => item.code));
+    assert.equal(await page.locator('[data-atlas-book] data[data-metric]').count(), 73 * 12);
+    assert.deepEqual(await page.locator('data[data-total]').evaluateAll(items => items.map(item => [item.dataset.total, item.value])),
+      [['books', '73'], ['ot', '46'], ['nt', '27'], ['positions', '35547'], ['numbered', '35408'], ['structural', '139'], ['leaves', '2768']]);
+    await noOverflow();
+    const columns = await page.locator('.atlas-grid').evaluateAll(grids =>
+      grids.map(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length));
+    assert.deepEqual(columns, viewport.width > 1000 ? [3, 3] : [1, 1]);
+    assert.equal(await cards.evaluateAll(items => items.filter(item =>
+      item.scrollWidth > item.clientWidth + 1 || item.getBoundingClientRect().right > innerWidth).length), 0);
+    // Every box plot stays inside its track: whisker, box and median.
+    assert.equal(await page.locator('.atlas-box .track').evaluateAll(tracks => tracks.filter(track => {
+      const outer = track.getBoundingClientRect();
+      return [...track.children].some(mark => {
+        const box = mark.getBoundingClientRect();
+        return box.left < outer.left - 1 || box.right > outer.right + 1;
+      });
+    }).length), 0);
+    // Closed "Ir a un libro" jump list with 73 canonical anchors.
+    const jump = page.locator('details.atlas-jump');
+    assert.equal(await jump.evaluate(details => details.open), false);
+    assert.deepEqual(await jump.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+      assets.webc.index.map(item => '#' + item.code.toLowerCase()));
+    await jump.locator('summary').click();
+    await jump.getByRole('link', { name: 'Apocalipsis', exact: true }).click();
+    await page.waitForURL(base + '/atlas/#rev');
+    const target = await page.locator('#rev').boundingBox();
+    assert.ok(target.y >= 0 && target.y < viewport.height);
+    if (process.env.S73_SCREENSHOTS) {
+      await page.screenshot({ path: `${process.env.S73_SCREENSHOTS}/atlas-${viewport.width}-rev.png` });
+      await page.goto(base + '/atlas/');
+      await page.screenshot({ path: `${process.env.S73_SCREENSHOTS}/atlas-${viewport.width}.png` });
+    }
+    await page.goto(base + '/atlas/#jhn');
+    await page.locator('#jhn').getByRole('link', { name: 'Leer Juan en WEBC · inglés' }).click();
+    await page.waitForURL(base + '/read/webc/jhn/');
+    await page.goto(base + '/atlas/#jhn');
+    await page.locator('#jhn').getByRole('link', { name: 'Leer Juan en Torres Amat · español (libro completo)' }).click();
+    await page.waitForURL(base + '/read/torres/jhn/');
+    assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors passed.`);
+    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors, structural atlas (73 cards, jump list, layout, links) passed.`);
   }
 } finally {
   await browser.close();

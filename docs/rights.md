@@ -410,3 +410,23 @@ comparisons, Navarra, legacy content, private projections and third-party
 content remain excluded. The S73-20261223-WEB-01 scope is unchanged. No schema
 or database change is authorized. Publication requires Director review of the
 exact files.
+
+## v0.9.0 public structural atlas approval
+
+On 2026-12-23 at 20:10 the operator authorized three atlas phases. This
+decision covers only phase one, S73 v0.9.0. The Director verified the v0.6.17
+scoped release and its NOTICE and the v0.6.18 full-canon audit.
+[S73-20261223-ATLAS-01](../releases/v0.9.0-atlas-web-approval.json) permits a
+static HTML display of the already published structural observatory v1 CSV
+(`9ef9c0b4…`, 73 reference rows; three alternative rows excluded). It is shown
+with native WEBC counts and an original Sacra73 visual design. The page cites
+the v0.6.17 release, the v0.6.18 audit, fingerprint method v1 and attribution.
+
+Factual IDs, coverage and metrics are CC0-1.0 where rights permit. Original
+Sacra73 editorial structure and design are CC-BY-4.0. The WEBC witness is
+public-domain text, and World English Bible is a trademark of eBible.org. No
+source wording beyond the existing reader, Torres Amat native metric, textual
+similarity or theological inference is added. The CSV is not re-hosted or added
+to Git. Private and synthetic profiles do not load it. The S73-20261223-WEB-01
+and S73-20261223-TORRES-01 scopes are unchanged. Publication requires Director
+review of the exact files.

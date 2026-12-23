@@ -1,0 +1,38 @@
+{
+  "decision": "S73-20261223-ATLAS-01",
+  "status": "operator-authorized-scoped; Director review of exact files and rights required before publication",
+  "authority": "Operator authorization on 2026-12-23 20:10 of three phases; this decision covers phase one only: S73 v0.9.0 public structural atlas",
+  "decided_on": "2026-12-23",
+  "rights_verification": "Director verified the v0.6.17 scoped release and its NOTICE and the v0.6.18 full-canon audit",
+  "formats": ["static HTML page /atlas/ with per-book anchors", "original Sacra73 visual design (bars and five-number leaf-size diagrams in CSS)"],
+  "sources": {
+    "observatory": {
+      "file": "observatory-v1.csv",
+      "sha256": "9ef9c0b4d79c6ba30c7f7461a9482f39bb003126dc5c75b49a16a2d09151d04f",
+      "published_in": "v0.6.17 structure bundle",
+      "release_url": "https://github.com/jesuserro/sacra73/releases/tag/v0.6.17",
+      "release_decision": "S73-20261219-GROWTH-22",
+      "release_approval": "v0.6.17-structure-approval.json",
+      "audit": "v0.6.18-full-canon-audit.json",
+      "audit_decision": "S73-20261219-AUDIT-02",
+      "method": "s73.fp.structure v1 and structural observatory display v1 (docs/fingerprints.md)",
+      "method_sha256": "e8ab25907a582e828853d3cd2efb4f28470f169658d545ba45eee21fb9982c93",
+      "rows": {"total": 76, "reference": 73, "alternative": 3, "displayed": "reference only"},
+      "fields_displayed": ["witness units", "covered units", "leaf count", "leaves per 100 witness units", "max depth", "leaf units min, q1, median, q3, max"],
+      "build_variable": "S73_PUBLIC_OBSERVATORY",
+      "recalculation": "none; build-time factual validation only"
+    },
+    "webc_counts": "native chapter, numbered-verse and structural-unit counts derived from the S73-20261223-WEB-01 WEBC corpus already pinned in the public profile",
+    "unchanged": "S73-20261223-WEB-01 and S73-20261223-TORRES-01 sources with identical digests"
+  },
+  "coverage": {"books": 73, "old_testament": 46, "new_testament": 27, "native_positions": 35547, "numbered_units": 35408, "structural_units": 139, "terminal_leaves": 2768},
+  "rights": {
+    "factual": "IDs, coverage and metrics CC0-1.0 where rights permit",
+    "original": "Sacra73 editorial structure and atlas design CC-BY-4.0; attribute to Sacra73",
+    "witness": "World English Bible Catholic (eBible.org): public-domain text; World English Bible is a trademark of eBible.org",
+    "wording": "no source wording beyond the existing public reader; the atlas shows only factual book names, counts and metrics"
+  },
+  "interpretation": "Descriptive structure of the Sacra73 reference outlines over WEBC native positions only; no Torres Amat native metrics, textual similarity or theological inference",
+  "excluded": ["alternative outlines", "outline titles and boundaries beyond the existing canonical index", "observatory SVG and fingerprint records", "heatmaps and new interactions (later phases)", "re-hosting the CSV or adding any data file to Git or the site", "private or synthetic profiles", "new analytics events or detail paths", "database or schema changes"],
+  "publication": "Candidate outputs subject to Director review. No deployment, release publication, upload, tag, route mapping, domain or DNS authorization delegated to implementer."
+}

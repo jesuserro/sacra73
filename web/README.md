@@ -4,7 +4,7 @@ A static Astro study interface: a Spanish-first home with reference and phrase
 search, a 73-book reader for two editions, a selector over three index views
 (`/deep/` canonical Sacra73 index, `/deep/webc/` native WEBC outline,
 `/deep/torres/` Torres Amat chapter catalogue with fichas) and a descriptive
-text comparison (`/explore/`). Sacra73 is an independent Scripture study
+text comparison (`/explore/`). The public build adds a structural atlas (`/atlas/`). Sacra73 is an independent Scripture study
 project with a traditionalist Roman Catholic editorial perspective. It has no
 official Church affiliation or endorsement.
 
@@ -40,6 +40,20 @@ the exact published Torres Amat (v0.8.0), WEBC (v0.3.0) and canonical index
 (v0.6.19) JSON assets and their manifest, notice, checksum and release pages.
 Each download link carries a stable `data-s73-download` slug and no tracking.
 
+v0.9.0 adds the public-only structural atlas `/atlas/`, linked once from the top
+navigation. It shows the published structural observatory v1 reference metrics
+(v0.6.17, audited in v0.6.18) over WEBC native positions for the 73 books in
+canonical order, with per-book anchors and a closed *Ir a un libro* list. It has
+no JavaScript. `src/atlas.ts` is the strict typed loader: it validates the
+pinned CSV against the catalogue, WEBC counts and published totals and excludes
+the three alternative rows. Values are displayed, never recalculated. Scope is
+set by [S73-20261223-ATLAS-01](../releases/v0.9.0-atlas-web-approval.json). Its
+offline loader test uses invented rows only:
+
+```sh
+node --experimental-strip-types test/atlas.mjs
+```
+
 ## Build profiles
 
 `S73_MODE` selects one of three profiles in `profiles.json`. Public and private input variables are mutually exclusive. The released
@@ -47,7 +61,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, plus the Torres Amat public corpus and manifest | 149 indexable pages |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, and the structural observatory v1 CSV | 150 indexable pages |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -62,7 +76,7 @@ home-page marker and does not change the HTML page count.
 
 ## Public offline build
 
-Use a new empty directory outside Git for downloads and output. The five
+Use a new empty directory outside Git for downloads and output. The six
 released files are the only external build inputs. The tracked factual book
 names are the exact published v0.1.1 revision. Download and verify before the
 build (a previously verified copy works offline).
@@ -73,10 +87,12 @@ mkdir -p "$S73_PUBLIC_DIR"
 curl --fail --location --output "$S73_PUBLIC_DIR/webc.json.gz" https://github.com/jesuserro/sacra73/releases/download/v0.3.0/webc.json.gz
 curl --fail --location --output "$S73_PUBLIC_DIR/manifest.json" https://github.com/jesuserro/sacra73/releases/download/v0.3.0/manifest.json
 curl --fail --location --output "$S73_PUBLIC_DIR/reference-outline.json" https://github.com/jesuserro/sacra73/releases/download/v0.6.19/reference-outline.json
+curl --fail --location --output "$S73_PUBLIC_DIR/observatory-v1.csv" https://github.com/jesuserro/sacra73/releases/download/v0.6.17/observatory-v1.csv
 (cd "$S73_PUBLIC_DIR" && sha256sum -c <<'SUMS'
 6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6  webc.json.gz
 03f2848fa9cbe7f1dc03d6457cafe97986752359e3be764caa8fd4b41f1e64f2  manifest.json
 94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b  reference-outline.json
+9ef9c0b4d79c6ba30c7f7461a9482f39bb003126dc5c75b49a16a2d09151d04f  observatory-v1.csv
 SUMS
 )
 ```
@@ -105,7 +121,7 @@ SUMS
 
 In a clean shell without private/synthetic input variables, run the following
 from the repository root with the locked npm packages already cached. The
-build checks all five hashes again and rejects conflicting inputs.
+build checks all six hashes again and rejects conflicting inputs.
 
 ```sh
 cd web
@@ -115,6 +131,7 @@ export S73_PUBLIC_MANIFEST="$S73_PUBLIC_DIR/manifest.json"
 export S73_PUBLIC_REFERENCE="$S73_PUBLIC_DIR/reference-outline.json"
 export S73_PUBLIC_TORRES="$S73_PUBLIC_DIR/torres/torres-amat-public.json.gz"
 export S73_PUBLIC_TORRES_MANIFEST="$S73_PUBLIC_DIR/torres/torres-amat-public-manifest.json"
+export S73_PUBLIC_OBSERVATORY="$S73_PUBLIC_DIR/observatory-v1.csv"
 export S73_TEST_SITE=/path/outside/repo/public-site
 npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build -- --outDir "$S73_TEST_SITE"
@@ -131,7 +148,7 @@ all deployed files without adding a route:
 ```
 
 The site has a home page, the reader list, 73 Torres Amat and 73 WEBC reader
-pages, the canonical index, four numbered-verse search JSON files, the home
+pages, the canonical index, the structural atlas, four numbered-verse search JSON files, the home
 script, the stylesheet and the version marker. The verifier checks all reader
 wording, labels, locators and structural positions against the exact pinned
 sources. Torres Amat is the default edition. Phrase search covers numbered
@@ -143,7 +160,10 @@ keeps all published Spanish titles and WEBC links. The public build never loads
 private route modules, raw USFM or publisher files, unpublished headings, notes,
 facsimiles, deep or native indexes, or the database. The rights scope is set by
 [S73-20261223-WEB-01](../releases/v0.7.2-web-format-approval.json) and
-[S73-20261223-TORRES-01](../releases/v0.8.0-torres-public-approval.json).
+[S73-20261223-TORRES-01](../releases/v0.8.0-torres-public-approval.json) and
+[S73-20261223-ATLAS-01](../releases/v0.9.0-atlas-web-approval.json). The atlas
+verifier checks every card value against the pinned CSV and the WEBC witness
+and reproduces each reference row from the published reference outline.
 
 For desktop and mobile browser verification, serve the public candidate on
 loopback and use the existing Playwright installation as described below:
@@ -151,6 +171,9 @@ loopback and use the existing Playwright installation as described below:
 ```sh
 node test/public-browser.mjs
 ```
+
+Set `S73_SCREENSHOTS` to a directory outside Git to also save desktop and mobile
+atlas screenshots.
 
 ## Public synthetic gate
 
@@ -306,6 +329,6 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 - The synthetic profile exercises code paths, not content. Private counts,
   wording and editorial decisions are verified only by the private build.
 - Public scope covers only the approved Torres Amat and WEBC readers, the
-  canonical index and the derived static search assets. Private and combined-edition
+  canonical index, the structural atlas and the derived static search assets. Private and combined-edition
   distribution remain outside the scope; see the [rights policy](../docs/rights.md).
 - Canonical database activation is out of scope.

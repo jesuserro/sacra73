@@ -40,13 +40,15 @@ try {
       fails({ ...env, [key]: bad }, `${key} conflicts`);
     }
   }
-  const result = spawnSync('npm', ['run', 'build', '--', '--outDir', output], {
-    env: { ...clean, S73_PUBLIC_WEBC: bad }, encoding: 'utf8',
-  });
-  assert.notEqual(result.status, 0);
-  assert.ok((result.stdout + result.stderr).includes('S73_PUBLIC_WEBC checksum mismatch'));
-  assert.ok(!existsSync(join(output, 'index.html')));
-  console.log('Public input pins, missing inputs, private/synthetic conflicts and actual rejected build verified.');
+  for (const key of ['S73_PUBLIC_WEBC', 'S73_PUBLIC_OBSERVATORY']) {
+    const result = spawnSync('npm', ['run', 'build', '--', '--outDir', output], {
+      env: { ...clean, [key]: bad }, encoding: 'utf8',
+    });
+    assert.notEqual(result.status, 0);
+    assert.ok((result.stdout + result.stderr).includes(`${key} checksum mismatch`), key);
+    assert.ok(!existsSync(join(output, 'index.html')));
+  }
+  console.log('Public input pins, missing inputs, private/synthetic conflicts and actual rejected builds (WEBC, observatory) verified.');
 } finally {
   rmSync(directory, { recursive: true, force: true });
 }

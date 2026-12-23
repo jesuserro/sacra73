@@ -1,0 +1,113 @@
+---
+// Public only (injected by astro.config.mjs): structural atlas over the published
+// observatory v1 CSV. Private and synthetic builds never route to or load this page.
+import Study from './layouts/Study.astro';
+import { catalogue, witnesses, bookUrl } from './study';
+import { loadAtlas, formatInteger as int, formatDecimal as dec, type AtlasBook } from './atlas';
+
+const { books, totals } = loadAtlas(catalogue.map(({ code, es, en }) => {
+  const book = witnesses.webc.get(code)!;
+  return {
+    code, es, en,
+    chapters: book.chapters.length,
+    numbered: book.chapters.reduce((sum, chapter) => sum + chapter.verses.length, 0),
+    structural: book.chapters.reduce((sum, chapter) => sum + chapter.structural.length, 0),
+  };
+}));
+// Bar widths are presentation only; every displayed value comes from the CSV or WEBC counts.
+const maxPositions = Math.max(...books.map(book => book.positions));
+const maxDensity = Math.max(...books.map(book => Number(book.reference.leavesPer100)));
+const width = (value: number, max: number) => `width:${(value * 100 / max).toFixed(2)}%`;
+const at = (value: string | number, max: number) => (Number(value) * 100 / max).toFixed(2) + '%';
+const release = (tag: string) => `https://github.com/jesuserro/sacra73/releases/tag/${tag}`;
+const groups: [string, AtlasBook[]][] = [
+  ['Antiguo Testamento', books.filter(book => book.testament === 'AT')],
+  ['Nuevo Testamento', books.filter(book => book.testament === 'NT')],
+];
+---
+<Study title="Atlas estructural">
+  <p class="eyebrow">Índice canónico Sacra73 · WEBC</p>
+  <h1>Atlas estructural</h1>
+  <p class="intro">La forma del índice canónico de Sacra73 en cada uno de los 73 libros: cuántas unidades editoriales terminales tiene, cuán profundas son y cuántas posiciones nativas de World English Bible Catholic (inglés) abarca cada una.</p>
+
+  <dl class="atlas-summary">
+    <div><dt>Libros canónicos</dt><dd><data value={totals.books} data-total="books">{totals.books}</data></dd>
+      <dd class="muted"><data value={totals.ot} data-total="ot">{totals.ot}</data> AT · <data value={totals.nt} data-total="nt">{totals.nt}</data> NT</dd></div>
+    <div><dt>Posiciones nativas WEBC</dt><dd><data value={totals.positions} data-total="positions">{int(totals.positions)}</data></dd>
+      <dd class="muted"><data value={totals.numbered} data-total="numbered">{int(totals.numbered)}</data> versículos numerados · <data value={totals.structural} data-total="structural">{int(totals.structural)}</data> estructurales</dd></div>
+    <div><dt>Unidades editoriales terminales</dt><dd><data value={totals.leaves} data-total="leaves">{int(totals.leaves)}</data></dd>
+      <dd class="muted">hojas de los 73 esquemas de referencia</dd></div>
+  </dl>
+
+  <details class="atlas-legend">
+    <summary>Cómo leer las fichas</summary>
+    <dl>
+      <div><dt>Posiciones</dt><dd>Unidades nativas de WEBC: versículos numerados más encabezados estructurales; cada posición cuenta una vez.</dd></div>
+      <div><dt>Hojas</dt><dd>Unidades editoriales terminales del esquema de referencia de Sacra73 para el libro.</dd></div>
+      <div><dt>Densidad</dt><dd>Hojas por cada 100 posiciones nativas. La barra compara con el libro de mayor densidad.</dd></div>
+      <div><dt>Extensión</dt><dd>Posiciones del libro. La barra compara con el libro más extenso.</dd></div>
+      <div><dt>Profundidad</dt><dd>Nivel máximo del esquema; el libro completo es el nivel 0.</dd></div>
+      <div><dt>Tamaño de hoja</dt><dd>Posiciones por hoja: mínimo, primer cuartil, mediana, tercer cuartil y máximo. El diagrama usa la escala propia de cada libro (de 0 a su máximo).</dd></div>
+    </dl>
+    <p class="muted">Son datos estructurales descriptivos del índice sobre las posiciones de WEBC. No miden el texto de Torres Amat ni la semejanza entre textos y no expresan ninguna interpretación teológica. El enlace a Torres Amat abre el libro completo, sin equivalencia de capítulos ni versículos.</p>
+  </details>
+
+  <details class="atlas-jump">
+    <summary>Ir a un libro</summary>
+    <nav aria-label="Libros del atlas">
+      <ol>{books.map(book => <li><a href={`#${book.code.toLowerCase()}`}>{book.es}</a></li>)}</ol>
+    </nav>
+  </details>
+
+  {groups.map(([title, items]) => (
+    <section class="section" aria-labelledby={`atlas-${items[0].testament.toLowerCase()}`}>
+      <h2 id={`atlas-${items[0].testament.toLowerCase()}`}>{title}</h2>
+      <div class="atlas-grid">
+        {items.map(book => {
+          const { reference: r } = book;
+          const slug = book.code.toLowerCase();
+          const l = r.leafUnits;
+          return (
+            <article class="atlas-card" id={slug} data-atlas-book={book.code} aria-labelledby={`${slug}-title`}>
+              <h3 id={`${slug}-title`}><a href={`#${slug}`}>{book.es}</a> <small lang="en">{book.en}</small></h3>
+              <dl class="atlas-stats">
+                <div><dt>Capítulos</dt><dd><data value={book.chapters} data-metric="chapters">{int(book.chapters)}</data></dd></div>
+                <div><dt>Versículos</dt><dd><data value={book.numbered} data-metric="numbered">{int(book.numbered)}</data></dd></div>
+                <div><dt>Estructurales</dt><dd><data value={book.structural} data-metric="structural">{int(book.structural)}</data></dd></div>
+                <div><dt>Hojas</dt><dd><data value={r.leafCount} data-metric="leaves">{int(r.leafCount)}</data></dd></div>
+                <div><dt>Profundidad</dt><dd><data value={r.maxDepth} data-metric="depth">{r.maxDepth}</data></dd></div>
+              </dl>
+              <div class="atlas-bar">
+                <span>Extensión <data value={book.positions} data-metric="positions">{int(book.positions)}</data> pos.</span>
+                <span class="track" aria-hidden="true"><span style={width(book.positions, maxPositions)}></span></span>
+              </div>
+              <div class="atlas-bar">
+                <span>Densidad <data value={r.leavesPer100} data-metric="density">{dec(r.leavesPer100, 2, false)}</data> hojas/100 pos.</span>
+                <span class="track" aria-hidden="true"><span style={width(Number(r.leavesPer100), maxDensity)}></span></span>
+              </div>
+              <div class="atlas-box">
+                <span>Tamaño de hoja (pos.)</span>
+                <span class="track" aria-hidden="true">
+                  <span class="whisker" style={`left:${at(l.min, l.max)};right:0`}></span>
+                  <span class="box" style={`left:${at(l.q1, l.max)};width:${at(Number(l.q3) - Number(l.q1), l.max)}`}></span>
+                  <span class="median" style={`left:${at(l.median, l.max)}`}></span>
+                </span>
+                <span class="five">mín <data value={l.min} data-metric="min">{int(l.min)}</data> · Q1 <data value={l.q1} data-metric="q1">{dec(l.q1, 2)}</data> · mediana <data value={l.median} data-metric="median">{dec(l.median, 2)}</data> · Q3 <data value={l.q3} data-metric="q3">{dec(l.q3, 2)}</data> · máx <data value={l.max} data-metric="max">{int(l.max)}</data></span>
+              </div>
+              <p class="atlas-links">
+                <a href={bookUrl('webc', book.code)} aria-label={`Leer ${book.es} en WEBC · inglés`}>Leer · WEBC</a>
+                <a href={bookUrl('torres', book.code)} aria-label={`Leer ${book.es} en Torres Amat · español (libro completo)`}>Torres Amat</a>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <section class="section atlas-source" aria-labelledby="atlas-source">
+    <h2 id="atlas-source">Fuente, método y licencias</h2>
+    <p>Datos del observatorio estructural v1 (<code>observatory-v1.csv</code>, 73 esquemas de referencia; se omiten las {totals.alternatives} rutas alternativas) publicado en la <a href={release('v0.6.17')}>publicación v0.6.17</a> (S73-20261219-GROWTH-22) y auditado en la <a href={release('v0.6.18')}>auditoría v0.6.18</a> (S73-20261219-AUDIT-02), con el <a href="https://github.com/jesuserro/sacra73/blob/v0.6.17/docs/fingerprints.md">método de huellas estructurales v1</a>. Los recuentos de capítulos, versículos y posiciones proceden del texto WEBC publicado en v0.3.0. Valores sin recalcular; la densidad y los cuartiles se muestran redondeados y su valor exacto se conserva en el código de la página.</p>
+    <p>Identificadores, cobertura y métricas factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten; estructura editorial y diseño originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (atribución: Sacra73). Testigo: World English Bible Catholic (eBible.org), texto de dominio público; World English Bible es una marca de eBible.org. Decisión de formato web S73-20261223-ATLAS-01.</p>
+  </section>
+</Study>
