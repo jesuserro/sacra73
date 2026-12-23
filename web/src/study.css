@@ -106,3 +106,15 @@ footer p { margin: .35rem 0; }
   .passage-fields { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .passage-fields > div:first-child { grid-column: 1 / -1; }
 }
+
+.analytics-notice { max-width: 68rem; margin: 0 auto; padding: .8rem 1.25rem; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.analytics-notice p { margin: 0 0 .5rem; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.analytics-actions button, #analytics-change { font: inherit; cursor: pointer; min-height: 2.75rem; }
+.analytics-actions button { min-width: 7rem; }
+.analytics-notice button:focus-visible, #analytics-change:focus-visible, #privacy summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#privacy { margin-top: 1rem; }
+#privacy summary { cursor: pointer; color: var(--accent); }
+
+#analytics-change[hidden], .analytics-notice[hidden] { display: none; }
+.analytics-actions button, #analytics-change { color: var(--ink); background: var(--white); }

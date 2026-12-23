@@ -51,6 +51,7 @@ its artifacts are separate gates.
 | v0.7.2 | [Public WEBC study site candidate](../releases/v0.7.2.md). Exact web-format rights cleared under S73-20261223-WEB-01; publication requires Director review. |
 | v0.8.0 | [Public first Spanish Bible](../releases/v0.8.0.md). CC0 Torres Amat 1883–1884 (Emendatio 1.0.0) reader and search as the Spanish default beside WEBC, from a reproducible sanitized corpus under S73-20261223-TORRES-01. The canonical index is unchanged. Native, deep, OCR and semantic layers are deferred to later reviewed versions; publication requires Director review. |
 | v0.8.1 | [Public download links](../releases/v0.8.1.md). Direct links below the home search to the already published Torres Amat, WEBC and canonical index JSON files, with licence, notice and checksum links. No new content; publication requires Director review. |
+| v0.8.2 | [Optional public statistics](../releases/v0.8.2.md). Explicit local consent, generic section visits and three material-click events. Verify blocked collection and exact corpus preservation before Director review. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |

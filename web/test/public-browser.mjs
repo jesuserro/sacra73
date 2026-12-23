@@ -17,7 +17,7 @@ function phrase(edition, code, chapterLabel, verseLabel) {
   const verse = index[book].chapters[chapter].verses.findIndex(([label]) => label === verseLabel);
   return text[book][chapter][verse].split(/\s+/).slice(0, 7).join(' ');
 }
-// Home-only direct links to immutable published release assets (no tracking in v0.8.1).
+// Home-only direct links to immutable published release assets.
 const releases = 'https://github.com/jesuserro/sacra73/releases/download/';
 const downloads = {
   'torres-amat-es': 'v0.8.0/torres-amat-public.json.gz',
