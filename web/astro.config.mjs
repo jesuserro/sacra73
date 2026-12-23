@@ -10,6 +10,7 @@ const publicRoutes = {
   '/deep/': './src/pages/deep/index.astro',
   '/atlas/similitud/': './src/similarity-page.astro',
   '/atlas/conexiones/': './src/connections-page.astro',
+  '/atlas/huellas-lexicas/': './src/lexical-page.astro',
   '/atlas/': './src/atlas-page.astro',
   '/search/[edition]/[kind].json': './src/pages/search/[edition]/[kind].json.ts',
   '/version.json': './src/pages/version.json.ts',

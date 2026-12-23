@@ -343,4 +343,6 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 
 Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas provider. See [method and scope](../releases/v0.9.1.md). Generic visits are consent-gated; selected pairs stay in the page.
 
-Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 152 pages; no raw connection assets.
+Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 153 pages; no raw connection assets.
+
+The public-only `/atlas/huellas-lexicas/` uses the existing pinned corpora. See [lexical method](../docs/lexical.md); run `node --experimental-strip-types test/lexical.mjs` and the public verifier.

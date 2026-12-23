@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0
+
+- Added per-edition lexical fingerprints for 73 books each, pending Dot approval. See [release notes](releases/v0.10.0.md).
+
 ## v0.9.2
 
 - Added reviewed directed biblical connections from the four Gospels under S73-20261223-ATLAS-03. See [release notes](releases/v0.9.2.md).

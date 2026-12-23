@@ -1,0 +1,61 @@
+---
+import Study from './layouts/Study.astro';
+import { catalogue, editions, editionKeys, witnesses, bookUrl } from './study';
+import { profile } from './profile';
+import { fingerprints, METHOD } from './lexical';
+import { formatInteger as int } from './atlas';
+
+const sources = {
+  torres: { identity: 'es-torres-amat-1884 · 1.0.0 · v0.8.0', licence: 'CC0-1.0', sha: profile.sha256.S73_PUBLIC_TORRES, manifest: profile.sha256.S73_PUBLIC_TORRES_MANIFEST },
+  webc: { identity: 'webc · 2026-12-07 · v0.3.0', licence: 'Dominio público (texto); World English Bible es marca de eBible.org', sha: profile.sha256.S73_PUBLIC_WEBC, manifest: profile.sha256.S73_PUBLIC_MANIFEST },
+};
+const sections = editionKeys.map(edition => {
+  const rows = fingerprints(catalogue.map(book => witnesses[edition].get(book.code)!));
+  const numbered = rows.reduce((sum, row) => sum + row.numbered, 0);
+  const empty = rows.reduce((sum, row) => sum + row.empty, 0);
+  if (rows.length !== 73 || numbered !== (edition === 'torres' ? 35807 : 35408) || empty !== (edition === 'torres' ? 0 : 29)) {
+    throw new Error('Unexpected lexical corpus coverage.');
+  }
+  return { edition, rows, numbered, empty, total: rows.reduce((sum, row) => sum + row.total, 0) };
+});
+const dec = (value: number) => value.toFixed(2).replace('.', ',');
+---
+<Study title="Huellas léxicas">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Huellas léxicas</h1>
+  <p class="intro">Frecuencias de palabras en los 73 libros de cada edición. Cada libro se compara con el resto de su propia edición.</p>
+  <details class="atlas-legend">
+    <summary>Método y fuentes</summary>
+    <p><code>{METHOD}</code> · Solo texto de versículos numerados. Se normalizan Unicode NFC y minúsculas conservando los acentos. Cada palabra comienza con una letra Unicode y puede continuar con letras o marcas combinantes. Espacios, números, puntuación, guiones y apóstrofos separan palabras. Sin traducción, lematización ni listas de exclusión.</p>
+    <p>La proporción de formas distintas depende de la longitud del libro: suele disminuir en textos largos. Las frecuencias se expresan por 1.000 palabras. Una forma distintiva aparece al menos tres veces y tiene una razón mayor que uno: frecuencia relativa en el libro dividida por (recuento en el resto + 1) / (palabras en el resto + 1). Se muestran hasta ocho formas por lista; los empates se ordenan por unidades de código UTF-16. Las cifras se redondean a dos decimales. Estas estadísticas carecen de interpretación semántica y se calculan por separado para cada idioma.</p>
+    <p>Datos derivados factuales CC0 donde proceda. Código Apache-2.0. Se excluyen 139 unidades estructurales WEBC; sus 29 versículos vacíos aportan cero palabras.</p>
+    {editionKeys.map(edition => <div class="lexical-source">
+      <h3>{editions[edition].name}</h3>
+      <p>{sources[edition].identity} · {sources[edition].licence}</p>
+      <p>SHA-256 del corpus: <code>{sources[edition].sha}</code><br/>SHA-256 del manifiesto: <code>{sources[edition].manifest}</code></p>
+    </div>)}
+  </details>
+  <nav aria-label="Ediciones léxicas"><a href="#lexical-torres">Torres Amat</a> · <a href="#lexical-webc">WEBC</a></nav>
+  {sections.map(({ edition, rows, total, numbered, empty }) => (
+    <details class="section lexical-edition" open={edition === 'torres'} id={`lexical-${edition}`} data-edition={edition} name="lexical-edition">
+      <summary><strong>{editions[edition].name} · {edition === 'torres' ? 'Español' : 'English'}</strong></summary>
+      <p><data data-lexical-total="tokens" value={total}>{int(total)}</data> palabras · <data data-lexical-total="numbered" value={numbered}>{int(numbered)}</data> versículos ({empty} vacíos) · 73 libros</p>
+      <div class="atlas-grid">
+        {rows.map((row, i) => <article class="atlas-card" data-lexical-book={row.code} data-numbered={row.numbered} data-empty={row.empty}>
+          <h3>{catalogue[i].es} <small lang="en">{catalogue[i].en}</small></h3>
+          <dl class="atlas-stats">
+            <div><dt>Palabras</dt><dd><data data-lexical-metric="total" value={row.total}>{int(row.total)}</data></dd></div>
+            <div><dt>Formas</dt><dd><data data-lexical-metric="distinct" value={row.distinct}>{int(row.distinct)}</data></dd></div>
+            <div><dt>Formas / palabras</dt><dd><data data-lexical-metric="percent" value={row.percent}>{dec(row.percent)} %</data></dd></div>
+          </dl>
+          <p>Más frecuentes · recuento (por 1.000)</p>
+          <ol class="lexical-terms">{row.top.map(term => <li data-kind="top" data-form={term.form} data-count={term.count} data-rate={term.perThousand}><span lang={editions[edition].lang}>{term.form}</span> <span>{int(term.count)} ({dec(term.perThousand)})</span></li>)}</ol>
+          <p>Distintivas · recuento (por 1.000) · razón</p>
+          <ol class="lexical-terms">{row.distinctive.map(term => <li data-kind="distinctive" data-form={term.form} data-count={term.count} data-rate={term.perThousand} data-score={term.score}><span lang={editions[edition].lang}>{term.form}</span> <span>{int(term.count)} ({dec(term.perThousand)}) · {dec(term.score)}×</span></li>)}</ol>
+          {!row.distinctive.length && <p class="muted">Sin formas que superen el umbral.</p>}
+          <p><a href={bookUrl(edition, row.code)}>Leer {catalogue[i].es} · {editions[edition].name}</a></p>
+        </article>)}
+      </div>
+    </details>
+  ))}
+</Study>

@@ -35,6 +35,9 @@ PUBLISHED = {
     "src/connections-page.astro",
     "src/public-connections.ts",
     "src/atlas.ts",
+    "src/lexical.ts",
+    "src/lexical-page.astro",
+    "test/lexical.mjs",
     "src/public-atlas.ts",
     "src/similarity.ts",
     "src/similarity-page.astro",
@@ -439,7 +442,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 152
+    assert profile["pages"] == 153
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -506,3 +509,29 @@ def test_v092_connections_scope() -> None:
             source["variable"] not in profiles()[mode]["sha256"]
             for mode in ("private", "synthetic")
         )
+
+
+def test_v0100_lexical_scope_pending() -> None:
+    previous = json.loads((ROOT / "releases/v0.9.2.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.0.json").read_bytes())
+    assert candidate["software_version"] == "0.10.0"
+    assert candidate["datasets"] == previous["datasets"]
+    public = candidate["study_web"]["public_site"]
+    lexical = public.pop("lexical")
+    assert public["html_pages"] == 153
+    public["html_pages"] = 152
+    assert public == previous["study_web"]["public_site"]
+    record = (ROOT / "releases" / lexical.pop("scope_record")).read_bytes()
+    assert hashlib.sha256(record).hexdigest() == lexical.pop("scope_sha256")
+    assert lexical == json.loads(record)
+    assert lexical["status"].startswith("pending Dot")
+    assert lexical["method"] == "s73.lexical/1"
+    assert lexical["books_per_edition"] == 73
+    pins = profiles()["public"]["sha256"]
+    for source, name in zip(lexical["sources"], ("TORRES", "WEBC"), strict=True):
+        assert source["sha256"] == pins["S73_PUBLIC_" + name]
+        manifest = (
+            "S73_PUBLIC_TORRES_MANIFEST" if name == "TORRES" else "S73_PUBLIC_MANIFEST"
+        )
+        assert source["manifest_sha256"] == pins[manifest]
+    assert [source["numbered"] for source in lexical["sources"]] == [35807, 35408]
