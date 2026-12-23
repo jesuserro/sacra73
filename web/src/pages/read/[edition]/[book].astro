@@ -1,5 +1,6 @@
 ---
 import Study from '../../../layouts/Study.astro';
+import { publicMode } from '../../../profile';
 import { catalogue, editions, editionKeys, witnesses, bookUrl, chapterId } from '../../../study';
 import type { Edition } from '../../../study';
 
@@ -17,30 +18,33 @@ const previous = catalogue[index - 1];
 const next = catalogue[index + 1];
 const name = edition === 'torres' ? meta.es : meta.en;
 ---
-<Study title={`${name} · ${info.name}`}>
-  <a class="back" href="/read/">← All 73 books</a>
+<Study title={`${publicMode ? meta.es : name} · ${info.name}`}>
+  <a class="back" href="/read/">{publicMode ? "← Los 73 libros" : "← All 73 books"}</a>
   <p class="eyebrow">{info.name} · {info.revision}</p>
-  <h1 lang={info.lang}>{name}</h1>
+  <h1 lang={publicMode ? "es" : info.lang}>{publicMode ? meta.es : name}</h1>
   <p class="native-title" lang={info.lang}>{book.title}</p>
-  <p class="muted">Native book {book.native} · {info.versification} · {book.chapters.length} chapters</p>
-  <div class="actions"><a class="button" href={bookUrl(other, meta.code)}>Open {editions[other].name} edition →</a>{edition === 'torres' && <a class="button" href={`/deep/torres/#book-${meta.code.toLowerCase()}`} lang="es">Índice profundo →</a>}</div>
-  {meta.code === 'PSA' && <aside class="notice">The reviewed chapter example pairs <a href="/read/torres/psa/#chapter-22">Torres Psalm 22</a> with <a href="/read/webc/psa/#chapter-23">WEBC Psalm 23</a>. Verse equivalence has not been established.</aside>}
-  <nav aria-label="Chapters" class="chapter-nav" id="chapters">
-    <h2>Chapters</h2>
-    <div class="chapter-links">{book.chapters.map(chapter => <a href={`#${chapterId(chapter.label)}`} aria-label={`Chapter ${chapter.label}`}>{chapter.label}</a>)}</div>
+  <p class="muted">{publicMode ? "Libro nativo" : "Native book"} {book.native} · {info.versification} · {book.chapters.length} {publicMode ? "capítulos" : "chapters"}</p>
+  {!publicMode && <div class="actions"><a class="button" href={bookUrl(other, meta.code)}>Open {editions[other].name} edition →</a>{edition === 'torres' && <a class="button" href={`/deep/torres/#book-${meta.code.toLowerCase()}`} lang="es">Índice profundo →</a>}</div>}
+  {!publicMode && meta.code === 'PSA' && <aside class="notice">The reviewed chapter example pairs <a href="/read/torres/psa/#chapter-22">Torres Psalm 22</a> with <a href="/read/webc/psa/#chapter-23">WEBC Psalm 23</a>. Verse equivalence has not been established.</aside>}
+  <nav aria-label={publicMode ? "Capítulos" : "Chapters"} class="chapter-nav" id="chapters">
+    <h2>{publicMode ? "Capítulos" : "Chapters"}</h2>
+    <div class="chapter-links">{book.chapters.map(chapter => <a href={`#${chapterId(chapter.label)}`} aria-label={`${publicMode ? "Capítulo" : "Chapter"} ${chapter.label}`}>{chapter.label}</a>)}</div>
   </nav>
   <article class="reader" lang={info.lang}>
-    {book.chapters.map(chapter => (
+    {book.chapters.map(chapter => {
+      const units = [...chapter.structural, ...chapter.verses];
+      const byLocator = new Map(units.map(unit => [unit.locator, unit]));
+      const ordered = chapter.order ? chapter.order.map(locator => byLocator.get(locator)!) : units;
+      return (
       <section class="chapter" id={chapterId(chapter.label)}>
-        <div class="chapter-header"><h2>{edition === 'torres' ? 'Capítulo' : 'Chapter'} {chapter.label}</h2><a href="#chapters" lang="en">Chapters ↑</a></div>
-        {chapter.structural.length > 0 && <p class="muted" lang="en">Native structural units</p>}
-        {chapter.structural.map(unit => <p class="structural" id={unit.locator}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p>)}
-        {chapter.verses.map(verse => <p class="verse" id={verse.locator}><a class="verse-number" href={`#${verse.locator}`} aria-label={`${verse.locator} permalink`}>{verse.label}</a><span class="wording">{verse.wording}</span></p>)}
+        <div class="chapter-header"><h2 lang={publicMode ? "es" : info.lang}>{publicMode || edition === 'torres' ? 'Capítulo' : 'Chapter'} {chapter.label}</h2><a href="#chapters" lang={publicMode ? "es" : "en"}>{publicMode ? "Capítulos ↑" : "Chapters ↑"}</a></div>
+        {!publicMode && chapter.structural.length > 0 && <p class="muted" lang="en">Native structural units</p>}
+        {ordered.map(unit => !('label' in unit) ? <p class="structural" id={unit.locator}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p> : <p class="verse" id={unit.locator}><a class="verse-number" href={`#${unit.locator}`} aria-label={`${unit.locator} ${publicMode ? "enlace permanente" : "permalink"}`}>{unit.label}</a><span class="wording">{unit.wording}</span></p>)}
       </section>
-    ))}
+    ); })}
   </article>
-  <nav class="book-pagination" aria-label="Adjacent books">
-    {previous && <a class="button" href={bookUrl(edition, previous.code)}>← {previous[info.lang]}</a>}
-    {next && <a class="button" href={bookUrl(edition, next.code)}>{next[info.lang]} →</a>}
+  <nav class="book-pagination" aria-label={publicMode ? "Libros contiguos" : "Adjacent books"}>
+    {previous && <a class="button" href={bookUrl(edition, previous.code)}>← {previous[publicMode ? "es" : info.lang]}</a>}
+    {next && <a class="button" href={bookUrl(edition, next.code)}>{next[publicMode ? "es" : info.lang]} →</a>}
   </nav>
 </Study>

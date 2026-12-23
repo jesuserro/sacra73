@@ -50,6 +50,8 @@ PUBLISHED = {
     "src/pages/version.json.ts",
     "src/preview.ts",
     "src/profile.ts",
+    "src/public-corpus.ts",
+    "src/public-search.ts",
     "src/study.css",
     "src/study.ts",
     "test/browser.mjs",
@@ -62,6 +64,9 @@ PUBLISHED = {
     "test/consolidation-browser.mjs",
     "test/recursive-fixture/src/pages/index.astro",
     "test/verify.py",
+    "test/verify_public.py",
+    "test/public-browser.mjs",
+    "test/public-profile.mjs",
     "test/verify_indexes.py",
 }
 # The exact private inputs of the validated study build. Never relax these.
@@ -204,3 +209,44 @@ def test_v071_release_retains_datasets_and_profile_counts() -> None:
         private["baseline_preview_revision"]
         == previous["study_web"]["private_profile"]["reproduces_preview_revision"]
     )
+
+
+def test_v072_public_format_scope_and_inputs_are_pinned() -> None:
+    previous = json.loads((ROOT / "releases/v0.7.1.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.7.2.json").read_bytes())
+    assert current["software_version"] == "0.7.2"
+    assert set(previous) == set(current)
+    assert {key for key in previous if previous[key] != current[key]} == {
+        "software_version",
+        "release_kind",
+        "dataset_changes",
+        "study_web",
+    }
+    study = current["study_web"]
+    assert study["private_profile"] == previous["study_web"]["private_profile"]
+    assert study["public_profile"] == previous["study_web"]["public_profile"]
+    public = study["public_site"]
+    assert public["mode"] == "public"
+    approval = (ROOT / "releases" / public["approval"]).read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == public["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["approved_on"] == "2026-12-23"
+    sources = decision["sources"]
+    profile = profiles()["public"]
+    assert profile["sha256"] == {
+        "S73_PUBLIC_WEBC": sources["webc"]["sha256"],
+        "S73_PUBLIC_MANIFEST": sources["webc"]["manifest_sha256"],
+        "S73_PUBLIC_REFERENCE": sources["reference"]["sha256"],
+    }
+    assert (
+        sources["reference"]["sha256"]
+        == previous["reference_presentation"]["output_sha256"]["reference-outline.json"]
+    )
+    assert (
+        hashlib.sha256((ROOT / "src/sacra73/books.tsv").read_bytes()).hexdigest()
+        == (sources["book_names"]["sha256"])
+    )
+    assert profile["pages"] == public["html_pages"] == 76
+    assert profile["witness_counts"] == {"webc": [1328, 35408, 139]}
+    assert profile["canonical"] == {"nodes": 3401, "depth": 4}
+    assert profile["extension"] is None

@@ -48,7 +48,7 @@ its artifacts are separate gates.
 | v0.6.19 | Approved-scoped. Catholic presentation order for the default whole-Bible `reference-outline.md` and `reference-outline.json`; [PRESENTATION-01](../releases/v0.6.19-presentation-approval.json). Reorder-only; v0.6.17 editorial provenance and v0.6.18 audit pointers retained. GitHub publication is a separate gate. |
 | v0.7.0 | [Study web code](../releases/v0.7.0.md). Synthetic checks and private dual-edition preview. Published datasets retain their existing scope. |
 | v0.7.1 | [Code-only consolidation](../releases/v0.7.1.md). Edition-specific navigation and reusable study interface improvements. Private preview and synthetic checks remain the two build profiles. |
-| v0.7.2 | Planned public WEBC study site, subject to exact web-format rights clearance and publication approval. |
+| v0.7.2 | [Public WEBC study site candidate](../releases/v0.7.2.md). Exact web-format rights cleared under S73-20261223-WEB-01; publication requires Director review. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |

@@ -1,25 +1,25 @@
 ---
 import '../study.css';
-import { synthetic } from '../profile';
+import { synthetic, publicMode } from '../profile';
 import { preview, markerContent } from '../preview';
 const { title } = Astro.props;
 const path = Astro.url.pathname;
 const home = path === '/';
 const deepFicha = path.startsWith('/indice-profundo/');
 const explore = path === '/explore/';
-const spanish = home || explore || path.startsWith('/deep/') || deepFicha;
+const spanish = publicMode || home || explore || path.startsWith('/deep/') || deepFicha;
 const current = (prefix: string) => path === prefix ? 'page' : path.startsWith(prefix) ? 'location' : undefined;
 const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
   + (home ? "; script-src 'self'; connect-src 'self'" : explore ? "; script-src 'self'" : '');
 ---
 <!doctype html>
-<html lang={spanish ? "es" : "en"} data-s73-mode={synthetic ? 'synthetic' : undefined}>
+<html lang={spanish ? "es" : "en"} data-s73-mode={publicMode ? 'public' : synthetic ? 'synthetic' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="robots" content={publicMode ? "index, follow" : "noindex, nofollow, noarchive"} />
     <meta http-equiv="Content-Security-Policy" content={csp} />
-    {synthetic && <meta name="s73-build" content="synthetic" />}
+    {(synthetic || publicMode) && <meta name="s73-build" content={publicMode ? "public" : "synthetic"} />}
     {home && preview && <meta name="s73-preview" content={markerContent(preview)} />}
     <title>{synthetic ? `[MUESTRA SINTÉTICA] ${title}` : title} · Sacra73</title>
   </head>
@@ -29,17 +29,21 @@ const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'non
       <nav class="site-nav" aria-label="Navegación principal" lang="es">
         <a class="brand" href="/" aria-label="Sacra73 · Inicio" aria-current={home ? 'page' : undefined}>Sacra<span>73</span></a>
         <a href="/read/" aria-current={current('/read/')}>Leer</a>
-        <a href="/deep/" aria-current={deepFicha ? 'location' : current('/deep/')}>Índice profundo</a>
-        <a href="/explore/" aria-current={current('/explore/')}>Explorar</a>
+        <a href="/deep/" aria-current={deepFicha ? 'location' : current('/deep/')}>{publicMode ? "Índice canónico" : "Índice profundo"}</a>
+        {!publicMode && <a href="/explore/" aria-current={current('/explore/')}>Explorar</a>}
       </nav>
-      <span class="private" lang="es">Vista privada</span>
+      <span class="private" lang="es">{publicMode ? "Edición pública · WEBC" : "Vista privada"}</span>
     </header>
     {synthetic && <p class="synthetic-banner" role="note" lang="es" style="margin:0;padding:.6rem 1rem;background:#fff3c4;color:#4a3500;border-bottom:2px solid #b58900;font-weight:700;text-align:center">MUESTRA SINTÉTICA · Datos inventados para pruebas públicas. No es texto bíblico, ni Torres Amat, ni WEBC, ni el índice privado.</p>}
     <main id="main"><slot /></main>
-    <footer lang="en">
+    {publicMode ? <footer lang="es">
+      <p><strong>Sacra73</strong> · Estudio independiente de la Escritura desde una perspectiva editorial católica romana tradicionalista. Sin afiliación ni respaldo oficial de la Iglesia.</p>
+      <p>Texto en inglés de World English Bible (Catholic), eBible.org, 2026-12-07. Texto de dominio público, conservado sin cambios. Sacra73 no presenta una traducción nueva. World English Bible es una marca de eBible.org. <a href="https://ebible.org/eng-web-c/copyright.htm">Términos del editor</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.3.0">Texto publicado v0.3.0</a>.</p>
+      <p>Índice original de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> y datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.6.19">Índice publicado v0.6.19</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.1.1">Catálogo publicado v0.1.1</a>.</p>
+    </footer> : <footer lang="en">
       <p><strong>Sacra73</strong> · Independent Scripture study from a traditionalist Roman Catholic editorial perspective. No official Church affiliation or endorsement.</p>
       <p>Torres Amat, Barcelona 1883–1884, digital revision 1.0.0, Reverdin Fides / Emendatio. World English Bible Catholic, eBible.org, 2026-12-07.</p>
       <p>Private local study only. Web distribution and combined edition rights require separate approval. Edition-native numbering is preserved.</p>
-    </footer>
+    </footer>}
   </body>
 </html>

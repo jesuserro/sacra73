@@ -43,8 +43,9 @@ The [v0.7.0 study web](releases/v0.7.0.md) and [v0.7.1 consolidation](releases/v
 are code-only. The dual-edition study preview uses pinned operator-held inputs
 in private mode. The synthetic profile uses invented fixtures for reproducible
 checks. Published dataset releases retain their existing rights and formats.
-A public WEBC study site is planned for v0.7.2, subject to separate web-format
-clearance and publication approval.
+The [v0.7.2 public WEBC study site](releases/v0.7.2.md) builds from exact published
+assets under scoped web-format clearance. Candidate publication remains subject
+to Director review. See [offline reproduction](web/README.md).
 
 - English paths: [general index](en/index.md), [book list](en/books.md),
   [Genesis](en/Gn/index.md), [John](en/Jn/Jn-index.md)

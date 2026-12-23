@@ -1,10 +1,11 @@
 ---
 import Study from '../layouts/Study.astro';
+import { publicMode } from '../profile';
 ---
 <Study title="Sagrada Escritura">
   <section class="search-home">
     <h1>Sagrada Escritura</h1>
-    <p class="muted">Busca y lee los 73 libros de la Biblia católica.</p>
+    <p class="muted">{publicMode ? "Busca pasajes por referencia en español o por frase en inglés. Lee los 73 libros de la Biblia católica en WEBC." : "Busca y lee los 73 libros de la Biblia católica."}</p>
     <form id="search-form">
       <label for="query">Versículo o frase</label>
       <div class="query-row">
@@ -13,8 +14,8 @@ import Study from '../layouts/Study.astro';
       </div>
       <label for="edition">Edición</label>
       <select id="edition" disabled>
-        <option value="torres">Torres Amat · Español</option>
-        <option value="webc">World English Bible Catholic · Inglés</option>
+        {!publicMode && <option value="torres" data-lang="es">Torres Amat · Español</option>}
+        <option value="webc" data-lang="en">World English Bible Catholic · Inglés</option>
       </select>
     </form>
     <form id="passage-form">

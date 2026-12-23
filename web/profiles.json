@@ -79,5 +79,26 @@
       "units": { "editorial": 6, "printed_internal_section": 4, "printed_section_heading": 1 }
     },
     "extension": null
+  },
+  "public": {
+    "label": "Published WEBC and Sacra73 canonical index",
+    "sha256": {
+      "S73_PUBLIC_WEBC": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6",
+      "S73_PUBLIC_MANIFEST": "03f2848fa9cbe7f1dc03d6457cafe97986752359e3be764caa8fd4b41f1e64f2",
+      "S73_PUBLIC_REFERENCE": "94bd7d1b6ef34fb23679d37b2b16df07859ef0b4dc8d964946d409b94202615b"
+    },
+    "pages": 76,
+    "witness_counts": {
+      "webc": [
+        1328,
+        35408,
+        139
+      ]
+    },
+    "canonical": {
+      "nodes": 3401,
+      "depth": 4
+    },
+    "extension": null
   }
 }
