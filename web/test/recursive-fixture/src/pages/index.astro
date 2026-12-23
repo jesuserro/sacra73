@@ -1,12 +1,13 @@
 ---
 import PartList from '../../../../src/components/PartList.astro';
 import '../../../../src/deep.css';
+import { chapterCitation } from '../../../../src/citation';
 import type { Part } from '../../../../src/deep';
 const parts: Part[] = [{
-  title: 'Parte de prueba', kind: 'fixture', start: 'a', end: 'd', range: '1–4', href: '#a',
+  title: 'Parte de prueba', kind: 'fixture', start: 'a', end: 'd', range: chapterCitation('ACT', '1', '1', '4'), href: '#a',
   children: [{
-    title: 'Hijo de prueba', kind: 'fixture', start: 'b', end: 'c', range: '2–3', href: '#b',
-    children: [{ title: 'Nieto de prueba', kind: 'fixture', start: 'c', range: 'Ancla: v. 3', href: '#c' }],
+    title: 'Hijo de prueba', kind: 'fixture', start: 'b', end: 'c', range: chapterCitation('ACT', '1', '2', '3'), href: '#b',
+    children: [{ title: 'Nieto de prueba', kind: 'fixture', start: 'c', range: chapterCitation('ACT', '1', '3', '3'), href: '#c' }],
   }],
 }];
 ---

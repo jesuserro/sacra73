@@ -51,3 +51,5 @@
 .deep-parts details { margin-left: .5rem; }
 .deep-parts summary { cursor: pointer; }
 .deep-parts summary:focus-visible { outline: 3px solid var(--accent); }
+.chapter-native-index { margin: 1rem .5rem; overflow-wrap: anywhere; }
+.chapter-native-index h2 { font-size: 1.15rem; }

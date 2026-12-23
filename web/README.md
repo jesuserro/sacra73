@@ -16,6 +16,10 @@ variable and is checked against a SHA-256 pinned in [`profiles.json`](profiles.j
 Requirements: Node >=22.12 (validated on 24.22.3), npm, Python 3.13. Astro is
 pinned to 7.4.13 by `package-lock.json`.
 
+The v0.7.1 code consolidates navigation, native chapter labels and two-book
+comparison. Private preview output remains operator-held. The public WEBC
+site is planned for v0.7.2, subject to separate clearance.
+
 ## Build profiles
 
 `S73_MODE` selects one of two profiles in `profiles.json`. They have disjoint
@@ -49,7 +53,7 @@ export S73_WEBC_OUTLINE="$S73_SYNTHETIC_DIR/webc-outline.json"
 export S73_WEBC_USFM="$S73_SYNTHETIC_DIR/webc-usfm.zip"
 export S73_DEEP_INDEX="$S73_SYNTHETIC_DIR/deep-index.json"
 export S73_DEEP_EDITORIAL="$S73_SYNTHETIC_DIR/deep-editorial.json"
-npm ci --ignore-scripts --no-audit --no-fund
+npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build -- --outDir "$S73_SYNTHETIC_DIR/site"
 S73_TEST_SITE="$S73_SYNTHETIC_DIR/site" npm test
 ```
@@ -65,6 +69,15 @@ additionally checks, without Node, that the fixtures are deterministic and
 match their pins, that all fixture wording is marked, that the private pins
 are unchanged and that `web/` contains only the reviewed files and no private
 paths.
+
+For the synthetic browser regression, serve the synthetic site on loopback and
+set `S73_PLAYWRIGHT` and `S73_TEST_URL` as in the browser checks below. Build the
+recursive fixture and run the consolidation checks:
+
+```sh
+npm exec --offline -- astro build --root test/recursive-fixture --outDir "$S73_SYNTHETIC_DIR/fixture-site"
+S73_FIXTURE_SITE="$S73_SYNTHETIC_DIR/fixture-site" node test/consolidation-browser.mjs
+```
 
 ## Preview identity
 
@@ -148,7 +161,7 @@ S73_TEST_SITE="$S73_PRIVATE_OUT/site" npm test
 ```
 
 `S73_PRIVATE_OUT` is a private directory outside Git. With the extension the
-site has 197 files (190 HTML pages); omit `S73_DEEP_EXTENSION` for the
+site has 198 files (190 HTML pages); omit `S73_DEEP_EXTENSION` for the
 13-ficha build (178 pages). The verifier checks all pages, local links,
 verbatim units, search assets, the 3,401 canonical nodes, 151 native entries,
 1,334 chapter rows, coverage tiers and fichas against the pinned inputs, and

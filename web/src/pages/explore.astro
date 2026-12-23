@@ -1,29 +1,64 @@
 ---
 import Study from '../layouts/Study.astro';
-import { metrics, bookUrl } from '../study';
-const books = [{ code: 'SNG', name: 'Cantar de los Cantares' }, { code: 'PRO', name: 'Proverbios' }];
+import { catalogue, editions, metrics, bookUrl } from '../study';
+const books = catalogue.map(book => {
+  const values = metrics(book.code);
+  return {
+    code: book.code,
+    name: book.es,
+    url: bookUrl('torres', book.code),
+    ...values,
+  };
+});
+const defaults = ['SNG', 'PRO'];
 ---
-<Study title="Explore">
-  <p class="eyebrow">Text measurements · Torres Amat</p>
-  <h1>Explore the text</h1>
-  <p class="intro">Compare Cantar de los Cantares and Proverbios using the same edition and its native numbered verse units.</p>
-  <section class="section">
-    <h2>Chapter count and verse length</h2>
+<Study title="Explorar">
+  <p class="eyebrow">Medidas del texto · Torres Amat</p>
+  <h1>Comparar dos libros</h1>
+  <p class="intro">Compara las unidades numeradas de una misma edición, {editions.torres.revision}.</p>
+  <section class="section" id="comparison" data-books={JSON.stringify(books)}>
     <div class="cards">
-      {books.map(book => {
-        const values = metrics(book.code);
-        return <article class="card">
-          <h3 lang="es">{book.name}</h3>
-          <dl class="metrics">
-            <div><dt>Chapters</dt><dd>{values.chapters}</dd></div>
-            <div><dt>Numbered verse units</dt><dd>{values.verses}</dd></div>
-            <div><dt>Mean characters per unit</dt><dd>{values.mean}</dd></div>
-            <div><dt>Shortest–longest (characters)</dt><dd>{values.min}–{values.max}</dd></div>
-          </dl>
-          <a href={bookUrl('torres', book.code)}>Read this book →</a>
+      {defaults.map((code, index) => {
+        const book = books.find(item => item.code === code)!;
+        return <article class="card comparison-card">
+          <label for={`book-${index}`}>Libro {index + 1}</label>
+          <select id={`book-${index}`} disabled>
+            {books.map(item => <option value={item.code} selected={item.code === code}>{item.name}</option>)}
+          </select>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 data-field="name">{book.name}</h2>
+            <dl class="metrics">
+              <div><dt>Capítulos</dt><dd data-field="chapters">{book.chapters}</dd></div>
+              <div><dt>Unidades numeradas</dt><dd data-field="verses">{book.verses}</dd></div>
+              <div><dt>Media de caracteres por unidad</dt><dd data-field="mean">{book.mean.replace('.', ',')}</dd></div>
+              <div><dt>Mínimo de caracteres</dt><dd data-field="min">{book.min}</dd></div>
+              <div><dt>Máximo de caracteres</dt><dd data-field="max">{book.max}</dd></div>
+            </dl>
+            <ul class="passage-links">
+              <li>Unidad más breve · <a data-passage="minLocator" href={`${book.url}#${book.minLocator}`}>{book.minLocator}</a></li>
+              <li>Unidad más larga · <a data-passage="maxLocator" href={`${book.url}#${book.maxLocator}`}>{book.maxLocator}</a></li>
+            </ul>
+            <a data-book-link href={book.url}>Leer el libro →</a>
+          </div>
         </article>;
       })}
     </div>
-    <p class="notice">Method: count native chapters and numbered verse units; count Unicode code points in each verbatim wording string, including spaces and punctuation; calculate the arithmetic mean rounded to one decimal. These are descriptive text measurements, not thematic similarity or measures of editorial depth.</p>
+    <noscript><p class="muted">Activa JavaScript para elegir otros libros. La comparación inicial está disponible.</p></noscript>
+    <aside class="notice">
+      <h2>Método</h2>
+      <p>Se cuentan los capítulos nativos y sus unidades numeradas (sin unidades estructurales). La longitud es el número de puntos de código Unicode de cada texto literal, incluidos espacios y signos de puntuación. La media aritmética se redondea a un decimal. En caso de empate, se enlaza el primer localizador en el orden de lectura de la edición.</p>
+      <p>Estas medidas describen el texto de la edición Torres Amat. No miden afinidad temática.</p>
+    </aside>
   </section>
+  <script is:inline src="/explore.js" defer></script>
 </Study>
+<style is:inline>
+  .comparison-card label { display: block; font-weight: 600; }
+  .comparison-card select {
+    width: 100%; min-width: 0; min-height: 2.8rem; margin: .35rem 0 1.25rem;
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: .35rem; padding: .5rem;
+  }
+  .comparison-card select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .passage-links { padding-left: 1.2rem; overflow-wrap: anywhere; }
+</style>

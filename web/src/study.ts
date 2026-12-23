@@ -65,11 +65,15 @@ export function metrics(code: string) {
   const book = witnesses.torres.get(code)!;
   const verses = book.chapters.flatMap(chapter => chapter.verses);
   const lengths = verses.map(verse => Array.from(verse.wording).length);
+  const min = Math.min(...lengths);
+  const max = Math.max(...lengths);
   return {
     chapters: book.chapters.length,
     verses: verses.length,
     mean: (lengths.reduce((sum, length) => sum + length, 0) / lengths.length).toFixed(1),
-    min: Math.min(...lengths),
-    max: Math.max(...lengths),
+    min,
+    max,
+    minLocator: verses[lengths.indexOf(min)].locator,
+    maxLocator: verses[lengths.indexOf(max)].locator,
   };
 }

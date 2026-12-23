@@ -44,13 +44,16 @@ its artifacts are separate gates.
 | v0.6.15 | Approved-scoped. 1–2 Timothy, Titus, Philemon and Hebrews (65 references); [GROWTH-20](../releases/v0.6.15-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.16 | Approved-scoped. James, 1–2 Peter, 1–3 John and Jude (72 references); [GROWTH-21](../releases/v0.6.16-structure-approval.json). GitHub publication and canonical activation are separate gates. |
 | v0.6.17 | Approved-scoped. Revelation (73 reference outlines); [GROWTH-22](../releases/v0.6.17-structure-approval.json). GitHub publication and canonical activation are separate gates. |
-| v0.6.18 | Approved. Full-canon editorial audit (**73** references, **35 547** native positions); [AUDIT-02](../releases/v0.6.18-full-canon-audit.json) and [machine report](../releases/v0.6.18-audit-report.json). Audit-only; no forced revision. GitHub publication is a separate gate. Consider semantic pilot v0.7 only after operator decision. |
+| v0.6.18 | Approved. Full-canon editorial audit (**73** references, **35 547** native positions); [AUDIT-02](../releases/v0.6.18-full-canon-audit.json) and [machine report](../releases/v0.6.18-audit-report.json). Audit-only; no forced revision. GitHub publication is a separate gate. Consider a semantic pilot only after operator decision. |
 | v0.6.19 | Approved-scoped. Catholic presentation order for the default whole-Bible `reference-outline.md` and `reference-outline.json`; [PRESENTATION-01](../releases/v0.6.19-presentation-approval.json). Reorder-only; v0.6.17 editorial provenance and v0.6.18 audit pointers retained. GitHub publication is a separate gate. |
-| v0.7 | Entities and chronology. Introduce sourced people, places, timelines and related links. |
+| v0.7.0 | [Study web code](../releases/v0.7.0.md). Synthetic checks and private dual-edition preview. Published datasets retain their existing scope. |
+| v0.7.1 | [Code-only consolidation](../releases/v0.7.1.md). Edition-specific navigation and reusable study interface improvements. Private preview and synthetic checks remain the two build profiles. |
+| v0.7.2 | Planned public WEBC study site, subject to exact web-format rights clearance and publication approval. |
+| Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | v0.8 | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
 | v0.10 | Multidimensional Fingerprints. Version and evaluate similarity methods and results. |
-| v0.11 | Astro Study. Build an Astro and TypeScript study interface against reviewed projections. |
+| v0.11 | Astro Study. Extend the study interface with reviewed semantic projections. |
 | v0.12 | Visual Explorer. Expose traceable relationships in explorable views. |
 | v0.13 | Connected experience. Link study and exploration with shared passage identity. |
 | v1.0 | Stable release. Document compatibility and verify data integrity, usability, and reproducible delivery. |

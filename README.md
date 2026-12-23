@@ -39,7 +39,12 @@ record caveats and the operator's 2026-12-13 editorial approval of all seven
 revision-1 outlines. Future proposals require independent review and Director
 editorial acceptance. The [structural observatory](docs/fingerprints.md)
 offers an opt-in private SVG and CSV preview.
-The study interface and additional editions are future work.
+The [v0.7.0 study web](releases/v0.7.0.md) and [v0.7.1 consolidation](releases/v0.7.1.md)
+are code-only. The dual-edition study preview uses pinned operator-held inputs
+in private mode. The synthetic profile uses invented fixtures for reproducible
+checks. Published dataset releases retain their existing rights and formats.
+A public WEBC study site is planned for v0.7.2, subject to separate web-format
+clearance and publication approval.
 
 - English paths: [general index](en/index.md), [book list](en/books.md),
   [Genesis](en/Gn/index.md), [John](en/Jn/Jn-index.md)
