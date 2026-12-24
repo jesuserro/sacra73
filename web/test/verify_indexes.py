@@ -31,7 +31,7 @@ class Tree(HTMLParser):
             self.nodes[key] = {
                 "parent": self.stack[-1] if self.stack else None,
                 "level": int(attrs["data-level"]), "book": attrs.get("data-book"),
-                "title": "", "range": "", "href": None, "details": False,
+                "title": "", "range": "", "href": None, "details": False, "editions": [],
             }
             self.stack.append(key)
         if not self.stack:
@@ -41,6 +41,8 @@ class Tree(HTMLParser):
             node["details"] = True
         if attrs.get("class") in {"index-title", "index-range"}:
             self.capture = attrs["class"].removeprefix("index-")
+        if tag == "a" and "data-edition" in attrs:
+            node["editions"].append((attrs["data-edition"], attrs["href"], attrs.get("hreflang")))
         if tag == "a" and attrs.get("class") == "index-reading":
             assert node["href"] is None
             node["href"] = attrs["href"]
@@ -99,6 +101,12 @@ def verify(root, source, catalogue):
         assert node["level"] == (tree[row["parent"]]["level"] + 1 if row["parent"] else 1)
         assert node["details"] == (row["id"] in parents)
         check(node, row["titles"]["es"], row["native_locators"])
+        expected_editions = [] if row["parent"] else [
+            (edition, f"/read/{edition}/{node['book'].lower()}/", lang)
+            for edition, lang in (("torres", "es"), ("webc", "en"))
+        ]
+        assert node["editions"] == expected_editions, row["id"]
+    assert sum(len(node["editions"]) for node in tree.values()) == 2 * len(catalogue)
     canonical = PROFILE["canonical"]
     assert len(tree) == canonical["nodes"]
     assert max(node["level"] for node in tree.values()) == canonical["depth"]
@@ -119,6 +127,7 @@ def verify(root, source, catalogue):
     assert len(sections) == native["sections"] and len(links) == native["links"]
     assert len(outline["markers"]) == native["markers"]
     assert set(tree) == set(sections) | {f"book-{code.lower()}" for code in catalogue}
+    assert not any(node["editions"] for node in tree.values())
     for code in catalogue:
         book_id = f"book-{code.lower()}"
         assert tree[book_id]["href"] == f"/read/webc/{code.lower()}/"

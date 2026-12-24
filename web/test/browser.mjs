@@ -41,7 +41,7 @@ try {
   };
   await home();
   assert.equal(await page.locator('.site-nav').count(), 1);
-  assert.equal(await page.locator('.site-nav a').count(), 4);
+  assert.equal(await page.locator('.site-nav a').count(), 3);
   assert.equal(await page.locator('.site-nav [aria-current=page]').count(), 1);
   await reference('Juan 3:16', '/read/torres/jhn/#JHN.3.16');
   await reference('Jn 3:16-18', '/read/torres/jhn/#JHN.3.16');
@@ -107,7 +107,7 @@ try {
   await page.setViewportSize({ width: 375, height: 812 });
   await home();
   assert.equal(await page.locator('.site-nav').count(), 1);
-  assert.equal(await page.locator('.site-nav a').count(), 4);
+  assert.equal(await page.locator('.site-nav a').count(), 3);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByLabel('Versículo o frase').fill('Jn 3:16');
   await page.getByLabel('Versículo o frase').press('Enter');
@@ -115,7 +115,9 @@ try {
   const noScript = await browser.newPage({ javaScriptEnabled: false });
   await noScript.goto(base);
   await noScript.getByRole('link', { name: 'leer por libro y edición' }).click();
-  await noScript.waitForURL(base + '/read/');
+  await noScript.waitForURL(base + '/deep/');
+  await noScript.goto(base + '/read/');
+  await noScript.waitForURL(base + '/deep/');
   assert.deepEqual(errors, []);
   console.log('Browser checks passed: native references, ranges, selectors, lazy phrase search, edition race, errors, mobile, keyboard, and no-script fallback.');
 } finally {

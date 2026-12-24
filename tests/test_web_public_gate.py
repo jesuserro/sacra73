@@ -597,3 +597,27 @@ def test_v0103_only_extends_analytics_sections() -> None:
         ["/atlas/huellas-lexicas/", "/atlas/similitud-textual/"]
     )
     assert candidate == base
+
+
+def test_v0104_unified_index_only_changes_reader_entry() -> None:
+    base = json.loads((ROOT / "releases/v0.10.3.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.4.json").read_bytes())
+    assert candidate["software_version"] == "0.10.4"
+    assert candidate["release_kind"] == "unified canonical index and reader entry"
+    entry = candidate["study_web"]["public_site"].pop("reading_entry")
+    assert entry["route"] == "/deep/"
+    assert entry["navigation"] == "Inicio, Índice canónico, Atlas"
+    base["software_version"] = candidate["software_version"]
+    base["release_kind"] = candidate["release_kind"]
+    base["study_web"]["public_site"]["analytics"]["sections"].remove("/read/")
+    assert candidate == base
+    analytics = (WEB / "src/public-site/assets/analytics.js").read_text(
+        encoding="utf-8"
+    )
+    assert "path === '/read/'" not in analytics and "'Lectura'" not in analytics
+    for edition in ("torres", "webc"):
+        assert f"['/read/{edition}/', " in analytics
+    layout = (WEB / "src/layouts/Study.astro").read_text(encoding="utf-8")
+    assert 'href="/read/"' not in layout and ">Leer<" not in layout
+    alias = (WEB / "src/pages/read/index.astro").read_text(encoding="utf-8")
+    assert 'http-equiv="refresh"' in alias and "<script" not in alias

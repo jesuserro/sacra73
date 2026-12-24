@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.4
+
+- Made the canonical index the single reader entry, with whole-book Torres Amat and WEBC links on its 73 books, and turned `/read/` into a compatibility redirect. See [release notes](releases/v0.10.4.md).
+
 ## v0.10.3
 
 - Made consent a compact, nonmodal strip and added consented section visits for lexical fingerprints and textual similarity. See [release notes](releases/v0.10.3.md).

@@ -178,7 +178,8 @@ try {
     await extra;
     await s.expectEvents(expected);
     for (const [path, url, title] of [
-      ['/read/', '/read/', 'Lectura'],
+      // The /read/ alias has no analytics of its own: only the canonical index visit is counted.
+      ['/read/', '/deep/', 'Índice canónico'],
       ['/read/torres/jhn/', '/read/torres/', 'Torres Amat'],
       ['/read/webc/jhn/', '/read/webc/', 'WEBC'],
       ['/deep/', '/deep/', 'Índice canónico'],
@@ -189,6 +190,10 @@ try {
       ['/atlas/similitud-textual/', '/atlas/similitud-textual/', 'Similitud textual'],
     ]) {
       await s.open(path + '?q=' + canary + '#chapter-3');
+      if (path === '/read/') {
+        await page.waitForURL(prod + '/deep/');
+        await page.waitForLoadState('networkidle');
+      }
       expected.push(event(url, title));
       await s.expectEvents(expected);
       if (path === '/atlas/huellas-lexicas/') {
@@ -244,7 +249,7 @@ try {
     await s.expectEvents(expected);
     assert.equal(s.requests.length, before);
     await context.close();
-    console.log('Consent, keyboard, three materials, ten sections, canaries, cross-tab withdrawal:', viewport);
+    console.log('Consent, keyboard, three materials, nine sections, /read/ alias, canaries, cross-tab withdrawal:', viewport);
   }
 
   const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });

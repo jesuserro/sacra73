@@ -88,3 +88,4 @@ The [v0.9.2 release](releases/v0.9.2.md) adds reviewed biblical connections from
 The [v0.10.0 candidate](releases/v0.10.0.md) adds [lexical fingerprints](docs/lexical.md) for both public editions, pending Dot review.
 The [v0.10.2 candidate](releases/v0.10.2.md) explains selected pairs in the [textual similarity heatmap](docs/text-similarity.md) within each public edition, pending Dot review.
 The [v0.10.3 candidate](releases/v0.10.3.md) adds a nonmodal consent strip and optional section statistics for both lexical Atlas pages, pending Dot review.
+The [v0.10.4 candidate](releases/v0.10.4.md) makes the canonical index the single reader entry and redirects `/read/` to it, pending Dot review.

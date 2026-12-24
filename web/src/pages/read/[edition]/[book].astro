@@ -21,7 +21,7 @@ const otherBook = witnesses[other].get(meta.code)!;
 const nativeOf = { [edition]: book.native, [other]: otherBook.native } as Record<Edition, string>;
 ---
 <Study title={`${publicMode ? meta.es : name} · ${info.name}`}>
-  <a class="back" href="/read/">{publicMode ? "← Los 73 libros" : "← All 73 books"}</a>
+  <a class="back" href={`/deep/#book-${meta.code.toLowerCase()}`}>{publicMode ? "← Los 73 libros" : "← All 73 books"}</a>
   <p class="eyebrow">{info.name} · {info.revision}</p>
   <h1 lang={publicMode ? "es" : info.lang}>{publicMode ? meta.es : name}</h1>
   <p class="native-title" lang={info.lang}>{book.title}</p>
