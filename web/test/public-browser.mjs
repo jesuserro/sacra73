@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-const { chromium } = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
+const imported = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
+const chromium = imported.chromium ?? imported.default?.chromium;
 const base = process.env.S73_TEST_URL;
 // Phrases are derived at run time from the served assets; no wording is stored here.
 const assets = {};
@@ -280,6 +281,7 @@ try {
     assert.equal(await table('torres').locator('td').count(), 5329);
     assert.equal(await textA.locator('option').count(), 73);
     assert.equal(await textB.locator('option').count(), 73);
+    await page.locator('#text-shared th[scope=row]').first().waitFor();
     await matchScore(cell('torres', 'GEN', 'EXO'));
     await textB.press('Home');
     assert.equal(await textB.inputValue(), 'GEN');
@@ -294,6 +296,7 @@ try {
     assert.equal(await table('webc').locator('td').count(), 5329);
     assert.equal(await textA.inputValue(), 'EST');
     await matchScore(cell('webc', 'EST', 'GEN'));
+    await page.locator('#text-shared th[scope=row]').first().waitFor();
     const textTarget = cell('webc', 'EXO', 'LEV');
     await textTarget.scrollIntoViewIfNeeded();
     const scrollPosition = () => textTarget.evaluate(node => {

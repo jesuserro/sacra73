@@ -195,6 +195,7 @@ def main():
     assert len(pages) == PROFILE["pages"] + 2 * extra_count
     verify_mode(root)
     assert not (root / "analytics.js").exists()
+    assert not (root / "atlas/similitud-textual").exists()
     assert not any("analytics.jesuserro.com" in path.read_text() for path in root.rglob("index.html"))
     assert not any("data-s73-download" in path.read_text() for path in root.rglob("index.html"))
     aliases = {}

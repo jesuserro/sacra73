@@ -44,6 +44,23 @@ const color = (score: number) => `hsl(190 55% ${96 - score * 65}%)`;
       <p>Leer <a id="text-reader-A" href={initial.books[0].url}>{initial.books[0].name}</a> ·
         <a id="text-reader-B" href={initial.books[1].url}>{initial.books[1].name}</a></p>
     </div>
+    <h3>Qué aporta a la puntuación</h3>
+    <p>Hasta seis palabras compartidas, ordenadas por su aportación. Los recuentos corresponden al par seleccionado. Cada aporte se expresa en puntos de la escala de 0 a 100 y se calcula multiplicando los dos pesos normalizados por 100.</p>
+    <p id="text-explanation-status" role="status"></p>
+    <div id="text-explanation" hidden>
+      <table class="text-contributions">
+        <caption>Palabras compartidas con mayor aporte</caption>
+        <thead><tr><th scope="col">Palabra</th><th scope="col">En A</th><th scope="col">En B</th><th scope="col">Puntos</th></tr></thead>
+        <tbody id="text-shared"></tbody>
+      </table>
+      <p>Resto de la puntuación (total menos los aportes mostrados): <strong id="text-remainder"></strong> puntos.</p>
+      <details>
+        <summary>Diferencias léxicas del par</summary>
+        <p>Hasta tres palabras de mayor peso presentes solo en uno de los dos libros, con su recuento en ese libro.</p>
+        <p>Solo en A: <span id="text-only-A"></span></p>
+        <p>Solo en B: <span id="text-only-B"></span></p>
+      </details>
+    </div>
     <noscript>Activa JavaScript para cambiar de edición o consultar un par con los selectores. La tabla de Torres Amat muestra todas sus puntuaciones.</noscript>
   </section>
   <h2>Mapa de calor</h2>

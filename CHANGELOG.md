@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.2
+
+- Added ranked word contributions, counts, remainder and optional lexical differences for selected textual comparisons. See [release notes](releases/v0.10.2.md).
+
 ## v0.10.1
 
 - Added a public textual similarity heatmap for both editions, pending Dot approval. See [release notes](releases/v0.10.1.md).

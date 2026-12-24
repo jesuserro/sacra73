@@ -192,3 +192,18 @@ footer p { margin: .35rem 0; }
   .lexical-terms { padding-left: 1.5rem; }
   .lexical-terms li { overflow-wrap: anywhere; }
   .lexical-terms li span + span { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.text-contributions {
+  width: 100%;
+  table-layout: fixed;
+  text-align: right;
+}
+.text-contributions caption, .text-contributions :is(th, td):first-child {
+  text-align: left;
+}
+.text-contributions th:first-child {
+  width: 42%;
+}
+.text-contributions :is(th, td), #text-explanation details {
+  overflow-wrap: anywhere;
+}

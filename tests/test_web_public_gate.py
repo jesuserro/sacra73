@@ -44,8 +44,10 @@ PUBLISHED = {
     "src/public-site/assets/similarity.js",
     "src/public-site/assets/text-similarity.js",
     "src/text-similarity-page.astro",
+    "src/text-similarity-data.ts",
     "src/text-similarity.ts",
     "test/text-similarity.mjs",
+    "test/text-explanation-browser.mjs",
     "test/similarity.mjs",
     "src/citation.ts",
     "src/deep.css",
@@ -562,3 +564,23 @@ def test_v0101_textual_similarity_scope_pending() -> None:
     assert similarity["books_per_edition"] == 73
     assert similarity["cells_per_edition"] == 5329
     assert similarity["unordered_distinct_pairs_per_edition"] == 2628
+
+
+def test_v0102_comparison_scope_pending() -> None:
+    base = json.loads((ROOT / "releases/v0.10.1.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.2.json").read_bytes())
+    assert candidate["software_version"] == "0.10.2"
+    assert candidate["datasets"] == base["datasets"]
+    similarity = candidate["study_web"]["public_site"]["text_similarity"]
+    explanation = similarity.pop("explanation")
+    assert candidate["study_web"] == base["study_web"]
+    record = (ROOT / "releases" / explanation.pop("scope_record")).read_bytes()
+    assert hashlib.sha256(record).hexdigest() == explanation.pop("scope_sha256")
+    assert explanation == json.loads(record)
+    assert explanation["status"].startswith("pending Dot")
+    for key in ("method", "sources", "rights", "route", "default_edition"):
+        assert explanation[key] == similarity[key]
+    assert explanation["unordered_pairs_per_edition_including_diagonal"] == 2701
+    assert explanation["assets"] == [
+        explanation["route"] + edition + ".json" for edition in ("torres", "webc")
+    ]

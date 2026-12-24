@@ -6,7 +6,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const { chromium } = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
+const imported = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
+const chromium = imported.chromium ?? imported.default?.chromium;
 const site = process.env.S73_TEST_SITE;
 const tracker = await readFile(process.env.S73_UMAMI_TRACKER);
 const prod = 'https://sacra73.com';
