@@ -68,6 +68,8 @@ PUBLISHED = {
     "src/pages/search/[edition]/[kind].json.ts",
     "src/pages/version.json.ts",
     "src/preview.ts",
+    "src/PrivacyPreferences.astro",
+    "src/privacy-page.astro",
     "src/profile.ts",
     "src/public-site/assets/analytics.js",
     "src/public-corpus.ts",
@@ -451,7 +453,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 154
+    assert profile["pages"] == 155
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -554,7 +556,7 @@ def test_v0101_textual_similarity_scope_pending() -> None:
     web = candidate["study_web"]
     public = web["public_site"]
     similarity = public.pop("text_similarity")
-    assert public["html_pages"] == profiles()["public"]["pages"] == 154
+    assert public["html_pages"] == 154
     public["html_pages"] = 153
     assert web == previous["study_web"]
     record = (ROOT / "releases" / similarity.pop("scope_record")).read_bytes()
@@ -650,3 +652,24 @@ def test_v0106_only_changes_engineering_release_metadata() -> None:
         "software_version": "0.10.6",
         "release_kind": "engineering only",
     }
+
+
+def test_v0107_public_privacy_only() -> None:
+    base = json.loads((ROOT / "releases/v0.10.6.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.7.json").read_bytes())
+    public = candidate["study_web"]["public_site"]
+    assert candidate["software_version"] == "0.10.7"
+    assert public["html_pages"] == profiles()["public"]["pages"] == 155
+    assert public.pop("privacy")["route"] == "/privacidad/"
+    assert "/privacidad/" not in public["analytics"]["sections"]
+    previous = base["study_web"]["public_site"]
+    assert public["analytics"]["consent"] == previous["analytics"]["consent"].replace(
+        "withdrawal in footer;", "withdrawal in footer and on /privacidad/;"
+    )
+    public["analytics"]["consent"] = previous["analytics"]["consent"]
+    public["html_pages"] -= 1
+    candidate["software_version"] = base["software_version"]
+    assert candidate == base
+    config = (WEB / "astro.config.mjs").read_text(encoding="utf-8")
+    assert "'/privacidad/': './src/privacy-page.astro'" in config
+    assert not (WEB / "src/pages/privacidad").exists()

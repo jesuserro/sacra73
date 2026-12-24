@@ -15,8 +15,9 @@
     : path === '/atlas/conexiones/' ? ['/atlas/conexiones/', 'Conexiones bíblicas']
     : path === '/atlas/huellas-lexicas/' ? ['/atlas/huellas-lexicas/', 'Huellas léxicas']
     : path === '/atlas/similitud-textual/' ? ['/atlas/similitud-textual/', 'Similitud textual'] : null;
+  const privacy = path === '/privacidad/';
   if (document.documentElement.dataset.s73Mode !== 'public' ||
-      location.origin !== 'https://sacra73.com' || window.top !== window || !section) return;
+      location.origin !== 'https://sacra73.com' || window.top !== window || (!section && !privacy)) return;
 
   const notice = document.getElementById('analytics-notice');
   const accept = document.getElementById('analytics-accept');
@@ -65,7 +66,7 @@
 
   // Native Umami hook: only synchronous, locally initiated events may pass.
   // Construct all fields again from constants, never forwarding tracker context.
-  window.s73BeforeSend = (type, payload) => {
+  if (section) window.s73BeforeSend = (type, payload) => {
     if (!allowed() || type !== 'event' || !pending || payload.name !== pending.name) return null;
     const clean = { website, hostname: 'sacra73.com', url: section[0], title: section[1] };
     if (pending.name === 'download' && materials.has(pending.material)) {
@@ -90,7 +91,7 @@
   }
 
   function start() {
-    if (!allowed()) return;
+    if (!section || !allowed()) return;
     if (loaded) {
       if (!pageview) {
         pageview = true;
@@ -121,7 +122,7 @@
     const saved = choice();
     const available = !blocked() && !storageFailed;
     notice.hidden = !available || saved === 'accepted' || saved === 'declined';
-    change.hidden = !available;
+    change.hidden = !available || (privacy && !notice.hidden);
     const consented = available && saved === 'accepted';
     const message = consented ? 'Estadísticas aceptadas.' : 'Estadísticas desactivadas.';
     if (status.textContent !== message) status.textContent = message;
@@ -139,15 +140,10 @@
       storageFailed = true;
     }
     refresh();
-    if (fromNotice) document.getElementById('main').focus({ preventScroll: true });
+    if (fromNotice && privacy && !change.hidden) change.focus();
+    else if (fromNotice) document.getElementById('main').focus({ preventScroll: true });
   }
 
-  notice.querySelector('a').addEventListener('click', event => {
-    event.preventDefault();
-    const privacy = document.getElementById('privacy');
-    privacy.open = true;
-    privacy.querySelector('summary').focus();
-  });
   accept.addEventListener('click', event => {
     if (event.isTrusted && !blocked() && !storageFailed) save('accepted');
   });
@@ -157,6 +153,7 @@
       save('declined');
     } else {
       notice.hidden = false;
+      if (privacy) change.hidden = true;
       accept.focus();
     }
   });

@@ -1,0 +1,11 @@
+---
+const { inline = false } = Astro.props;
+---
+<section id="analytics-notice" class:list={['analytics-notice', { 'analytics-card': !inline }]} aria-label="Estadísticas opcionales" hidden>
+  {!inline && <p>Con tu permiso, Umami cuenta las visitas por sección y los clics en tres descargas. Tu elección dura 180 días. <a href="/privacidad/">Privacidad y estadísticas</a></p>}
+  <div class="analytics-actions">
+    <button type="button" class="button" id="analytics-accept">Aceptar</button>
+    <button type="button" class="button" id="analytics-decline">Rechazar</button>
+  </div>
+</section>
+<p><span id="analytics-status" role="status">Estadísticas desactivadas.</span> <button type="button" class="button" id="analytics-change" hidden>Cambiar elección</button></p>

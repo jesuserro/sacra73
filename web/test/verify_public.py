@@ -20,13 +20,15 @@ from verify_indexes import Tree
 
 WEB = Path(__file__).resolve().parents[1]
 PROFILE = json.loads((WEB / 'profiles.json').read_bytes())['public']
-EXTERNAL = {
+PRIVACY_LINKS = {
     'mailto:hello@jesuserro.com',
     'https://www.aepd.es/',
     'https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en',
     'https://vercel.com/legal/privacy-notice',
     'https://vercel.com/docs/security/compliance',
     'https://neon.com/security',
+}
+EXTERNAL = PRIVACY_LINKS | {
     'https://ebible.org/eng-web-c/copyright.htm',
     'https://github.com/jesuserro/sacra73/releases/tag/v0.3.0',
     'https://github.com/jesuserro/sacra73/releases/tag/v0.6.19',
@@ -642,7 +644,7 @@ def main():
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
-    paths = {textual_path, 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'version.json'}
+    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.add(f'atlas/similitud-textual/{edition}.json')
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
@@ -675,7 +677,14 @@ def main():
         elif path.endswith('.html'):
             page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html', textual_page=path == textual_path)
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
-            assert set(page.links) >= EXTERNAL, path
+            privacy = path == 'privacidad/index.html'
+            assert EXTERNAL - PRIVACY_LINKS <= set(page.links), path
+            assert set(page.links) & PRIVACY_LINKS == (PRIVACY_LINKS if privacy else set()), path
+            assert page.links.count('/privacidad/') == (1 if privacy else 2), path
+            assert ('id="privacy"' in raw) == privacy
+            assert ('Responsable: Jesús Erro' in raw) == privacy
+            assert ('analytics-card' in raw) != privacy
+            assert {'analytics-notice', 'analytics-change', 'analytics-status', 'analytics-accept', 'analytics-decline'} <= page.ids
             assert page.links.count('/atlas/') == (2 if path in (textual_path, 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
@@ -686,7 +695,7 @@ def main():
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-    assert len(pages) == PROFILE['pages'] == 154
+    assert len(pages) == PROFILE['pages'] == 155
     pages.pop('/read/')
     assert all('/read/' not in page.links for page in pages.values())
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
@@ -857,7 +866,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 154 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 155 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

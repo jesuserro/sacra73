@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.7
+
+- Added a compact consent card with equal choices and a public privacy page with preference controls. See [release notes](releases/v0.10.7.md).
+
 ## v0.10.6
 
 - Added HEC wake notifications for completed Check runs through the pinned DevXKit workflow. See [release notes](releases/v0.10.6.md).
