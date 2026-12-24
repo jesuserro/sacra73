@@ -17,6 +17,7 @@ const publicRoutes = {
   '/search/[edition]/[kind].json': './src/pages/search/[edition]/[kind].json.ts',
   '/version.json': './src/pages/version.json.ts',
   '/home-search.js': './src/public-search.ts',
+  '/continuity.js': './src/public-continuity.ts',
 };
 
 export default defineConfig({

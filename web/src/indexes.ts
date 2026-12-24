@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { execFileSync } from 'node:child_process';
-import { catalogue, witnesses, bookUrl } from './study';
+import { catalogue, witnesses, bookUrl, chapterId } from './study';
 import { pinnedJson, profile, publicMode } from './profile';
 
 export type IndexNode = {
@@ -39,8 +39,12 @@ function range(locators: string[]) {
 }
 
 type Reference = { id: string; parent: string | null; titles: { es: string }; native_locators: string[] };
+function canonicalRows(): Reference[] {
+  return pinnedJson(publicMode ? 'S73_PUBLIC_REFERENCE' : 'S73_CANONICAL_OUTLINE');
+}
+
 export function canonicalIndex(): IndexNode[] {
-  const rows: Reference[] = pinnedJson(publicMode ? 'S73_PUBLIC_REFERENCE' : 'S73_CANONICAL_OUTLINE');
+  const rows = canonicalRows();
   const nodes = new Map<string, IndexNode>();
   const roots: IndexNode[] = [];
   for (const row of rows) {
@@ -65,6 +69,26 @@ export function canonicalIndex(): IndexNode[] {
     throw new Error('Unexpected canonical outline');
   }
   return roots;
+}
+
+export function canonicalTargets() {
+  const targets = new Map<string, string | undefined>();
+  const ranges = new Map<string, string | undefined>();
+  const setKey = (locators: string[]) => JSON.stringify([...new Set(locators)].sort());
+  for (const row of canonicalRows()) {
+    const href = unit(row.native_locators[0]).href;
+    const key = setKey(row.native_locators);
+    // Shared starts and duplicate complete ranges cannot identify one node.
+    targets.set(href, targets.has(href) ? undefined : row.id);
+    ranges.set(key, ranges.has(key) ? undefined : row.id);
+  }
+  for (const [code, book] of witnesses.webc) {
+    for (const chapter of book.chapters) {
+      const locators = [...chapter.verses, ...chapter.structural].map(unit => unit.locator);
+      targets.set(bookUrl('webc', code) + '#' + chapterId(chapter.label), ranges.get(setKey(locators)));
+    }
+  }
+  return targets;
 }
 
 type NativeSection = { id: string; kind: string; position: number; parent_position: number | null };

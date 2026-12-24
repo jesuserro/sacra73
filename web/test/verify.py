@@ -72,7 +72,7 @@ class Page(HTMLParser):
         if tag == "script":
             assert (self.home and attrs == {"src": "/home-search.js", "defer": None}) or (
                 self.explore and attrs == {"src": "/explore.js", "defer": None}
-            )
+            ) or attrs == {"src": "/continuity.js", "defer": None}
             self.scripts.append(attrs["src"])
             self.in_script = True
         if tag == "link":
@@ -223,8 +223,9 @@ def main():
     assert catalogue[45:51] == ["MAL", "MAT", "MRK", "LUK", "JHN", "ACT"]
     for route, page in pages.items():
         csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-        assert page.csp == csp + ("; script-src 'self'; connect-src 'self'" if route == "/" else "; script-src 'self'" if route == "/explore/" else "")
-        assert page.scripts == (["/home-search.js"] if route == "/" else ["/explore.js"] if route == "/explore/" else [])
+        continuity = route == "/deep/" or route.startswith("/read/webc/")
+        assert page.csp == csp + ("; script-src 'self'; connect-src 'self'" if route == "/" else "; script-src 'self'" if route == "/explore/" or continuity else "")
+        assert page.scripts == (["/home-search.js"] if route == "/" else ["/explore.js"] if route == "/explore/" else ["/continuity.js"] if continuity else [])
         assert page.site_links == [
             (prefix, "page" if prefix == route else "location"
              if prefix != "/" and (route.startswith(prefix) or
@@ -285,7 +286,7 @@ def main():
               if path.is_file() and path.suffix != ".html"}
     stylesheets = {href.removeprefix("/") for page in pages.values() for href in page.stylesheets}
     assert all(path.startswith("_astro/") and path.endswith(".css") for path in stylesheets)
-    assert assets == stylesheets | {"home-search.js", "explore.js", "version.json"} | {
+    assert assets == stylesheets | {"home-search.js", "explore.js", "continuity.js", "version.json"} | {
         f"search/{edition}/{kind}.json" for edition in ("torres", "webc")
         for kind in ("index", "text")
     }

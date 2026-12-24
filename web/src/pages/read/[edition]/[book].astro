@@ -3,14 +3,18 @@ import Study from '../../../layouts/Study.astro';
 import { publicMode } from '../../../profile';
 import { catalogue, editions, editionKeys, witnesses, bookUrl, chapterId } from '../../../study';
 import type { Edition } from '../../../study';
+import { canonicalTargets } from '../../../indexes';
 
 export function getStaticPaths() {
+  const targets = canonicalTargets();
   return editionKeys.flatMap(edition => catalogue.map(meta => ({
     params: { edition, book: meta.code.toLowerCase() },
-    props: { edition, meta, book: witnesses[edition].get(meta.code)! },
+    props: { edition, meta, book: witnesses[edition].get(meta.code)!, targets },
   })));
 }
-const { edition, meta, book } = Astro.props;
+const { edition, meta, book, targets } = Astro.props;
+const readerUrl = bookUrl(edition, meta.code);
+const target = (locator: string) => edition === 'webc' ? targets.get(readerUrl + '#' + locator) : undefined;
 const info = editions[edition as Edition];
 const other = edition === 'torres' ? 'webc' : 'torres';
 const index = catalogue.findIndex(item => item.code === meta.code);
@@ -21,6 +25,7 @@ const otherBook = witnesses[other].get(meta.code)!;
 const nativeOf = { [edition]: book.native, [other]: otherBook.native } as Record<Edition, string>;
 ---
 <Study title={`${publicMode ? meta.es : name} · ${info.name}`}>
+  {edition === 'webc' && <script is:inline src="/continuity.js" defer></script>}
   <a class="back" href={`/deep/#book-${meta.code.toLowerCase()}`}>{publicMode ? "← Los 73 libros" : "← All 73 books"}</a>
   <p class="eyebrow">{info.name} · {info.revision}</p>
   <h1 lang={publicMode ? "es" : info.lang}>{publicMode ? meta.es : name}</h1>
@@ -42,10 +47,10 @@ const nativeOf = { [edition]: book.native, [other]: otherBook.native } as Record
       const byLocator = new Map(units.map(unit => [unit.locator, unit]));
       const ordered = chapter.order ? chapter.order.map(locator => byLocator.get(locator)!) : units;
       return (
-      <section class="chapter" id={chapterId(chapter.label)}>
+      <section class="chapter" id={chapterId(chapter.label)} data-index-target={target(chapterId(chapter.label))}>
         <div class="chapter-header"><h2 lang={publicMode ? "es" : info.lang}>{publicMode || edition === 'torres' ? 'Capítulo' : 'Chapter'} {chapter.label}</h2><a href="#chapters" lang={publicMode ? "es" : "en"}>{publicMode ? "Capítulos ↑" : "Chapters ↑"}</a></div>
         {!publicMode && chapter.structural.length > 0 && <p class="muted" lang="en">Native structural units</p>}
-        {ordered.map(unit => !('label' in unit) ? <p class="structural" id={unit.locator}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p> : <p class="verse" id={unit.locator}><a class="verse-number" href={`#${unit.locator}`} aria-label={`${unit.locator} ${publicMode ? "enlace permanente" : "permalink"}`}>{unit.label}</a><span class="wording">{unit.wording}</span></p>)}
+        {ordered.map(unit => !('label' in unit) ? <p class="structural" id={unit.locator} data-index-target={target(unit.locator)}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p> : <p class="verse" id={unit.locator} data-index-target={target(unit.locator)}><a class="verse-number" href={`#${unit.locator}`} aria-label={`${unit.locator} ${publicMode ? "enlace permanente" : "permalink"}`}>{unit.label}</a><span class="wording">{unit.wording}</span></p>)}
       </section>
     ); })}
   </article>

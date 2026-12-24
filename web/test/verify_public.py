@@ -105,6 +105,7 @@ class Page(HTMLParser):
         self.links = []
         self.scripts = []
         self.units = []
+        self.index_targets = {}
         self.chapters = []
         self.capture = None
         self.book_order = []
@@ -144,7 +145,7 @@ class Page(HTMLParser):
         if not self.textual_page and tag == 'td' and 'data-score' in attrs:
             self.sim_cells.append(attrs)
         if tag == 'script':
-            assert attrs in ({'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None})
+            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             assert attrs.get('rel') == 'stylesheet'
@@ -176,6 +177,9 @@ class Page(HTMLParser):
         cls = attrs.get('class')
         if cls == 'chapter':
             self.chapters.append(identifier)
+        if 'data-index-target' in attrs:
+            assert (tag, cls) in {('p', 'structural'), ('p', 'verse'), ('section', 'chapter')}
+            self.index_targets[identifier] = attrs['data-index-target']
         if tag == 'p' and cls in {'structural', 'verse'}:
             self.units.append({'locator': identifier, 'wording': '', 'label': '', 'kind': '', 'class': cls})
         if self.units and cls in {'wording', 'verse-number'}:
@@ -638,7 +642,7 @@ def main():
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
-    paths = {textual_path, 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
+    paths = {textual_path, 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.add(f'atlas/similitud-textual/{edition}.json')
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
@@ -647,6 +651,7 @@ def main():
     styles = {path for path in files if re.fullmatch(r'_astro/Study\.[\w-]+\.css', path)}
     assert len(styles) == 1 and files == paths | styles, sorted(files ^ (paths | styles))
     assert not any(path.is_symlink() for path in root.rglob('*'))
+    assert (root / 'continuity.js').read_bytes() == (WEB / 'public/continuity.js').read_bytes()
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
     assert (root / 'similarity.js').read_bytes() == (WEB / 'src/public-site/assets/similarity.js').read_bytes()
@@ -674,7 +679,10 @@ def main():
             assert page.links.count('/atlas/') == (2 if path in (textual_path, 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
-            assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
+            if path == 'deep/index.html' or path.startswith('read/webc/'):
+                assert page.scripts == ['/analytics.js', '/continuity.js']
+            else:
+                assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
@@ -802,6 +810,27 @@ def main():
     assert check_edition('torres', torres_chapters_of) == 35807
     tree = Tree(root / 'deep/index.html').nodes
     assert list(tree) == [row['id'] for row in reference] and len(tree) == 3401
+    starts = Counter(row['native_locators'][0] for row in reference)
+    expected_targets = defaultdict(dict)
+    for row in reference:
+        start = row['native_locators'][0]
+        if starts[start] == 1:
+            code = locators[start]['book'].lower()
+            expected_targets[f'/read/webc/{code}/'][start] = row['id']
+    ranges = defaultdict(list)
+    for row in reference:
+        ranges[frozenset(row['native_locators'])].append(row['id'])
+    chapter_matches = 0
+    for code, chapters in books.items():
+        for label, units in chapters.items():
+            matches = ranges[frozenset(unit['locator'] for unit in units)]
+            if len(matches) == 1:
+                expected_targets[f'/read/webc/{code.lower()}/']['chapter-' + label] = matches[0]
+                chapter_matches += 1
+    assert chapter_matches == 558
+    assert sum(count == 1 for count in starts.values()) == 2262
+    for url, page in pages.items():
+        assert page.index_targets == expected_targets[url], url
     parents = {row['parent'] for row in reference}
     for row in reference:
         node = tree[row['id']]

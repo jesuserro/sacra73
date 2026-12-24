@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
+import { checkContinuity } from './continuity.mjs';
 import { pathToFileURL } from 'node:url';
 const imported = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
 const chromium = imported.chromium ?? imported.default?.chromium;
@@ -32,10 +33,15 @@ const downloads = {
   'reference-outline-es': 'v0.6.19/reference-outline.json',
   'reference-outline-es-sha256sums': 'v0.6.19/v0.6.19-reference-SHA256SUMS',
 };
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  args: ['--disable-background-networking'],
+});
+const intercept = page => page.route('**/*', route =>
+  route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    const page = await browser.newPage({ viewport });
+    const page = await browser.newPage({ viewport, serviceWorkers: 'block' });
+    await intercept(page);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const noOverflow = async () => assert.equal(
@@ -173,7 +179,7 @@ try {
         .getByRole('link', { name: 'Índice canónico' }).getAttribute('aria-current'), 'location');
       await page.locator('a.back').click();
       await page.waitForURL(`${base}/deep/#book-${code}`);
-      assert.equal(await page.locator(`#book-${code}`).isVisible(), true);
+      await page.locator(`#book-${code} .index-editions`).waitFor();
     }
     assert.equal(await page.locator('.index-reading[href^="/read/torres/"]').count(), 0);
     const root = page.locator('[data-index-node="s73.ref.gen"]');
@@ -188,6 +194,8 @@ try {
     await page.waitForURL(base + href);
     assert.equal(await page.evaluate(() => Boolean(document.getElementById(location.hash.slice(1)))), true);
     await noOverflow();
+
+    await checkContinuity(page, base);
 
     // Structural atlas: one shared nav link, 73 compact cards in canonical order, no extra requests.
     await page.goto(base + '/deep/');
@@ -349,7 +357,8 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
     // Without JavaScript: the no-script home link, the /read/ alias and the whole-book links still work.
-    const noScript = await browser.newPage({ viewport, javaScriptEnabled: false });
+    const noScript = await browser.newPage({ viewport, javaScriptEnabled: false, serviceWorkers: 'block' });
+    await intercept(noScript);
     await noScript.goto(base + '/');
     await noScript.getByRole('link', { name: 'leer por libro y edición' }).click();
     await noScript.waitForURL(base + '/deep/');
@@ -358,8 +367,11 @@ try {
     await noScript.locator('#book-psa > summary').click();
     await noScript.getByRole('link', { name: 'Salmos completo · WEBC (EN)', exact: true }).click();
     await noScript.waitForURL(base + '/read/webc/psa/');
+    await noScript.goto(base + '/read/webc/psa/#chapter-4');
     await noScript.locator('a.back').click();
     await noScript.waitForURL(base + '/deep/#book-psa');
+    await noScript.locator('#book-psa > summary').press('Enter');
+    assert(await noScript.locator('#book-psa .index-editions').isVisible());
     await noScript.close();
     console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, /read/ alias, 73x2 root edition links and back anchors, no-JS paths, 4-level WEBC index and anchors, structural atlas, similarity and 102 connections (jump, evidence, WEBC anchor, no overflow) passed.`);
   }

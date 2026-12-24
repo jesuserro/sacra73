@@ -22,6 +22,7 @@ PUBLISHED = {
     "package.json",
     "profiles.json",
     "public/home-search.js",
+    "public/continuity.js",
     "public/explore.js",
     "scripts/project_deep.py",
     "scripts/project_editorial.py",
@@ -71,6 +72,7 @@ PUBLISHED = {
     "src/public-site/assets/analytics.js",
     "src/public-corpus.ts",
     "src/public-search.ts",
+    "src/public-continuity.ts",
     "src/study.css",
     "src/study.ts",
     "test/browser.mjs",
@@ -85,6 +87,7 @@ PUBLISHED = {
     "test/verify.py",
     "test/verify_public.py",
     "test/public-browser.mjs",
+    "test/continuity.mjs",
     "test/analytics-browser.mjs",
     "test/atlas.mjs",
     "test/public-profile.mjs",
@@ -621,3 +624,17 @@ def test_v0104_unified_index_only_changes_reader_entry() -> None:
     assert 'href="/read/"' not in layout and ">Leer<" not in layout
     alias = (WEB / "src/pages/read/index.astro").read_text(encoding="utf-8")
     assert 'http-equiv="refresh"' in alias and "<script" not in alias
+
+
+def test_v0105_only_changes_reader_continuity() -> None:
+    base = json.loads((ROOT / "releases/v0.10.4.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.5.json").read_bytes())
+    assert candidate["software_version"] == "0.10.5"
+    assert candidate["release_kind"] == "reader to canonical index continuity"
+    entry = candidate["study_web"]["public_site"]["reading_entry"]
+    assert entry.pop("return_links")
+    base["software_version"] = candidate["software_version"]
+    base["release_kind"] = candidate["release_kind"]
+    assert entry["legacy_route"].endswith("readers retain their native anchors")
+    entry["legacy_route"] = base["study_web"]["public_site"]["reading_entry"]["legacy_route"]
+    assert candidate == base

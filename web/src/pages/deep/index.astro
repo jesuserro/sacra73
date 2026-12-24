@@ -8,6 +8,7 @@ import { canonicalIndex } from '../../indexes';
 const books = canonicalIndex();
 ---
 <Study title="Índice canónico · Sacra73">
+  <script is:inline src="/continuity.js" defer></script>
   <h1>{publicMode ? "Índice canónico" : "Índices"}</h1>
   {!publicMode && <IndexSelector />}
   {!publicMode && <h2>Sacra73 · Índice canónico</h2>}

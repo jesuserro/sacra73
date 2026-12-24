@@ -7,10 +7,11 @@ const path = Astro.url.pathname;
 const home = path === '/';
 const deepFicha = path.startsWith('/indice-profundo/');
 const explore = path === '/explore/';
+const continuity = path === '/deep/' || path.startsWith('/read/webc/');
 const spanish = publicMode || home || explore || path.startsWith('/deep/') || deepFicha;
 const current = (prefix: string) => path === prefix ? 'page' : path.startsWith(prefix) ? 'location' : undefined;
 const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-  + (publicMode ? "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com" : home ? "; script-src 'self'; connect-src 'self'" : explore ? "; script-src 'self'" : '');
+  + (publicMode ? "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com" : home ? "; script-src 'self'; connect-src 'self'" : explore || continuity ? "; script-src 'self'" : '');
 ---
 <!doctype html>
 <html lang={spanish ? "es" : "en"} data-s73-mode={publicMode ? 'public' : synthetic ? 'synthetic' : undefined}>
