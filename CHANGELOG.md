@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.8
+
+- Added the Sacra73 favicon, Apple touch icon and square logo for home page previews and LinkedIn. See [release notes](releases/v0.10.8.md).
+
 ## v0.10.7
 
 - Added a compact consent card with equal choices and a public privacy page with preference controls. See [release notes](releases/v0.10.7.md).

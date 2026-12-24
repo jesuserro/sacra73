@@ -72,6 +72,10 @@ PUBLISHED = {
     "src/privacy-page.astro",
     "src/profile.ts",
     "src/public-site/assets/analytics.js",
+    "src/public-site/assets/favicon.svg",
+    "src/public-site/assets/favicon-32x32.png",
+    "src/public-site/assets/apple-touch-icon.png",
+    "src/public-site/assets/brand/logo-1024.png",
     "src/public-corpus.ts",
     "src/public-search.ts",
     "src/public-continuity.ts",
@@ -200,8 +204,17 @@ def test_web_tree_is_the_reviewed_publication_list() -> None:
         if path.is_file() and not IGNORED & set(path.relative_to(WEB).parts)
     }
     assert files == PUBLISHED
+    png_sizes = {
+        "src/public-site/assets/favicon-32x32.png": 32,
+        "src/public-site/assets/apple-touch-icon.png": 180,
+        "src/public-site/assets/brand/logo-1024.png": 1024,
+    }
     for name in files:
-        text = (WEB / name).read_text(encoding="utf-8")
+        data = (WEB / name).read_bytes()
+        if name in png_sizes:
+            assert data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR")
+            assert data[16:24] == png_sizes[name].to_bytes(4, "big") * 2
+        text = data.decode("latin-1" if name in png_sizes else "utf-8")
         assert not re.search(r"/home/\w", text), name
         assert ".local/share" not in text, name
         assert "/nix/store" not in text, name
@@ -673,3 +686,17 @@ def test_v0107_public_privacy_only() -> None:
     config = (WEB / "astro.config.mjs").read_text(encoding="utf-8")
     assert "'/privacidad/': './src/privacy-page.astro'" in config
     assert not (WEB / "src/pages/privacidad").exists()
+
+
+def test_v0108_public_brand_only() -> None:
+    base = json.loads((ROOT / "releases/v0.10.7.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.8.json").read_bytes())
+    assert candidate["software_version"] == "0.10.8"
+    assert candidate["study_web"]["public_site"].pop("brand") == {
+        "favicon": "/favicon.svg",
+        "fallback": "/favicon-32x32.png",
+        "apple_touch_icon": "/apple-touch-icon.png",
+        "logo": "/brand/logo-1024.png",
+        "home_og_image": "https://sacra73.com/brand/logo-1024.png",
+    }
+    assert candidate == {**base, "software_version": "0.10.8"}

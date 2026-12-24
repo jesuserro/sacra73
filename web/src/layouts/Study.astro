@@ -12,7 +12,7 @@ const continuity = path === '/deep/' || path.startsWith('/read/webc/');
 const spanish = publicMode || home || explore || path.startsWith('/deep/') || deepFicha;
 const current = (prefix: string) => path === prefix ? 'page' : path.startsWith(prefix) ? 'location' : undefined;
 const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-  + (publicMode ? "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com" : home ? "; script-src 'self'; connect-src 'self'" : explore || continuity ? "; script-src 'self'" : '');
+  + (publicMode ? "; img-src 'self'; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com" : home ? "; script-src 'self'; connect-src 'self'" : explore || continuity ? "; script-src 'self'" : '');
 ---
 <!doctype html>
 <html lang={spanish ? "es" : "en"} data-s73-mode={publicMode ? 'public' : synthetic ? 'synthetic' : undefined}>
@@ -22,6 +22,12 @@ const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'non
     <meta name="robots" content={publicMode ? "index, follow" : "noindex, nofollow, noarchive"} />
     <meta http-equiv="Content-Security-Policy" content={csp} />
     {publicMode && <meta name="referrer" content="no-referrer" />}
+    {publicMode && <>
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+      <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+      {home && <meta property="og:image" content="https://sacra73.com/brand/logo-1024.png" />}
+    </>}
     {publicMode && <script is:inline src="/analytics.js" defer></script>}
     {(synthetic || publicMode) && <meta name="s73-build" content={publicMode ? "public" : "synthetic"} />}
     {home && preview && <meta name="s73-preview" content={markerContent(preview)} />}

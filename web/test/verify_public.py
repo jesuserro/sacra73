@@ -112,6 +112,8 @@ class Page(HTMLParser):
         self.capture = None
         self.book_order = []
         self.meta = {}
+        self.icons = []
+        self.og_images = []
         self.csp = None
         self.downloads = []
         self.atlas = []
@@ -136,6 +138,8 @@ class Page(HTMLParser):
             assert attrs == {'lang': 'es', 'data-s73-mode': 'public'}
         if tag == 'meta' and 'name' in attrs:
             self.meta[attrs['name']] = attrs['content']
+        if tag == 'meta' and attrs.get('property') == 'og:image':
+            self.og_images.append(attrs['content'])
         if tag == 'meta' and attrs.get('http-equiv') == 'Content-Security-Policy':
             self.csp = attrs['content']
         if tag == 'table' and identifier == 'similarity-matrix':
@@ -150,7 +154,10 @@ class Page(HTMLParser):
             assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
-            assert attrs.get('rel') == 'stylesheet'
+            if attrs.get('rel') in ('icon', 'apple-touch-icon'):
+                self.icons.append(attrs)
+            else:
+                assert attrs.get('rel') == 'stylesheet'
         if 'data-s73-download' in attrs:
             assert tag == 'a' and set(attrs) == {'href', 'data-s73-download'}, attrs
             self.downloads.append((attrs['data-s73-download'], attrs['href']))
@@ -645,6 +652,8 @@ def main():
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
     paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'version.json'}
+    brand = {'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'brand/logo-1024.png'}
+    paths.update(brand)
     for edition in ('torres', 'webc'):
         paths.add(f'atlas/similitud-textual/{edition}.json')
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
@@ -662,12 +671,15 @@ def main():
     forbidden = ('Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]', 'iiif', 'archive.org', 'scarica',
                  '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD',
                  's73.alt.', 'S73_PUBLIC_')
-    for path in files:
+    for path in brand:
+        assert (root / path).read_bytes() == (WEB / 'src/public-site/assets' / path).read_bytes(), path
+    for path in files - {name for name in brand if name.endswith('.png')}:
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
         if path == 'read/index.html':
             # Compatibility alias only: static refresh plus a plain no-JS link, no scripts or analytics.
             legacy = pages['/read/'] = Page(root / path)
+            assert not legacy.icons and not legacy.og_images
             assert legacy.meta == {'viewport': 'width=device-width, initial-scale=1', 'robots': 'noindex, follow',
                                    'referrer': 'no-referrer', 's73-build': 'public'}, legacy.meta
             assert legacy.csp == "default-src 'none'; base-uri 'none'; form-action 'none'"
@@ -677,6 +689,12 @@ def main():
         elif path.endswith('.html'):
             page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html', textual_page=path == textual_path)
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
+            assert page.icons == [
+                {'rel': 'icon', 'type': 'image/png', 'sizes': '32x32', 'href': '/favicon-32x32.png'},
+                {'rel': 'icon', 'type': 'image/svg+xml', 'sizes': 'any', 'href': '/favicon.svg'},
+                {'rel': 'apple-touch-icon', 'sizes': '180x180', 'href': '/apple-touch-icon.png'},
+            ], path
+            assert page.og_images == (['https://sacra73.com/brand/logo-1024.png'] if path == 'index.html' else []), path
             privacy = path == 'privacidad/index.html'
             assert EXTERNAL - PRIVACY_LINKS <= set(page.links), path
             assert set(page.links) & PRIVACY_LINKS == (PRIVACY_LINKS if privacy else set()), path
@@ -694,7 +712,7 @@ def main():
                 assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-                                "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
+                                "; img-src 'self'; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
     assert len(pages) == PROFILE['pages'] == 155
     pages.pop('/read/')
     assert all('/read/' not in page.links for page in pages.values())
