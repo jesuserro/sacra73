@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.6
+
+- Added HEC wake notifications for completed Check runs through the pinned DevXKit workflow. See [release notes](releases/v0.10.6.md).
+
 ## v0.10.5
 
 - Opened canonical index paths from reader links and added exact WEBC return targets for unique native starts and full chapter matches. See [release notes](releases/v0.10.5.md).

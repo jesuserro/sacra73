@@ -3,3 +3,7 @@ name = "Sacra73"
 
 [devxkit.agent.validation]
 commands = ["make check"]
+
+[devxkit.delivery.sentinel]
+name = "check"
+app_id = 15368

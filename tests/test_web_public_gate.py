@@ -640,3 +640,13 @@ def test_v0105_only_changes_reader_continuity() -> None:
         "legacy_route"
     ]
     assert candidate == base
+
+
+def test_v0106_only_changes_engineering_release_metadata() -> None:
+    base = json.loads((ROOT / "releases/v0.10.5.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.6.json").read_bytes())
+    assert candidate == {
+        **base,
+        "software_version": "0.10.6",
+        "release_kind": "engineering only",
+    }
