@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.1
+
+- Added a public textual similarity heatmap for both editions, pending Dot approval. See [release notes](releases/v0.10.1.md).
+
 ## v0.10.0
 
 - Added per-edition lexical fingerprints for 73 books each, pending Dot approval. See [release notes](releases/v0.10.0.md).

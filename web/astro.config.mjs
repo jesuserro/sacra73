@@ -8,6 +8,7 @@ const publicRoutes = {
   '/read/': './src/pages/read/index.astro',
   '/read/[edition]/[book]': './src/pages/read/[edition]/[book].astro',
   '/deep/': './src/pages/deep/index.astro',
+  '/atlas/similitud-textual/': './src/text-similarity-page.astro',
   '/atlas/similitud/': './src/similarity-page.astro',
   '/atlas/conexiones/': './src/connections-page.astro',
   '/atlas/huellas-lexicas/': './src/lexical-page.astro',

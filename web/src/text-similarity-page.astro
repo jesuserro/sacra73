@@ -1,0 +1,84 @@
+---
+import Study from './layouts/Study.astro';
+import { catalogue, editions, editionKeys, witnesses, bookUrl } from './study';
+import { frequencies } from './lexical';
+import { METHOD, textSimilarity } from './text-similarity';
+import scope from '../../releases/v0.10.1-text-similarity-scope.json';
+
+const sections = editionKeys.map((edition, index) => {
+  const books = catalogue.map(book => {
+    const witness = witnesses[edition].get(book.code)!;
+    return { code: book.code, name: edition === 'torres' ? book.es : book.en,
+      url: bookUrl(edition, book.code), counts: frequencies(witness).forms };
+  });
+  if (books.length !== 73) throw new Error('Textual similarity requires 73 books per edition.');
+  return { edition, books, source: scope.sources[index], matrix: textSimilarity(books.map(b => b.counts)) };
+});
+const initial = sections[0];
+const display = (score: number) => (100 * score).toFixed(1).replace('.', ',');
+const color = (score: number) => `hsl(190 55% ${96 - score * 65}%)`;
+---
+<Study title="Similitud textual">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Similitud textual</h1>
+  <p class="intro">Compara las frecuencias de palabras de dos libros dentro de una misma edición.</p>
+  <section aria-labelledby="text-pair-title">
+    <h2 id="text-pair-title">Comparar dos libros</h2>
+    <div class="similarity-selectors">
+      <label><span id="text-edition-label">Edición</span>
+        <select id="text-edition" aria-labelledby="text-edition-label">
+          <option value="torres" selected>Torres Amat (español)</option>
+          <option value="webc">WEBC (inglés)</option>
+        </select>
+      </label>
+    </div>
+    <div class="similarity-selectors">
+      {['A', 'B'].map((side, i) => <label><span id={`text-book-label-${side}`}>Libro {side}</span>
+        <select id={`text-book-${side}`} aria-labelledby={`text-book-label-${side}`}>
+          {initial.books.map((book, j) => <option value={book.code} selected={j === i}>{book.name}</option>)}
+        </select>
+      </label>)}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="similarity-score"><strong id="text-score">{display(initial.matrix[0][1])}</strong> / 100</p>
+      <p>Leer <a id="text-reader-A" href={initial.books[0].url}>{initial.books[0].name}</a> ·
+        <a id="text-reader-B" href={initial.books[1].url}>{initial.books[1].name}</a></p>
+    </div>
+    <noscript>Activa JavaScript para cambiar de edición o consultar un par con los selectores. La tabla de Torres Amat muestra todas sus puntuaciones.</noscript>
+  </section>
+  <h2>Mapa de calor</h2>
+  <p>Cada edición tiene 5.329 celdas (73 × 73), con 73 diagonales y 2.628 pares distintos sin ordenar. Selecciona una celda o usa los selectores de libros con el teclado. Desplaza la tabla para recorrer los libros en orden canónico.</p>
+  <div class="similarity-legend" aria-label="Escala fija de cero a cien">
+    {[0, 25, 50, 75, 100].map(score => <span><i style={`background:${color(score / 100)}`} aria-hidden="true"></i>{score}</span>)}
+  </div>
+  {sections.map(({ edition, books, source, matrix }) => (
+    <div class="similarity-scroll" tabindex="0" role="region" aria-label={`Mapa desplazable · ${editions[edition].name}`} hidden={edition !== 'torres'}>
+      <table id={`text-matrix-${edition}`} class="text-similarity-matrix" data-edition={edition} data-method={METHOD} data-source-sha256={source.sha256}>
+        <caption class="similarity-caption">Similitud textual · {editions[edition].name}</caption>
+        <thead><tr><th scope="col">Libro</th>{books.map(book => <th scope="col" data-column={book.code} title={book.name} aria-label={book.name}>{book.code}</th>)}</tr></thead>
+        <tbody>{books.map((a, i) => <tr>
+          <th scope="row" data-book={a.code} data-name={a.name} title={a.name}><a href={a.url} aria-label={a.name}>{a.code}</a></th>
+          {books.map((b, j) => {
+            const score = matrix[i][j];
+            return <td data-a={a.code} data-b={b.code} data-score={score}
+              style={`background:${color(score)};color:${score >= .92 ? '#fff' : '#000'}`}
+              title={`${a.name} · ${b.name}: ${display(score)}`}>{display(score)}</td>;
+          })}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  ))}
+  <section class="section">
+    <h2>Método y fuentes</h2>
+    <p><code>{METHOD}</code>. Cada libro completo de versículos numerados constituye un documento. Se reutilizan las palabras Unicode de las huellas léxicas (NFC, minúsculas y acentos conservados), sin reducir palabras a su raíz, traducir ni excluir palabras frecuentes. Las unidades estructurales quedan fuera y los versículos vacíos aportan cero palabras.</p>
+    <p>Dentro de cada edición, DF cuenta los libros que contienen una palabra (N = 73). Para cada palabra presente, TF = 1 + ln(recuento), IDF = ln((1 + 73) / (1 + DF)) + 1. Se calcula el coseno entre vectores TF × IDF normalizados con norma L2. Un vector vacío obtiene cero frente a cualquier vector, incluso frente a sí mismo. Un libro con palabras obtiene 100 frente a sí mismo. Se limitan los pequeños errores de coma flotante al intervalo de 0 a 1 y solo se escala y redondea para mostrar el resultado de 0 a 100.</p>
+    <p>La longitud influye en el vocabulario que aparece en cada libro incluso con la normalización. Las palabras gramaticales siguen influyendo aunque IDF reduzca el peso de las formas extendidas. La puntuación carece de interpretación semántica, teológica o probabilística. Cada tabla usa exclusivamente su propia edición.</p>
+    <p>Estadísticas factuales derivadas bajo CC0-1.0 donde proceda. Código Apache-2.0.</p>
+    {sections.map(({ edition, source }) => <div class="lexical-source" data-text-source={edition}>
+      <h3>{editions[edition].name}</h3>
+      <p>{source.edition} · {source.revision} · {source.release} · {edition === 'webc' ? 'Dominio público (texto); World English Bible es marca de eBible.org' : source.licence}</p>
+      <p>SHA-256 del corpus <code>{source.sha256}</code><br/>SHA-256 del manifiesto <code>{source.manifest_sha256}</code></p>
+    </div>)}
+  </section>
+  <script is:inline src="/text-similarity.js" defer></script>
+</Study>

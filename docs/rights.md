@@ -442,3 +442,11 @@ review of the exact files.
 ## v0.10.0 lexical fingerprints
 
 The [pending scoped record](../releases/v0.10.0-lexical-scope.json) describes compact factual statistics from the two cleared corpora. Dot approval is pending. See [the method](lexical.md).
+
+## v0.10.1 textual similarity
+
+The [pending scope record](../releases/v0.10.1-text-similarity-scope.json)
+covers aggregate scores from the same two pinned public corpora. The site
+adds a Spanish-first HTML route, same-edition reader links and local controls.
+The release archive carries code and documentation only. Dot approval is
+pending. See [the method](text-similarity.md).
