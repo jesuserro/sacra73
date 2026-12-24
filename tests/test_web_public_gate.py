@@ -636,5 +636,7 @@ def test_v0105_only_changes_reader_continuity() -> None:
     base["software_version"] = candidate["software_version"]
     base["release_kind"] = candidate["release_kind"]
     assert entry["legacy_route"].endswith("readers retain their native anchors")
-    entry["legacy_route"] = base["study_web"]["public_site"]["reading_entry"]["legacy_route"]
+    entry["legacy_route"] = base["study_web"]["public_site"]["reading_entry"][
+        "legacy_route"
+    ]
     assert candidate == base
