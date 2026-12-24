@@ -450,3 +450,14 @@ covers aggregate scores from the same two pinned public corpora. The site
 adds a Spanish-first HTML route, same-edition reader links and local controls.
 The release archive carries code and documentation only. Dot approval is
 pending. See [the method](text-similarity.md).
+
+## v0.10.2 explainable textual comparison
+
+The [pending scope record](../releases/v0.10.2-comparison-scope.json) limits
+the two public static JSON assets to computed pair scores, remainders,
+bounded ranked forms, counts and contributions. The assets carry no verse
+wording, excerpts or complete vocabulary distributions. The two existing
+input pins and the source archive scope remain in force. Torres Amat is
+CC0-1.0. WEBC wording is public domain and World English Bible is a trademark
+of eBible.org. Derived facts are CC0-1.0 where permitted and code is Apache-2.0.
+Publication requires Dot approval.

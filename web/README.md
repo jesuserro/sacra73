@@ -155,7 +155,8 @@ all deployed files without adding a route:
 
 The site has a home page, the reader list, 73 Torres Amat and 73 WEBC reader
 pages, the canonical index, the structural atlas, structural similarity, biblical connections,
-lexical fingerprints and textual similarity, four numbered-verse search JSON files, the home
+lexical fingerprints and textual similarity, two edition-local explanation JSON files,
+four numbered-verse search JSON files, the home
 script, the stylesheet and the version marker. The verifier checks all reader
 wording, labels, locators and structural positions against the exact pinned
 sources. Torres Amat is the default edition. Phrase search covers numbered
@@ -177,6 +178,7 @@ loopback and use the existing Playwright installation as described below:
 
 ```sh
 node test/public-browser.mjs
+node test/text-explanation-browser.mjs
 ```
 
 Set `S73_SCREENSHOTS` to a directory outside Git to also save desktop and mobile

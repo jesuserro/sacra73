@@ -480,7 +480,7 @@ def check_text_similarity(path, canon, catalogue, torres_books, numbered):
                 self.region = a
             if tag == 'a' and a.get('id', '').startswith('text-reader-'):
                 self.selected_links[a['id']] = a['href']
-            if tag == 'table':
+            if tag == 'table' and 'data-edition' in a:
                 edition = a['data-edition']
                 assert edition not in self.tables
                 self.table = self.tables[edition] = {
@@ -541,6 +541,21 @@ def check_text_similarity(path, canon, catalogue, torres_books, numbered):
             for code, book in counts.items()
         }
         norms = {code: math.sqrt(math.fsum(weight ** 2 for weight in book.values())) for code, book in weights.items()}
+        normalized = {code: {word: weight / norms[code] for word, weight in book.items()}
+                      for code, book in weights.items()}
+        payload = json.loads(path.with_name(edition + '.json').read_bytes())
+        assert set(payload) == {'schema', 'edition', 'method', 'source', 'pairs'}
+        assert (payload['schema'], payload['edition'], payload['method'], payload['source']) == (
+            's73.sim.text.explanation/1', edition, 's73.sim.text/1', digest)
+        pairs = payload['pairs']
+        assert list(pairs) == [f'{a}:{b}' for i, a in enumerate(canon) for b in canon[i:]]
+        canon_order = {code: i for i, code in enumerate(canon)}
+
+        def tie(word):
+            return word.encode('utf-16-be')
+
+        ranked = {code: sorted(book, key=lambda word: (-book[word], tie(word)))
+                  for code, book in normalized.items()}
         scores = {}
         for (code, name), row in zip(expected_books, table['rows'], strict=True):
             assert row['links'] == [f'/read/{edition}/{code.lower()}/']
@@ -548,18 +563,41 @@ def check_text_similarity(path, canon, catalogue, torres_books, numbered):
                 value = float(cell['data-score'])
                 assert (cell['data-a'], cell['data-b']) == (code, other)
                 assert 0 <= value <= 1
-                left, right = weights[code], weights[other]
-                normalizer = norms[code] * norms[other]
-                expected = math.fsum(left[term] * right[term] for term in left.keys() & right.keys()) / normalizer
-                assert math.isclose(value, expected, rel_tol=0, abs_tol=2e-14), (edition, code, other, value, expected)
                 assert label == f'{100 * value:.1f}'.replace('.', ',')
                 assert cell['title'] == f'{name} · {other_name}: {label}'
                 scores[code, other] = value
+                if canon_order[code] > canon_order[other]:
+                    continue
+                left, right = normalized[code], normalized[other]
+                contributions = {word: left[word] * right[word] * 100 for word in left.keys() & right.keys()}
+                expected = math.fsum(contributions.values())
+                assert math.isclose(value * 100, expected, rel_tol=0, abs_tol=2e-12), (edition, code, other)
+                total, rest, shared, only_a, only_b = pairs[f'{code}:{other}']
+                assert total == value * 100
+                leaders = sorted(contributions, key=lambda word: (-contributions[word], tie(word)))[:6]
+                assert len(shared) == len(leaders)
+                assert len({row[0] for row in shared}) == len(shared)
+                # Independent summation and libm can order near-equal floats differently.
+                # Check every rank's contribution, and check exact stored ties in UTF-16 order.
+                assert shared == sorted(shared, key=lambda row: (-row[3], tie(row[0])))
+                for row, leader in zip(shared, leaders, strict=True):
+                    assert math.isclose(contributions[row[0]], contributions[leader], rel_tol=0, abs_tol=2e-12), (
+                        edition, code, other, row[0], leader)
+
+                for word, count_a, count_b, points in shared:
+                    assert (count_a, count_b) == (counts[code][word], counts[other][word])
+                    assert math.isclose(points, contributions[word], rel_tol=0, abs_tol=2e-12)
+                assert math.isclose(rest, total - math.fsum(row[3] for row in shared), rel_tol=0, abs_tol=2e-12)
+                assert math.isclose(rest, expected - math.fsum(contributions[row[0]] for row in shared),
+                                    rel_tol=0, abs_tol=2e-12)
+                for actual, own, partner in ((only_a, code, other), (only_b, other, code)):
+                    exclusive = [word for word in ranked[own] if word not in counts[partner]][:3]
+                    assert actual == [[word, counts[own][word]] for word in exclusive], (edition, own, partner)
         assert len(scores) == 5329
         assert all(scores[code, code] == 1 for code in canon)
         assert all(score == scores[b, a] for (a, b), score in scores.items())
         assert sum(a != b for a, b in scores) // 2 == 2628
-        print(f'Textual {edition}: 5329 raw-corpus scores (absolute tolerance 2e-14), 73 diagonals, 2628 pairs, sources and canonical links verified')
+        print(f'Textual {edition}: 5329 raw-corpus scores (absolute tolerance 2e-14), 73 diagonals, 2701 explanations (rankings, counts, contributions and remainder), sources and canonical links verified')
 
 
 def main():
@@ -602,6 +640,7 @@ def main():
     textual_path = 'atlas/similitud-textual/index.html'
     paths = {textual_path, 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
+        paths.add(f'atlas/similitud-textual/{edition}.json')
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
     files = {str(path.relative_to(root)) for path in root.rglob('*') if path.is_file()}
