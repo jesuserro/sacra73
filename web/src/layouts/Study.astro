@@ -1,5 +1,6 @@
 ---
 import '../study.css';
+import PrivacyPreferences from '../PrivacyPreferences.astro';
 import { synthetic, publicMode } from '../profile';
 import { preview, markerContent } from '../preview';
 const { title } = Astro.props;
@@ -38,26 +39,14 @@ const csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'non
       <span class="private" lang="es">{publicMode ? "Edición pública · Torres Amat · WEBC" : "Vista privada"}</span>
     </header>
     {synthetic && <p class="synthetic-banner" role="note" lang="es" style="margin:0;padding:.6rem 1rem;background:#fff3c4;color:#4a3500;border-bottom:2px solid #b58900;font-weight:700;text-align:center">MUESTRA SINTÉTICA · Datos inventados para pruebas públicas. No es texto bíblico, ni Torres Amat, ni WEBC, ni el índice privado.</p>}
-    {publicMode && <section id="analytics-notice" class="analytics-notice" lang="es" aria-label="Estadísticas opcionales" hidden>
-      <p>¿Permites que Jesús Erro mida con Umami las visitas por sección y los clics en las tres descargas? Tu elección dura 180 días y puedes cambiarla al pie de página. <a href="#privacy">Privacidad y estadísticas</a></p>
-      <div class="analytics-actions">
-        <button type="button" class="button" id="analytics-accept">Aceptar</button>
-        <button type="button" class="button" id="analytics-decline">Rechazar</button>
-      </div>
-    </section>}
     <main id="main" tabindex={publicMode ? -1 : undefined}><slot /></main>
     {publicMode ? <footer lang="es">
       <p><strong>Sacra73</strong> · Estudio independiente de la Escritura desde una perspectiva editorial católica romana tradicionalista. Sin afiliación ni respaldo oficial de la Iglesia.</p>
       <p>Texto en español de <cite>La Sagrada Biblia</cite>, traducción de Félix Torres Amat, Barcelona, Montaner y Simón, 1883–1884. Transcripción y cotejo de Emendatio (Reverdin Fides), 2026, edición es-torres-amat-1884, versión 1.0.0, bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, conservado sin cambios con su numeración nativa. <a href="https://emendatio.reverdin.eu/es/bibles/es-torres-amat-1884/">Edición del editor</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.8.0">Texto publicado v0.8.0</a>.</p>
       <p>Texto en inglés de World English Bible (Catholic), eBible.org, 2026-12-07. Texto de dominio público, conservado sin cambios. Sacra73 no presenta una traducción nueva. World English Bible es una marca de eBible.org. <a href="https://ebible.org/eng-web-c/copyright.htm">Términos del editor</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.3.0">Texto publicado v0.3.0</a>.</p>
       <p>Índice original de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> y datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.6.19">Índice publicado v0.6.19</a> · <a href="https://github.com/jesuserro/sacra73/releases/tag/v0.1.1">Catálogo publicado v0.1.1</a>.</p>
-      <details id="privacy">
-        <summary>Privacidad y estadísticas</summary>
-        <p>Responsable: Jesús Erro (<a href="mailto:hello@jesuserro.com">hello@jesuserro.com</a>). Con tu consentimiento medimos el uso de Sacra73 mediante Umami autogestionado: visitas por sección y clics en los tres materiales con licencia publicados. La decisión se guarda únicamente en tu navegador durante 180 días y después caduca. Puedes rechazar o retirar el consentimiento en cualquier momento sin perder acceso. La retirada no afecta al tratamiento lícito anterior.</p>
-        <p>Umami procesa la dirección IP y el agente de usuario para generar una sesión seudónima propia de este sitio y puede derivar información de navegador, dispositivo y ubicación geográfica. No enviamos búsquedas, libros, versículos, URL detalladas, parámetros, fragmentos ni referencias de procedencia. No usamos identificadores de usuario, seguimiento entre sitios, perfiles de creencias religiosas, grabaciones, mapas de calor, métricas de rendimiento ni captura de errores.</p>
-        <p>Destinatarios y servicios: infraestructura autogestionada de Umami, Vercel (alojamiento web, región iad1, Estados Unidos) y Neon (base de datos, AWS eu-west-2, Reino Unido). El alojamiento puede implicar tratamiento fuera del Espacio Económico Europeo. El Reino Unido cuenta con una <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en">decisión de adecuación de la UE</a>. Consulta la <a href="https://vercel.com/legal/privacy-notice">privacidad</a> y <a href="https://vercel.com/docs/security/compliance">medidas de cumplimiento de Vercel</a> y la <a href="https://neon.com/security">seguridad de Neon</a>. Revisaremos la necesidad de las estadísticas cada seis meses. Para ejercer tus derechos de acceso, rectificación, supresión y demás derechos de protección de datos, contacta con el responsable. Puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
-      </details>
-      <p><span id="analytics-status" role="status">Estadísticas desactivadas.</span> <button type="button" class="button" id="analytics-change" hidden>Cambiar elección</button></p>
+      <p><a href="/privacidad/">Privacidad y estadísticas</a></p>
+      {path !== '/privacidad/' && <PrivacyPreferences />}
     </footer> : <footer lang="en">
       <p><strong>Sacra73</strong> · Independent Scripture study from a traditionalist Roman Catholic editorial perspective. No official Church affiliation or endorsement.</p>
       <p>Torres Amat, Barcelona 1883–1884, digital revision 1.0.0, Reverdin Fides / Emendatio. World English Bible Catholic, eBible.org, 2026-12-07.</p>

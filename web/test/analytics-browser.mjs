@@ -111,26 +111,56 @@ try {
     assert(await notice.isVisible());
     assert.equal(await page.locator('dialog[open], [aria-modal=true], [inert]').count(), 0);
     assert(await page.evaluate(() => !document.activeElement.closest('#analytics-notice')));
+    const card = await notice.boundingBox();
+    assert.equal(await notice.evaluate(el => getComputedStyle(el).position), 'fixed');
+    assert(card.x >= 0 && card.x + card.width <= viewport.width);
+    assert(card.y > 0 && viewport.height - card.y - card.height <= 16);
+    assert(card.height < viewport.height / 3);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    assert.deepEqual(await notice.boundingBox(), card);
+    assert(await page.locator('footer a[href="/privacidad/"]').isVisible());
     await notice.getByRole('link').focus();
     await page.keyboard.press('Enter');
-    assert(await page.locator('#privacy[open] summary:focus').isVisible());
-    assert(await page.locator('#analytics-change').isVisible());
-    await page.keyboard.press('Enter');
+    await page.waitForURL(prod + '/privacidad/');
+    await page.getByRole('heading', { name: 'Privacidad y estadísticas' }).waitFor();
+    assert(await page.locator('#privacy a[href="mailto:hello@jesuserro.com"]').isVisible());
+    assert(await notice.isVisible());
+    assert.equal(await notice.evaluate(el => getComputedStyle(el).position), 'static');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await s.none();
+    await page.locator('#analytics-accept').focus();
     await page.keyboard.press('Tab');
+    assert(await page.locator('#analytics-decline:focus').isVisible());
+    await page.keyboard.press('Tab');
+    assert(await page.evaluate(() => !document.activeElement.closest('#analytics-notice')));
+    await s.reject();
     assert(await page.locator('#analytics-change:focus').isVisible());
     await page.keyboard.press('Enter');
+    assert(await page.locator('#analytics-accept:focus').isVisible());
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#analytics-change:focus').isVisible());
+    assert.equal(await page.locator('#analytics-change').innerText(), 'Retirar consentimiento');
+    await s.none();
+    await s.change();
+    await s.none();
+    await s.open('/');
+    assert(await notice.isHidden());
+    await s.change();
     assert(await page.locator('#analytics-accept:focus').isVisible());
     await page.keyboard.press('Tab');
     assert(await page.locator('#analytics-decline:focus').isVisible());
     await page.keyboard.press('Tab');
     assert(await page.evaluate(() => !document.activeElement.closest('#analytics-notice')));
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.locator('#query').focus();
     await page.keyboard.type('x');
     assert((await page.locator('#query').inputValue()).endsWith('x'));
     await s.none();
+    assert.deepEqual(await notice.getByRole('button').allTextContents(), ['Aceptar', 'Rechazar']);
     const sizes = await page.locator('#analytics-notice button').evaluateAll(buttons =>
       buttons.map(button => [button.clientWidth, button.clientHeight, getComputedStyle(button).backgroundColor]));
     assert.deepEqual(sizes[0], sizes[1]);
+    assert(sizes[0][1] >= 44);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await s.open('/atlas/conexiones/');
     await page.locator('[data-connection] summary').first().click();
@@ -228,7 +258,13 @@ try {
     await s.open('/', other);
     expected.push(event('/', 'Inicio'));
     await s.expectEvents(expected);
+    const beforePrivacy = s.requests.length;
+    await other.locator('footer a[href="/privacidad/"]').click();
+    await other.waitForURL(prod + '/privacidad/');
+    await other.locator('#analytics-change:visible').waitFor();
+    assert.equal(await other.locator('#analytics-change').innerText(), 'Retirar consentimiento');
     await s.change(other);
+    assert.equal(s.requests.length, beforePrivacy);
     await page.waitForFunction(() => document.getElementById('analytics-status').textContent.includes('desactivadas'));
     const before = s.requests.length;
     const revokedDownload = page.waitForEvent('download');
@@ -253,6 +289,20 @@ try {
   }
 
   const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });
+  for (const choice of ['accepted', 'declined']) {
+    const saved = JSON.stringify({ version: 1, choice, timestamp: Date.now() - 179 * 86400000 });
+    const s = await setup({ width: 390, height: 844 }, { saved });
+    await s.open('/privacidad/');
+    assert(await s.page.locator('#analytics-notice').isHidden());
+    assert(await s.page.locator('#analytics-change').isVisible());
+    await s.none();
+    await s.open('/');
+    assert(await s.page.locator('#analytics-notice').isHidden());
+    assert.equal(await s.page.evaluate(key => localStorage.getItem(key), key), saved);
+    if (choice === 'accepted') await s.expectEvents([event('/', 'Inicio')]);
+    else await s.none();
+    await s.context.close();
+  }
   const unknown = await setup({ width: 390, height: 844 }, { saved: valid, unknown: true });
   for (const path of ['/atlas/huellas-lexicas', '/atlas/similitud-textual']) {
     for (const suffix of ['', '/GEN/', '-extra/']) {
@@ -260,6 +310,12 @@ try {
       assert(await unknown.page.locator('#analytics-notice').isHidden());
       await unknown.none();
     }
+  }
+  for (const path of ['/privacidad', '/privacidad/extra/', '/unknown/']) {
+    await unknown.open(path);
+    assert(await unknown.page.locator('#analytics-notice').isHidden());
+    assert(await unknown.page.locator('#analytics-change').isHidden());
+    await unknown.none();
   }
   await unknown.context.close();
   for (const [host, options] of [
@@ -276,6 +332,10 @@ try {
     const s = await setup({ width: 390, height: 844 }, { saved: valid, hosts: [host], ...options });
     await s.open('/atlas/similitud-textual/', s.page, host);
     assert(await s.page.locator('#analytics-notice').isHidden());
+    await s.none();
+    await s.open('/privacidad/', s.page, host);
+    assert(await s.page.locator('#analytics-notice').isHidden());
+    assert(await s.page.locator('#analytics-change').isHidden());
     await s.none();
     await s.context.close();
   }

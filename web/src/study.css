@@ -101,17 +101,41 @@ footer p { margin: .35rem 0; }
   .passage-fields > div:first-child { grid-column: 1 / -1; }
 }
 
-.analytics-notice { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; max-width: 68rem; margin: 0 auto; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-.analytics-notice p { flex: 1 1 28rem; margin: 0; }
-.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#privacy { max-width: 46rem; overflow-wrap: anywhere; }
+.analytics-card {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 max(.75rem, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: min(40rem, 100% - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  padding: .9rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  box-shadow: 0 .4rem 1.2rem #0006;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.analytics-card p { margin: 0 0 .7rem; }
+.analytics-card a { font-weight: 600; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 38rem; }
 .analytics-actions button, #analytics-change { font: inherit; cursor: pointer; min-height: 2.75rem; }
-.analytics-actions button { flex: 1 1 7rem; padding: .5rem 1rem; }
-.analytics-notice button:focus-visible, #analytics-change:focus-visible, #privacy summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-#privacy { margin-top: 1rem; }
-#privacy summary { cursor: pointer; color: var(--accent); }
-
+.analytics-actions button {
+  flex: 1 1 7rem;
+  justify-content: center;
+  padding: .5rem 1rem;
+  color: var(--paper);
+  background: var(--accent);
+  font-weight: 600;
+}
+#analytics-change { color: var(--ink); background: var(--white); }
+.analytics-notice :focus-visible, #analytics-change:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 #analytics-change[hidden], .analytics-notice[hidden] { display: none; }
-.analytics-actions button, #analytics-change { color: var(--ink); background: var(--white); }
+:root:has(.analytics-card:not([hidden])) { scroll-padding-bottom: 12rem; }
+footer:has(.analytics-card:not([hidden])) { padding-bottom: 12rem; }
 
 /* Public structural atlas. */
 .atlas-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 2rem 0 1rem; }
