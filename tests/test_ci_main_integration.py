@@ -4,6 +4,7 @@ import json
 import re
 import runpy
 import subprocess
+import tomllib
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta, tzinfo
 from pathlib import Path
@@ -240,6 +241,35 @@ def test_required_check_routing(event: str, reuse: str, expected: str) -> None:
     makefile = (ROOT / "Makefile").read_text()
     assert "check: check-main\n\t$(MAKE) db-check" in makefile
     assert "$(MAKE) unit" in makefile.split("check-main:", 1)[1].split("\nunit:", 1)[0]
+
+
+def test_hec_wake_contract() -> None:
+    config = tomllib.loads((ROOT / ".project.toml").read_text())
+    assert config["devxkit"]["delivery"]["sentinel"] == {
+        "name": "check",
+        "app_id": 15368,
+    }
+    workflows = ROOT / ".github/workflows"
+    assert (workflows / "check.yml").read_text().splitlines()[0] == "name: Check"
+    # Keep the privileged caller limited to the reviewed trigger and pinned job.
+    assert (workflows / "hec-wake.yml").read_text() == (
+        "name: HEC wake\n"
+        "on:\n"
+        "  workflow_run:\n"
+        "    workflows: [Check]\n"
+        "    types: [completed]\n"
+        "permissions: {}\n"
+        "jobs:\n"
+        "  notify:\n"
+        "    if: github.repository == 'jesuserro/sacra73'\n"
+        "    permissions:\n"
+        "      actions: read\n"
+        "      pull-requests: write\n"
+        "    uses: jesuserro/devxkit/.github/workflows/hec-wake-notify.yml@"
+        "a303d7eca536eb4d54a02e76391935bc6e55f5d4\n"
+        "    with:\n"
+        "      workflow_name: Check\n"
+    )
 
 
 @pytest.mark.parametrize(

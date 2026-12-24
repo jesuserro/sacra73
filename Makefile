@@ -15,7 +15,7 @@ check-main:
 	$(TAPLO) check $(AUTHORED_TOML)
 	$(TAPLO) fmt --check $(AUTHORED_TOML)
 	@version="$$( $(ACTIONLINT) -version )" && printf '%s\n' "$$version" | grep -Fxq '1.7.12'
-	$(ACTIONLINT) .github/workflows/check.yml
+	$(ACTIONLINT) .github/workflows/check.yml .github/workflows/hec-wake.yml
 	$(UV) sync --locked
 	$(UV) run --no-sync ruff format --check src tests scripts
 	$(UV) run --no-sync ruff check src tests scripts
