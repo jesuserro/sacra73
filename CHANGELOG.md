@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.5
+
+- Opened canonical index paths from reader links and added exact WEBC return targets for unique native starts and full chapter matches. See [release notes](releases/v0.10.5.md).
+
 ## v0.10.4
 
 - Made the canonical index the single reader entry, with whole-book Torres Amat and WEBC links on its 73 books, and turned `/read/` into a compatibility redirect. See [release notes](releases/v0.10.4.md).
