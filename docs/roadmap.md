@@ -56,6 +56,7 @@ its artifacts are separate gates.
 | v0.9.1 | [Structural similarity heatmap](../releases/v0.9.1.md). Phase two, descriptive reference-outline comparison; publication requires Director review. |
 | v0.9.2 | [Biblical connections](../releases/v0.9.2.md). Reviewed directed passage links from four Gospels. Publication requires Director review. |
 | v0.10.0 | [Lexical fingerprints](../releases/v0.10.0.md). Per-edition descriptive statistics; Dot scope approval pending. |
+| v0.10.1 | [Textual similarity](../releases/v0.10.1.md). Same-edition TF-IDF cosine over 73 books per public witness. Dot scope approval pending. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |

@@ -1,0 +1,38 @@
+{
+  "status": "pending Dot scoped review and approval before publication",
+  "method": "s73.sim.text/1",
+  "route": "/atlas/similitud-textual/",
+  "sources": [
+    {
+      "edition": "es-torres-amat-1884",
+      "revision": "1.0.0",
+      "release": "v0.8.0",
+      "licence": "CC0-1.0",
+      "sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+      "manifest_sha256": "27b589f7f9268b00ae0ae0bf3d52dda0e22a9e70300f193677c47b297da73546",
+      "numbered": 35807,
+      "empty": 0,
+      "structural_excluded": 0
+    },
+    {
+      "edition": "webc",
+      "revision": "2026-12-07",
+      "release": "v0.3.0",
+      "licence": "Public Domain wording; World English Bible trademark of eBible.org",
+      "sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6",
+      "manifest_sha256": "03f2848fa9cbe7f1dc03d6457cafe97986752359e3be764caa8fd4b41f1e64f2",
+      "numbered": 35408,
+      "empty": 29,
+      "structural_excluded": 139
+    }
+  ],
+  "books_per_edition": 73,
+  "rights": {
+    "factual": "CC0-1.0 where permitted",
+    "code": "Apache-2.0"
+  },
+  "scope": "Two static HTML matrices of aggregate same-edition cosine scores, controls and native reader links. Source archive code and documentation only. No corpus, vocabulary, excerpts, new data downloads or tracking.",
+  "default_edition": "torres",
+  "cells_per_edition": 5329,
+  "unordered_distinct_pairs_per_edition": 2628
+}

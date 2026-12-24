@@ -262,6 +262,61 @@ try {
     await page.locator('#lexical-webc article a').first().click();
     await page.waitForURL(base + '/read/webc/gen/');
     console.log(`Lexical desktop/mobile ${viewport.width}: TA default, edition switch, 146 cards, WEBC reader, no overflow passed.`);
+    await page.goto(base + '/atlas/');
+    await page.getByRole('link', {name: 'Explorar similitud textual entre libros'}).click();
+    await page.waitForURL(base + '/atlas/similitud-textual/');
+    const textEdition = page.getByRole('combobox', {name: 'Edición', exact: true});
+    const textA = page.getByRole('combobox', {name: 'Libro A', exact: true});
+    const textB = page.getByRole('combobox', {name: 'Libro B', exact: true});
+    const table = edition => page.locator('#text-matrix-' + edition);
+    const cell = (edition, a, b) => table(edition).locator(`td[data-a="${a}"][data-b="${b}"]`);
+    const matchScore = async expected => {
+      assert.equal(await page.locator('#text-score').textContent(), await expected.textContent());
+      assert.equal(await expected.evaluate(node => node.classList.contains('similarity-selected')), true);
+    };
+    assert.equal(await textEdition.inputValue(), 'torres');
+    assert(await table('torres').isVisible());
+    assert(!(await table('webc').isVisible()));
+    assert.equal(await table('torres').locator('td').count(), 5329);
+    assert.equal(await textA.locator('option').count(), 73);
+    assert.equal(await textB.locator('option').count(), 73);
+    await matchScore(cell('torres', 'GEN', 'EXO'));
+    await textB.press('Home');
+    assert.equal(await textB.inputValue(), 'GEN');
+    await matchScore(cell('torres', 'GEN', 'GEN'));
+    await textA.selectOption('EST');
+    assert.equal(await page.locator('#text-reader-A').getAttribute('href'), '/read/torres/est/');
+    await noOverflow();
+
+    await textEdition.selectOption('webc');
+    assert(await table('webc').isVisible());
+    assert(!(await table('torres').isVisible()));
+    assert.equal(await table('webc').locator('td').count(), 5329);
+    assert.equal(await textA.inputValue(), 'EST');
+    await matchScore(cell('webc', 'EST', 'GEN'));
+    const textTarget = cell('webc', 'EXO', 'LEV');
+    await textTarget.scrollIntoViewIfNeeded();
+    const scrollPosition = () => textTarget.evaluate(node => {
+      const region = node.closest('.similarity-scroll');
+      assertScrollable(region);
+      return [window.scrollY, region.scrollTop, region.scrollLeft];
+      function assertScrollable(element) {
+        if (element.scrollWidth <= element.clientWidth) throw new Error('Matrix must scroll horizontally');
+      }
+    });
+    const beforeClick = await scrollPosition();
+    await textTarget.click();
+    assert.deepEqual(await scrollPosition(), beforeClick);
+    assert.deepEqual([await textA.inputValue(), await textB.inputValue()], ['EXO', 'LEV']);
+    await matchScore(textTarget);
+    assert.equal(await page.locator('#text-reader-A').getAttribute('href'), '/read/webc/exo/');
+    assert.equal(await page.locator('#text-reader-B').getAttribute('href'), '/read/webc/lev/');
+    await noOverflow();
+    await textEdition.selectOption('torres');
+    await matchScore(cell('torres', 'EXO', 'LEV'));
+    await page.locator('#text-reader-B').click();
+    await page.waitForURL(base + '/read/torres/lev/');
+    console.log(`Textual desktop/mobile ${viewport.width}: editions, keyboard, selectors, matrix click, scores, native links, scroll position and overflow passed.`);
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     await page.close();

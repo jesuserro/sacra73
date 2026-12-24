@@ -167,13 +167,14 @@ footer p { margin: .35rem 0; }
 .similarity-legend span { flex: 1; text-align: center; }
 .similarity-legend i { display: block; height: 1rem; border: 1px solid #82999d; }
 .similarity-scroll { max-width: 100%; max-height: 65vh; overflow: auto; border: 1px solid #82999d; }
-#similarity-matrix { border-collapse: separate; border-spacing: 1px; table-layout: fixed; width: max-content; }
-#similarity-matrix th { font-size: .7rem; background: #f4f3ee; color: #233238; padding: .2rem; }
-#similarity-matrix thead th { position: sticky; top: 0; z-index: 2; }
-#similarity-matrix th:first-child { position: sticky; left: 0; z-index: 1; }
-#similarity-matrix thead th:first-child { z-index: 3; }
-#similarity-matrix td { min-width: 1.65rem; width: 1.65rem; height: 1.65rem; cursor: pointer; }
-#similarity-matrix td:hover, #similarity-matrix .similarity-selected { outline: 3px solid #b14217; outline-offset: -3px; }
+:is(#similarity-matrix, .text-similarity-matrix) { border-collapse: separate; border-spacing: 1px; table-layout: fixed; width: max-content; }
+:is(#similarity-matrix, .text-similarity-matrix) th { font-size: .7rem; background: #f4f3ee; color: #233238; padding: .2rem; }
+:is(#similarity-matrix, .text-similarity-matrix) thead th { position: sticky; top: 0; z-index: 2; }
+:is(#similarity-matrix, .text-similarity-matrix) th:first-child { position: sticky; left: 0; z-index: 1; }
+:is(#similarity-matrix, .text-similarity-matrix) thead th:first-child { z-index: 3; }
+:is(#similarity-matrix, .text-similarity-matrix) td { min-width: 1.65rem; width: 1.65rem; height: 1.65rem; cursor: pointer; }
+:is(#similarity-matrix, .text-similarity-matrix) td:hover, :is(#similarity-matrix, .text-similarity-matrix) .similarity-selected { outline: 3px solid #b14217; outline-offset: -3px; }
+.text-similarity-matrix td { min-width: 3rem; text-align: center; font-size: .75rem; font-variant-numeric: tabular-nums; }
 .similarity-caption { text-align: left; padding: .3rem; }
 .similarity-digest { overflow-wrap: anywhere; }
 @media (max-width: 540px) { .similarity-components { grid-template-columns: 1fr; } }

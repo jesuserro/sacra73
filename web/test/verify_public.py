@@ -95,9 +95,10 @@ def spanish(value, places=None, trim=True):
 
 
 class Page(HTMLParser):
-    def __init__(self, path, atlas_page=False, connections_page=False, lexical_page=False):
+    def __init__(self, path, atlas_page=False, connections_page=False, lexical_page=False, textual_page=False):
         super().__init__(convert_charrefs=True)
         self.lexical_page = lexical_page
+        self.textual_page = textual_page
         self.atlas_page = atlas_page
         self.connections_page = connections_page
         self.ids = set()
@@ -136,14 +137,14 @@ class Page(HTMLParser):
             self.csp = attrs['content']
         if tag == 'table' and identifier == 'similarity-matrix':
             self.sim_meta = attrs
-        if tag == 'th' and 'data-book' in attrs:
+        if not self.textual_page and tag == 'th' and 'data-book' in attrs:
             self.sim_rows.append(attrs)
-        if tag == 'th' and attrs.get('scope') == 'col' and 'aria-label' in attrs:
+        if not self.textual_page and tag == 'th' and attrs.get('scope') == 'col' and 'aria-label' in attrs:
             self.sim_cols.append(attrs['aria-label'])
-        if tag == 'td' and 'data-score' in attrs:
+        if not self.textual_page and tag == 'td' and 'data-score' in attrs:
             self.sim_cells.append(attrs)
         if tag == 'script':
-            assert attrs in ({'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None})
+            assert attrs in ({'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             assert attrs.get('rel') == 'stylesheet'
@@ -368,20 +369,32 @@ def check_connections(path, books, locators, catalogue):
     print('102 exact directed connections, evidence, native endpoints, order and provenance verified.')
 
 
-def check_lexical(path, canon, torres_books, numbered):
-    # Independent Unicode category scanner over the exact pinned verse records.
-    def forms(wording):
-        word = ''
-        for ch in unicodedata.normalize('NFC', unicodedata.normalize('NFC', wording).lower()):
-            category = unicodedata.category(ch)[0]
-            if category == 'L' or (category == 'M' and word):
-                word += ch
-            elif word:
-                yield word
-                word = ''
-        if word:
+# Independent Unicode category scanner over the exact pinned verse records.
+def forms(wording):
+    word = ''
+    for ch in unicodedata.normalize('NFC', unicodedata.normalize('NFC', wording).lower()):
+        category = unicodedata.category(ch)[0]
+        if category == 'L' or (category == 'M' and word):
+            word += ch
+        elif word:
             yield word
+            word = ''
+    if word:
+        yield word
 
+
+def numbered_texts(edition, canon, torres_books, numbered):
+    texts = {code: [] for code in canon}
+    if edition == 'torres':
+        for code, book in torres_books.items():
+            texts[code] = [wording for ch in book['chapters'] for _, wording in ch['verses']]
+    else:
+        for unit in numbered:
+            texts[unit['book']].append(unit['wording'])
+    return texts
+
+
+def check_lexical(path, canon, torres_books, numbered):
     class Lexical(HTMLParser):
         def __init__(self):
             super().__init__()
@@ -419,13 +432,7 @@ def check_lexical(path, canon, torres_books, numbered):
     assert list(parser.editions) == ['torres', 'webc']
     assert 'open' in parser.editions['torres']['attrs'] and 'open' not in parser.editions['webc']['attrs']
     for edition, data in parser.editions.items():
-        texts = {code: [] for code in canon}
-        if edition == 'torres':
-            for code, book in torres_books.items():
-                texts[code] = [wording for ch in book['chapters'] for _, wording in ch['verses']]
-        else:
-            for unit in numbered:
-                texts[unit['book']].append(unit['wording'])
+        texts = numbered_texts(edition, canon, torres_books, numbered)
         counts = {code: Counter(form for text in texts[code] for form in forms(text)) for code in canon}
         corpus = sum(counts.values(), Counter())
         total = corpus.total()
@@ -454,6 +461,105 @@ def check_lexical(path, canon, torres_books, numbered):
                     if kind == 'distinctive':
                         assert math.isclose(float(term['data-score']), float(score(form)))
         print(f'Lexical {edition}: 73 canonical books, {total} tokens, all rankings, counts, rates and reader links verified')
+
+
+def check_text_similarity(path, canon, catalogue, torres_books, numbered):
+    class Matrices(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.tables = {}
+            self.table = None
+            self.region = None
+            self.cell = None
+            self.row = None
+            self.selected_links = {}
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == 'div' and a.get('class') == 'similarity-scroll':
+                self.region = a
+            if tag == 'a' and a.get('id', '').startswith('text-reader-'):
+                self.selected_links[a['id']] = a['href']
+            if tag == 'table':
+                edition = a['data-edition']
+                assert edition not in self.tables
+                self.table = self.tables[edition] = {
+                    'meta': a, 'region': self.region, 'columns': [], 'rows': [],
+                }
+            if self.table is None:
+                return
+            if tag == 'th' and a.get('scope') == 'col' and 'data-column' in a:
+                self.table['columns'].append((a['data-column'], a['aria-label']))
+            if tag == 'th' and a.get('scope') == 'row':
+                self.row = {'code': a['data-book'], 'name': a['data-name'], 'links': [], 'cells': []}
+                self.table['rows'].append(self.row)
+            if tag == 'a':
+                self.row['links'].append(a['href'])
+            if tag == 'td':
+                assert set(a) == {'data-a', 'data-b', 'data-score', 'style', 'title'}
+                self.cell = [a, '']
+                self.row['cells'].append(self.cell)
+
+        def handle_data(self, data):
+            if self.cell is not None:
+                self.cell[1] += data
+
+        def handle_endtag(self, tag):
+            if tag == 'td':
+                self.cell = None
+            if tag == 'table':
+                self.table = None
+
+    raw = path.read_text()
+    parser = Matrices()
+    parser.feed(raw)
+    assert list(parser.tables) == ['torres', 'webc']
+    assert parser.selected_links == {'text-reader-A': '/read/torres/gen/', 'text-reader-B': '/read/torres/exo/'}
+    assert 'CC0-1.0' in raw and 'Dominio público (texto); World English Bible es marca de eBible.org' in raw
+    for edition, table in parser.tables.items():
+        spanish = edition == 'torres'
+        keys = ('S73_PUBLIC_TORRES', 'S73_PUBLIC_TORRES_MANIFEST') if spanish else ('S73_PUBLIC_WEBC', 'S73_PUBLIC_MANIFEST')
+        digest, manifest_digest = (PROFILE['sha256'][key] for key in keys)
+        assert f'<code>{digest}</code>' in raw and f'<code>{manifest_digest}</code>' in raw
+        identity = 'es-torres-amat-1884 · 1.0.0 · v0.8.0' if spanish else 'webc · 2026-12-07 · v0.3.0'
+        assert identity in raw
+        assert table['meta'] == {
+            'id': f'text-matrix-{edition}', 'class': 'text-similarity-matrix',
+            'data-edition': edition, 'data-method': 's73.sim.text/1', 'data-source-sha256': digest,
+        }
+        assert ('hidden' in table['region']) == (not spanish)
+        expected_books = [(code, catalogue[code][int(spanish)]) for code in canon]
+        assert table['columns'] == expected_books
+        assert [(row['code'], row['name']) for row in table['rows']] == expected_books
+
+        texts = numbered_texts(edition, canon, torres_books, numbered)
+        counts = {code: Counter(term for wording in texts[code] for term in forms(wording)) for code in canon}
+        df = Counter(term for book in counts.values() for term in book)
+        weights = {
+            code: {term: (1 + math.log(count)) * (1 + math.log(74 / (1 + df[term])))
+                   for term, count in book.items()}
+            for code, book in counts.items()
+        }
+        norms = {code: math.sqrt(math.fsum(weight ** 2 for weight in book.values())) for code, book in weights.items()}
+        scores = {}
+        for (code, name), row in zip(expected_books, table['rows'], strict=True):
+            assert row['links'] == [f'/read/{edition}/{code.lower()}/']
+            for (other, other_name), (cell, label) in zip(expected_books, row['cells'], strict=True):
+                value = float(cell['data-score'])
+                assert (cell['data-a'], cell['data-b']) == (code, other)
+                assert 0 <= value <= 1
+                left, right = weights[code], weights[other]
+                normalizer = norms[code] * norms[other]
+                expected = math.fsum(left[term] * right[term] for term in left.keys() & right.keys()) / normalizer
+                assert math.isclose(value, expected, rel_tol=0, abs_tol=2e-14), (edition, code, other, value, expected)
+                assert label == f'{100 * value:.1f}'.replace('.', ',')
+                assert cell['title'] == f'{name} · {other_name}: {label}'
+                scores[code, other] = value
+        assert len(scores) == 5329
+        assert all(scores[code, code] == 1 for code in canon)
+        assert all(score == scores[b, a] for (a, b), score in scores.items())
+        assert sum(a != b for a, b in scores) // 2 == 2628
+        print(f'Textual {edition}: 5329 raw-corpus scores (absolute tolerance 2e-14), 73 diagonals, 2628 pairs, sources and canonical links verified')
 
 
 def main():
@@ -493,7 +599,8 @@ def main():
     assert len(torres_chapters) == 1334 and len(torres_verses) == 35807
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
-    paths = {'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
+    textual_path = 'atlas/similitud-textual/index.html'
+    paths = {textual_path, 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'version.json'}
     for edition in ('torres', 'webc'):
         paths.update({f'search/{edition}/index.json', f'search/{edition}/text.json'})
         paths.update(f'read/{edition}/{code.lower()}/index.html' for code in canon)
@@ -504,6 +611,7 @@ def main():
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
     assert (root / 'similarity.js').read_bytes() == (WEB / 'src/public-site/assets/similarity.js').read_bytes()
+    assert (root / 'text-similarity.js').read_bytes() == (WEB / 'src/public-site/assets/text-similarity.js').read_bytes()
     pages = {}
     forbidden = ('Vista privada', 'MUESTRA SINTÉTICA', '[SINTÉTICO]', 'iiif', 'archive.org', 'scarica',
                  '/deep/torres/', '/deep/webc/', '/indice-profundo/', '/explore/', '/home/', str(Path('.local') / 'share'), str(Path('/nix') / 'store'), 'S73_DEEP_', 'S73_PAYLOAD',
@@ -512,17 +620,17 @@ def main():
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
         if path.endswith('.html'):
-            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html')
+            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html', textual_page=path == textual_path)
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
-            assert page.links.count('/atlas/') == (2 if path in ('atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
+            assert page.links.count('/atlas/') == (2 if path in (textual_path, 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
-            assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else [])
+            assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-    assert len(pages) == PROFILE['pages'] == 153
+    assert len(pages) == PROFILE['pages'] == 154
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
     assert pages['/atlas/'].links.count('/atlas/conexiones/') == 1
@@ -531,6 +639,10 @@ def main():
     assert pages['/atlas/'].links.count('/atlas/huellas-lexicas/') == 1
     assert all('/atlas/huellas-lexicas/' not in page.links for url, page in pages.items() if url != '/atlas/')
     check_lexical(root / 'atlas/huellas-lexicas/index.html', canon, torres_books, numbered)
+    textual_route = '/atlas/similitud-textual/'
+    assert pages['/atlas/'].links.count(textual_route) == 1
+    assert all(textual_route not in page.links for url, page in pages.items() if url != '/atlas/')
+    check_text_similarity(root / textual_path, canon, catalogue, torres_books, numbered)
     sim = pages['/atlas/similitud/']
     assert pages['/atlas/'].links.count('/atlas/similitud/') == 1
     assert all('/atlas/similitud/' not in page.links and not page.sim_cells and not page.sim_rows and page.sim_meta is None
@@ -658,7 +770,7 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 153 pages; 5329 similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 154 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

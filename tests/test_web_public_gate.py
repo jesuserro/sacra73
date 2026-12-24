@@ -42,6 +42,10 @@ PUBLISHED = {
     "src/similarity.ts",
     "src/similarity-page.astro",
     "src/public-site/assets/similarity.js",
+    "src/public-site/assets/text-similarity.js",
+    "src/text-similarity-page.astro",
+    "src/text-similarity.ts",
+    "test/text-similarity.mjs",
     "test/similarity.mjs",
     "src/citation.ts",
     "src/deep.css",
@@ -442,7 +446,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 153
+    assert profile["pages"] == 154
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -535,3 +539,26 @@ def test_v0100_lexical_scope_pending() -> None:
         )
         assert source["manifest_sha256"] == pins[manifest]
     assert [source["numbered"] for source in lexical["sources"]] == [35807, 35408]
+
+
+def test_v0101_textual_similarity_scope_pending() -> None:
+    previous = json.loads((ROOT / "releases/v0.10.0.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.1.json").read_bytes())
+    assert candidate["software_version"] == "0.10.1"
+    assert candidate["datasets"] == previous["datasets"]
+    web = candidate["study_web"]
+    public = web["public_site"]
+    similarity = public.pop("text_similarity")
+    assert public["html_pages"] == profiles()["public"]["pages"] == 154
+    public["html_pages"] = 153
+    assert web == previous["study_web"]
+    record = (ROOT / "releases" / similarity.pop("scope_record")).read_bytes()
+    assert hashlib.sha256(record).hexdigest() == similarity.pop("scope_sha256")
+    assert similarity == json.loads(record)
+    assert similarity["status"].startswith("pending Dot")
+    assert similarity["method"] == "s73.sim.text/1"
+    assert similarity["sources"] == public["lexical"]["sources"]
+    assert similarity["rights"] == public["lexical"]["rights"]
+    assert similarity["books_per_edition"] == 73
+    assert similarity["cells_per_edition"] == 5329
+    assert similarity["unordered_distinct_pairs_per_edition"] == 2628
