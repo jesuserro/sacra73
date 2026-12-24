@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.3
+
+- Made consent a compact, nonmodal strip and added consented section visits for lexical fingerprints and textual similarity. See [release notes](releases/v0.10.3.md).
+
 ## v0.10.2
 
 - Added ranked word contributions, counts, remainder and optional lexical differences for selected textual comparisons. See [release notes](releases/v0.10.2.md).

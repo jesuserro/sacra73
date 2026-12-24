@@ -584,3 +584,16 @@ def test_v0102_comparison_scope_pending() -> None:
     assert explanation["assets"] == [
         explanation["route"] + edition + ".json" for edition in ("torres", "webc")
     ]
+
+
+def test_v0103_only_extends_analytics_sections() -> None:
+    base = json.loads((ROOT / "releases/v0.10.2.json").read_bytes())
+    candidate = json.loads((ROOT / "releases/v0.10.3.json").read_bytes())
+    assert candidate["software_version"] == "0.10.3"
+    assert candidate["release_kind"] == "nonmodal consent and generic Atlas visits"
+    base["software_version"] = candidate["software_version"]
+    base["release_kind"] = candidate["release_kind"]
+    base["study_web"]["public_site"]["analytics"]["sections"].extend(
+        ["/atlas/huellas-lexicas/", "/atlas/similitud-textual/"]
+    )
+    assert candidate == base

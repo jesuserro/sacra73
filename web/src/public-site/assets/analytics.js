@@ -13,7 +13,9 @@
     : path === '/deep/' ? ['/deep/', 'Índice canónico']
     : path === '/atlas/' ? ['/atlas/', 'Atlas estructural']
     : path === '/atlas/similitud/' ? ['/atlas/similitud/', 'Similitud estructural']
-    : path === '/atlas/conexiones/' ? ['/atlas/conexiones/', 'Conexiones bíblicas'] : null;
+    : path === '/atlas/conexiones/' ? ['/atlas/conexiones/', 'Conexiones bíblicas']
+    : path === '/atlas/huellas-lexicas/' ? ['/atlas/huellas-lexicas/', 'Huellas léxicas']
+    : path === '/atlas/similitud-textual/' ? ['/atlas/similitud-textual/', 'Similitud textual'] : null;
   if (document.documentElement.dataset.s73Mode !== 'public' ||
       location.origin !== 'https://sacra73.com' || window.top !== window || !section) return;
 
@@ -141,8 +143,11 @@
     if (fromNotice) document.getElementById('main').focus({ preventScroll: true });
   }
 
-  notice.querySelector('a').addEventListener('click', () => {
-    document.getElementById('privacy').open = true;
+  notice.querySelector('a').addEventListener('click', event => {
+    event.preventDefault();
+    const privacy = document.getElementById('privacy');
+    privacy.open = true;
+    privacy.querySelector('summary').focus();
   });
   accept.addEventListener('click', event => {
     if (event.isTrusted && !blocked() && !storageFailed) save('accepted');

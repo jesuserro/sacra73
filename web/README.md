@@ -33,6 +33,10 @@ click slugs are sent. Test with `S73_TEST_SITE` pointing to the public build,
 node test/analytics-browser.mjs
 ```
 
+In v0.10.3 the consent strip sits in the page flow. Its privacy link opens
+the footer details and focuses their summary. The two additional section paths
+are exactly `/atlas/huellas-lexicas/` and `/atlas/similitud-textual/`.
+
 All test browser network requests are intercepted.
 
 v0.8.1 adds a public-only *Descargas* section below the home search. It links to

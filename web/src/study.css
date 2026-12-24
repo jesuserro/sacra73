@@ -107,11 +107,11 @@ footer p { margin: .35rem 0; }
   .passage-fields > div:first-child { grid-column: 1 / -1; }
 }
 
-.analytics-notice { max-width: 68rem; margin: 0 auto; padding: .8rem 1.25rem; border-bottom: 1px solid var(--line); font-size: .9rem; }
-.analytics-notice p { margin: 0 0 .5rem; }
+.analytics-notice { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; max-width: 68rem; margin: 0 auto; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.analytics-notice p { flex: 1 1 28rem; margin: 0; }
 .analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .analytics-actions button, #analytics-change { font: inherit; cursor: pointer; min-height: 2.75rem; }
-.analytics-actions button { min-width: 7rem; }
+.analytics-actions button { flex: 1 1 7rem; padding: .5rem 1rem; }
 .analytics-notice button:focus-visible, #analytics-change:focus-visible, #privacy summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 #privacy { margin-top: 1rem; }
 #privacy summary { cursor: pointer; color: var(--accent); }
