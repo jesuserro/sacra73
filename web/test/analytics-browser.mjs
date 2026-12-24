@@ -31,6 +31,7 @@ async function setup(viewport, options = {}) {
     const req = route.request();
     const url = new URL(req.url());
     if (url.origin === analytics) {
+      assert.equal(url.search + url.hash, '');
       requests.push(url.pathname);
       assert.equal(req.headers().referer, undefined);
       assert.equal(req.headers().cookie, undefined);
@@ -56,7 +57,9 @@ async function setup(viewport, options = {}) {
     if (url.origin === 'https://github.com') return route.fulfill({
       body: 'mock download', headers: { 'content-disposition': 'attachment; filename="mock.json"' },
     });
-    const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+    if (url.origin !== prod && !options.hosts?.includes(url.origin)) return route.abort();
+    const path = options.unknown && req.isNavigationRequest() ? '/index.html'
+      : url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
     const type = path.endsWith('.html') ? 'text/html' : path.endsWith('.js') ? 'application/javascript'
       : path.endsWith('.css') ? 'text/css' : 'application/json';
     try {
@@ -104,6 +107,27 @@ try {
     await page.locator('#search-button').click();
     await s.none();
     assert(await page.locator('#analytics-notice').isVisible());
+    const notice = page.getByRole('region', { name: 'Estadísticas opcionales' });
+    assert(await notice.isVisible());
+    assert.equal(await page.locator('dialog[open], [aria-modal=true], [inert]').count(), 0);
+    assert(await page.evaluate(() => !document.activeElement.closest('#analytics-notice')));
+    await notice.getByRole('link').focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#privacy[open] summary:focus').isVisible());
+    assert(await page.locator('#analytics-change').isVisible());
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    assert(await page.locator('#analytics-change:focus').isVisible());
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#analytics-accept:focus').isVisible());
+    await page.keyboard.press('Tab');
+    assert(await page.locator('#analytics-decline:focus').isVisible());
+    await page.keyboard.press('Tab');
+    assert(await page.evaluate(() => !document.activeElement.closest('#analytics-notice')));
+    await page.locator('#query').focus();
+    await page.keyboard.type('x');
+    assert((await page.locator('#query').inputValue()).endsWith('x'));
+    await s.none();
     const sizes = await page.locator('#analytics-notice button').evaluateAll(buttons =>
       buttons.map(button => [button.clientWidth, button.clientHeight, getComputedStyle(button).backgroundColor]));
     assert.deepEqual(sizes[0], sizes[1]);
@@ -115,8 +139,17 @@ try {
     await page.locator('#similarity-A').selectOption('MAT');
     await page.locator('#similarity-B').selectOption('MRK');
     await s.none();
+    for (const path of ['/atlas/huellas-lexicas/', '/atlas/similitud-textual/']) {
+      await page.evaluate(key => localStorage.removeItem(key), key);
+      await s.open(path);
+      assert(await notice.isVisible());
+      await s.none();
+      await s.reject();
+      await page.reload();
+      await s.none();
+      assert(await notice.isHidden());
+    }
     await s.open('/');
-    await s.reject();
     await page.reload();
     await s.none();
     assert(await page.locator('#analytics-notice').isHidden());
@@ -152,10 +185,23 @@ try {
       ['/atlas/', '/atlas/', 'Atlas estructural'],
       ['/atlas/similitud/', '/atlas/similitud/', 'Similitud estructural'],
       ['/atlas/conexiones/', '/atlas/conexiones/', 'Conexiones bíblicas'],
+      ['/atlas/huellas-lexicas/', '/atlas/huellas-lexicas/', 'Huellas léxicas'],
+      ['/atlas/similitud-textual/', '/atlas/similitud-textual/', 'Similitud textual'],
     ]) {
       await s.open(path + '?q=' + canary + '#chapter-3');
       expected.push(event(url, title));
       await s.expectEvents(expected);
+      if (path === '/atlas/huellas-lexicas/') {
+        await page.locator('#lexical-webc summary').click();
+        assert(await page.locator('#lexical-webc[open]').isVisible());
+      }
+      if (path === '/atlas/similitud-textual/') {
+        await page.locator('#text-edition').selectOption('webc');
+        await page.locator('#text-book-A').selectOption('MAT');
+        await page.locator('#text-book-B').selectOption('MRK');
+        await page.locator('#text-matrix-webc [data-a=GEN][data-b=EXO]').click();
+        await page.locator('#text-explanation:not([hidden])').waitFor();
+      }
       if (path === '/atlas/similitud/') {
         await page.locator('#similarity-A').selectOption('MAT');
         await page.locator('#similarity-B').selectOption('MRK');
@@ -193,12 +239,24 @@ try {
     await s.open('/atlas/conexiones/');
     await page.locator('[data-connection] summary').first().click();
     await s.expectEvents(expected);
+    await s.open('/atlas/huellas-lexicas/');
+    await s.open('/atlas/similitud-textual/');
+    await s.expectEvents(expected);
     assert.equal(s.requests.length, before);
     await context.close();
-    console.log('Consent, three materials, eight sections, canaries, cross-tab withdrawal:', viewport);
+    console.log('Consent, keyboard, three materials, ten sections, canaries, cross-tab withdrawal:', viewport);
   }
 
   const valid = JSON.stringify({ version: 1, choice: 'accepted', timestamp: Date.now() });
+  const unknown = await setup({ width: 390, height: 844 }, { saved: valid, unknown: true });
+  for (const path of ['/atlas/huellas-lexicas', '/atlas/similitud-textual']) {
+    for (const suffix of ['', '/GEN/', '-extra/']) {
+      await unknown.open(path + suffix);
+      assert(await unknown.page.locator('#analytics-notice').isHidden());
+      await unknown.none();
+    }
+  }
+  await unknown.context.close();
   for (const [host, options] of [
     ['http://localhost:8000', {}],
     ['https://sacra73-preview.vercel.app', {}],
@@ -210,8 +268,8 @@ try {
     [prod, { init: () => { Storage.prototype.setItem = () => { throw Error('unavailable'); }; } }],
     [prod, { init: () => { Storage.prototype.getItem = () => { throw Error('unavailable'); }; } }],
   ]) {
-    const s = await setup({ width: 390, height: 844 }, { saved: valid, ...options });
-    await s.open('/', s.page, host);
+    const s = await setup({ width: 390, height: 844 }, { saved: valid, hosts: [host], ...options });
+    await s.open('/atlas/similitud-textual/', s.page, host);
     assert(await s.page.locator('#analytics-notice').isHidden());
     await s.none();
     await s.context.close();
