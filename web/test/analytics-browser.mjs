@@ -118,7 +118,7 @@ try {
     assert(card.height < viewport.height / 3);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     assert.deepEqual(await notice.boundingBox(), card);
-    assert(await page.locator('footer a[href="/privacidad/"]').isVisible());
+    assert(await page.locator('footer > p > a[href="/privacidad/"]').isVisible());
     await notice.getByRole('link').focus();
     await page.keyboard.press('Enter');
     await page.waitForURL(prod + '/privacidad/');
@@ -160,7 +160,7 @@ try {
     const sizes = await page.locator('#analytics-notice button').evaluateAll(buttons =>
       buttons.map(button => [button.clientWidth, button.clientHeight, getComputedStyle(button).backgroundColor]));
     assert.deepEqual(sizes[0], sizes[1]);
-    assert(sizes[0][1] >= 44);
+    assert((await page.locator('#analytics-accept').boundingBox()).height >= 44);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await s.open('/atlas/conexiones/');
     await page.locator('[data-connection] summary').first().click();
@@ -259,7 +259,7 @@ try {
     expected.push(event('/', 'Inicio'));
     await s.expectEvents(expected);
     const beforePrivacy = s.requests.length;
-    await other.locator('footer a[href="/privacidad/"]').click();
+    await other.locator('footer > p > a[href="/privacidad/"]').click();
     await other.waitForURL(prod + '/privacidad/');
     await other.locator('#analytics-change:visible').waitFor();
     assert.equal(await other.locator('#analytics-change').innerText(), 'Retirar consentimiento');
