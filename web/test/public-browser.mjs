@@ -95,7 +95,7 @@ try {
       assert.equal(await section.getByRole('link', { name, exact: true }).count(), 1, name);
     }
     assert.deepEqual(external, []);
-    await page.goto(base + '/read/');
+    await page.goto(base + '/deep/');
     assert.equal(await page.locator('[data-s73-download]').count(), 0);
 
     // Spanish default edition: references and phrases with Torres native numbering.
@@ -143,13 +143,38 @@ try {
       await page.waitForURL(`${base}/read/torres/${code}/`);
       await noOverflow();
     }
+    // /read/ is only a compatibility alias: it lands on the canonical index.
     await page.goto(base + '/read/');
-    assert.equal(await page.locator('.edition-links a').count(), 146);
+    await page.waitForURL(base + '/deep/');
+    await page.locator('[data-index-node]').first().waitFor();
+    const navLinks = async () => page.getByRole('navigation', { name: 'Navegación principal' }).locator('a')
+      .evaluateAll(anchors => anchors.map(a => [a.getAttribute('href'), a.textContent.trim()]));
+    assert.deepEqual(await navLinks(), [['/', 'Sacra73'], ['/deep/', 'Índice canónico'], ['/atlas/', 'Atlas']]);
 
-    // Canonical index: unchanged WEBC reading links.
+    // Canonical index: two whole-book edition links on each of the 73 roots only, unchanged WEBC reading links.
+    await page.goto(base + '/atlas/');
     await page.getByRole('link', { name: 'Índice canónico' }).click();
     await page.waitForURL(base + '/deep/');
     assert.equal(await page.locator('[data-index-node]').count(), 3401);
+    assert.deepEqual(await page.locator('.index-editions a').evaluateAll(anchors => anchors.map(a => a.getAttribute('href'))),
+      assets.torres.index.flatMap(item => ['torres', 'webc'].map(edition => `/read/${edition}/${item.code.toLowerCase()}/`)));
+    assert.equal(await page.locator('[data-level="1"] > details > .index-editions a').count(), 146);
+    assert.equal(await page.locator('[data-level]:not([data-level="1"]) .index-editions').count(), 0);
+    for (const [code, name, edition, label] of [['gen', 'Génesis', 'torres', 'Torres Amat (ES)'], ['jhn', 'Juan', 'webc', 'WEBC (EN)'], ['rev', 'Apocalipsis', 'torres', 'Torres Amat (ES)']]) {
+      const book = page.locator(`#book-${code}`);
+      await book.locator(':scope > summary').click();
+      const link = book.getByRole('link', { name: `${name} completo · ${label}`, exact: true });
+      assert.equal(await link.isVisible(), true, code);
+      await noOverflow();
+      await link.click();
+      await page.waitForURL(`${base}/read/${edition}/${code}/`);
+      assert.equal(await page.locator('article.reader').getAttribute('lang'), edition === 'torres' ? 'es' : 'en');
+      assert.equal(await page.getByRole('navigation', { name: 'Navegación principal' })
+        .getByRole('link', { name: 'Índice canónico' }).getAttribute('aria-current'), 'location');
+      await page.locator('a.back').click();
+      await page.waitForURL(`${base}/deep/#book-${code}`);
+      assert.equal(await page.locator(`#book-${code}`).isVisible(), true);
+    }
     assert.equal(await page.locator('.index-reading[href^="/read/torres/"]').count(), 0);
     const root = page.locator('[data-index-node="s73.ref.gen"]');
     await root.locator(':scope > details > summary').click();
@@ -165,7 +190,7 @@ try {
     await noOverflow();
 
     // Structural atlas: one shared nav link, 73 compact cards in canonical order, no extra requests.
-    await page.goto(base + '/read/');
+    await page.goto(base + '/deep/');
     const nav = page.getByRole('navigation', { name: 'Navegación principal' });
     assert.equal(await nav.getByRole('link', { name: 'Atlas', exact: true }).count(), 1);
     await nav.getByRole('link', { name: 'Atlas', exact: true }).click();
@@ -323,7 +348,20 @@ try {
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, 4-level WEBC index and anchors, structural atlas, similarity and 102 connections (jump, evidence, WEBC anchor, no overflow) passed.`);
+    // Without JavaScript: the no-script home link, the /read/ alias and the whole-book links still work.
+    const noScript = await browser.newPage({ viewport, javaScriptEnabled: false });
+    await noScript.goto(base + '/');
+    await noScript.getByRole('link', { name: 'leer por libro y edición' }).click();
+    await noScript.waitForURL(base + '/deep/');
+    await noScript.goto(base + '/read/');
+    await noScript.waitForURL(base + '/deep/');
+    await noScript.locator('#book-psa > summary').click();
+    await noScript.getByRole('link', { name: 'Salmos completo · WEBC (EN)', exact: true }).click();
+    await noScript.waitForURL(base + '/read/webc/psa/');
+    await noScript.locator('a.back').click();
+    await noScript.waitForURL(base + '/deep/#book-psa');
+    await noScript.close();
+    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, /read/ alias, 73x2 root edition links and back anchors, no-JS paths, 4-level WEBC index and anchors, structural atlas, similarity and 102 connections (jump, evidence, WEBC anchor, no overflow) passed.`);
   }
 } finally {
   await browser.close();

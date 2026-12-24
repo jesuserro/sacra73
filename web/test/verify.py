@@ -209,12 +209,17 @@ def main():
             assert f'content="0; url={destination}"' in (root / route.strip("/") / "index.html").read_text()
             aliases[route] = destination
     assert len(aliases) == base_fichas + extra_count
+    # /read/ is only a static compatibility alias of the canonical index.
+    legacy = pages.pop("/read/")
+    assert legacy.links == ["/deep/"] and not legacy.scripts and not legacy.stylesheets and not legacy.site_links
+    assert 'content="0; url=/deep/"' in (root / "read/index.html").read_text()
+    assert all("/read/" not in page.links for page in pages.values())
     catalogue = [line.split("\t")[0] for line in Path("../src/sacra73/books.tsv").read_text().splitlines()]
     catalogue = [code for code in catalogue if code not in {"1MA", "2MA"}]
     esther = catalogue.index("EST")
     catalogue[esther + 1:esther + 1] = ["1MA", "2MA"]
     assert len(set(catalogue)) == 73
-    assert pages["/read/"].books == catalogue
+    assert pages["/deep/"].books == catalogue
     assert catalogue[45:51] == ["MAL", "MAT", "MRK", "LUK", "JHN", "ACT"]
     for route, page in pages.items():
         csp = "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
@@ -223,8 +228,8 @@ def main():
         assert page.site_links == [
             (prefix, "page" if prefix == route else "location"
              if prefix != "/" and (route.startswith(prefix) or
-                                    (prefix == "/deep/" and route.startswith("/indice-profundo/"))) else None)
-            for prefix in ("/", "/read/", "/deep/", "/explore/")
+                                    (prefix == "/deep/" and route.startswith(("/indice-profundo/", "/read/")))) else None)
+            for prefix in ("/", "/deep/", "/explore/")
         ]
         for link in page.links:
             target = urlsplit(link)
@@ -237,7 +242,8 @@ def main():
         for book in witness["corpus"]["books"]:
             code = {"ESG": "EST", "DAG": "DAN"}.get(book["code"], book["code"])
             route = f"/read/{edition}/{code.lower()}/"
-            assert route in pages["/read/"].links
+            assert route in pages["/deep/"].links
+            assert f"/deep/#book-{code.lower()}" in pages[route].links
             page = pages[route]
             expected = {}
             assert page.chapters == [f"chapter-{chapter['label']}" for chapter in book["chapters"]]
@@ -288,7 +294,7 @@ def main():
     verify_deep(pages, source, catalogue, aliases)
     from verify_indexes import verify
     verify(root, source, catalogue)
-    print(f"{MODE}: {PROFILE['pages'] + 2 * extra_count} static HTML pages (including {base_fichas + extra_count} compatibility redirects); canonical order, all local links, native labels and verbatim units verified.")
+    print(f"{MODE}: {PROFILE['pages'] + 2 * extra_count} static HTML pages (including {base_fichas + extra_count + 1} compatibility redirects); canonical order, all local links, native labels and verbatim units verified.")
 
 
 def verify_mode(root):
@@ -370,7 +376,7 @@ def verify_deep(pages, source, catalogue, aliases):
     index = pages["/deep/torres/"]
     assert index.books == catalogue
     assert len(index.deep_rows) == expected_deep["chapters"]
-    assert "/deep/" in pages["/"].links and "/deep/" in pages["/read/"].links
+    assert "/deep/" in pages["/"].links and "/deep/" in pages["/deep/torres/"].links
     coverage = {item["chapter_key"]: item for item in deep["chapters"]}
     assert Counter(row["tier"] for row in index.deep_rows.values()) == expected_deep["tiers"]
     assert set(index.deep_rows) == set(coverage)

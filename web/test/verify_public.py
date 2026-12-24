@@ -658,7 +658,16 @@ def main():
     for path in files:
         raw = (root / path).read_text(encoding='utf-8')
         assert not any(marker in raw for marker in forbidden), path
-        if path.endswith('.html'):
+        if path == 'read/index.html':
+            # Compatibility alias only: static refresh plus a plain no-JS link, no scripts or analytics.
+            legacy = pages['/read/'] = Page(root / path)
+            assert legacy.meta == {'viewport': 'width=device-width, initial-scale=1', 'robots': 'noindex, follow',
+                                   'referrer': 'no-referrer', 's73-build': 'public'}, legacy.meta
+            assert legacy.csp == "default-src 'none'; base-uri 'none'; form-action 'none'"
+            assert legacy.links == ['/deep/'] and not legacy.scripts and not legacy.ids
+            assert raw.count('http-equiv="refresh"') == 1 and '<meta http-equiv="refresh" content="0; url=/deep/">' in raw
+            assert 'analytics' not in raw
+        elif path.endswith('.html'):
             page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html', textual_page=path == textual_path)
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert set(page.links) >= EXTERNAL, path
@@ -670,6 +679,8 @@ def main():
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
     assert len(pages) == PROFILE['pages'] == 154
+    pages.pop('/read/')
+    assert all('/read/' not in page.links for page in pages.values())
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
     assert pages['/atlas/'].links.count('/atlas/conexiones/') == 1
@@ -731,7 +742,6 @@ def main():
                     'Licencia: estructura original CC BY 4.0; metadatos factuales CC0 1.0.'):
         assert home.count(licence) == 1, licence
     assert home.count(RELEASES) == len(DOWNLOADS)
-    assert pages['/read/'].book_order == canon
     for url, page in pages.items():
         for link in page.links:
             if link in EXTERNAL or (url == '/atlas/' and link in ATLAS_EXTERNAL) or (url == '/atlas/conexiones/' and link in CONNECTIONS_EXTERNAL):
@@ -771,6 +781,7 @@ def main():
                 assert actual == expected, (edition, code, expected['locator'])
             other = 'webc' if edition == 'torres' else 'torres'
             assert f'/read/{other}/{code.lower()}/' in page.links, (edition, code)
+            assert f'/deep/#book-{code.lower()}' in page.links, (edition, code)
             expected_index.append({'code': code, 'en': en, 'es': es, 'native': native, 'url': url, 'chapters': chapters})
             expected_text.append(text)
         assert search_index == expected_index, f'{edition} search locators or factual metadata differ'
@@ -805,11 +816,19 @@ def main():
         assert node['href'] == f"/read/webc/{locators[start]['book'].lower()}/#{start}"
         assert node['range'] == (cite(start) if start == end else f'{cite(start)}–{cite(end)}')
     assert max(node['level'] for node in tree.values()) == 4
+    # Exactly two whole-book edition links on each of the 73 canonical roots, in canonical order, nowhere else.
+    roots = [node for node in tree.values() if node['parent'] is None]
+    assert [node['book'] for node in roots] == canon
+    for node in roots:
+        code = node['book'].lower()
+        assert node['editions'] == [('torres', f'/read/torres/{code}/', 'es'), ('webc', f'/read/webc/{code}/', 'en')], code
+    assert sum(len(node['editions']) for node in tree.values()) == 146
+    assert all('book-' + node['book'].lower() in pages['/deep/'].ids for node in roots)
     preview = json.loads((root / 'version.json').read_bytes())
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    print(f'{len(files)} allowlisted files; 154 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, exact search assets, all links and preview identity verified.')
+    print(f'{len(files)} allowlisted files; 154 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified.')
 
 
 if __name__ == '__main__':

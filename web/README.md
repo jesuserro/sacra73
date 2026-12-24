@@ -37,6 +37,12 @@ In v0.10.3 the consent strip sits in the page flow. Its privacy link opens
 the footer details and focuses their summary. The two additional section paths
 are exactly `/atlas/huellas-lexicas/` and `/atlas/similitud-textual/`.
 
+In v0.10.4 the canonical index `/deep/` replaces the `/read/` book catalogue as
+the reader entry. Its 73 root book nodes each link to the whole book in
+`/read/torres/{book}/` and `/read/webc/{book}/`, before the recursive
+structure. `/read/` is a static meta-refresh alias to `/deep/` without scripts,
+so it is not a counted section. The top navigation no longer has *Leer*.
+
 All test browser network requests are intercepted.
 
 v0.8.1 adds a public-only *Descargas* section below the home search. It links to

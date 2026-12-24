@@ -7,7 +7,6 @@
   const materials = new Set(['torres-amat-es', 'webc-en', 'reference-outline-es']);
   const path = location.pathname;
   const section = path === '/' ? ['/', 'Inicio']
-    : path === '/read/' ? ['/read/', 'Lectura']
     : /^\/read\/torres\/[a-z0-9]+\/$/.test(path) ? ['/read/torres/', 'Torres Amat']
     : /^\/read\/webc\/[a-z0-9]+\/$/.test(path) ? ['/read/webc/', 'WEBC']
     : path === '/deep/' ? ['/deep/', 'Índice canónico']

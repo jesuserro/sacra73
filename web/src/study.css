@@ -37,12 +37,6 @@ h3 { font-size: 1.55rem; }
 .section { margin: 2.5rem 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
 .card { background: var(--white); border: 1px solid var(--line); padding: 1.5rem; border-radius: .35rem; }
-.book-list { padding-left: 1.8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: .2rem 2.5rem; }
-.book-list li { padding: .65rem .25rem; border-bottom: 1px solid var(--line); }
-.book-name { display: block; font-weight: 650; }
-.book-name small { font-weight: normal; color: var(--muted); margin-left: .4rem; }
-.edition-links { display: flex; gap: 1rem; }
-.edition-links a { display: inline-block; padding: .25rem 0; }
 .back { display: inline-block; margin-bottom: 1rem; }
 .native-title, .muted { color: var(--muted); }
 .notice { padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--white); margin: 1.5rem 0; }

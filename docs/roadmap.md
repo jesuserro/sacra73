@@ -59,6 +59,7 @@ its artifacts are separate gates.
 | v0.10.1 | [Textual similarity](../releases/v0.10.1.md). Same-edition TF-IDF cosine over 73 books per public witness. Dot scope approval pending. |
 | v0.10.2 | [Explainable comparison](../releases/v0.10.2.md). Selected-pair word contributions within each edition. Dot scope approval pending. |
 | v0.10.3 | [Optional statistics](../releases/v0.10.3.md). Nonmodal consent and generic visits to the two lexical Atlas sections. Dot review pending. |
+| v0.10.4 | [Unified index](../releases/v0.10.4.md). Canonical index as the reader entry with whole-book edition links; `/read/` redirects. Dot review pending. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
