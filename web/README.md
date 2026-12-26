@@ -1,9 +1,11 @@
 # Sacra73 study web
 
 A static Astro study interface: a Spanish-first home with reference and phrase
-search, a 73-book reader for two editions, a selector over three index views
-(`/deep/` canonical Sacra73 index, `/deep/webc/` native WEBC outline,
-`/deep/torres/` Torres Amat chapter catalogue with fichas) and a descriptive
+search, a 73-book reader for two editions, a selector over index views
+(`/deep/` canonical Sacra73 index; private and synthetic builds also expose
+`/deep/webc/` native WEBC outline and `/deep/torres/` Torres Amat chapter
+catalogue with fichas; the public build exposes `/deep/torres/` as the
+historical New Testament native chapter index) and a descriptive
 text comparison (`/explore/`). The public build adds a structural atlas (`/atlas/`). Sacra73 is an independent Scripture study
 project with a traditionalist Roman Catholic editorial perspective. It has no
 official Church affiliation or endorsement.
@@ -53,6 +55,12 @@ Readers can change their choice there or in the footer. The privacy page
 reads and saves the same local preference without loading Umami. Existing
 choices keep their original expiry.
 
+In v0.11.0 the public build injects `/deep/torres/` from a public-only module.
+It shows the tracked sanitized Torres Amat NT index (27 books, 260/260
+chapters), printed rubrics and original arguments, and same-edition reader
+links. The public selector lists only the canonical index and this NT index.
+Private and synthetic profiles never load `web/data/torres-nt-index.json`.
+
 All test browser network requests are intercepted.
 
 v0.8.1 adds a public-only *Descargas* section below the home search. It links to
@@ -81,7 +89,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV and four connection arrays | 155 HTML pages, including `/privacidad/` and the `/read/` compatibility page |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, four connection arrays and the tracked Torres NT index JSON | 156 HTML pages, including `/privacidad/`, `/deep/torres/` and the `/read/` compatibility page |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -358,7 +366,8 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 - The synthetic profile exercises code paths, not content. Private counts,
   wording and editorial decisions are verified only by the private build.
 - Public scope covers only the approved Torres Amat and WEBC readers, the
-  canonical index, the structural atlas and the derived static search assets. Private and combined-edition
+  canonical index, the Torres Amat New Testament native chapter index, the
+  structural atlas and the derived static search assets. Private and combined-edition
   distribution remain outside the scope; see the [rights policy](../docs/rights.md).
 - Canonical database activation is out of scope.
 
@@ -366,6 +375,8 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 
 Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas provider. See [method and scope](../releases/v0.9.1.md). Generic visits are consent-gated; selected pairs stay in the page.
 
-Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 155 pages and excludes raw connection assets.
+Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 156 pages and excludes raw connection assets.
+
+Public-only `/deep/torres/` loads the tracked `web/data/torres-nt-index.json` after an independent SHA-256 pin in `src/public-torres-nt.ts`. Scope is [S73-20261226-TORRES-NT-01](../releases/v0.11.0-torres-nt-approval.json).
 
 The public-only `/atlas/huellas-lexicas/` uses the existing pinned corpora. See [lexical method](../docs/lexical.md); run `node --experimental-strip-types test/lexical.mjs` and the public verifier.

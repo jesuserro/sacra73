@@ -1,0 +1,1834 @@
+{
+  "schema": "s73.torres.nt-native-index/1",
+  "edition": "es-torres-amat-1884",
+  "source": {
+    "title": "La Sagrada Biblia, tomo IV",
+    "author": "Félix Torres Amat (1772–1847)",
+    "publication": "Barcelona, Montaner y Simón, 1884",
+    "holding_institution": "Biblioteca de la Universidad de Sevilla",
+    "identifier": "AI159",
+    "public_domain_mark": "PDM-1.0"
+  },
+  "chapters": [
+    {
+      "locator": "MAT.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Genealogía de Jesu-Christo, su concepcion por obra del Espíritu Santo, y su nacimiento.",
+      "first": "MAT.1.1",
+      "last": "MAT.1.25"
+    },
+    {
+      "locator": "MAT.2",
+      "heading": "CAPITULO II",
+      "argument": "Adoracion de los Magos: huida de Jesus á Egypto: cruel muerte de los inocentes: Jesus, María y Joseph vuelven de Egypto.",
+      "first": "MAT.2.1",
+      "last": "MAT.2.23"
+    },
+    {
+      "locator": "MAT.3",
+      "heading": "CAPITULO III",
+      "argument": "El Precursor Juan predica penitencia y bautiza. Jesus quiso ser bautizado por Juan; y entonces es dado á conocer por Hijo unigénito de Dios.",
+      "first": "MAT.3.1",
+      "last": "MAT.3.17"
+    },
+    {
+      "locator": "MAT.4",
+      "heading": "CAPITULO IV",
+      "argument": "Ayuno y tentacion de Jesu-Christo: vuelve á Galiléa, y establece su residencia en Capharnaum: empieza su predicacion y á juntar discípulos, y es seguido de mucha gente.",
+      "first": "MAT.4.1",
+      "last": "MAT.4.25"
+    },
+    {
+      "locator": "MAT.5",
+      "heading": "CAPITULO V",
+      "argument": "Sermon de Jesu-Christo en el monte: comienza con las ocho bienaventuranzas. Los Apóstoles son la sal y la luz de la tierra. Dice que no vino á destruir la Ley sino á cumplirla. Sobre las palabras injuriosas, la reconciliacion, adulterio del corazon, escándalos, indisolubilidad del matrimonio, juramento, paciencia, amor de los enemigos, perfeccion cristiana.",
+      "first": "MAT.5.1",
+      "last": "MAT.5.48"
+    },
+    {
+      "locator": "MAT.6",
+      "heading": "CAPITULO VI",
+      "argument": "Prosigue Jesus enseñando; y trata de la limosna, de la oracion, del ayuno: dice que no debemos atesorar para este mundo sino para el cielo: que nuestra intencion debe ser recta: que no se puede servir á Dios y al mundo; y hace ver la confianza que debemos tener en la Providencia Divina.",
+      "first": "MAT.6.1",
+      "last": "MAT.6.34"
+    },
+    {
+      "locator": "MAT.7",
+      "heading": "CAPITULO VII",
+      "argument": "Concluye Jesus su sermon admirable: advierte que no se debe juzgar mal del prójimo; y que no deben darse á los indignos las cosas santas: habla de la oracion y perseverancia en ella: de la caridad: de cuán estrecho es el camino del cielo: de los falsos profetas: de que por los frutos se conoce el árbol; y del edificio fundado sobre peña, ó sobre arena.",
+      "first": "MAT.7.1",
+      "last": "MAT.7.29"
+    },
+    {
+      "locator": "MAT.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Jesus cura á un leproso, al criado de un centurion, y á la suegra de San Pedro: sosiega al mar alborotado; y sana endemoniados.",
+      "first": "MAT.8.1",
+      "last": "MAT.8.34"
+    },
+    {
+      "locator": "MAT.9",
+      "heading": "CAPITULO IX",
+      "argument": "Confirma Jesus su doctrina con nuevos milagros: curacion de un paralítico: vocacion de San Matheo: libra de un flujo de sangre á una mujer: resucita á la hija de Jairo: cura á dos ciegos y á un endemoniado mudo. Blasfemias de los Phariséos: parábola de la mies y de los trabajadores.",
+      "first": "MAT.9.1",
+      "last": "MAT.9.38"
+    },
+    {
+      "locator": "MAT.10",
+      "heading": "CAPITULO X",
+      "argument": "Mision de los doce Apóstoles: potestad de hacer milagros, y las instrucciones que les dió Jesus.",
+      "first": "MAT.10.1",
+      "last": "MAT.10.42"
+    },
+    {
+      "locator": "MAT.11",
+      "heading": "CAPITULO XI",
+      "argument": "Juan Bautista envia dos de sus discípulos á Jesus: lo que con esta ocasion dijo Jesus sobre Juan á sus oyentes: ciudades incrédulas: el yugo del Señor es suave.",
+      "first": "MAT.11.1",
+      "last": "MAT.11.30"
+    },
+    {
+      "locator": "MAT.12",
+      "heading": "CAPITULO XII",
+      "argument": "Defiende Jesu-Christo á sus discípulos de la murmuracion de los Phariséos con motivo de la observancia del sábado: cura á uno que tenia seca la mano; y á un endemoniado mudo y ciego. Habla del pecado contra el Espíritu Santo. Milagro de Jonás. Ninivitas. Reina del Mediodía.",
+      "first": "MAT.12.1",
+      "last": "MAT.12.50"
+    },
+    {
+      "locator": "MAT.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Predica Jesus en parábolas, y descífraselas á los Apóstoles: parábola del sembrador, del grano de mostaza, de la levadura, del tesoro escondido, de la perla preciosa, de la red llena de peces. El Profeta sin honor en su patria.",
+      "first": "MAT.13.1",
+      "last": "MAT.13.58"
+    },
+    {
+      "locator": "MAT.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Muerte de Juan Bautista: milagro de los cinco panes: Jesus camina y hace caminar á San Pedro sobre las olas del mar; y sana á todos los enfermos que se le presentan ó tocan su vestido.",
+      "first": "MAT.14.1",
+      "last": "MAT.14.36"
+    },
+    {
+      "locator": "MAT.15",
+      "heading": "CAPITULO XV",
+      "argument": "Condena Jesus las tradiciones humanas opuestas á los preceptos divinos. Cura á la hija de la Chananéa que da muestras de grande fe; y da de comer en el desierto á una gran muchedumbre de gente con siete panes y algunos peces.",
+      "first": "MAT.15.1",
+      "last": "MAT.15.39"
+    },
+    {
+      "locator": "MAT.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Phariséos y Sadducéos confundidos: corrupcion de su doctrina: confesion y primacía de San Pedro, que poco despues es justamente reprendido.",
+      "first": "MAT.16.1",
+      "last": "MAT.16.28"
+    },
+    {
+      "locator": "MAT.17",
+      "heading": "CAPITULO XVII",
+      "argument": "Transfiguracion de Jesus: curacion de un lunático endemoniado: Jesus paga el tributo por sí y por Pedro con una moneda milagrosamente hallada.",
+      "first": "MAT.17.1",
+      "last": "MAT.17.26"
+    },
+    {
+      "locator": "MAT.18",
+      "heading": "CAPITULO XVIII",
+      "argument": "Doctrina de Jesus sobre la humildad, sobre el pecado de escándalo, y sobre la correccion fraterna. Parábola del buen pastor. Sobre la potestad de perdonar pecados: compasion con los pecadores: y perdon de los enemigos. Parábola de los diez mil talentos.",
+      "first": "MAT.18.1",
+      "last": "MAT.18.35"
+    },
+    {
+      "locator": "MAT.19",
+      "heading": "CAPITULO XIX",
+      "argument": "Enseña Jesús que el matrimonio es indisoluble; y aconseja la virginidad: habla de la dificultad de salvarse los ricos; y del premio de los que renuncian por amor de él á todas las cosas.",
+      "first": "MAT.19.1",
+      "last": "MAT.19.30"
+    },
+    {
+      "locator": "MAT.20",
+      "heading": "CAPITULO XX",
+      "argument": "Parábola de los obreros llamados á trabajar en la viña. Jesus predice su muerte y resurreccion. Responde á la pretension de la madre de los hijos de Zebedéo. Da vista á dos ciegos.",
+      "first": "MAT.20.1",
+      "last": "MAT.20.34"
+    },
+    {
+      "locator": "MAT.21",
+      "heading": "CAPITULO XXI",
+      "argument": "Jesus entra en Jerusalem aclamado por Mesías: echa del templo á los que estaban allí vendiendo: maldice á una higuera; y confunde á sus émulos con parábolas y razones.",
+      "first": "MAT.21.1",
+      "last": "MAT.21.46"
+    },
+    {
+      "locator": "MAT.22",
+      "heading": "CAPITULO XXII",
+      "argument": "Parábola del rey que convidó á las bodas de su hijo. Si debe pagarse el tributo al César. Doctrina sobre la resurreccion. Amor de Dios y del prójimo. Christo hijo y señor de David.",
+      "first": "MAT.22.1",
+      "last": "MAT.22.46"
+    },
+    {
+      "locator": "MAT.23",
+      "heading": "CAPITULO XXIII",
+      "argument": "Condena Jesus el rigor extremado de los Phariséos en la doctrina que enseñan al pueblo: habla de su hipocresía y soberbia: de las falsas explicaciones que dan á la Ley: de la muerte violenta de los profetas; y de la ruina de Jerusalem.",
+      "first": "MAT.23.1",
+      "last": "MAT.23.39"
+    },
+    {
+      "locator": "MAT.24",
+      "heading": "CAPITULO XXIV",
+      "argument": "Predice Jesus la ruina de Jerusalem y del templo, y anuncia á sus discípulos lo que sucedería durante la promulgacion del Evangelio, y en su segunda venida. Les encarga que estén siempre en vela para que la segunda venida no los coja desprevenidos.",
+      "first": "MAT.24.1",
+      "last": "MAT.24.51"
+    },
+    {
+      "locator": "MAT.25",
+      "heading": "CAPITULO XXV",
+      "argument": "Parábolas de las diez vírgenes, y de los talentos; en las que Jesus manda estar en vela y ejercitar las buenas obras, para que no seamos condenados en su segunda venida y último juicio.",
+      "first": "MAT.25.1",
+      "last": "MAT.25.46"
+    },
+    {
+      "locator": "MAT.26",
+      "heading": "CAPITULO XXVI",
+      "argument": "Cena de Jesus en Bethania, donde una mujer derrama sobre él bálsamo. Cena del cordero pascual en Jerusalem, en la cual habla de la traicion de Judas. Institucion de la Eucaristía. Prision de Jesus, y sentencia contra él del Synedrio. Negaciones, y penitencia de San Pedro.",
+      "first": "MAT.26.1",
+      "last": "MAT.26.75"
+    },
+    {
+      "locator": "MAT.27",
+      "heading": "CAPITULO XXVII",
+      "argument": "Judas se ahorca. Jesus es azotado, escarnecido, crucificado y blasfemado. Prodigios que sucedieron en su muerte: es sepultado, y su sepulcro sellado, y custodiado.",
+      "first": "MAT.27.1",
+      "last": "MAT.27.66"
+    },
+    {
+      "locator": "MAT.28",
+      "heading": "CAPITULO XXVIII",
+      "argument": "Resurreccion de Jesus: su aparicion á las santas mujeres: aparécese tambien á los Apóstoles, y les promete su proteccion.",
+      "first": "MAT.28.1",
+      "last": "MAT.28.20"
+    },
+    {
+      "locator": "MRK.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Predicacion y bautismo de San Juan. Jesus despues de bautizado en el Jordan, y tentado en el desierto, comienza á predicar el Evangelio en Galiléa. Vocacion de San Pedro y de otros discípulos. Jesu-Christo obra varios milagros. (Matth. 3, 4, 8.—Luc. 3, 4, 5.—Joan. 1, 4.)",
+      "first": "MRK.1.1",
+      "last": "MRK.1.45"
+    },
+    {
+      "locator": "MRK.2",
+      "heading": "CAPITULO II",
+      "argument": "Cura Jesus á un paralítico en prueba de su potestad de perdonar pecados. Llama al apostolado á Leví ó Matheo, cobrador de tributos; y reprime con su doctrina el orgullo é hipocresía de los Phariséos. (Matth. 9, 12.—Luc. 5, 6.)",
+      "first": "MRK.2.1",
+      "last": "MRK.2.28"
+    },
+    {
+      "locator": "MRK.3",
+      "heading": "CAPITULO III",
+      "argument": "Jesus cura á un hombre que tenia la mano seca: es seguido de muchos pueblos: elige á los doce Apóstoles, y responde con admirable mansedumbre á los dicterios y blasfemias de los Escribas. (Matth. 6, 10, 12. —Luc. 6, 8, 12.)",
+      "first": "MRK.3.1",
+      "last": "MRK.3.35"
+    },
+    {
+      "locator": "MRK.4",
+      "heading": "CAPITULO IV",
+      "argument": "Parábola del sembrador, y su explicacion. La luz sobre el candelero. Semilla que nace y crece durmiendo el que la sembró. Otra parábola del grano de mostaza. Tempestad en el mar apaciguada de repente. (Matth. 5, 7, 10, 13.—Luc. 6, 8, 11, 19.—Joan. 12.)",
+      "first": "MRK.4.1",
+      "last": "MRK.4.40"
+    },
+    {
+      "locator": "MRK.5",
+      "heading": "CAPITULO V",
+      "argument": "Jesus expele los demonios de un hombre, y les permite entrar en una piara de cerdos. Sana á una mujer de un envejecido flujo de sangre; y resucita á la hija de Jairo. (Matth. 8.—Luc. 8.)",
+      "first": "MRK.5.1",
+      "last": "MRK.5.43"
+    },
+    {
+      "locator": "MRK.6",
+      "heading": "CAPITULO VI",
+      "argument": "Jesus obra pocos milagros en su patria, castigando así su incredulidad. Mision de los Apóstoles. Prision y muerte de Juan Bautista. Milagro de los cinco panes y dos peces. Jesus anda sobre las aguas; y cura á muchos enfermos. (Matth. 13, 14.—Luc. 4, 9.—Joan. 4, 6.)",
+      "first": "MRK.6.1",
+      "last": "MRK.6.56"
+    },
+    {
+      "locator": "MRK.7",
+      "heading": "CAPITULO VII",
+      "argument": "Jesus reprende la hipocresía y supersticiones de los Phariséos. Fe grande de la Chananéa, por la cual libra del demonio á su hija. Cura á un hombre sordo y mudo. (Matth. 9, 15.)",
+      "first": "MRK.7.1",
+      "last": "MRK.7.37"
+    },
+    {
+      "locator": "MRK.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Milagro de los siete panes. Jesus instruye á sus discípulos. Da vista á un ciego. Pedro le confiesa por Mesías. Les revela su pasion y muerte: reprende á Pedro; y los anima á llevar la cruz. (Matth. 6, 10, 15, 16.—Luc. 9, 11, 14, 17.—Joan. 6, 12.)",
+      "first": "MRK.8.1",
+      "last": "MRK.8.39"
+    },
+    {
+      "locator": "MRK.9",
+      "heading": "CAPITULO IX",
+      "argument": "Transfiguracion de Jesus, quien cura despues á un endemoniado mudo. Poder de la fe, de la oracion, y del ayuno. Instruye á sus discípulos en la humildad, y en los daños que acarrea el pecado de escándalo. (Matth. 5, 6, 10, 15, 17, 18.—Luc. 9, 11, 14, 17.—Joan. 6, 12.)",
+      "first": "MRK.9.1",
+      "last": "MRK.9.49"
+    },
+    {
+      "locator": "MRK.10",
+      "heading": "CAPITULO X",
+      "argument": "Enseña Jesus la indisolubilidad del matrimonio: los peligros de las riquezas, y el premio de los que dejan todas las cosas por seguirle. Avisa de nuevo á sus discípulos que debia morir, y resucitar. Responde á la peticion de los hijos de Zebedéo; é inculca otra vez la humildad. Da la vista al ciego Bartiméo. (Matth. 19.—Luc. 18, 22.)",
+      "first": "MRK.10.1",
+      "last": "MRK.10.52"
+    },
+    {
+      "locator": "MRK.11",
+      "heading": "CAPITULO XI",
+      "argument": "Entrada triunfante de Jesus en Jerusalem. Maldicion de la higuera. Los negociantes echados del templo. Poder de la fe. Perdon de los enemigos. Los príncipes de los sacerdotes confundidos. (Matth. 21.—Luc. 19.—Joan. 21.)",
+      "first": "MRK.11.1",
+      "last": "MRK.11.33"
+    },
+    {
+      "locator": "MRK.12",
+      "heading": "CAPITULO XII",
+      "argument": "Parábola de la viña plantada y arrendada. Convence Jesus á los Phariséos y Sadducéos, redarguyéndolos. Sobre pagar el tributo á César; y sobre la resurreccion de los muertos. Christo, Señor de David. Soberbia de los Escribas. Ofrenda tenue de la viuda, preferida á todas las grandes oblaciones de los ricos. (Matth. 21, 22.—Luc. 20, 21.)",
+      "first": "MRK.12.1",
+      "last": "MRK.12.44"
+    },
+    {
+      "locator": "MRK.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Profecías de la destruccion de Jerusalem, y de la segunda venida de Jesus, con las señales que precederán. (Matth. 24.—Luc. 19, 21.)",
+      "first": "MRK.13.1",
+      "last": "MRK.13.37"
+    },
+    {
+      "locator": "MRK.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Principio de la pasion de Jesus. Ultima cena, ó institucion de la Eucaristía. Oracion en el huerto. El Señor es presentado á Caiphás. Negacion de San Pedro. (Matth. 26.—Luc. 26.—Joan. 12, 13, 16, 18.)",
+      "first": "MRK.14.1",
+      "last": "MRK.14.72"
+    },
+    {
+      "locator": "MRK.15",
+      "heading": "CAPITULO XV",
+      "argument": "Jesus es presentado á Pilato, azotado, coronado de espinas, y crucificado entre dos ladrones. Prodigios que suceden en su muerte; y cómo fué sepultado. (Matth. 27.—Luc. 22, 23.—Joan. 18, 19.)",
+      "first": "MRK.15.1",
+      "last": "MRK.15.47"
+    },
+    {
+      "locator": "MRK.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Resurreccion de Jesus: aparécese á la Magdalena, y á los discípulos y Apóstoles; y envia á estos á bautizar y á predicar el Evangelio. Su ascension á los cielos. (Matth. 28.—Luc. 24.—Joan. 20.)",
+      "first": "MRK.16.1",
+      "last": "MRK.16.20"
+    },
+    {
+      "locator": "LUK.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "El Angel Gabriel anuncia el nacimiento de San Juan el Precursor, y de Jesus el Hijo de Dios. Visita Nuestra Señora á Santa Elisabeth. Cántico de la Vírgen. Nacimiento de San Juan. Cántico de Zacharías. Los prodigios que antes y despues sucedieron. (Matth. 11.)",
+      "first": "LUK.1.1",
+      "last": "LUK.1.80"
+    },
+    {
+      "locator": "LUK.2",
+      "heading": "CAPITULO II",
+      "argument": "Jesus nace en Bethlehem: es manifestado por los ángeles á los pastores; y circuncidado al octavo dia: cántico y profecía de Simeon. Jesus á los doce años disputa en el templo con los doctores de la Ley. Vive en Nazareth, sujeto á sus padres. (Matth. 1, 2.)",
+      "first": "LUK.2.1",
+      "last": "LUK.2.52"
+    },
+    {
+      "locator": "LUK.3",
+      "heading": "CAPITULO III",
+      "argument": "Predicacion y bautismo de San Juan. Va Jesus á ser bautizado, y prodigios que suceden. Genealogía de Jesus. (Matth. 3, 14, 17, 23.—Marc. 1, 6.—Joan. 1.)",
+      "first": "LUK.3.1",
+      "last": "LUK.3.38"
+    },
+    {
+      "locator": "LUK.4",
+      "heading": "CAPITULO IV",
+      "argument": "Ayuno y tentacion de Jesu-Christo en el desierto. Predica en Nazareth. Va á Capharnaum, donde libra á una energúmena: cura á la suegra de San Pedro; y hace otros muchos milagros. (Matth. 4, 7, 8.—Marc. 1, 6.—Joan. 4.)",
+      "first": "LUK.4.1",
+      "last": "LUK.4.44"
+    },
+    {
+      "locator": "LUK.5",
+      "heading": "CAPITULO V",
+      "argument": "Predica Jesus desde la barca de San Pedro: pesca milagrosa de éste. Curacion de un leproso y de un paralítico. Vocacion de San Matheo. Por qué no ayunaban los discípulos de Jesus. (Matth. 4, 8, 9.—Marc. 1, 2.)",
+      "first": "LUK.5.1",
+      "last": "LUK.5.39"
+    },
+    {
+      "locator": "LUK.6",
+      "heading": "CAPITULO VI",
+      "argument": "Jesus defiende á sus discípulos, y redarguye á los Escribas y Phariséos sobre la observancia del sábado: nombra los doce Apóstoles: cura enfermos; y predica aquel admirable sermon en que declara los fundamentos de la Ley nueva. (Matth. 5, 7, 10, 12.—Marc. 2, 3, 4.—Joan. 13.)",
+      "first": "LUK.6.1",
+      "last": "LUK.6.49"
+    },
+    {
+      "locator": "LUK.7",
+      "heading": "CAPITULO VII",
+      "argument": "Sana Jesus al criado del centurion. Resucita al hijo de la viuda de Naim. Responde á los mensajeros de Juan Bautista. Increpa á los Judíos, y los compara á unos niños que juegan. Una mujer le unge los piés. Parábola de los dos deudores. (Matth. 3, 8, 9, 11, 26.—Marc. 1, 14.—Joan. 4, 11, 12.)",
+      "first": "LUK.7.1",
+      "last": "LUK.7.50"
+    },
+    {
+      "locator": "LUK.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Parábola del sembrador. Luz sobre el candelero. Ejerce Jesus su imperio sobre el mar, sobre los demonios, sobre una enfermedad incurable; y sobre la muerte, resucitando á la hija de Jairo. (Matth. 5, 8, 9, 10, 12, 13, 16, 25.—Marc. 3, 4, 5.—Joan. 12.)",
+      "first": "LUK.8.1",
+      "last": "LUK.8.56"
+    },
+    {
+      "locator": "LUK.9",
+      "heading": "CAPITULO IX",
+      "argument": "Mision y poder de los Apóstoles. Multiplicacion de los panes y peces. Confesion de Pedro. Transfiguracion de Jesus. Lunático curado. Pasion predicha. Disputa de los Apóstoles sobre la primacía. Celo indiscreto de los hijos de Zebedéo. Hombre que quiere seguir á Jesu-Christo. (Matth. 8, 10, 14, 16, 17, 18.—Marc. 3, 6, 8, 9.—Joan. 3, 6, 12.)",
+      "first": "LUK.9.1",
+      "last": "LUK.9.62"
+    },
+    {
+      "locator": "LUK.10",
+      "heading": "CAPITULO X",
+      "argument": "Mision é instruccion de los setenta y dos discípulos. Ciudades impenitentes. Parábola del Samaritano. Martha y María hospedan á Jesus. (Matth. 9, 10, 11, 13, 22.—Marc. 6, 12.—Joan. 13.)",
+      "first": "LUK.10.1",
+      "last": "LUK.10.42"
+    },
+    {
+      "locator": "LUK.11",
+      "heading": "CAPITULO XI",
+      "argument": "De la oracion dominical. Perseverancia en orar. Demonio mudo. Blasfemias de los Judíos. Parábola del valiente armado. Reprende Jesus á los Phariséos y doctores de la Ley. (Matth. 5, 6, 7, 9, 12, 21, 23.—Marc. 3, 4, 11, 12.—Joan. 14.)",
+      "first": "LUK.11.1",
+      "last": "LUK.11.54"
+    },
+    {
+      "locator": "LUK.12",
+      "heading": "CAPITULO XII",
+      "argument": "Levadura de los Phariséos. No temer sino á Dios. Rico del siglo. No inquietarse sobre comida y vestido. Tesoro y corazon en el cielo. Administrador fiel y prudente. Siervo violento é infiel. Jesus vino á poner fuego sobre la tierra. (Matth, 5, 6, 10, 12, 16, 19, 24.—Marc. 3, 4, 8.)",
+      "first": "LUK.12.1",
+      "last": "LUK.12.59"
+    },
+    {
+      "locator": "LUK.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Del castigo que amenaza á los que no hacen penitencia. Higuera estéril. Curacion de la mujer encorvada. Parábolas del grano de mostaza, y de la levadura. Corto número de los que se salvan. Pasion predicha. Jerusalem homicida de los profetas. (Matth. 7, 13, 19, 20, 23.—Marc. 4, 10.)",
+      "first": "LUK.13.1",
+      "last": "LUK.13.35"
+    },
+    {
+      "locator": "LUK.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Hidrópico curado en sábado. Parábola de la gran cena. El que quiere seguir á Jesus debe llevar su cruz. Sal hecha insípida. (Matth. 5, 10, 16, 18, 22, 23.—Marc. 8, 9.)",
+      "first": "LUK.14.1",
+      "last": "LUK.14.35"
+    },
+    {
+      "locator": "LUK.15",
+      "heading": "CAPITULO XV",
+      "argument": "Parábolas de la oveja descarriada: de la dracma perdida, y del hijo pródigo para confusion de los Phariséos presuntuosos, y aliento de los pecadores arrepentidos. (Matth. 18.)",
+      "first": "LUK.15.1",
+      "last": "LUK.15.32"
+    },
+    {
+      "locator": "LUK.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Parábola del mayordomo tramposo. Nadie puede servir á Dios y á las riquezas. Indisolubilidad del matrimonio. Del rico avariento, y del pobre Lázaro. (Matth. 5, 6, 11.—Marc. 10.)",
+      "first": "LUK.16.1",
+      "last": "LUK.16.31"
+    },
+    {
+      "locator": "LUK.17",
+      "heading": "CAPITULO XVII",
+      "argument": "Enseña Jesus-á sus discípulos cuán malo es el escándalo: que se deben perdonar las injurias; que todos somos siervos inútiles. Cura á diez leprosos; y trata de su segunda venida. (Matth. 10, 17, 18, 24.—Marc. 8, 9, 13.—Joan. 12.)",
+      "first": "LUK.17.1",
+      "last": "LUK.17.37"
+    },
+    {
+      "locator": "LUK.18",
+      "heading": "CAPITULO XVIII",
+      "argument": "Parábolas de la viuda, y del mal juez, y del Phariséo, y del publicano. Jesus recibe amorosamente á los niños. Da consejos de perfeccion. Muestra el peligro de las riquezas; y cura al ciego de Jerichó. (Matth. 19, 20, 23.—Marc. 10.)",
+      "first": "LUK.18.1",
+      "last": "LUK.18.43"
+    },
+    {
+      "locator": "LUK.19",
+      "heading": "CAPITULO XIX",
+      "argument": "Conversion de Zacheo. Parábola del hombre noble. Jesus, entrando en Jerusalem como en triunfo, predice y llora su ruina, en medio de los aplausos del pueblo. Negociantes echados del templo. (Matth. 12, 13, 21, 25.—Marc. 4, 11, 13.—Joan. 12.)",
+      "first": "LUK.19.1",
+      "last": "LUK.19.48"
+    },
+    {
+      "locator": "LUK.20",
+      "heading": "CAPITULO XX",
+      "argument": "Jesus confunde á los sacerdotes y Escribas. Parábola de los viñadores. Piedra angular. Tributo al César. Resurreccion de los muertos. Jesu-Christo hijo y Señor de David. Soberbia y avaricia de los Escribas. (Matth. 21, 22, 23.—Marc. 11, 12.)",
+      "first": "LUK.20.1",
+      "last": "LUK.20.47"
+    },
+    {
+      "locator": "LUK.21",
+      "heading": "CAPITULO XXI",
+      "argument": "De la ofrenda que hizo una pobre viuda. Prediccion de la ruina del templo. Señales que precederán á la destruccion de Jerusalem, y á la segunda venida de Jesus (Matth. 24.—Marc. 12, 13.)",
+      "first": "LUK.21.1",
+      "last": "LUK.21.38"
+    },
+    {
+      "locator": "LUK.22",
+      "heading": "CAPITULO XXII",
+      "argument": "Traicion de Judas. Cena pascual é institucion de la Eucaristía. Disputa de la primacía entre los Apóstoles. Predice Jesus la negacion de San Pedro. Oracion y agonías de Jesus en el huerto. Su prendimiento y ultrajes en casa del Pontífice. (Matth. 10, 20, 26, 27.—Marc. 10, 14, 15.—Joan. 13, 18.)",
+      "first": "LUK.22.1",
+      "last": "LUK.22.71"
+    },
+    {
+      "locator": "LUK.23",
+      "heading": "CAPITULO XXIII",
+      "argument": "Jesu-Christo es acusado delante de Pilato: enviado á Herodes: pospuesto á Barrabás: entregado á los Judíos: crucificado é insultado. Título de la cruz. Del buen ladron. Tinieblas. Muerte del Señor. Confesion del centurion, y sepultura de Jesus. (Matth. 22, 27.—Marc. 12, 15, 18.—Joan. 18, 19.)",
+      "first": "LUK.23.1",
+      "last": "LUK.23.56"
+    },
+    {
+      "locator": "LUK.24",
+      "heading": "CAPITULO XXIV",
+      "argument": "Jesus resucita. Van al sepulcro las santas mujeres. Incredulidad de los Apóstoles. Discípulos que van á Emmaús. Aparícese á los Apóstoles, les promete el Espíritu Santo, y sube á los cielos. (Matth. 16, 17, 28.—Marc. 8, 9, 16.—Joan. 14, 20.)",
+      "first": "LUK.24.1",
+      "last": "LUK.24.53"
+    },
+    {
+      "locator": "JHN.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Generacion eterna del Verbo. Su encarnacion. Testimonio de Juan Bautista. Primera vocacion de los primeros discípulos. (Matth. 1, 3.—Marc. 1.—Luc. 2, 3.)",
+      "first": "JHN.1.1",
+      "last": "JHN.1.51"
+    },
+    {
+      "locator": "JHN.2",
+      "heading": "CAPITULO II",
+      "argument": "Bodas de Caná, donde Jesus convierte el agua en vino. Arroja con un azote á los negociantes del templo. Anuncia su resurreccion. Obra varios milagros. (Matth. 26, 27.—Marc. 14, 15.)",
+      "first": "JHN.2.1",
+      "last": "JHN.2.25"
+    },
+    {
+      "locator": "JHN.3",
+      "heading": "CAPITULO III",
+      "argument": "Instruye Jesus á Nicodemo. Juan Bautista desengaña á sus discípulos del concepto errado que formaban sobre su bautismo, y sobre el bautismo y la persona de Jesus. Declara que Jesu-Christo es el esposo, y él su amigo.",
+      "first": "JHN.3.1",
+      "last": "JHN.3.36"
+    },
+    {
+      "locator": "JHN.4",
+      "heading": "CAPITULO IV",
+      "argument": "Conversion de la Samaritana, y de muchos Samaritanos. Instruccion que con este motivo da el Señor á sus discípulos. Cura milagrosamente al hijo de un señor principal. (Matth. 4, 9, 13.—Marc. 1, 6.—Luc. 4, 10.)",
+      "first": "JHN.4.1",
+      "last": "JHN.4.54"
+    },
+    {
+      "locator": "JHN.5",
+      "heading": "CAPITULO V",
+      "argument": "Jesus cura al paralítico de la piscina. Los Judíos le calumnian por este milagro; y el Señor alega contra ellos á su favor testimonios irrefragables. (Matth. 3, 17, 25.)",
+      "first": "JHN.5.1",
+      "last": "JHN.5.47"
+    },
+    {
+      "locator": "JHN.6",
+      "heading": "CAPITULO VI",
+      "argument": "Multiplica Jesus los panes. Huye de los que le querian hacer rey. Camina sobre las olas del mar. Enseña el misterio de la Eucaristía. Predice la traicion de Judas. (Matth. 3, 11, 13, 14, 16, 17.—Marc. 6, 8.—Luc. 9.)",
+      "first": "JHN.6.1",
+      "last": "JHN.6.72"
+    },
+    {
+      "locator": "JHN.7",
+      "heading": "CAPITULO VII",
+      "argument": "Va Jesus á Jerusalem por la fiesta de los Tabernáculos: enseña en el templo: prueba eficacísimamente la verdad de su mision y doctrina, y muda el corazon de los que venian á prenderle. Nicodemo le defiende.",
+      "first": "JHN.7.1",
+      "last": "JHN.7.53"
+    },
+    {
+      "locator": "JHN.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Libra Jesus de la muerte á una mujer adúltera, confundiendo á sus acusadores. Declara de varias maneras ser el Hijo de Dios, y el Mesías prometido; y responde con admirable mansedumbre á las blasfemias de los Judíos. (Matth. 18.)",
+      "first": "JHN.8.1",
+      "last": "JHN.8.59"
+    },
+    {
+      "locator": "JHN.9",
+      "heading": "CAPITULO IX",
+      "argument": "Da vista Jesus á un ciego de nacimiento. Murmuran los Phariséos de este milagro, y excomulgan al ciego, que instruido por Jesus, cree en él, y le adora.",
+      "first": "JHN.9.1",
+      "last": "JHN.9.41"
+    },
+    {
+      "locator": "JHN.10",
+      "heading": "CAPITULO X",
+      "argument": "Parábola del buen pastor, y sus propiedades. Va Jesus al templo el dia de la Dedicacion, y declara ser el Mesías. Los Judíos cogen piedras para tirárselas como á blasfemo, y se quedan con ellas en las manos á una razon suya. (Matth. 11.—Luc. 10.)",
+      "first": "JHN.10.1",
+      "last": "JHN.10.42"
+    },
+    {
+      "locator": "JHN.11",
+      "heading": "CAPITULO XI",
+      "argument": "Resurreccion de Lázaro. Consejo de los pontífices y Phariséos, en que se resuelve la muerte de Jesus; y que debe morir un hombre por todos. Retírase Jesu-Christo á Ephrem, ciudad de Galiléa. (Matth. 26.—Luc. 7, 14.)",
+      "first": "JHN.11.1",
+      "last": "JHN.11.56"
+    },
+    {
+      "locator": "JHN.12",
+      "heading": "CAPITULO XII",
+      "argument": "Dan á Jesus en Bethania una cena, en medio de la cual María, hermana de Lázaro, derrama sobre los piés del Señor un bálsamo precioso. Maquinan los Judíos matar á Lázaro. Entrada triunfante de Jesus en Jerusalem. Algunos Gentiles quieren hablar con él; y con esta ocasion declara Jesus que hasta despues de muerto no hará fruto entre ellos. Creen muchos de los principales Judíos, pero no se atreven á manifestarlo por miedo de la Synagoga. (Matth. 10, 13, 16, 26.—Marc. 4, 8, 11, 14, 16.—Luc. 8, 9, 17, 19.)",
+      "first": "JHN.12.1",
+      "last": "JHN.12.50"
+    },
+    {
+      "locator": "JHN.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Ultima cena del Señor. Lava los piés á sus discípulos. Descubre al discípulo amado quién es el traidor; y empieza la última plática que hizo á los Apóstoles la noche de su prision, recomendándoles particularmente, entre otras cosas, la caridad, y prediciendo la negacion de Pedro. (Matth. 10, 22, 26.—Marc. 14.—Luc. 6, 10, 22.)",
+      "first": "JHN.13.1",
+      "last": "JHN.13.38"
+    },
+    {
+      "locator": "JHN.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Prosigue la plática de Jesus, interrumpida poco antes por la pregunta de Simon Pedro. Consuela á sus Apóstoles: díceles que él es el camino, la verdad y la vida: y que está en el Padre, y el Padre en él. Promete enviarles el Espíritu Santo, y darles la paz; y les asegura la utilidad de su partida. (Matth. 7, 21.—Marc. 11.)",
+      "first": "JHN.14.1",
+      "last": "JHN.14.31"
+    },
+    {
+      "locator": "JHN.15",
+      "heading": "CAPITULO XV",
+      "argument": "Prosigue la plática de Jesus. Dice que él es la vid; y los fieles los sarmientos. Recomienda y manda otra vez el amor. Escoge á sus discípulos para que den fruto, y los conforta contra las persecuciones del mundo. Hace ver que los Judíos son inexcusables de su pecado. (Matth. 10, 24, 28.—Luc. 24.)",
+      "first": "JHN.15.1",
+      "last": "JHN.15.27"
+    },
+    {
+      "locator": "JHN.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Concluye Jesus la plática á sus Apóstoles, previniéndolos contra las persecuciones que habian de padecer: les promete enviar al Espíritu Santo, que convencerá al mundo, y les enseñará á ellos todas las verdades; y que el Padre les concederá cuanto le pidan en su nombre. Predice finalmente que todos ellos huirán, y le abandonarán aquella noche. (Matth. 7, 21, 26.—Marc. 11, 14.—Luc. 11.)",
+      "first": "JHN.16.1",
+      "last": "JHN.16.33"
+    },
+    {
+      "locator": "JHN.17",
+      "heading": "CAPITULO XVII",
+      "argument": "Afectuosa oracion de Jesus á su eterno Padre. (Matth. 28.)",
+      "first": "JHN.17.1",
+      "last": "JHN.17.26"
+    },
+    {
+      "locator": "JHN.18",
+      "heading": "CAPÍTULO XVIII",
+      "argument": "Prision de Jesus. Malcho es herido por Pedro. Huyen los Apóstoles. Le niega Pedro. Interrogatorio que le hacen el Sumo Pontífice y el presidente Pilato. (Matth. 26, 27.—Marc. 14, 15.—Luc. 22, 23.)",
+      "first": "JHN.18.1",
+      "last": "JHN.18.40"
+    },
+    {
+      "locator": "JHN.19",
+      "heading": "CAPITULO XIX",
+      "argument": "Pasion, muerte, y sepultura de Jesus. (Matth. 27.—March. 15.—Luc. 23.)",
+      "first": "JHN.19.1",
+      "last": "JHN.19.42"
+    },
+    {
+      "locator": "JHN.20",
+      "heading": "CAPITULO XX",
+      "argument": "Resurreccion de Jesus, y algunas de sus apariciones. (Matth. 18, 28.—Marc. 16.—Luc. 24.)",
+      "first": "JHN.20.1",
+      "last": "JHN.20.31"
+    },
+    {
+      "locator": "JHN.21",
+      "heading": "CAPITULO XXI",
+      "argument": "Aparécese Jesus á sus discípulos, estando ellos pescando. Constituye á Pedro Vicario suyo en la tierra; le predice su martirio; y mortifica su curiosidad acerca de Juan.",
+      "first": "JHN.21.1",
+      "last": "JHN.21.25"
+    },
+    {
+      "locator": "ACT.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Promesa del Espíritu Santo. Ascension del Señor. Eleccion de Mathías para el apostolado.",
+      "first": "ACT.1.1",
+      "last": "ACT.1.26"
+    },
+    {
+      "locator": "ACT.2",
+      "heading": "CAPITULO II",
+      "argument": "Venida del Espíritu Santo. Primer sermon de San Pedro, y su fruto. Vida de los primeros fieles.",
+      "first": "ACT.2.1",
+      "last": "ACT.2.47"
+    },
+    {
+      "locator": "ACT.3",
+      "heading": "CAPITULO III",
+      "argument": "Un cojo de nacimiento, curado con la invocacion del nombre de Jesus. Segundo sermon de San Pedro, en que demuestra ser Jesus el Mesías prometido en la Ley.",
+      "first": "ACT.3.1",
+      "last": "ACT.3.26"
+    },
+    {
+      "locator": "ACT.4",
+      "heading": "CAPITULO IV",
+      "argument": "Los Apóstoles, presos, y examinados sobre la curacion del tullido, confiesan la fe de Jesu-Christo. Se les manda que no prediquen. Crecen los fieles en número, y viven con perfecta union.",
+      "first": "ACT.4.1",
+      "last": "ACT.4.37"
+    },
+    {
+      "locator": "ACT.5",
+      "heading": "CAPITULO V",
+      "argument": "Castigo de Ananías y Saphira. Los Apóstoles, y en especial San Pedro, son de nuevo perseguidos y presos; y por consejo de Gamaliel son puestos en libertad, despues de ser azotados.",
+      "first": "ACT.5.1",
+      "last": "ACT.5.42"
+    },
+    {
+      "locator": "ACT.6",
+      "heading": "CAPITULO VI",
+      "argument": "Eleccion de los siete diáconos: Esteban se señala entre todos: hace grandes milagros; y se levantan contra él muchos Judíos.",
+      "first": "ACT.6.1",
+      "last": "ACT.6.15"
+    },
+    {
+      "locator": "ACT.7",
+      "heading": "CAPITULO VII",
+      "argument": "Razonamiento de San Esteban en el concilio de los Judíos; y su martirio.",
+      "first": "ACT.7.1",
+      "last": "ACT.7.59"
+    },
+    {
+      "locator": "ACT.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Saulo persigue á la Iglesia. Phelipe el diácono hace mucho fruto en Samaria, á donde son enviados Pedro y Juan. Pecado cometido por Simon Mago, que dió el nombre á la simonía. Phelipe bautiza al eunuco de la reina Candace.",
+      "first": "ACT.8.1",
+      "last": "ACT.8.40"
+    },
+    {
+      "locator": "ACT.9",
+      "heading": "CAPITULO IX",
+      "argument": "Conversion portentosa de Saulo. Predica luego en Damasco. Va á Jerusalem, y Bernabé le presenta á los Apóstoles, que le envian á Tarso. San Pedro cura á un paralítico, y resucita en Joppe á Tabitha.",
+      "first": "ACT.9.1",
+      "last": "ACT.9.43"
+    },
+    {
+      "locator": "ACT.10",
+      "heading": "CAPITULO X",
+      "argument": "Bautiza Pedro á Cornelio el centurion, y á varios otros Gentiles parientes y amigos de éste.",
+      "first": "ACT.10.1",
+      "last": "ACT.10.48"
+    },
+    {
+      "locator": "ACT.11",
+      "heading": "CAPITULO XI",
+      "argument": "Disgústanse los hermanos de que Pedro haya tratado con los Gentiles; y él les satisface, contándoles el suceso. Propagacion del Evangelio en varias partes, sobre todo en Antiochía, á donde es enviado Bernabé, que conduce allí á Saulo.",
+      "first": "ACT.11.1",
+      "last": "ACT.11.30"
+    },
+    {
+      "locator": "ACT.12",
+      "heading": "CAPITULO XII",
+      "argument": "Martirio de Santiago. Prision de San Pedro, y cómo fué puesto milagrosamente en libertad. Muerte desgraciada del rey Herodes.",
+      "first": "ACT.12.1",
+      "last": "ACT.12.25"
+    },
+    {
+      "locator": "ACT.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Saulo y Bernabé enviados por el Espíritu Santo á predicar á los Gentiles. Conversion del procónsul Sergio Paulo. San Pablo predica en Antiochía de Pisidia: convierte á muchos Gentiles, y abandona á los Judíos incrédulos.",
+      "first": "ACT.13.1",
+      "last": "ACT.13.52"
+    },
+    {
+      "locator": "ACT.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Lo que hicieron y padecieron Pablo y Bernabé en Iconio y otras ciudades de Lycaonia; y visitando las Iglesias, al volverse á Antiochía de Syria.",
+      "first": "ACT.14.1",
+      "last": "ACT.14.27"
+    },
+    {
+      "locator": "ACT.15",
+      "heading": "CAPITULO XV",
+      "argument": "Concilio de Jerusalem, en que los Gentiles convertidos son declarados exentos de la Ley mosáica. Pablo se separa de Bernabé, por razon del discípulo Marcos.",
+      "first": "ACT.15.1",
+      "last": "ACT.15.41"
+    },
+    {
+      "locator": "ACT.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Pablo en Lystra toma consigo á Timothéo; y Lucas, el autor de este libro, se les junta en Troade, ó se manifiesta por primera vez estar en su compañía. Van á Macedonia; y en Philippos, donde se detuvieron antes, obran varios prodigios. Son azotados, y puestos en la cárcel. Conviértese el carcelero, y los magistrados les suplican que se vayan de la ciudad.",
+      "first": "ACT.16.1",
+      "last": "ACT.16.40"
+    },
+    {
+      "locator": "ACT.17",
+      "heading": "CAPITULO XVII",
+      "argument": "Pablo predica con mucho fruto en Thessalónica, y los Judíos le persiguen. Lo mismo sucede despues en Beréa. Disputa con ellos en Athenas, y con los filósofos; y se convierte entre otros Dionisio Areopagita, ó senador del Areopago.",
+      "first": "ACT.17.1",
+      "last": "ACT.17.34"
+    },
+    {
+      "locator": "ACT.18",
+      "heading": "CAPITULO XVIII",
+      "argument": "El fruto que hizo San Pablo en Corintho, animado del Señor. Es acusado al procónsul. Parte á Épheso, y vuelve á Jerusalem. Apollo en su ausencia predica con gran fervor y fruto á los Judíos.",
+      "first": "ACT.18.1",
+      "last": "ACT.18.28"
+    },
+    {
+      "locator": "ACT.19",
+      "heading": "CAPITULO XIX",
+      "argument": "Vuelve Pablo á Épheso, y manda que se bauticen varios discípulos, que solamente habian recibido el bautismo de Juan: hace bajar sobre ellos el Espíritu Santo, y obra muchos milagros. Quémanse los malos libros; y Demetrio el platero mueve una sedicion contra el Apóstol.",
+      "first": "ACT.19.1",
+      "last": "ACT.19.40"
+    },
+    {
+      "locator": "ACT.20",
+      "heading": "CAPITULO XX",
+      "argument": "Pablo, habiendo recorrido varios distritos de la Macedonia y Grecia, predica en Troade, donde resucita á Eutycho. En Mileto convoca á los presbíteros de Épheso, y les da saludables consejos y advertencias.",
+      "first": "ACT.20.1",
+      "last": "ACT.20.38"
+    },
+    {
+      "locator": "ACT.21",
+      "heading": "CAPITULO XXI",
+      "argument": "Viaje de San Pablo á Jerusalem. El Profeta Agabo le predice los trabajos que le han de suceder. Allí se purifica en el templo; y maltratado por los Judíos, le libra de sus manos el tribuno Lysias.",
+      "first": "ACT.21.1",
+      "last": "ACT.21.40"
+    },
+    {
+      "locator": "ACT.22",
+      "heading": "CAPITULO XXII",
+      "argument": "Apología de San Pablo: furor contra él de los Judíos obstinados: y se declara ciudadano Romano queriendo el tribuno azotarle.",
+      "first": "ACT.22.1",
+      "last": "ACT.22.30"
+    },
+    {
+      "locator": "ACT.23",
+      "heading": "CAPITULO XXIII",
+      "argument": "Pablo con sus palabras ocasiona una disputa con que se dividen los Phariséos de los Sadducéos. El tribuno Lysias le remite con escolta militar á Cesaréa, á Felix, gobernador Romano, para librarle de una horrible conjuracion.",
+      "first": "ACT.23.1",
+      "last": "ACT.23.35"
+    },
+    {
+      "locator": "ACT.24",
+      "heading": "CAPITULO XXIV",
+      "argument": "Respuesta convincente de Pablo á las acusaciones falsas de los Judíos. El gobernador Felix oye tambien á Pablo sobre la fe de Christo; y viendo que nadie le ofrecia dinero, le reserva preso para su sucesor Porcio Festo.",
+      "first": "ACT.24.1",
+      "last": "ACT.24.27"
+    },
+    {
+      "locator": "ACT.25",
+      "heading": "CAPITULO XXV",
+      "argument": "Lo que sucedió al Apóstol con el gobernador Festo, ante quien apela al César. Festo le presenta al rey Agrippa y á Berenice su hermana.",
+      "first": "ACT.25.1",
+      "last": "ACT.25.27"
+    },
+    {
+      "locator": "ACT.26",
+      "heading": "CAPITULO XXVI",
+      "argument": "Pablo se justifica delante de Agrippa, y cuenta por menor su conversion.",
+      "first": "ACT.26.1",
+      "last": "ACT.26.32"
+    },
+    {
+      "locator": "ACT.27",
+      "heading": "CAPITULO XXVII",
+      "argument": "Pablo navega para Roma conducido por el centurion Julio: la nave naufraga junto á una isla; pero todos se salvan.",
+      "first": "ACT.27.1",
+      "last": "ACT.27.44"
+    },
+    {
+      "locator": "ACT.28",
+      "heading": "CAPITULO XXVIII",
+      "argument": "Prosigue Pablo su viaje desde Malta á Roma; en donde luego de llegado, convocando á los principales Judíos les da razon de su apelacion, y les predica á Jesu-Christo: lo cual sigue haciendo despues, por espacio de dos años, á cuantos iban á él.",
+      "first": "ACT.28.1",
+      "last": "ACT.28.31"
+    },
+    {
+      "locator": "ROM.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "La fe es necesaria para salvarse; porque sin ella nadie se justifica: y de la razon se abusa tanto que los preciados de sábios vienen á ser los mas viciosos.",
+      "first": "ROM.1.1",
+      "last": "ROM.1.32"
+    },
+    {
+      "locator": "ROM.2",
+      "heading": "CAPITULO II",
+      "argument": "Demuéstrase que los Judíos son tanto y mas culpables por sus malas obras que los Gentiles. La verdadera circuncision es la del espíritu, ó la del entendimiento y de la voluntad.",
+      "first": "ROM.2.1",
+      "last": "ROM.2.29"
+    },
+    {
+      "locator": "ROM.3",
+      "heading": "CAPITULO III",
+      "argument": "En qué tienen la preferencia los Judíos sobre los Gentiles. Unos y otros están sujetos al yugo del pecado. No es la ley, sino la fe en Jesu-Christo la que los libra de él. Pero la fe no destruye la ley, sino que la perfecciona.",
+      "first": "ROM.3.1",
+      "last": "ROM.3.31"
+    },
+    {
+      "locator": "ROM.4",
+      "heading": "CAPITULO IV",
+      "argument": "Con el ejemplo de Abraham prueba el Apóstol que Dios justifica al pecador no en fuerza de obras ó virtudes humanas, sino de pura gracia por la fe que le infunde.",
+      "first": "ROM.4.1",
+      "last": "ROM.4.25"
+    },
+    {
+      "locator": "ROM.5",
+      "heading": "CAPITULO V",
+      "argument": "Excelencias de la justificacion por la fe de Jesu-Christo, cuya gracia sobreabundante no como quiera quita los males del pecado, sino que nos colma de bienes inmensos.",
+      "first": "ROM.5.1",
+      "last": "ROM.5.21"
+    },
+    {
+      "locator": "ROM.6",
+      "heading": "CAPITULO VI",
+      "argument": "Cómo deben los fieles perseverar en la gracia una vez recibida en el bautismo, haciendo nueva vida, y entregándose del todo á Dios.",
+      "first": "ROM.6.1",
+      "last": "ROM.6.23"
+    },
+    {
+      "locator": "ROM.7",
+      "heading": "CAPITULO VII",
+      "argument": "Ventaja grandísima del hombre en el estado de la Ley de gracia, comparado con el que tenia por razon del pecado en la Ley antigua. Combate la carne contra el espíritu.",
+      "first": "ROM.7.1",
+      "last": "ROM.7.25"
+    },
+    {
+      "locator": "ROM.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Confirma lo dicho el Apóstol mucho mas copiosamente. Felicidad de los justos. Su alegría y esperanza; y cómo de todo sacan provecho, sin que nada les pueda separar del amor de Jesu-Christo.",
+      "first": "ROM.8.1",
+      "last": "ROM.8.39"
+    },
+    {
+      "locator": "ROM.9",
+      "heading": "CAPITULO IX",
+      "argument": "Que los verdaderos Israelitas, y los hijos verdaderos de Abraham son los que, llamados de Dios gratuita y misericordiosamente, se rinden á la fe de Jesu-Christo.",
+      "first": "ROM.9.1",
+      "last": "ROM.9.33"
+    },
+    {
+      "locator": "ROM.10",
+      "heading": "CAPITULO X",
+      "argument": "Sin la fe de Jesu-Christo nadie puede salvarse: con ella, y no con las obras de la Ley, se consigue la justificacion. Por eso es predicada en todo el mundo. Los Gentiles la abrazan, mientras que los Judíos permanecen en su incredulidad.",
+      "first": "ROM.10.1",
+      "last": "ROM.10.21"
+    },
+    {
+      "locator": "ROM.11",
+      "heading": "CAPÍTULO XI",
+      "argument": "Con el escarmiento de los Judíos incrédulos amonesta el Apóstol á los Gentiles que no presuman de sí; y profetiza la general conversion de aquellos.",
+      "first": "ROM.11.1",
+      "last": "ROM.11.36"
+    },
+    {
+      "locator": "ROM.12",
+      "heading": "CAPITULO XII",
+      "argument": "Da el Apóstol reglas de perfeccion á los fieles, conforme al estado de cada uno, y á los dones recibidos de Dios con la fe de Jesu-Christo; y dice que, siendo todos miembros de un mismo cuerpo, todos debemos trabajar en favor de toda la Iglesia, y amarnos mútuamente.",
+      "first": "ROM.12.1",
+      "last": "ROM.12.21"
+    },
+    {
+      "locator": "ROM.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Recomienda la sujecion á los superiores, y á las potestades civiles. El amor del prójimo es el compendio de la Ley. Imitacion de Jesu-Christo.",
+      "first": "ROM.13.1",
+      "last": "ROM.13.14"
+    },
+    {
+      "locator": "ROM.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Los fuertes en la fe deben soportar á los flacos, y unos y otros se deben edificar mútuamente, evitando el escandalizarse, y considerando que Dios es el juez de todos.",
+      "first": "ROM.14.1",
+      "last": "ROM.14.23"
+    },
+    {
+      "locator": "ROM.15",
+      "heading": "CAPITULO XV",
+      "argument": "Concluye San Pablo su exhortacion con muestras de grande aprecio y afecto á los Romanos, y del vehemente deseo que tiene de ir á verlos de camino para España.",
+      "first": "ROM.15.1",
+      "last": "ROM.15.33"
+    },
+    {
+      "locator": "ROM.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Encomiendas y memorias, y último aviso de San Pablo á los fieles residentes en Roma.",
+      "first": "ROM.16.1",
+      "last": "ROM.16.27"
+    },
+    {
+      "locator": "1CO.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Exhórtalos á la union y concordia: les hace ver cómo confunde Dios la sabiduría y soberbia humana, y que la cruz de Christo, que es una necedad y escándalo para los mundanos, es para los fieles sabiduría y salud.",
+      "first": "1CO.1.1",
+      "last": "1CO.1.31"
+    },
+    {
+      "locator": "1CO.2",
+      "heading": "CAPITULO II",
+      "argument": "Demuestra el Apóstol que su predicacion en Corintho no habia sido con pompa de palabras, ni aparato de ciencia humana, sino con la sabiduría aprendida en la escuela de Christo crucificado, la cual solamente puede entenderse por medio del Espíritu de Dios.",
+      "first": "1CO.2.1",
+      "last": "1CO.2.16"
+    },
+    {
+      "locator": "1CO.3",
+      "heading": "CAPITULO III",
+      "argument": "Reprende á los que se apasionan por los predicadores del Evangelio, sin mirar al Señor cuyos ministros son, y cuya gracia es la que produce el fruto en las almas; y exhorta á que despreciando la vana sabiduría del mundo, se abracen con la sábia ignorancia del Evangelio.",
+      "first": "1CO.3.1",
+      "last": "1CO.3.23"
+    },
+    {
+      "locator": "1CO.4",
+      "heading": "CAPITULO IV",
+      "argument": "Oficio del verdadero Apóstol, y estima que se merece. Sigue reprendiendo con singular energía y mansedumbre á los Corinthios.",
+      "first": "1CO.4.1",
+      "last": "1CO.4.21"
+    },
+    {
+      "locator": "1CO.5",
+      "heading": "CAPITULO V",
+      "argument": "Excomulga el Apóstol á un incestuoso, y exhorta á los de Corintho á que eviten el trato con los pecadores públicos.",
+      "first": "1CO.5.1",
+      "last": "1CO.5.13"
+    },
+    {
+      "locator": "1CO.6",
+      "heading": "CAPITULO VI",
+      "argument": "Contra los desórdenes de los pleitistas y de los deshonestos.",
+      "first": "1CO.6.1",
+      "last": "1CO.6.20"
+    },
+    {
+      "locator": "1CO.7",
+      "heading": "CAPITULO VII",
+      "argument": "De las cargas del matrimonio, y de las ventajas de la virginidad. Aviso á las viudas.",
+      "first": "1CO.7.1",
+      "last": "1CO.7.40"
+    },
+    {
+      "locator": "1CO.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Nadie ha de probar cosas ofrecidas á ídolos, si con eso causa escándalo; pues el que escandaliza á los flacos, peca contra Jesu-Christo.",
+      "first": "1CO.8.1",
+      "last": "1CO.8.13"
+    },
+    {
+      "locator": "1CO.9",
+      "heading": "CAPITULO IX",
+      "argument": "Cómo el Apóstol se privaba de hacer lo que podia lícitamente, por no desedificar á nadie; haciéndose todo para todos, y padeciendo mil trabajos, por ganar para Dios á todo el mundo.",
+      "first": "1CO.9.1",
+      "last": "1CO.9.27"
+    },
+    {
+      "locator": "1CO.10",
+      "heading": "CAPITULO X",
+      "argument": "Propuestos los beneficios y los castigos de los Hebreos por sus ingratitudes, amonesta el Apóstol á los Corinthios que se guarden de sus vicios, especialmente de todo resabio de idolatría, de la vana confianza, y de ofender al prójimo.",
+      "first": "1CO.10.1",
+      "last": "1CO.10.33"
+    },
+    {
+      "locator": "1CO.11",
+      "heading": "CAPITULO XI",
+      "argument": "Ordena que los hombres estén con la cabeza descubierta en la Iglesia, y las mujeres cubierta. Trata de la institucion de la sagrada Eucaristía, y reprende los desórdenes que se cometian al tiempo de la sagrada comunion.",
+      "first": "1CO.11.1",
+      "last": "1CO.11.34"
+    },
+    {
+      "locator": "1CO.12",
+      "heading": "CAPITULO XII",
+      "argument": "De la variedad de dones que el Espíritu Santo distribuye entre los fieles para utilidad de la Iglesia. Es esta un solo cuerpo místico, cuyos miembros deben ayudarse mútuamente.",
+      "first": "1CO.12.1",
+      "last": "1CO.12.31"
+    },
+    {
+      "locator": "1CO.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Descripcion de la caridad, y de sus propiedades.",
+      "first": "1CO.13.1",
+      "last": "1CO.13.13"
+    },
+    {
+      "locator": "1CO.14",
+      "heading": "CAPITULO XIV",
+      "argument": "El don de profecía se debe anteponer al don de lenguas. Del modo de usar bien de todos los dones. Dios es un Dios de paz, y no de discordias. Las mujeres deben callar en la Iglesia.",
+      "first": "1CO.14.1",
+      "last": "1CO.14.40"
+    },
+    {
+      "locator": "1CO.15",
+      "heading": "CAPITULO XV",
+      "argument": "La fe y esperanza de nuestra futura resurreccion se confirman eficazmente por la resurreccion ya sucedida de Jesu-Christo. Descríbese el órden y modo de ella, y la naturaleza de los cuerpos resucitados.",
+      "first": "1CO.15.1",
+      "last": "1CO.15.58"
+    },
+    {
+      "locator": "1CO.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Exhorta á los Corinthios á que hagan la colecta de limosnas para los pobres de la Iglesia de Jerusalem, y les recomienda á Timothéo y á otros discípulos.",
+      "first": "1CO.16.1",
+      "last": "1CO.16.24"
+    },
+    {
+      "locator": "2CO.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Excúsase el Apóstol de no haber ido antes á visitarlos; despues de hacerles ver la sinceridad de su corazon y de su doctrina.",
+      "first": "2CO.1.1",
+      "last": "2CO.1.23"
+    },
+    {
+      "locator": "2CO.2",
+      "heading": "CAPITULO II",
+      "argument": "Manda restituir al incestuoso arrepentido á la comunion de la Iglesia; y con indulgencia paternal y autoridad apostólica en nombre de Christo le alza la pena impuesta.",
+      "first": "2CO.2.1",
+      "last": "2CO.2.17"
+    },
+    {
+      "locator": "2CO.3",
+      "heading": "CAPITULO III",
+      "argument": "Excelencia de la Ley de gracia comparada con la Ley escrita. El velo que cubre á los Judíos la inteligencia de las Escrituras, solamente se quita con la fe en Jesu-Christo.",
+      "first": "2CO.3.1",
+      "last": "2CO.3.18"
+    },
+    {
+      "locator": "2CO.4",
+      "heading": "CAPITULO IV",
+      "argument": "La virtud y eficacia del Evangelio es mas admirable predicándole los Apóstoles, hombres frágiles y continuamente atribulados. Conducta de San Pablo llena de sinceridad. Los Apóstoles abrumados de trabajos, pero llenos de esperanza. Los males de esta vida son momentáneos; los bienes de la otra eternos.",
+      "first": "2CO.4.1",
+      "last": "2CO.4.18"
+    },
+    {
+      "locator": "2CO.5",
+      "heading": "CAPITULO V",
+      "argument": "Cómo la tierra es un destierro, y el cielo nuestra patria. Por Jesu-Christo, Juez de todos, somos reconciliados con Dios, siendo los Apóstoles sus embajadores.",
+      "first": "2CO.5.1",
+      "last": "2CO.5.21"
+    },
+    {
+      "locator": "2CO.6",
+      "heading": "CAPITULO VI",
+      "argument": "El modo de proceder de los ministros evangélicos; y aviso á los fieles de no mezclarse con los infieles.",
+      "first": "2CO.6.1",
+      "last": "2CO.6.18"
+    },
+    {
+      "locator": "2CO.7",
+      "heading": "CAPITULO VII",
+      "argument": "Muestras del amor entrañable entre San Pablo y los Corinthios La tristeza que les ocasionó les fué muy saludable.",
+      "first": "2CO.7.1",
+      "last": "2CO.7.16"
+    },
+    {
+      "locator": "2CO.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Con el ejemplo de los Macedonios exhorta el Apóstol á los Corinthios á contribuir con largas limosnas al socorro de los pobres Cristianos de Jerusalem.",
+      "first": "2CO.8.1",
+      "last": "2CO.8.24"
+    },
+    {
+      "locator": "2CO.9",
+      "heading": "CAPITULO IX",
+      "argument": "Prosigue la misma exhortacion con nuevas razones; en las que da el Apóstol algunos avisos sobre la limosna, y dice que se debe dar con gusto, para conseguir el mérito de ella.",
+      "first": "2CO.9.1",
+      "last": "2CO.9.15"
+    },
+    {
+      "locator": "2CO.10",
+      "heading": "CAPITULO X",
+      "argument": "Conducta de San Pablo contrapuesta á la de los falsos apóstoles, los cuales calumniándole, impedian el fruto de su predicacion.",
+      "first": "2CO.10.1",
+      "last": "2CO.10.18"
+    },
+    {
+      "locator": "2CO.11",
+      "heading": "CAPITULO XI",
+      "argument": "Prosigue su discurso contra los falsos apóstoles, gloriándose de que ha ejercido su ministerio sin recibir ningun socorro, y de los trabajos que ha sufrido.",
+      "first": "2CO.11.1",
+      "last": "2CO.11.33"
+    },
+    {
+      "locator": "2CO.12",
+      "heading": "CAPITULO XII",
+      "argument": "En prueba de la verdad y excelencia de su apostolado, refiere San Pablo sus visiones y revelaciones; y concluye manifestando su amor á los Corinthios.",
+      "first": "2CO.12.1",
+      "last": "2CO.12.21"
+    },
+    {
+      "locator": "2CO.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Amenaza el Apóstol con graves castigos á los que no se hubieren enmendado; y concluye con una exhortacion general.",
+      "first": "2CO.13.1",
+      "last": "2CO.13.13"
+    },
+    {
+      "locator": "GAL.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Reprende á los Gálatas por haber dado oidos á unos falsos apóstoles, abandonando la doctrina que les habia enseñado, y que recibió él de Jesu-Christo. Refiere lo que era él antes y despues de su conversion.",
+      "first": "GAL.1.1",
+      "last": "GAL.1.24"
+    },
+    {
+      "locator": "GAL.2",
+      "heading": "CAPITULO II",
+      "argument": "San Pablo predica con libertad contra los falsos apóstoles, y contra los judaizantes. Resistencia que hizo á Cephas en Antiochia sobre las ceremonias legales. Nadie es justificado sino por la fe en Jesu-Christo.",
+      "first": "GAL.2.1",
+      "last": "GAL.2.21"
+    },
+    {
+      "locator": "GAL.3",
+      "heading": "CAPITULO III",
+      "argument": "Ni antes ni despues de la Ley escrita pudo haber justificacion de hombre sino por la fe viva en Jesu-Christo.",
+      "first": "GAL.3.1",
+      "last": "GAL.3.29"
+    },
+    {
+      "locator": "GAL.4",
+      "heading": "CAPITULO IV",
+      "argument": "Compara la Ley antigua con un tutor, y á los Judíos con un pupilo: dice que Christo puso ya á los hombres en libertad. Despues de varias expresiones de sentimiento amoroso, prueba por la Escritura misma, cuando habla de Isaac ó Ismaél, que la Ley escrita no puede hacer liga con la Ley de gracia.",
+      "first": "GAL.4.1",
+      "last": "GAL.4.31"
+    },
+    {
+      "locator": "GAL.5",
+      "heading": "CAPITULO V",
+      "argument": "Daños de las observancias legales, y bienes de la fe de Jesu-Christo. Cuáles sean los verdaderos ejercicios del Cristiano.",
+      "first": "GAL.5.1",
+      "last": "GAL.5.26"
+    },
+    {
+      "locator": "GAL.6",
+      "heading": "CAPITULO VI",
+      "argument": "Cómo se deben ayudar unos á otros en el ejercicio de las virtudes cristianas. Para coger es necesario sembrar. La gloria del Cristiano ha de ser solamente la cruz de Jesu-Christo.",
+      "first": "GAL.6.1",
+      "last": "GAL.6.18"
+    },
+    {
+      "locator": "EPH.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Todos los bienes de gracia y gloria se nos dan por Jesu-Christo, exaltado sobre todas las cosas, hecho cabeza de toda la Iglesia.",
+      "first": "EPH.1.1",
+      "last": "EPH.1.23"
+    },
+    {
+      "locator": "EPH.2",
+      "heading": "CAPITULO II",
+      "argument": "Bienes grandes ya recibidos y otros mayores que gozamos en esperanza por la sangre de Jesu-Christo: por esta han entrado los Gentiles en la herencia de los hijos; y de todos, así Gentiles como Judíos, forma Jesu-Christo su Iglesia.",
+      "first": "EPH.2.1",
+      "last": "EPH.2.22"
+    },
+    {
+      "locator": "EPH.3",
+      "heading": "CAPITULO III",
+      "argument": "Misterio admirable de la vocacion de los Gentiles revelado claramente á los Apóstoles, y en especial á San Pablo, destinado de Dios particularmente para predicarles el Evangelio.",
+      "first": "EPH.3.1",
+      "last": "EPH.3.21"
+    },
+    {
+      "locator": "EPH.4",
+      "heading": "CAPITULO IV",
+      "argument": "Union de los fieles en la unidad de la Iglesia, cuya perfeccion deben todos procurar segun su grado. Vida de los Gentiles, y cuál debe ser la de los Cristianos.",
+      "first": "EPH.4.1",
+      "last": "EPH.4.32"
+    },
+    {
+      "locator": "EPH.5",
+      "heading": "CAPITULO V",
+      "argument": "Exhorta á los Ephesios á la imitacion de Jesu-Christo, á que se aparten de todo vicio, y se empleen en obras buenas; y trata de la santidad del matrimonio.",
+      "first": "EPH.5.1",
+      "last": "EPH.5.33"
+    },
+    {
+      "locator": "EPH.6",
+      "heading": "CAPITULO VI",
+      "argument": "Obligaciones respectivas de los hijos y de los padres, de los criados y de los amos. Armas espirituales del Cristiano. Vigilancia y perseverancia en la oracion.",
+      "first": "EPH.6.1",
+      "last": "EPH.6.24"
+    },
+    {
+      "locator": "PHP.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Despues de agradecerles su afecto, les da cuenta del estado y disposicion en que se halla entre las cadenas, y los exhorta á sufrir trabajos por Christo.",
+      "first": "PHP.1.1",
+      "last": "PHP.1.30"
+    },
+    {
+      "locator": "PHP.2",
+      "heading": "CAPITULO II",
+      "argument": "Exhórtalos á la union y caridad fraternal, á la humildad y á la obediencia, con el ejemplo de Jesu-Christo. Recomienda y alaba á Timothéo y á Epaphrodito.",
+      "first": "PHP.2.1",
+      "last": "PHP.2.30"
+    },
+    {
+      "locator": "PHP.3",
+      "heading": "CAPITULO III",
+      "argument": "Que todas las cosas no valen nada en comparacion de las que tenemos en Jesu-Christo. De los falsos apóstoles, enemigos de la cruz de Christo.",
+      "first": "PHP.3.1",
+      "last": "PHP.3.21"
+    },
+    {
+      "locator": "PHP.4",
+      "heading": "CAPITULO IV",
+      "argument": "Última exhortacion del Apóstol á la práctica de todas las virtudes; y su agradecimiento por el socorro que le habian enviado.",
+      "first": "PHP.4.1",
+      "last": "PHP.4.23"
+    },
+    {
+      "locator": "COL.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Alaba San Pablo la fe de los Colossenses, y ruega por ellos. Jesu-Christo es la imágen perfecta de Dios, el Señor de todas las cosas, la cabeza de la Iglesia, y el Redentor de los hombres. Pablo es el ministro de Jesu-Christo, para anunciar el misterio de la vocacion de los Gentiles.",
+      "first": "COL.1.1",
+      "last": "COL.1.29"
+    },
+    {
+      "locator": "COL.2",
+      "heading": "CAPITULO II",
+      "argument": "Exhorta á los Colossenses á que se guarden de los sofismas de los filósofos, de la supersticion de los herejes, de los ritos del judaismo, y de falsas visiones.",
+      "first": "COL.2.1",
+      "last": "COL.2.23"
+    },
+    {
+      "locator": "COL.3",
+      "heading": "CAPITULO III",
+      "argument": "De la renovacion de las costumbres conforme á la nueva vida recibida de Christo. Varios avisos á los casados, á los padres de familia, y á los criados.",
+      "first": "COL.3.1",
+      "last": "COL.3.25"
+    },
+    {
+      "locator": "COL.4",
+      "heading": "CAPITULO VI",
+      "argument": "Ultimos avisos del Apóstol. Recomienda á Tychico, y á Onésimo; y saluda á varios.",
+      "first": "COL.4.1",
+      "last": "COL.4.18"
+    },
+    {
+      "locator": "1TH.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Alaba el Apóstol á los Thessalonicenses por haber sido un dechado de los demás fieles, con el fervor de su fe, esperanza y caridad, en medio de las tribulaciones.",
+      "first": "1TH.1.1",
+      "last": "1TH.1.10"
+    },
+    {
+      "locator": "1TH.2",
+      "heading": "CAPITULO II",
+      "argument": "San Pablo hace presente á los Thessalonicenses la libertad, desinterés y celo con que les predicó el Evangelio; y tambien el entrañable amor que les profesa por su constancia en la fe.",
+      "first": "1TH.2.1",
+      "last": "1TH.2.20"
+    },
+    {
+      "locator": "1TH.3",
+      "heading": "CAPITULO III",
+      "argument": "Consuelo del Apóstol al saber por Timothéo la constancia de los Thessalonicenses en la fe de Jesu-Christo.",
+      "first": "1TH.3.1",
+      "last": "1TH.3.13"
+    },
+    {
+      "locator": "1TH.4",
+      "heading": "CAPITULO IV",
+      "argument": "Que debemos huir de la lujuria y ociosidad: y que no hemos de contristarnos como los Gentiles por la muerte de los difuntos, teniendo la esperanza de la resurreccion.",
+      "first": "1TH.4.1",
+      "last": "1TH.4.17"
+    },
+    {
+      "locator": "1TH.5",
+      "heading": "CAPITULO V",
+      "argument": "Les advierte que la segunda venida del Señor será cuando menos piensen: exhorta á prepararse con buenas obras á súbditos, á superiores, y á todos en general, pidiéndoles por último que rueguen por él á Dios.",
+      "first": "1TH.5.1",
+      "last": "1TH.5.28"
+    },
+    {
+      "locator": "2TH.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Da gracias á Dios por la fe de los Thessalonicenses, y por su paciencia en las tribulaciones.",
+      "first": "2TH.1.1",
+      "last": "2TH.1.12"
+    },
+    {
+      "locator": "2TH.2",
+      "heading": "CAPITULO II",
+      "argument": "Describe las señales que precederán á la venida de Christo, y á la del Antechristo, y sus secuaces; y los exhorta á permanecer en la doctrina que les ha enseñado.",
+      "first": "2TH.2.1",
+      "last": "2TH.2.16"
+    },
+    {
+      "locator": "2TH.3",
+      "heading": "CAPITULO III",
+      "argument": "Les pide rueguen á Dios por él: habla contra los díscolos, ociosos, y pertinaces; y recomienda el amor al trabajo, y la correccion de los malos.",
+      "first": "2TH.3.1",
+      "last": "2TH.3.18"
+    },
+    {
+      "locator": "1TI.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Encarga el Apóstol á Timothéo que impida las doctrinas nuevas, y cuestiones inútiles que no fomentan la caridad, la cual es el fin de la Ley. Obligaciones del ministerio episcopal.",
+      "first": "1TI.1.1",
+      "last": "1TI.1.20"
+    },
+    {
+      "locator": "1TI.2",
+      "heading": "CAPITULO II",
+      "argument": "Encarga que se haga oracion por los reyes y magistrados. Jesu-Christo es el único medianero y Redentor de todos. Debemos orar en todo lugar. Modestia de las mujeres, su sumision y silencio.",
+      "first": "1TI.2.1",
+      "last": "1TI.2.15"
+    },
+    {
+      "locator": "1TI.3",
+      "heading": "CAPITULO III",
+      "argument": "Describe cuáles deben ser los obispos ó sacerdotes, los diáconos, y las mujeres que sirven á la Iglesia.",
+      "first": "1TI.3.1",
+      "last": "1TI.3.16"
+    },
+    {
+      "locator": "1TI.4",
+      "heading": "CAPITULO IV",
+      "argument": "Predice que algunos hombres pérfidos, instigados por el diablo, enseñarán varios errores: le exhorta á la vigilancia pastoral, y á que ejercitándose en la piedad, sea, aunque jóven, un perfecto modelo de los demás.",
+      "first": "1TI.4.1",
+      "last": "1TI.4.16"
+    },
+    {
+      "locator": "1TI.5",
+      "heading": "CAPITULO V",
+      "argument": "El Apóstol advierte á Timothéo cómo ha de portarse con los fieles de todas edades. Cuáles hayan de ser las viudas que sirvan en la Iglesia. Le dice que deben ser premiados los presbíteros que cumplen bien su ministerio: que ha de corregir los pecados públicos; y mirar mucho á quién impone las manos para ordenarle.",
+      "first": "1TI.5.1",
+      "last": "1TI.5.25"
+    },
+    {
+      "locator": "1TI.6",
+      "heading": "CAPITULO VI",
+      "argument": "Los siervos obedezcan á sus amos, sean estos ó no Cristianos. Sobre los falsos doctores. Daños que acarrea la avaricia. Deben los ricos evitar la soberbia, y emplearse en obras de caridad.",
+      "first": "1TI.6.1",
+      "last": "1TI.6.21"
+    },
+    {
+      "locator": "2TI.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Exhorta á Timothéo á predicar intrépidamente el Evangelio, para manifestar mejor su fe. Acuerda que Christo destruyó la muerte. Dice que algunos de Asia le abandonaron en Roma; y elogia á Onesíphoro.",
+      "first": "2TI.1.1",
+      "last": "2TI.1.18"
+    },
+    {
+      "locator": "2TI.2",
+      "heading": "CAPITULO II",
+      "argument": "Habla á Timothéo de la fortaleza y prudencia con que debe enseñar las cosas de la fe, y cómo debe evitar las cuestiones inútiles, orígen de discordias y de contiendas, las cuales son ajenas del Cristiano.",
+      "first": "2TI.2.1",
+      "last": "2TI.2.26"
+    },
+    {
+      "locator": "2TI.3",
+      "heading": "CAPITULO III",
+      "argument": "Carácter de los falsos apóstoles, y en general de los incrédulos, y herejes. Encarga á Timothéo que guarde bien el depósito de la fe; y le recomienda el estudio de las Santas Escrituras.",
+      "first": "2TI.3.1",
+      "last": "2TI.3.17"
+    },
+    {
+      "locator": "2TI.4",
+      "heading": "CAPITULO IV",
+      "argument": "Últimas encomiendas del Apóstol á Timothéo. Le exhorta á que predique sin intermision, para fortificar los espíritus de los fieles contra los errores que habian de nacer: le dice que está cercano el fin de su vida; y concluye con las salutaciones acostumbradas.",
+      "first": "2TI.4.1",
+      "last": "2TI.4.22"
+    },
+    {
+      "locator": "TIT.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Despues de saludar á Tito, le acuerda la esperanza de la vida eterna; y le demuestra las cualidades que han de tener los presbíteros y obispos.",
+      "first": "TIT.1.1",
+      "last": "TIT.1.16"
+    },
+    {
+      "locator": "TIT.2",
+      "heading": "CAPITULO II",
+      "argument": "Manifiesta á Tito cómo se ha de portar con los fieles de todos estados, sexos, edades y condiciones, y la obligacion que tiene de darles buen ejemplo. Explica los documentos que nos da la gracia de Dios, y los beneficios que nos ha hecho Jesu-Christo.",
+      "first": "TIT.2.1",
+      "last": "TIT.2.15"
+    },
+    {
+      "locator": "TIT.3",
+      "heading": "CAPITULO III",
+      "argument": "Virtudes que debe Tito recomendar á todos los Cristianos. La gracia de Jesu-Christo derramada sobre nosotros nos hace esperar la vida eterna. Le exhorta á que ahuyente las malas doctrinas, y aparte de la Iglesia á los herejes para que no corrompan la fe de los fieles.",
+      "first": "TIT.3.1",
+      "last": "TIT.3.15"
+    },
+    {
+      "locator": "PHM.1",
+      "heading": null,
+      "argument": "Pídele con la elocuencia divina de la caridad que se reconcilie con Onésimo su esclavo fugitivo, ya Cristiano y arrepentido.",
+      "first": "PHM.1.1",
+      "last": "PHM.1.25"
+    },
+    {
+      "locator": "HEB.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Jesu-Christo, verdadero Dios y hombre, es infinitamente superior á los ángeles.",
+      "first": "HEB.1.1",
+      "last": "HEB.1.14"
+    },
+    {
+      "locator": "HEB.2",
+      "heading": "CAPITULO II",
+      "argument": "Los transgresores de la Ley nueva serán castigados con mayor rigor. Gloria del Hijo de Dios hecho hombre, Señor de todas las criaturas, Redentor, Santificador, Salvador, y Pontífice de los hombres.",
+      "first": "HEB.2.1",
+      "last": "HEB.2.18"
+    },
+    {
+      "locator": "HEB.3",
+      "heading": "CAPITULO III",
+      "argument": "Jesu-Christo, Hijo de Dios, mucho mas eminente sin comparacion que Moysés, que era solamente un siervo del Señor. Debemos obedecerle en todo, para que no seamos castigados como los Hebreos incrédulos.",
+      "first": "HEB.3.1",
+      "last": "HEB.3.19"
+    },
+    {
+      "locator": "HEB.4",
+      "heading": "CAPITULO IV",
+      "argument": "De la verdadera tierra de promision hácia la cual caminan los Cristianos; y cómo debemos acudir á Jesu-Christo para poder entrar en ella. Cuán grande es la virtud y eficacia de la palabra de Dios.",
+      "first": "HEB.4.1",
+      "last": "HEB.4.16"
+    },
+    {
+      "locator": "HEB.5",
+      "heading": "CAPITULO V",
+      "argument": "Explica el Apóstol cuál es el oficio del Sumo Pontífice; y hace ver que Jesu-Christo es tal, y que intercede por nosotros. Se queja de la poca disposicion que tienen para entender estos divinos misterios.",
+      "first": "HEB.5.1",
+      "last": "HEB.5.14"
+    },
+    {
+      "locator": "HEB.6",
+      "heading": "CAPITULO VI",
+      "argument": "Observa el Apóstol que suelen ser incorregibles los que siendo muy favorecidos de Dios pierden la fe, ó se abandonan á los vicios. Habla contra la pereza; y de la firme áncora que tenemos en la esperanza cristiana.",
+      "first": "HEB.6.1",
+      "last": "HEB.6.20"
+    },
+    {
+      "locator": "HEB.7",
+      "heading": "CAPITULO VII",
+      "argument": "El sumo sacerdocio de Jesu-Christo, figurado en el de Mechisedech, es infinitamente mas excelente que el de Aaron y sus sucesores. Jesu-Christo no ha de rogar por sí, sino solamente por nosotros.",
+      "first": "HEB.7.1",
+      "last": "HEB.7.28"
+    },
+    {
+      "locator": "HEB.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Es Jesu-Christo mediador del nuevo Testamento; el cual es mucho mas excelente ó perfecto que el antiguo.",
+      "first": "HEB.8.1",
+      "last": "HEB.8.13"
+    },
+    {
+      "locator": "HEB.9",
+      "heading": "CAPITULO IX",
+      "argument": "Cotejo de las ceremonias de la Ley antigua con las de la nueva. Preeminencias del sacerdocio de Jesu-Christo sobre el del antiguo Testamento.",
+      "first": "HEB.9.1",
+      "last": "HEB.9.28"
+    },
+    {
+      "locator": "HEB.10",
+      "heading": "CAPITULO X",
+      "argument": "Jesu-Christo es la única víctima que puede expiar nuestros pecados; y debemos unirnos á ella por la fe, esperanza, caridad y buenas obras. Exhorta á los Hebreos á la paciencia en los trabajos.",
+      "first": "HEB.10.1",
+      "last": "HEB.10.39"
+    },
+    {
+      "locator": "HEB.11",
+      "heading": "CAPITULO XI",
+      "argument": "Describe el Apóstol la virtud maravillosa de la fe por una induccion de las grandes acciones de los antiguos justos ó santos, desde el principio del mundo hasta la venida del Mesías.",
+      "first": "HEB.11.1",
+      "last": "HEB.11.40"
+    },
+    {
+      "locator": "HEB.12",
+      "heading": "CAPITULO XII",
+      "argument": "Exhórtalos con el ejemplo de Jesu-Christo á sufrir con fortaleza las aflicciones, y á ser obedientes á la Ley del Señor.",
+      "first": "HEB.12.1",
+      "last": "HEB.12.29"
+    },
+    {
+      "locator": "HEB.13",
+      "heading": "CAPITULO XIII",
+      "argument": "Exhortacion al ejercicio de las virtudes cristianas, por medio de las cuales, y en virtud del sacrificio de Jesu-Christo, se merece la entrada en la Jerusalem celestial.",
+      "first": "HEB.13.1",
+      "last": "HEB.13.25"
+    },
+    {
+      "locator": "JAS.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "De la utilidad de las tribulaciones; y cómo la paciencia conduce á la perfeccion. De los frutos de la oracion. Ventajas de la pobreza. Reprimir la lengua. Asistir á los afligidos. Huir del espíritu del mundo.",
+      "first": "JAS.1.1",
+      "last": "JAS.1.27"
+    },
+    {
+      "locator": "JAS.2",
+      "heading": "CAPITULO II",
+      "argument": "Advierte el Apóstol que la acepcion de personas no se compone bien con la fe de Jesu-Christo; y que la fe sin las obras buenas es como un cuerpo sin alma.",
+      "first": "JAS.2.1",
+      "last": "JAS.2.26"
+    },
+    {
+      "locator": "JAS.3",
+      "heading": "CAPITULO III",
+      "argument": "Vicios de la lengua desenfrenada, y diferencia entre la ciencia terrena y la celestial.",
+      "first": "JAS.3.1",
+      "last": "JAS.3.18"
+    },
+    {
+      "locator": "JAS.4",
+      "heading": "CAPITULO IV",
+      "argument": "Discordias y otros males que causan las pasiones no refrenadas. Debemos evitar la murmuracion, y someternos á la Providencia Divina.",
+      "first": "JAS.4.1",
+      "last": "JAS.4.17"
+    },
+    {
+      "locator": "JAS.5",
+      "heading": "CAPITULO V",
+      "argument": "Del severo castigo que recibirán los ricos avarientos y opresores de los pobres. De la paciencia en las aflicciones. No debemos jurar en vano. De la Extremauncion: de la Confesion sacramental; y de la eficacia de la oracion.",
+      "first": "JAS.5.1",
+      "last": "JAS.5.20"
+    },
+    {
+      "locator": "1PE.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Da gracias á Dios por habernos llamado á la fe, y á la vida eterna, á la cual se llega por muchas tribulaciones. Exhorta á los fieles á la pureza de vida, acordándoles que han sido redimidos con la sangre de Jesu-Christo.",
+      "first": "1PE.1.1",
+      "last": "1PE.1.25"
+    },
+    {
+      "locator": "1PE.2",
+      "heading": "CAPITULO II",
+      "argument": "Amonesta á los Cristianos á que sean sinceros y sin malicia, como los niños: y á que se porten segun exige la dignidad de reyes y de sacerdotes de que gozan, ejercitándose en las virtudes propias de los discípulos de Christo.",
+      "first": "1PE.2.1",
+      "last": "1PE.2.25"
+    },
+    {
+      "locator": "1PE.3",
+      "heading": "CAPITULO III",
+      "argument": "Da saludables avisos á los casados en particular; y exhorta á todos los fieles á la caridad, é inocencia de vida, y á la paciencia en las adversidades, á imitacion de Jesu-Christo.",
+      "first": "1PE.3.1",
+      "last": "1PE.3.22"
+    },
+    {
+      "locator": "1PE.4",
+      "heading": "CAPITULO IV",
+      "argument": "Exhorta á huir de los pasados vicios, y á la práctica de las virtudes para atraer á la fe á los Gentiles; y dice que debemos alegrarnos de padecer por amor de Christo.",
+      "first": "1PE.4.1",
+      "last": "1PE.4.19"
+    },
+    {
+      "locator": "1PE.5",
+      "heading": "CAPITULO V",
+      "argument": "Avisos saludables á los prelados de la Iglesia, y á los súbditos; encarga á los jóvenes la obediencia y la humildad; y exhorta á todos á velar contra las tentaciones del demonio.",
+      "first": "1PE.5.1",
+      "last": "1PE.5.14"
+    },
+    {
+      "locator": "2PE.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "La memoria de los grandes dones recibidos de Dios ha de animarnos á avanzar en el camino de la virtud, para poder entrar en el reino de Dios. Habla de su cercana muerte; y de la verdad de la doctrina del Evangelio.",
+      "first": "2PE.1.1",
+      "last": "2PE.1.21"
+    },
+    {
+      "locator": "2PE.2",
+      "heading": "CAPITULO II",
+      "argument": "Describe las malas artes de los falsos doctores y de sus discípulos los incrédulos, y el espantoso y repentino castigo que les amenaza. Avisa á los fieles que se guarden de ellos.",
+      "first": "2PE.2.1",
+      "last": "2PE.2.22"
+    },
+    {
+      "locator": "2PE.3",
+      "heading": "CAPITULO III",
+      "argument": "Los amonesta nuevamente contra los falsos doctores, y habla de la segunda venida del Señor. Alaba las epístolas de San Pablo, y dice que eran adulteradas por los ignorantes.",
+      "first": "2PE.3.1",
+      "last": "2PE.3.18"
+    },
+    {
+      "locator": "1JN.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "Anuncia San Juan la doctrina que oyó del mismo Jesu-Christo nuestro Señor; el cual es vida y luz que nos alumbra y da vida, purificándonos de los pecados que tenemos.",
+      "first": "1JN.1.1",
+      "last": "1JN.1.10"
+    },
+    {
+      "locator": "1JN.2",
+      "heading": "CAPITULO II",
+      "argument": "Nos exhorta á no pecar, y á acogernos á Jesu-Christo cuando hubiéremos pecado. Encarga la observancia de los mandamientos, especialmente del primero. Consuela á todos y amonesta que nos apartemos de los incrédulos y herejes, á quienes llama Antechristos.",
+      "first": "1JN.2.1",
+      "last": "1JN.2.29"
+    },
+    {
+      "locator": "1JN.3",
+      "heading": "CAPITULO III",
+      "argument": "Del amor de Dios hácia nosotros. Encarga de nuevo el precepto de la caridad fraternal; y concluye exhortando á la observancia de los mandamientos de Dios.",
+      "first": "1JN.3.1",
+      "last": "1JN.3.24"
+    },
+    {
+      "locator": "1JN.4",
+      "heading": "CAPITULO IV",
+      "argument": "Por la fe y la caridad se disciernen los espíritus que son de Dios de los que no lo son. Nos exhorta al amor de Dios y del prójimo; y dice que la perfecta caridad excluye todo temor.",
+      "first": "1JN.4.1",
+      "last": "1JN.4.21"
+    },
+    {
+      "locator": "1JN.5",
+      "heading": "CAPITULO V",
+      "argument": "Virtud admirable de la viva fe y de la caridad. Tres testigos en la tierra demuestran que Christo es verdadero hombre; y otros tres en el cielo le demuestran verdadero Hijo de Dios; en cuya fe halla el hombre la vida eterna.",
+      "first": "1JN.5.1",
+      "last": "1JN.5.21"
+    },
+    {
+      "locator": "2JN.1",
+      "heading": null,
+      "argument": "Exhorta á Electa y á sus hijos, cuya fe alaba, á perseverar constantes en la caridad, y á cautelarse de los herejes, permaneciendo en la doctrina recibida.",
+      "first": "2JN.1.1",
+      "last": "2JN.1.13"
+    },
+    {
+      "locator": "3JN.1",
+      "heading": null,
+      "argument": "Alaba á Gayo por su constancia en la fe, y por su beneficencia en hospedar á los peregrinos: habla de los vicios de Diótrephes: y de la virtud de Demetrio.",
+      "first": "3JN.1.1",
+      "last": "3JN.1.14"
+    },
+    {
+      "locator": "JUD.1",
+      "heading": null,
+      "argument": "Exhorta á la constancia en la fe, y á resistir los esfuerzos y ardides de los impíos. Describe su carácter, y el horrendo castigo que les espera.",
+      "first": "JUD.1.1",
+      "last": "JUD.1.25"
+    },
+    {
+      "locator": "REV.1",
+      "heading": "CAPITULO PRIMERO",
+      "argument": "San Juan, desterrado de la isla de Patmos, escribe por órden de Dios la revelacion que habia tenido, á las siete Iglesias de Asia, representadas en siete candeleros.",
+      "first": "REV.1.1",
+      "last": "REV.1.20"
+    },
+    {
+      "locator": "REV.2",
+      "heading": "CAPITULO II",
+      "argument": "Se le manda á San Juan que escriba varios avisos á las cuatro Iglesias primeras. Alaba á los que no habian abrazado la doctrina de los Nicolaitas, y convida á otros á penitencia. Detesta al Cristiano tibio, y promete el premio al vencedor.",
+      "first": "REV.2.1",
+      "last": "REV.2.29"
+    },
+    {
+      "locator": "REV.3",
+      "heading": "CAPITULO III",
+      "argument": "Amonesta San Juan á las otras tres Iglesias de Sardis, de Philadelphia, y de Laodicéa, y les da avisos muy importantes.",
+      "first": "REV.3.1",
+      "last": "REV.3.22"
+    },
+    {
+      "locator": "REV.4",
+      "heading": "CAPITULO IV",
+      "argument": "San Juan en una vision extática ve á Dios en su solio, rodeado de veinte y cuatro ancianos, y de cuatro animales misteriosos que le glorifican.",
+      "first": "REV.4.1",
+      "last": "REV.4.11"
+    },
+    {
+      "locator": "REV.5",
+      "heading": "CAPITULO V",
+      "argument": "Mientras que San Juan lloraba de ver que nadie podia abrir el libro cerrado con siete sellos, abrióle el Cordero de Dios que poco antes habia sido muerto. Por lo que todas las criaturas le tributaron cánticos de alabanza.",
+      "first": "REV.5.1",
+      "last": "REV.5.14"
+    },
+    {
+      "locator": "REV.6",
+      "heading": "CAPITULO VI",
+      "argument": "Señales misteriosas que fué viendo el Apóstol, conforme iba el Cordero abriendo los seis primeros sellos.",
+      "first": "REV.6.1",
+      "last": "REV.6.17"
+    },
+    {
+      "locator": "REV.7",
+      "heading": "CAPITULO VII",
+      "argument": "Se da órden á los ángeles que vienen á destruir la tierra que no hagan daño á los justos, tanto del pueblo de Israél, como de las demas naciones. Quiénes son los que vió San Juan vestidos de un ropaje blanco.",
+      "first": "REV.7.1",
+      "last": "REV.7.17"
+    },
+    {
+      "locator": "REV.8",
+      "heading": "CAPITULO VIII",
+      "argument": "Abierto ya el sello séptimo, se aparecen siete ángeles con siete trompetas: tocan los cuatro primeros cada uno la suya: cae fuego, la mar se altera, las aguas se vuelven amargas, y las estrellas pierden su resplandor.",
+      "first": "REV.8.1",
+      "last": "REV.8.13"
+    },
+    {
+      "locator": "REV.9",
+      "heading": "CAPITULO IX",
+      "argument": "Lo que aconteció al tocar la quinta y sexta trompetas.",
+      "first": "REV.9.1",
+      "last": "REV.9.21"
+    },
+    {
+      "locator": "REV.10",
+      "heading": "CAPITULO X",
+      "argument": "Aparece otro Angel cercado de una nube, con un libro en la mano: este Angel anuncia el cumplimiento de todo el misterio así que el séptimo Angel haya tocado la trompeta. Una voz del cielo manda á San Juan que devore aquel libro ó pergamino.",
+      "first": "REV.10.1",
+      "last": "REV.10.11"
+    },
+    {
+      "locator": "REV.11",
+      "heading": "CAPITULO XI",
+      "argument": "Señales que habrá antes de tocar la última trompeta. Dos testigos ó mártires del Señor serán despedazados por la bestia, y resucitados por Dios. Toca el séptimo Angel la trompeta: se describe la resurreccion de los muertos, y el juicio final.",
+      "first": "REV.11.1",
+      "last": "REV.11.19"
+    },
+    {
+      "locator": "REV.12",
+      "heading": "CAPITULO XII",
+      "argument": "De la guerra del diablo y del Antechristo contra la Iglesia, simbolizada en una mujer misteriosa vestida del sol, que da á luz un hijo, y es perseguida del dragon infernal.",
+      "first": "REV.12.1",
+      "last": "REV.12.18"
+    },
+    {
+      "locator": "REV.13",
+      "heading": "CAPITULO XIII",
+      "argument": "De una bestia monstruosa de siete cabezas y diez cuernos con diez diademas, que sale del mar y blasfema contra Dios y los santos, y es adorada por los hombres. Se levanta en la tierra otra bestia con dos cuernos, que da vigor á la primera.",
+      "first": "REV.13.1",
+      "last": "REV.13.18"
+    },
+    {
+      "locator": "REV.14",
+      "heading": "CAPITULO XIV",
+      "argument": "Aparése el Cordero de Dios sobre el monte Sion, seguido de los justos. El Evangelio es predicado en toda la tierra. Se anuncia el último juicio. Viene Jesu-Christo, y se hace la misteriosa siega y vendimia de su heredad.",
+      "first": "REV.14.1",
+      "last": "REV.14.20"
+    },
+    {
+      "locator": "REV.15",
+      "heading": "CAPITULO XV",
+      "argument": "Cántico de Moysés y del Cordero, que cantan los que vencieron á la bestia. De las siete plagas postreras, representadas en siete copas llenas de la cólera de Dios, entregadas á siete ángeles.",
+      "first": "REV.15.1",
+      "last": "REV.15.8"
+    },
+    {
+      "locator": "REV.16",
+      "heading": "CAPITULO XVI",
+      "argument": "Terribles efectos de las siete tazas ó cálices de oro, que vierten los siete ángeles sobre la tierra.",
+      "first": "REV.16.1",
+      "last": "REV.16.21"
+    },
+    {
+      "locator": "REV.17",
+      "heading": "CAPITULO XVII",
+      "argument": "Descripcion de la gran ramera, esto es, de Babylonia, que se embriagó con la sangre de los mártires, y se vió sentada sobre la bestia de las siete cabezas y los diez cuernos.",
+      "first": "REV.17.1",
+      "last": "REV.17.18"
+    },
+    {
+      "locator": "REV.18",
+      "heading": "CAPITULO XVIII",
+      "argument": "Ruina, juicio y castigo de la gran Babylonia, sobre la cual lloran amargamente los que siguieron su partido; mas los santos del cielo cantan el triunfo.",
+      "first": "REV.18.1",
+      "last": "REV.18.24"
+    },
+    {
+      "locator": "REV.19",
+      "heading": "CAPITULO XIX",
+      "argument": "Triunfo y cántico de los santos por la ruina de Babylonia, por el reino de Dios, y por las bodas del Cordero. Jesu-Christo, Verbo de Dios, triunfa de sus enemigos.",
+      "first": "REV.19.1",
+      "last": "REV.19.21"
+    },
+    {
+      "locator": "REV.20",
+      "heading": "CAPITULO XX",
+      "argument": "El Angel encadena á Satanás en el abismo por el tiempo de mil años; durante los cuales las almas de los mártires reinarán con Christo en la primera resurreccion. Suelto despues Satanás, mueve á Gog y á Magog contra la ciudad santa; pero el cielo enviará fuego que los devorará. Despues Jesu-Christo juzgará á todos los muertos.",
+      "first": "REV.20.1",
+      "last": "REV.20.15"
+    },
+    {
+      "locator": "REV.21",
+      "heading": "CAPITULO XXI",
+      "argument": "Fin dichoso, y bienaventurado estado de los justos despues del juicio, y desastrosa suerte de los pecadores. Descripcion de la ciudad celestial de Jerusalem, mística esposa del Divino Cordero.",
+      "first": "REV.21.1",
+      "last": "REV.21.27"
+    },
+    {
+      "locator": "REV.22",
+      "heading": "CAPITULO XXII",
+      "argument": "Conclúyese la admirable y misteriosa pintura de la celestial Jerusalem, y con ella el APOCALYPSI, ó la Revelacion de Jesu-Christo á su discípulo amado.",
+      "first": "REV.22.1",
+      "last": "REV.22.21"
+    }
+  ]
+}

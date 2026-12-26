@@ -62,6 +62,7 @@ its artifacts are separate gates.
 | v0.10.4 | [Unified index](../releases/v0.10.4.md). Canonical index as the reader entry with whole-book edition links; `/read/` redirects. Dot review pending. |
 | v0.10.5 | [Reader continuity](../releases/v0.10.5.md). Open the canonical path for a book or exact node and return from unique WEBC starts and full chapter matches. Dot review pending. |
 | v0.10.7 | [Privacy preferences](../releases/v0.10.7.md). Equal choices in a fixed card and a public privacy page. Dot review pending. |
+| v0.11.0 | [Public Torres NT native index](../releases/v0.11.0.md). Historical New Testament chapter index, 27 books and 260 chapters, at `/deep/torres/`. Dot review pending. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |
