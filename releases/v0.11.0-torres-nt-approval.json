@@ -1,0 +1,49 @@
+{
+  "decision": "S73-20261226-TORRES-NT-01",
+  "status": "operator-authorized-scoped; exact candidate review required before publication",
+  "date": "2026-12-26",
+  "authority": "Operator approval 2026-12-26 to publish the native NT index subject to verified rights; Director verified source and scope",
+  "source": {
+    "title": "La Sagrada Biblia T. 4",
+    "author": "Félix Torres Amat (1772–1847)",
+    "publication": "Barcelona, Montaner y Simón, 1884",
+    "holding_institution": "Biblioteca de la Universidad de Sevilla, A I/159",
+    "catalogue_url": "https://archive.org/details/AI159",
+    "identifier": "AI159",
+    "rights": "Public Domain Mark 1.0, not CC0; independently transcribed historical text",
+    "rights_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "law": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a41",
+    "library_rules": "https://bib.us.es/sites/bib3.us.es/files/defnormas_para_uso_y_conservacion_del_fondo_antiguo_y_archivo_historico_bus.pdf",
+    "checked_on": "2026-12-26",
+    "scope_basis": "Historical text published in 1884, catalogued Public Domain Mark; independent transcription from printed facsimile; no reuse of images, OCR or modern headings. Library rules for user-made images and facsimile editions do not form the proposed text-only publication."
+  },
+  "artifact": {
+    "path": "web/data/torres-nt-index.json",
+    "sha256": "38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658",
+    "schema": "s73.torres.nt-native-index/1",
+    "fields": [
+      "locator",
+      "heading",
+      "argument",
+      "first",
+      "last"
+    ],
+    "chapters": 260,
+    "books": 27,
+    "null_printed_headings": 4,
+    "canonical_scope": "New Testament only",
+    "format": "tracked sanitized JSON; static HTML /deep/torres/ with native reader links",
+    "rights": "Historical text public domain (PDM 1.0); factual coordinates CC0 where permitted; code Apache-2.0; original presentation CC BY 4.0 where rights held"
+  },
+  "corpus_pin": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+  "excluded": [
+    "facsimile images and IIIF pointers",
+    "OCR data and Scriptura",
+    "book Advertencias, notes and editorial parts",
+    "private fichas, projections, provenance paths, scan coordinates",
+    "OT native headings",
+    "database or schema changes",
+    "new tracking and alternate editions"
+  ],
+  "publication": "Candidate exact diff, data hash and build/verification subject to Director gate; no publication delegated to implementer."
+}

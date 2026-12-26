@@ -1,0 +1,52 @@
+/* Public /deep/torres/ only. Single-column native NT index; does not style /deep/ or readers. */
+.nt-index { display: block; max-width: 45rem; }
+.nt-index .nt-books { display: grid; grid-template-columns: 1fr; }
+.nt-index details[data-nt-book] { border-bottom: 1px solid var(--line); padding: .55rem 0; }
+.nt-index details[data-nt-book]:target { background: var(--white); }
+.nt-index details[data-nt-book] > summary,
+.nt-index .nt-chapter > summary {
+  cursor: pointer;
+  padding: .45rem .25rem;
+  overflow-wrap: anywhere;
+}
+.nt-index summary:focus-visible { outline: 3px solid #925b22; outline-offset: 2px; }
+.nt-index details[data-nt-book] > summary span {
+  color: var(--muted);
+  margin-left: .6rem;
+  font-size: .9rem;
+}
+.nt-index .nt-chapters {
+  list-style: none;
+  padding: 0;
+  margin: .45rem 0 .15rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .4rem;
+}
+.nt-index .nt-chapters > li {
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--white);
+  padding: .45rem .7rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.nt-index .nt-chapter > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .65rem;
+}
+.nt-index .nt-chapter > summary span { color: var(--muted); font-size: .9rem; }
+.nt-index [data-argument],
+.nt-index [data-printed-heading],
+.nt-index [data-null-heading] { overflow-wrap: anywhere; margin: .4rem 0; }
+.nt-index .chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  margin: .35rem 0 .1rem;
+}
+@media (max-width: 36rem) {
+  .nt-index details[data-nt-book] > summary span { display: block; margin-left: 1rem; }
+}

@@ -1,0 +1,57 @@
+---
+// Public only (injected by astro.config.mjs): historical Torres Amat NT chapter index.
+// Private and synthetic builds never route to or load this page.
+import './index.css';
+import './public-torres-nt.css';
+import Study from './layouts/Study.astro';
+import IndexSelector from './components/IndexSelector.astro';
+import { publicTorresNt, TORRES_NT_PDM, TORRES_NT_SOURCE } from './public-torres-nt';
+if (!publicTorresNt) throw new Error('Torres NT native index is public-only.');
+const { source, books, chapters } = publicTorresNt;
+---
+<Study title="Índice nativo · Torres Amat · Nuevo Testamento">
+  <script is:inline src="/torres-nt-index.js" defer></script>
+  <div class="nt-index" lang="es">
+    <a class="back" href="/deep/">← Índice canónico</a>
+    <p class="eyebrow">Torres Amat · Nuevo Testamento · numeración nativa</p>
+    <h1>Índice nativo del Nuevo Testamento</h1>
+    <IndexSelector />
+    <p class="intro">Solo Nuevo Testamento · 27 libros · {chapters}/260 capítulos. Este índice no incluye el Antiguo Testamento ni subdivisiones internas.</p>
+    <p class="notice">Rúbricas impresas y argumentos originales del tomo IV de 1884. La navegación usa el número nativo de capítulo del corpus público; cuando la rúbrica impresa difiere, se conserva el texto impreso.</p>
+    <div class="nt-books">
+      {books.map(book => (
+        <details id={`book-${book.code.toLowerCase()}`} data-nt-book={book.code} data-book={book.code}>
+          <summary><strong>{book.es}</strong><span>{book.chapters.length} cap.</span></summary>
+          <p class="muted">Identificador nativo {book.native} · <a href={book.reader}>Leer {book.es}</a></p>
+          <ul class="nt-chapters">
+            {book.chapters.map(chapter => (
+              <li data-nt-chapter={chapter.locator} data-chapter={chapter.label} data-first={chapter.first} data-last={chapter.last}>
+                <details class="nt-chapter">
+                  <summary>
+                    <strong>Capítulo {chapter.label}</strong>
+                    <span>{chapter.heading ?? 'Sin rúbrica impresa'}</span>
+                  </summary>
+                  {chapter.heading && <p data-printed-heading={chapter.heading}>{chapter.heading}</p>}
+                  {chapter.heading === null && <p class="muted" data-null-heading={chapter.locator}>Sin rúbrica impresa en el ejemplar.</p>}
+                  <p data-argument={chapter.locator}>{chapter.argument}</p>
+                  <p class="chapter-actions">
+                    <a href={chapter.chapterHref}>Leer capítulo {chapter.label}</a>
+                    {' · '}
+                    <a href={chapter.firstHref}>Inicio {chapter.first}</a>
+                    {' · '}
+                    <a href={chapter.lastHref}>Fin {chapter.last}</a>
+                  </p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+    <section class="section attribution" data-torres-nt-attribution>
+      <h2>Fuente y derechos</h2>
+      <p>{source.title}. {source.author}. {source.publication}. {source.holding_institution}, {source.identifier}. El texto histórico está en el dominio público. El <a href={TORRES_NT_PDM}>Public Domain Mark 1.0</a> describe ese estado catalogado y no es una licencia ni una garantía. Ejemplar catalogado en <a href={TORRES_NT_SOURCE}>Internet Archive AI159</a>.</p>
+      <p class="muted">Las coordenadas factuales y la cobertura 260/260 se contrastan con el corpus público CC0 de Torres Amat. No se reutilizan imágenes, IIIF, OCR ni notas.</p>
+    </section>
+  </div>
+</Study>

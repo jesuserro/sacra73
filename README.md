@@ -91,3 +91,4 @@ The [v0.10.3 candidate](releases/v0.10.3.md) adds a nonmodal consent strip and o
 The [v0.10.5 candidate](releases/v0.10.5.md) opens the reader’s book in the canonical index and restores exact WEBC unit and chapter matches, pending Dot review.
 
 The [v0.10.4 candidate](releases/v0.10.4.md) makes the canonical index the single reader entry and redirects `/read/` to it, pending Dot review.
+The [v0.11.0 candidate](releases/v0.11.0.md) adds the public Torres Amat New Testament native chapter index at `/deep/torres/`, pending Dot review.

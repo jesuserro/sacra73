@@ -59,6 +59,12 @@ PUBLISHED = {
     "src/pages/deep/[book]/[chapter].astro",
     "src/pages/deep/index.astro",
     "src/pages/deep/torres/index.astro",
+    "src/public-torres-nt.ts",
+    "src/public-torres-nt-page.astro",
+    "src/public-torres-nt.css",
+    "src/torres-nt-books.ts",
+    "src/public-site/assets/torres-nt-index.js",
+    "data/torres-nt-index.json",
     "src/pages/deep/webc/index.astro",
     "src/pages/explore.astro",
     "src/pages/index.astro",
@@ -466,7 +472,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 155
+    assert profile["pages"] == 156
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -672,7 +678,7 @@ def test_v0107_public_privacy_only() -> None:
     candidate = json.loads((ROOT / "releases/v0.10.7.json").read_bytes())
     public = candidate["study_web"]["public_site"]
     assert candidate["software_version"] == "0.10.7"
-    assert public["html_pages"] == profiles()["public"]["pages"] == 155
+    assert public["html_pages"] == 155
     assert public.pop("privacy")["route"] == "/privacidad/"
     assert "/privacidad/" not in public["analytics"]["sections"]
     previous = base["study_web"]["public_site"]
@@ -700,3 +706,74 @@ def test_v0108_public_brand_only() -> None:
         "home_og_image": "https://sacra73.com/brand/logo-1024.png",
     }
     assert candidate == {**base, "software_version": "0.10.8"}
+
+
+NT_INDEX_SHA256 = "38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658"
+NT_APPROVAL_SHA256 = "ec062c3a0250ceda46a659e21f2d58a10627927f08e6c1b6390e38555368e926"
+
+
+def test_v0110_public_torres_nt_index_scope() -> None:
+    previous = json.loads((ROOT / "releases/v0.10.8.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.11.0.json").read_bytes())
+    assert current["software_version"] == "0.11.0"
+    assert current["datasets"] == previous["datasets"]
+    public = current["study_web"]["public_site"]
+    index = public.pop("torres_nt_index")
+    assert public["html_pages"] == profiles()["public"]["pages"] == 156
+    public["html_pages"] = 155
+    previous_public = previous["study_web"]["public_site"]
+    assert public == previous_public
+    artifact = (WEB / "data/torres-nt-index.json").read_bytes()
+    approval = (ROOT / "releases/v0.11.0-torres-nt-approval.json").read_bytes()
+    assert hashlib.sha256(artifact).hexdigest() == NT_INDEX_SHA256 == index["sha256"]
+    assert (
+        hashlib.sha256(approval).hexdigest()
+        == NT_APPROVAL_SHA256
+        == index["approval_sha256"]
+    )
+    decision = json.loads(approval)
+    assert decision["decision"] == index["decision"] == "S73-20261226-TORRES-NT-01"
+    assert decision["artifact"]["sha256"] == NT_INDEX_SHA256
+    payload = json.loads(artifact)
+    assert payload["schema"] == "s73.torres.nt-native-index/1"
+    assert len(payload["chapters"]) == index["chapters"] == 260
+    assert index["books"] == 27 and index["route"] == "/deep/torres/"
+    assert index["null_printed_headings"] == 4
+    data = profiles()
+    for mode in ("private", "synthetic"):
+        assert data[mode]["pages"] == (178 if mode == "private" else 160)
+        assert "S73_PUBLIC_TORRES" not in data[mode]["sha256"]
+    config = (WEB / "astro.config.mjs").read_text(encoding="utf-8")
+    assert "'/deep/torres/': './src/public-torres-nt-page.astro'" in config
+    assert "'/deep/webc/'" not in config
+    loader = (WEB / "src/public-torres-nt.ts").read_text(encoding="utf-8")
+    assert NT_INDEX_SHA256 in loader and "publicMode" in loader
+    assert "public-corpus" not in loader and "publicTorres()" not in loader
+    assert "witnesses.torres" in loader
+    helper = (WEB / "src/torres-nt-books.ts").read_text(encoding="utf-8")
+    assert "torres-nt-index.json" not in helper and "public-torres-nt" not in helper
+    page = (WEB / "src/public-torres-nt-page.astro").read_text(encoding="utf-8")
+    assert "TORRES_NT_SOURCE" in page and "TORRES_NT_PDM" in page
+    assert "public-torres-nt.css" in page and "deep.css" not in page
+    assert "no es una licencia ni una garantía" in page
+    assert "https://archive.org/details/AI159" in loader
+    assert "https://creativecommons.org/publicdomain/mark/1.0/" in loader
+    private_page = (WEB / "src/pages/deep/torres/index.astro").read_text(
+        encoding="utf-8"
+    )
+    assert "public-torres-nt" not in private_page
+    assert "torres-nt-index.json" not in private_page
+    selector = (WEB / "src/components/IndexSelector.astro").read_text(encoding="utf-8")
+    assert "Torres Amat · NT" in selector and "publicMode" in selector
+    for name in (
+        "data/torres-nt-index.json",
+        "src/public-torres-nt.ts",
+        "src/public-torres-nt-page.astro",
+        "src/public-torres-nt.css",
+        "src/torres-nt-books.ts",
+        "src/pages/deep/index.astro",
+        "src/components/IndexSelector.astro",
+    ):
+        text = (WEB / name).read_text(encoding="utf-8")
+        assert "source_scan" not in text and "ficha_source" not in text
+        assert "/home/" not in text and ".local/share" not in text

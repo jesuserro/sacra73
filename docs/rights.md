@@ -461,3 +461,34 @@ input pins and the source archive scope remain in force. Torres Amat is
 CC0-1.0. WEBC wording is public domain and World English Bible is a trademark
 of eBible.org. Derived facts are CC0-1.0 where permitted and code is Apache-2.0.
 Publication requires Dot approval.
+
+## v0.11.0 public Torres Amat NT native index
+
+On 2026-12-26 the operator authorized publication of the historical native
+New Testament chapter index, subject to verified rights. The Director
+verified the Universidad de Sevilla holding AI159 of *La Sagrada Biblia,
+tomo IV* (Félix Torres Amat, Barcelona, Montaner y Simón, 1884), catalogued
+Public Domain Mark 1.0, and Spanish intellectual-property law article 41.
+The decision is recorded in
+[S73-20261226-TORRES-NT-01](../releases/v0.11.0-torres-nt-approval.json).
+
+The approved artifact is the tracked sanitized JSON
+`web/data/torres-nt-index.json` (SHA-256
+`38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658`):
+260 chapters in 27 books, with exact keys `locator`, `heading`, `argument`,
+`first` and `last`. Four printed headings are null. Colossians chapter 4
+keeps the printed rubric `CAPITULO VI` while navigation remains chapter 4.
+
+The public static route `/deep/torres/` displays that index only. Historical
+text is in the public domain; the Public Domain Mark describes that
+catalogued status and is not a licence or a guarantee. Factual coordinates
+are CC0-1.0 where permitted; original presentation is CC-BY-4.0 where rights
+are held; code is Apache-2.0. Attribution on that route cites
+<https://archive.org/details/AI159> and the Public Domain Mark.
+
+The scope excludes facsimile images, IIIF pointers, OCR, Scriptura, notes,
+book Advertencias, private fichas, provenance paths, scan coordinates, Old
+Testament native headings, database or schema changes, and new tracking.
+Private and synthetic profiles do not load the artifact. Prior scopes,
+including S73-20261223-TORRES-01, remain unchanged. Publication requires
+Director review of the exact candidate.
