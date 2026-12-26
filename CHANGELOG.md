@@ -3,6 +3,7 @@
 ## v0.11.0
 
 - Added the public Torres Amat New Testament native chapter index at `/deep/torres/`: 27 books, 260 chapters, printed rubrics and original arguments, with same-edition reader links. See [release notes](releases/v0.11.0.md).
+- Corrected the public NT index presentation with a single-column layout, and stated that the Public Domain Mark is not a licence or a guarantee.
 
 ## v0.10.8
 

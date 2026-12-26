@@ -60,6 +60,9 @@ It shows the tracked sanitized Torres Amat NT index (27 books, 260/260
 chapters), printed rubrics and original arguments, and same-edition reader
 links. The public selector lists only the canonical index and this NT index.
 Private and synthetic profiles never load `web/data/torres-nt-index.json`.
+The public NT page uses scoped single-column styles and does not import the
+private deep-index grid. Attribution states that the Public Domain Mark is
+not a licence or a guarantee.
 
 All test browser network requests are intercepted.
 

@@ -480,9 +480,10 @@ The approved artifact is the tracked sanitized JSON
 keeps the printed rubric `CAPITULO VI` while navigation remains chapter 4.
 
 The public static route `/deep/torres/` displays that index only. Historical
-text is public domain under PDM 1.0; factual coordinates are CC0-1.0 where
-permitted; original presentation is CC-BY-4.0 where rights are held; code is
-Apache-2.0. Attribution on that route cites
+text is in the public domain; the Public Domain Mark describes that
+catalogued status and is not a licence or a guarantee. Factual coordinates
+are CC0-1.0 where permitted; original presentation is CC-BY-4.0 where rights
+are held; code is Apache-2.0. Attribution on that route cites
 <https://archive.org/details/AI159> and the Public Domain Mark.
 
 The scope excludes facsimile images, IIIF pointers, OCR, Scriptura, notes,

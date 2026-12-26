@@ -61,6 +61,9 @@ PUBLISHED = {
     "src/pages/deep/torres/index.astro",
     "src/public-torres-nt.ts",
     "src/public-torres-nt-page.astro",
+    "src/public-torres-nt.css",
+    "src/torres-nt-books.ts",
+    "src/public-site/assets/torres-nt-index.js",
     "data/torres-nt-index.json",
     "src/pages/deep/webc/index.astro",
     "src/pages/explore.astro",
@@ -745,20 +748,29 @@ def test_v0110_public_torres_nt_index_scope() -> None:
     assert "'/deep/webc/'" not in config
     loader = (WEB / "src/public-torres-nt.ts").read_text(encoding="utf-8")
     assert NT_INDEX_SHA256 in loader and "publicMode" in loader
+    assert "public-corpus" not in loader and "publicTorres()" not in loader
+    assert "witnesses.torres" in loader
+    helper = (WEB / "src/torres-nt-books.ts").read_text(encoding="utf-8")
+    assert "torres-nt-index.json" not in helper and "public-torres-nt" not in helper
     page = (WEB / "src/public-torres-nt-page.astro").read_text(encoding="utf-8")
     assert "TORRES_NT_SOURCE" in page and "TORRES_NT_PDM" in page
+    assert "public-torres-nt.css" in page and "deep.css" not in page
+    assert "no es una licencia ni una garantía" in page
     assert "https://archive.org/details/AI159" in loader
     assert "https://creativecommons.org/publicdomain/mark/1.0/" in loader
     private_page = (WEB / "src/pages/deep/torres/index.astro").read_text(
         encoding="utf-8"
     )
     assert "public-torres-nt" not in private_page
+    assert "torres-nt-index.json" not in private_page
     selector = (WEB / "src/components/IndexSelector.astro").read_text(encoding="utf-8")
     assert "Torres Amat · NT" in selector and "publicMode" in selector
     for name in (
         "data/torres-nt-index.json",
         "src/public-torres-nt.ts",
         "src/public-torres-nt-page.astro",
+        "src/public-torres-nt.css",
+        "src/torres-nt-books.ts",
         "src/pages/deep/index.astro",
         "src/components/IndexSelector.astro",
     ):

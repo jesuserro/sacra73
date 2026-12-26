@@ -4,8 +4,8 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { publicMode } from './profile';
-import { bookUrl, catalogue } from './study';
-import { publicTorres } from './public-corpus';
+import { bookUrl, catalogue, witnesses } from './study';
+import { TORRES_NT_CODES } from './torres-nt-books';
 
 export const TORRES_NT_SHA256 = '38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658';
 export const TORRES_NT_APPROVAL_SHA256 = 'ec062c3a0250ceda46a659e21f2d58a10627927f08e6c1b6390e38555368e926';
@@ -15,10 +15,6 @@ export const TORRES_NT_PDM = 'https://creativecommons.org/publicdomain/mark/1.0/
 const CHAPTER_KEYS = ['locator', 'heading', 'argument', 'first', 'last'] as const;
 const SOURCE_KEYS = ['title', 'author', 'publication', 'holding_institution', 'identifier', 'public_domain_mark'] as const;
 const NULL_HEADINGS = ['PHM.1', '2JN.1', '3JN.1', 'JUD.1'] as const;
-const NT_CODES = [
-  'MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL',
-  '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM', 'HEB', 'JAS', '1PE', '2PE', '1JN', '2JN', '3JN', 'JUD', 'REV',
-] as const;
 
 export type TorresNtChapter = {
   locator: string;
@@ -89,9 +85,9 @@ export function loadTorresNtIndex(): TorresNtIndex {
   }
   if (!Array.isArray(data.chapters) || data.chapters.length !== 260) fail('Unexpected Torres NT chapter count.');
 
-  const corpus = new Map(publicTorres().map(book => [book.code, book]));
-  const ntCatalogue = catalogue.filter(book => (NT_CODES as readonly string[]).includes(book.code));
-  if (ntCatalogue.map(book => book.code).join() !== NT_CODES.join() || ntCatalogue.length !== 27) {
+  const corpus = witnesses.torres;
+  const ntCatalogue = catalogue.filter(book => (TORRES_NT_CODES as readonly string[]).includes(book.code));
+  if (ntCatalogue.map(book => book.code).join() !== TORRES_NT_CODES.join() || ntCatalogue.length !== 27) {
     fail('Unexpected New Testament catalogue order.');
   }
 

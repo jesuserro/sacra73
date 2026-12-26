@@ -162,7 +162,7 @@ class Page(HTMLParser):
         if not self.textual_page and tag == 'td' and 'data-score' in attrs:
             self.sim_cells.append(attrs)
         if tag == 'script':
-            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None})
+            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None}, {'src': '/torres-nt-index.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             if attrs.get('rel') in ('icon', 'apple-touch-icon'):
@@ -663,7 +663,7 @@ def main():
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
-    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'version.json'}
+    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-nt-index.js', 'version.json'}
     brand = {'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'brand/logo-1024.png'}
     paths.update(brand)
     for edition in ('torres', 'webc'):
@@ -677,6 +677,7 @@ def main():
     assert (root / 'continuity.js').read_bytes() == (WEB / 'public/continuity.js').read_bytes()
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
+    assert (root / 'torres-nt-index.js').read_bytes() == (WEB / 'src/public-site/assets/torres-nt-index.js').read_bytes()
     assert (root / 'similarity.js').read_bytes() == (WEB / 'src/public-site/assets/similarity.js').read_bytes()
     assert (root / 'text-similarity.js').read_bytes() == (WEB / 'src/public-site/assets/text-similarity.js').read_bytes()
     pages = {}
@@ -720,6 +721,8 @@ def main():
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             if path == 'deep/index.html' or path.startswith('read/webc/'):
                 assert page.scripts == ['/analytics.js', '/continuity.js']
+            elif path == 'deep/torres/index.html':
+                assert page.scripts == ['/analytics.js', '/torres-nt-index.js']
             else:
                 assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
             assert page.meta['referrer'] == 'no-referrer'
@@ -730,6 +733,8 @@ def main():
                 assert 'archive.org/details/AI159' in raw and 'https://creativecommons.org/publicdomain/mark/1.0/' in raw
                 assert raw.count('https://archive.org/details/AI159') == 1
                 assert '260/260' in raw and 'Solo Nuevo Testamento' in raw
+                assert 'no es una licencia ni una garantía' in raw
+                assert 'nt-books' in raw and 'nt-chapters' in raw and 'deep-books' not in raw
                 for marker in ('source_scan', 'ficha_source', 'Scriptura', 'Advertencias', 'iiif', '/home/', str(Path('.local') / 'share')):
                     assert marker not in raw
             else:
