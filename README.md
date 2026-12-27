@@ -16,6 +16,17 @@ version, and rights information. See the [roadmap](docs/roadmap.md).
 
 ## Current status
 
+At [sacra73.com](https://sacra73.com/), the [canonical index](https://sacra73.com/deep/)
+is the default starting point for reading all 73 books in Spanish (Torres Amat)
+and English (WEBC).
+
+The latest release, [v0.11.0](releases/v0.11.0.md), adds the
+[Spanish Torres Amat native index](https://sacra73.com/deep/torres/) for all
+27 New Testament books and 260 chapters. The Old Testament native index
+remains incomplete.
+
+## Earlier releases
+
 [v0.1.1](https://github.com/jesuserro/sacra73/releases/tag/v0.1.1) published the
 English and Spanish [book catalogue](docs/catalogue.md) under CC0-1.0.
 Run `uv sync --locked` and use `make audit` for JSON audit findings or
@@ -44,23 +55,37 @@ are code-only. The dual-edition study preview uses pinned operator-held inputs
 in private mode. The synthetic profile uses invented fixtures for reproducible
 checks. Published dataset releases retain their existing rights and formats.
 The [v0.7.2 public WEBC study site](releases/v0.7.2.md) builds from exact published
-assets under scoped web-format clearance. Candidate publication remains subject
-to Director review. See [offline reproduction](web/README.md).
+assets under scoped web-format clearance. See [offline reproduction](web/README.md).
 The [v0.8.0 public Spanish study site](releases/v0.8.0.md) adds the CC0 Torres
 Amat 1883–1884 edition (Emendatio 1.0.0) as the default Spanish reader and
 search, built from a sanitized, checksum-pinned corpus that
 `python -m sacra73.torres_public` reproduces from the publisher file. The
-canonical index and its WEBC links are unchanged.
-The [v0.8.2 release](releases/v0.8.2.md) adds optional public statistics
-with explicit consent and section-level pageviews and material-click counts.
-The [v0.9.1 release](releases/v0.9.1.md) adds a public structural similarity heatmap over the 73 reference outlines.
-
-The [v0.9.0 release](releases/v0.9.0.md) adds a public structural atlas of
-the canonical index from the published structural observatory v1 values.
+canonical index retained its WEBC links.
 
 The [v0.8.1 release](releases/v0.8.1.md) adds direct links from the public
 home page to those already published Torres Amat, WEBC and canonical index
 files, with their licences, notices and checksums.
+The [v0.8.2 release](releases/v0.8.2.md) adds optional public statistics
+with explicit consent and section-level pageviews and material-click counts.
+
+The [v0.9.0 release](releases/v0.9.0.md) adds a public structural atlas of
+the canonical index from the published structural observatory v1 values.
+The [v0.9.1 release](releases/v0.9.1.md) adds a public structural similarity
+heatmap over the 73 reference outlines. The [v0.9.2 release](releases/v0.9.2.md)
+adds reviewed biblical connections from the four Gospels.
+
+The [v0.10.0 release](releases/v0.10.0.md) adds [lexical fingerprints](docs/lexical.md)
+for both public editions. [v0.10.2](releases/v0.10.2.md) explains selected
+pairs in the [textual similarity heatmap](docs/text-similarity.md) within each
+edition. [v0.10.3](releases/v0.10.3.md) adds a nonmodal consent strip and
+optional section statistics for both lexical Atlas pages.
+
+[v0.10.4](releases/v0.10.4.md) makes the canonical index the single entry
+to the readers and redirects `/read/` to it. [v0.10.5](releases/v0.10.5.md)
+opens the reader’s book in the canonical index and restores exact WEBC
+unit and chapter matches.
+
+## Historical indexes and rights
 
 - English paths: [general index](en/index.md), [book list](en/books.md),
   [Genesis](en/Gn/index.md), [John](en/Jn/Jn-index.md)
@@ -82,13 +107,3 @@ clearance required before inherited content can enter a release. The
 [historical MIT notice](LICENSE) is preserved.
 
 See [Contributing](CONTRIBUTING.md) to work on the project.
-
-The [v0.9.2 release](releases/v0.9.2.md) adds reviewed biblical connections from the four Gospels.
-
-The [v0.10.0 candidate](releases/v0.10.0.md) adds [lexical fingerprints](docs/lexical.md) for both public editions, pending Dot review.
-The [v0.10.2 candidate](releases/v0.10.2.md) explains selected pairs in the [textual similarity heatmap](docs/text-similarity.md) within each public edition, pending Dot review.
-The [v0.10.3 candidate](releases/v0.10.3.md) adds a nonmodal consent strip and optional section statistics for both lexical Atlas pages, pending Dot review.
-The [v0.10.5 candidate](releases/v0.10.5.md) opens the reader’s book in the canonical index and restores exact WEBC unit and chapter matches, pending Dot review.
-
-The [v0.10.4 candidate](releases/v0.10.4.md) makes the canonical index the single reader entry and redirects `/read/` to it, pending Dot review.
-The [v0.11.0 candidate](releases/v0.11.0.md) adds the public Torres Amat New Testament native chapter index at `/deep/torres/`, pending Dot review.
