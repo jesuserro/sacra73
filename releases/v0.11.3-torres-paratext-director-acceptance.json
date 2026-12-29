@@ -1,0 +1,53 @@
+{
+  "decision": "S73-20261229-TORRES-PARATEXT-01",
+  "status": "approved-scoped",
+  "date": "2026-12-29",
+  "authority": "Jesús Erro authorized the limited editorial closure at 20:10 CET. Dot independently reviewed the exact candidate.",
+  "candidate_commit": "649ea5be10c371943b1a6ad8d63e502cb9ddc1eb",
+  "candidate_tree": "2da922674d71cf620a9d0afe9ddc612d5f69c625",
+  "scope_record": "v0.11.3-torres-paratext-approval.json",
+  "scope_sha256": "7ecdd865af49632d7201feebfabf44e1e72596469477941431c05dd5d1bb211f",
+  "artifact": {
+    "path": "web/data/torres-native-index.json",
+    "sha256": "ae15b224ba87c82d7660e8067d84175142adb838daa8e1f3d6a455d07bafc117",
+    "books": 73,
+    "unchanged_chapters": 1334,
+    "unchanged_verses": 35807,
+    "printed_parts_unchanged": 53,
+    "new_book_advertencias": 4,
+    "new_printed_titles": 3,
+    "declared_omissions": {
+      "printed_title": [],
+      "book_paratext": []
+    }
+  },
+  "source_review": {
+    "volumes": [
+      "https://archive.org/details/AI158",
+      "https://archive.org/details/AI159"
+    ],
+    "scans": [
+      106,
+      110,
+      140,
+      185
+    ],
+    "prior_rights_record_sha256": "068aa23c330c8119603a7a4eed0eb23ec64d1fad94fbed17947b87afe0bf94e7",
+    "catalogue_status": "Public Domain Mark 1.0; historical 1884 printed text only",
+    "law": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a41"
+  },
+  "editorial_review": {
+    "crop_hashes_verified": 34,
+    "visual_spot_checks": [
+      "JHN-title",
+      "ACT-title",
+      "ROM-title",
+      "SNG-adv-04L",
+      "JHN-adv-01L",
+      "ACT-adv-01L",
+      "ROM-adv-01L"
+    ],
+    "limits": "Single full visual reading by implementer, independent Director spot checks, not exhaustive second transcription. Apparent printed errata retained."
+  },
+  "publication": "Only exact artifact and static HTML additions named in scope. No notes, facsimile images, OCR, modern or private material. Subject to exact green PR/main gates."
+}

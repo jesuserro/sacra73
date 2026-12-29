@@ -405,6 +405,21 @@ try {
       assert.match(await chapter.innerText(), expected);
       await noOverflow();
     }
+    assert.equal(await page.locator('[data-omissions]').count(), 0);
+    for (const [book, title, opening, closing] of [
+      ['sng', /EL CANTAR DE CANTARES DE SALOMON/, /El Cantar de Cantares, llamado así/, /las obras de la carne\./],
+      ['jhn', /SEGUN SAN JUAN/, /SAN JUAN era natural de Bethsaida/, /asegura San Gerónimo\./],
+      ['act', /LOS HECHOS DE LOS APÓSTOLES/, /EL título de este libro/, /desechado todos los demás\./],
+      ['rom', /A LOS ROMANOS/, /AUNQUE esta carta/, /la tradujo al latin\./]]) {
+      if (!await page.locator(`#book-${book}`).evaluate(node => node.open)) await page.locator(`#book-${book} > summary`).click();
+      assert.match(await page.locator(`[data-printed-title="${book.toUpperCase()}"]`).innerText(), title);
+      const item = page.locator(`#book-${book} [data-paratext="advertencia"]`);
+      await item.locator('summary').click();
+      assert.match(await item.innerText(), opening);
+      assert.match(await item.innerText(), closing);
+      await noOverflow();
+      if (shots) await item.screenshot({ path: `${shots}/torres-advertencia-${book}-${viewport.width}.png` });
+    }
     const general = page.locator('[data-general-paratext="general_prophets"]');
     await general.locator('summary').click();
     assert.match(await general.innerText(), /LA PALABRA DE LOS PROFETAS/);

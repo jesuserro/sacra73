@@ -772,9 +772,8 @@ def test_v0111_public_torres_full_index_candidate_scope() -> None:
     previous_public.pop("torres_nt_index")
     assert public == previous_public
     assert public["html_pages"] == profiles()["public"]["pages"] == 156
-    artifact = (WEB / "data/torres-native-index.json").read_bytes()
     approval = (ROOT / "releases/v0.11.1-torres-full-approval.json").read_bytes()
-    assert hashlib.sha256(artifact).hexdigest() == FULL_INDEX_SHA256 == index["sha256"]
+    assert index["sha256"] == FULL_INDEX_SHA256
     assert hashlib.sha256(approval).hexdigest() == index["approval_sha256"]
     decision = json.loads(approval)
     assert decision["decision"] == index["decision"] == "S73-20261229-TORRES-FULL-01"
@@ -785,11 +784,57 @@ def test_v0111_public_torres_full_index_candidate_scope() -> None:
     for mode in ("private", "synthetic"):
         assert data[mode]["pages"] == (178 if mode == "private" else 160)
         assert "S73_PUBLIC_TORRES" not in data[mode]["sha256"]
+
+
+PARATEXT_INDEX_SHA256 = (
+    "ae15b224ba87c82d7660e8067d84175142adb838daa8e1f3d6a455d07bafc117"
+)
+
+
+def test_v0113_public_torres_omitted_paratexts_candidate_scope() -> None:
+    previous = json.loads((ROOT / "releases/v0.11.2.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.11.3.json").read_bytes())
+    assert current["software_version"] == "0.11.3"
+    assert current["datasets"] == previous["datasets"]
+    index = current["study_web"]["public_site"].pop("torres_index")
+    previous_index = previous["study_web"]["public_site"].pop("torres_index")
+    assert current["study_web"] == previous["study_web"]
+    assert previous_index["sha256"] == FULL_INDEX_SHA256
+    artifact = (WEB / "data/torres-native-index.json").read_bytes()
+    approval = (ROOT / "releases/v0.11.3-torres-paratext-approval.json").read_bytes()
+    assert (
+        hashlib.sha256(artifact).hexdigest() == PARATEXT_INDEX_SHA256 == index["sha256"]
+    )
+    assert hashlib.sha256(approval).hexdigest() == index["approval_sha256"]
+    decision = json.loads(approval)
+    assert (
+        decision["decision"] == index["decision"] == "S73-20261229-TORRES-PARATEXT-01"
+    )
+    assert decision["status"].startswith("candidate; pending exact Director approval")
+    assert decision["artifact"]["sha256"] == PARATEXT_INDEX_SHA256
+
+    # Reverting only the four book objects and omissions restores v0.11.1 bytes.
+    data = json.loads(artifact)
+    books = {book["code"]: book for book in data["books"]}
+    for code in ("SNG", "JHN", "ACT", "ROM"):
+        assert [item["kind"] for item in books[code]["paratexts"]] == ["advertencia"]
+        books[code]["paratexts"] = []
+    for code in ("JHN", "ACT", "ROM"):
+        assert books[code]["printed_title"]
+        books[code]["printed_title"] = None
+    assert data["omissions"] == {"printed_title": [], "book_paratext": []}
+    data["omissions"] = {
+        "printed_title": ["JHN", "ACT", "ROM"],
+        "book_paratext": ["SNG", "JHN", "ACT", "ROM"],
+    }
+    reverted = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    assert hashlib.sha256(reverted.encode()).hexdigest() == FULL_INDEX_SHA256
+
     config = (WEB / "astro.config.mjs").read_text(encoding="utf-8")
     assert "'/deep/torres/': './src/public-torres-index-page.astro'" in config
     assert "'/deep/webc/'" not in config and "torres-nt" not in config
     loader = (WEB / "src/public-torres-index.ts").read_text(encoding="utf-8")
-    assert FULL_INDEX_SHA256 in loader and "publicMode" in loader
+    assert PARATEXT_INDEX_SHA256 in loader and "publicMode" in loader
     assert "public-corpus" not in loader and "publicTorres()" not in loader
     assert "witnesses.torres" in loader and "torres-nt-index.json" not in loader
     page = (WEB / "src/public-torres-index-page.astro").read_text(encoding="utf-8")
