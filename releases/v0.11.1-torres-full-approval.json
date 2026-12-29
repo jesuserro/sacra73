@@ -1,0 +1,181 @@
+{
+  "decision": "S73-20261229-TORRES-FULL-01",
+  "status": "candidate; pending exact Director approval; not approved for publication",
+  "date": "2026-12-29",
+  "authority": "Operator GO 2026-12-29 to prepare v0.11.1 with the complete Torres Amat native index; the Director gate on the exact candidate is still required",
+  "source": {
+    "author": "Félix Torres Amat (1772–1847)",
+    "publication": "Barcelona, Montaner y Simón, 1883–1884",
+    "holding_institution": "Biblioteca de la Universidad de Sevilla, A I/156–159",
+    "volumes": [
+      {
+        "volume": "I",
+        "identifier": "AI156",
+        "title": "La Sagrada Biblia T. 1",
+        "year": "1883",
+        "catalogue_url": "https://archive.org/details/AI156",
+        "rights": "Public Domain Mark 1.0"
+      },
+      {
+        "volume": "II",
+        "identifier": "AI157",
+        "title": "La Sagrada Biblia T. 2",
+        "year": "1884",
+        "catalogue_url": "https://archive.org/details/AI157",
+        "rights": "Public Domain Mark 1.0"
+      },
+      {
+        "volume": "III",
+        "identifier": "AI158",
+        "title": "La Sagrada Biblia T. 3",
+        "year": "1884",
+        "catalogue_url": "https://archive.org/details/AI158",
+        "rights": "Public Domain Mark 1.0"
+      },
+      {
+        "volume": "IV",
+        "identifier": "AI159",
+        "title": "La Sagrada Biblia T. 4",
+        "year": "1884",
+        "catalogue_url": "https://archive.org/details/AI159",
+        "rights": "Public Domain Mark 1.0"
+      }
+    ],
+    "rights_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "law": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a41",
+    "checked_on": "2026-12-29",
+    "scope_basis": "Historical text published 1883–1884; each volume's Internet Archive record, uploaded by the holding library, states Public Domain Mark 1.0. Article 41 allows use of public-domain works respecting authorship and integrity. Independent transcription from the printed facsimile; no reuse of images, illustrations, OCR or modern headings."
+  },
+  "artifact": {
+    "path": "web/data/torres-native-index.json",
+    "sha256": "c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e",
+    "schema": "s73.torres.native-index/2",
+    "fields": {
+      "top": [
+        "schema",
+        "edition",
+        "source",
+        "omissions",
+        "general_paratexts",
+        "books"
+      ],
+      "source": [
+        "author",
+        "publisher",
+        "holding_institution",
+        "public_domain_mark",
+        "volumes"
+      ],
+      "volume": [
+        "volume",
+        "identifier",
+        "title",
+        "year"
+      ],
+      "omissions": [
+        "printed_title",
+        "book_paratext"
+      ],
+      "general_paratext": [
+        "id",
+        "before",
+        "heading",
+        "paragraphs"
+      ],
+      "book": [
+        "code",
+        "native",
+        "volume",
+        "printed_title",
+        "paratexts",
+        "chapters"
+      ],
+      "book_paratext": [
+        "kind",
+        "heading",
+        "paragraphs",
+        "covers"
+      ],
+      "chapter": [
+        "locator",
+        "heading",
+        "argument",
+        "first",
+        "last",
+        "parts"
+      ],
+      "part": [
+        "kind",
+        "label",
+        "text",
+        "anchor",
+        "end",
+        "position"
+      ]
+    },
+    "books": 73,
+    "chapters": 1334,
+    "null_printed_headings": [
+      "PHM.1",
+      "2JN.1",
+      "3JN.1",
+      "JUD.1"
+    ],
+    "null_general_arguments": [
+      "SNG.1",
+      "SNG.2",
+      "SNG.4"
+    ],
+    "printed_parts": {
+      "section": 15,
+      "rubric": 15,
+      "interior_heading": 23
+    },
+    "book_paratexts": {
+      "advertencia": 62,
+      "prologue": 1,
+      "colophon": 1
+    },
+    "general_paratexts": 2,
+    "format": "tracked sanitized JSON; static HTML /deep/torres/ with native reader links",
+    "rights": "Historical text public domain (PDM 1.0); factual coordinates CC0 where permitted; code Apache-2.0; original presentation CC BY 4.0 where rights held"
+  },
+  "corpus_pin": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+  "review": {
+    "chapters_reviewed_on_facsimile": [
+      "PRO.14",
+      "PRO.15",
+      "PRO.16",
+      "SNG.2",
+      "SNG.3",
+      "SNG.5",
+      "SNG.6",
+      "SNG.7",
+      "SNG.8",
+      "MRK.8"
+    ],
+    "result": "no differences",
+    "derived_corrections": [
+      "ESG.16 printed heading CAPITULO XVI added",
+      "ESG.16 argument spelled tambien as printed",
+      "ESG.16 letter rubric casing normalized from small capitals",
+      "SNG printed book title added"
+    ],
+    "v0.11.0_nt_rows": "260 rows: locator, heading, argument, first and last unchanged",
+    "limits": "Visual checks of rubrics and arguments, not word-for-word collation. Book and general Advertencias and the prologue come from a single non-blind reading."
+  },
+  "omitted": [
+    "book paratext of SNG, JHN, ACT and ROM (no complete transcription)",
+    "printed book title of JHN, ACT and ROM",
+    "footnotes, footnote calls and footnote references",
+    "editorial annotations, observations and uncertainty notes"
+  ],
+  "excluded": [
+    "facsimile images and IIIF pointers",
+    "OCR data and Scriptura",
+    "private fichas, projections, provenance paths, scan coordinates",
+    "database or schema changes",
+    "new tracking and alternate editions"
+  ],
+  "publication": "Candidate exact diff, data hash and build/verification subject to Director gate; no publication delegated to implementer."
+}

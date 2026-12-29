@@ -1,0 +1,58 @@
+/* Public /deep/torres/ only. Single-column native NT index; does not style /deep/ or readers. */
+.torres-index { display: block; max-width: 45rem; }
+.torres-index .torres-books { display: grid; grid-template-columns: 1fr; }
+.torres-index details[data-torres-book] { border-bottom: 1px solid var(--line); padding: .55rem 0; }
+.torres-index details[data-torres-book]:target { background: var(--white); }
+.torres-index details[data-torres-book] > summary,
+.torres-index .torres-chapter > summary {
+  cursor: pointer;
+  padding: .45rem .25rem;
+  overflow-wrap: anywhere;
+}
+.torres-index summary:focus-visible { outline: 3px solid #925b22; outline-offset: 2px; }
+.torres-index details[data-torres-book] > summary span {
+  color: var(--muted);
+  margin-left: .6rem;
+  font-size: .9rem;
+}
+.torres-index .torres-chapters {
+  list-style: none;
+  padding: 0;
+  margin: .45rem 0 .15rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .4rem;
+}
+.torres-index .torres-chapters > li {
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--white);
+  padding: .45rem .7rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.torres-index .torres-chapter > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .65rem;
+}
+.torres-index .torres-chapter > summary span { color: var(--muted); font-size: .9rem; }
+.torres-index [data-argument],
+.torres-index [data-printed-heading],
+.torres-index [data-null-heading],
+.torres-index [data-null-argument] { overflow-wrap: anywhere; margin: .4rem 0; }
+.torres-index .chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  margin: .35rem 0 .1rem;
+}
+@media (max-width: 36rem) {
+  .torres-index details[data-torres-book] > summary span { display: block; margin-left: 1rem; }
+}
+.torres-index .paratext { border: 1px solid var(--line); border-radius: .25rem; padding: .45rem .7rem; margin: .4rem 0; }
+.torres-index .paratext > summary { cursor: pointer; padding: .35rem 0; overflow-wrap: anywhere; }
+.torres-index .paratext p, .torres-index .printed-title, .torres-index [data-part] p { overflow-wrap: anywhere; }
+.torres-index .printed-parts { padding-left: 1.1rem; margin: .5rem 0; }
+.torres-index .printed-parts li { margin: .45rem 0; }

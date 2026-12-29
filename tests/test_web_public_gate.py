@@ -59,12 +59,12 @@ PUBLISHED = {
     "src/pages/deep/[book]/[chapter].astro",
     "src/pages/deep/index.astro",
     "src/pages/deep/torres/index.astro",
-    "src/public-torres-nt.ts",
-    "src/public-torres-nt-page.astro",
-    "src/public-torres-nt.css",
-    "src/torres-nt-books.ts",
-    "src/public-site/assets/torres-nt-index.js",
+    "src/public-torres-index.ts",
+    "src/public-torres-index-page.astro",
+    "src/public-torres-index.css",
+    "src/public-site/assets/torres-index.js",
     "data/torres-nt-index.json",
+    "data/torres-native-index.json",
     "src/pages/deep/webc/index.astro",
     "src/pages/explore.astro",
     "src/pages/index.astro",
@@ -719,7 +719,7 @@ def test_v0110_public_torres_nt_index_scope() -> None:
     assert current["datasets"] == previous["datasets"]
     public = current["study_web"]["public_site"]
     index = public.pop("torres_nt_index")
-    assert public["html_pages"] == profiles()["public"]["pages"] == 156
+    assert public["html_pages"] == 156
     public["html_pages"] = 155
     previous_public = previous["study_web"]["public_site"]
     assert public == previous_public
@@ -739,41 +739,70 @@ def test_v0110_public_torres_nt_index_scope() -> None:
     assert len(payload["chapters"]) == index["chapters"] == 260
     assert index["books"] == 27 and index["route"] == "/deep/torres/"
     assert index["null_printed_headings"] == 4
+
+
+FULL_INDEX_SHA256 = "c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e"
+
+
+def test_v0111_public_torres_full_index_candidate_scope() -> None:
+    previous = json.loads((ROOT / "releases/v0.11.0.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.11.1.json").read_bytes())
+    assert current["software_version"] == "0.11.1"
+    assert current["datasets"] == previous["datasets"]
+    public = current["study_web"]["public_site"]
+    index = public.pop("torres_index")
+    previous_public = previous["study_web"]["public_site"]
+    previous_public.pop("torres_nt_index")
+    assert public == previous_public
+    assert public["html_pages"] == profiles()["public"]["pages"] == 156
+    artifact = (WEB / "data/torres-native-index.json").read_bytes()
+    approval = (ROOT / "releases/v0.11.1-torres-full-approval.json").read_bytes()
+    assert hashlib.sha256(artifact).hexdigest() == FULL_INDEX_SHA256 == index["sha256"]
+    assert hashlib.sha256(approval).hexdigest() == index["approval_sha256"]
+    decision = json.loads(approval)
+    assert decision["decision"] == index["decision"] == "S73-20261229-TORRES-FULL-01"
+    assert decision["status"].startswith("candidate; pending exact Director approval")
+    assert decision["artifact"]["sha256"] == FULL_INDEX_SHA256
+    assert index["books"] == 73 and index["chapters"] == 1334
     data = profiles()
     for mode in ("private", "synthetic"):
         assert data[mode]["pages"] == (178 if mode == "private" else 160)
         assert "S73_PUBLIC_TORRES" not in data[mode]["sha256"]
     config = (WEB / "astro.config.mjs").read_text(encoding="utf-8")
-    assert "'/deep/torres/': './src/public-torres-nt-page.astro'" in config
-    assert "'/deep/webc/'" not in config
-    loader = (WEB / "src/public-torres-nt.ts").read_text(encoding="utf-8")
-    assert NT_INDEX_SHA256 in loader and "publicMode" in loader
+    assert "'/deep/torres/': './src/public-torres-index-page.astro'" in config
+    assert "'/deep/webc/'" not in config and "torres-nt" not in config
+    loader = (WEB / "src/public-torres-index.ts").read_text(encoding="utf-8")
+    assert FULL_INDEX_SHA256 in loader and "publicMode" in loader
     assert "public-corpus" not in loader and "publicTorres()" not in loader
-    assert "witnesses.torres" in loader
-    helper = (WEB / "src/torres-nt-books.ts").read_text(encoding="utf-8")
-    assert "torres-nt-index.json" not in helper and "public-torres-nt" not in helper
-    page = (WEB / "src/public-torres-nt-page.astro").read_text(encoding="utf-8")
-    assert "TORRES_NT_SOURCE" in page and "TORRES_NT_PDM" in page
-    assert "public-torres-nt.css" in page and "deep.css" not in page
+    assert "witnesses.torres" in loader and "torres-nt-index.json" not in loader
+    page = (WEB / "src/public-torres-index-page.astro").read_text(encoding="utf-8")
+    assert "torresSourceUrl" in page and "TORRES_PDM" in page
+    assert "public-torres-index.css" in page and "deep.css" not in page
     assert "no es una licencia ni una garantía" in page
-    assert "https://archive.org/details/AI159" in loader
-    assert "https://creativecommons.org/publicdomain/mark/1.0/" in loader
     private_page = (WEB / "src/pages/deep/torres/index.astro").read_text(
         encoding="utf-8"
     )
-    assert "public-torres-nt" not in private_page
-    assert "torres-nt-index.json" not in private_page
+    assert "public-torres" not in private_page
+    assert "torres-native-index.json" not in private_page
     selector = (WEB / "src/components/IndexSelector.astro").read_text(encoding="utf-8")
-    assert "Torres Amat · NT" in selector and "publicMode" in selector
+    assert "'Torres Amat'" in selector and "publicMode" in selector
     for name in (
-        "data/torres-nt-index.json",
-        "src/public-torres-nt.ts",
-        "src/public-torres-nt-page.astro",
-        "src/public-torres-nt.css",
-        "src/torres-nt-books.ts",
-        "src/pages/deep/index.astro",
+        "data/torres-native-index.json",
+        "src/public-torres-index.ts",
+        "src/public-torres-index-page.astro",
+        "src/public-torres-index.css",
         "src/components/IndexSelector.astro",
     ):
         text = (WEB / name).read_text(encoding="utf-8")
-        assert "source_scan" not in text and "ficha_source" not in text
+        assert "source_scan" not in text and "ficha" not in text
         assert "/home/" not in text and ".local/share" not in text
+    # New Testament rows published in v0.11.0 are preserved field by field.
+    rows = {
+        chapter["locator"]: chapter
+        for book in json.loads(artifact)["books"]
+        for chapter in book["chapters"]
+    }
+    assert len(rows) == 1334
+    published = json.loads((WEB / "data/torres-nt-index.json").read_bytes())
+    for row in published["chapters"]:
+        assert {key: rows[row["locator"]][key] for key in row} == row

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.1
+
+- Extended the public Torres Amat native index at `/deep/torres/` to the complete edition: 73 books, 1,334 chapters, printed parts and historical paratexts, with same-edition reader links. Exact scoped Director approval recorded. See [release notes](releases/v0.11.1.md).
+
 ## v0.11.0
 
 - Added the public Torres Amat New Testament native chapter index at `/deep/torres/`: 27 books, 260 chapters, printed rubrics and original arguments, with same-edition reader links. See [release notes](releases/v0.11.0.md).

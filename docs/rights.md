@@ -492,3 +492,33 @@ Testament native headings, database or schema changes, and new tracking.
 Private and synthetic profiles do not load the artifact. Prior scopes,
 including S73-20261223-TORRES-01, remain unchanged. Publication requires
 Director review of the exact candidate.
+
+## v0.11.1 complete Torres Amat native index
+
+On 2026-12-29 the operator asked for a v0.11.1 candidate with the complete
+native index. [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json)
+records the historical candidate scope. The Director separately accepted the exact
+artifact and restricted distribution under [the acceptance record](../releases/v0.11.1-torres-full-director-acceptance.json) on 2026-12-29. Hosted gates and exact deployment verification remain required.
+
+The source is the Universidad de Sevilla holding of *La Sagrada Biblia*,
+volumes 1–4 (Félix Torres Amat, Barcelona, Montaner y Simón, 1883–1884), at
+<https://archive.org/details/AI156>, <https://archive.org/details/AI157>,
+<https://archive.org/details/AI158> and <https://archive.org/details/AI159>.
+Each record states Public Domain Mark 1.0 (checked 2026-12-29). Spanish
+intellectual-property law article 41 permits use of public-domain works
+respecting authorship and integrity. The mark describes a catalogued status
+and is not a licence or a guarantee.
+
+The approved artifact is `web/data/torres-native-index.json`: 73 books and
+1,334 chapters with printed titles, rubrics, arguments, printed parts, book
+paratexts and the two general Advertencias, using only the field lists in the
+scope record. It replaces the NT-only artifact at `/deep/torres/`; the v0.11.0
+file stays tracked as the record of that release and is not built.
+
+Omitted: book paratext of Song of Songs, John, Acts and Romans and the printed
+titles of John, Acts and Romans (no complete transcription), footnotes and
+their calls, and editorial annotations. Excluded: facsimile images, IIIF, OCR,
+Scriptura, private fichas, provenance paths, scan coordinates, database changes
+and new tracking. Rubrics and arguments were checked visually rather than
+collated word for word; the Advertencias and the prologue come from a single
+reading.

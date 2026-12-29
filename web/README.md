@@ -55,14 +55,15 @@ Readers can change their choice there or in the footer. The privacy page
 reads and saves the same local preference without loading Umami. Existing
 choices keep their original expiry.
 
-In v0.11.0 the public build injects `/deep/torres/` from a public-only module.
-It shows the tracked sanitized Torres Amat NT index (27 books, 260/260
-chapters), printed rubrics and original arguments, and same-edition reader
-links. The public selector lists only the canonical index and this NT index.
-Private and synthetic profiles never load `web/data/torres-nt-index.json`.
-The public NT page uses scoped single-column styles and does not import the
-private deep-index grid. Attribution states that the Public Domain Mark is
-not a licence or a guarantee.
+Since v0.11.0 the public build injects `/deep/torres/` from a public-only
+module. In v0.11.1 it shows the tracked sanitized Torres Amat index for the
+complete edition (73 books, 1,334 chapters): printed rubrics, arguments, printed
+parts, book paratexts, the two general Advertencias in their own section, and
+same-edition reader links. The public selector lists only the canonical index
+and this index. Private and synthetic profiles never load
+`web/data/torres-native-index.json`. The page uses scoped single-column styles
+and does not import the private deep-index grid. Attribution states that the
+Public Domain Mark is not a licence or a guarantee.
 
 All test browser network requests are intercepted.
 
@@ -92,7 +93,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, four connection arrays and the tracked Torres NT index JSON | 156 HTML pages, including `/privacidad/`, `/deep/torres/` and the `/read/` compatibility page |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, four connection arrays and the tracked Torres native index JSON | 156 HTML pages, including `/privacidad/`, `/deep/torres/` and the `/read/` compatibility page |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -380,6 +381,6 @@ Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas p
 
 Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 156 pages and excludes raw connection assets.
 
-Public-only `/deep/torres/` loads the tracked `web/data/torres-nt-index.json` after an independent SHA-256 pin in `src/public-torres-nt.ts`. Scope is [S73-20261226-TORRES-NT-01](../releases/v0.11.0-torres-nt-approval.json).
+Public-only `/deep/torres/` loads the tracked `web/data/torres-native-index.json` after an independent SHA-256 pin in `src/public-torres-index.ts`. The candidate scope is [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json), approved by the [separate Director acceptance](../releases/v0.11.1-torres-full-director-acceptance.json).
 
 The public-only `/atlas/huellas-lexicas/` uses the existing pinned corpora. See [lexical method](../docs/lexical.md); run `node --experimental-strip-types test/lexical.mjs` and the public verifier.

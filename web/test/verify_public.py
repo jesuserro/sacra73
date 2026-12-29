@@ -48,16 +48,15 @@ CONNECTIONS_EXTERNAL = {
     'https://github.com/jesuserro/sacra73/releases/tag/' + tag
     for tag in ('v0.5.0', 'v0.5.3', 'v0.6.5')
 }
-# Attribution links allowed only on the public Torres NT native index.
-TORRES_NT_EXTERNAL = {
-    'https://archive.org/details/AI159',
-    'https://creativecommons.org/publicdomain/mark/1.0/',
-}
-TORRES_NT_SHA256 = '38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658'
-TORRES_NT_APPROVAL_SHA256 = 'ec062c3a0250ceda46a659e21f2d58a10627927f08e6c1b6390e38555368e926'
-NT_CODES = ['MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL',
-            '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM', 'HEB', 'JAS', '1PE', '2PE', '1JN', '2JN', '3JN', 'JUD', 'REV']
+# Attribution links allowed only on the public Torres Amat native index.
+TORRES_PDM = 'https://creativecommons.org/publicdomain/mark/1.0/'
+TORRES_SOURCES = [f'https://archive.org/details/AI{number}' for number in (156, 157, 158, 159)]
+TORRES_EXTERNAL = {*TORRES_SOURCES, TORRES_PDM}
+TORRES_INDEX_SHA256 = 'c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e'
+TORRES_APPROVAL_SHA256 = 'bed011c431b462339db3916c61f5f3b4a84290108240a21838910c0499e18c5b'
+NT_SHA256 = '38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658'
 NULL_HEADINGS = ['PHM.1', '2JN.1', '3JN.1', 'JUD.1']
+NULL_ARGUMENTS = ['SNG.1', 'SNG.2', 'SNG.4']
 OBSERVATORY_HEADER = ('outline,outline_type,witness_units,covered_units,leaf_count,leaves_per_100_witness_units,'
                       'max_depth,leaf_units_min,leaf_units_q1,leaf_units_median,leaf_units_q3,leaf_units_max')
 RELEASES = 'https://github.com/jesuserro/sacra73/releases/download/'
@@ -107,13 +106,13 @@ def spanish(value, places=None, trim=True):
 
 
 class Page(HTMLParser):
-    def __init__(self, path, atlas_page=False, connections_page=False, lexical_page=False, textual_page=False, torres_nt_page=False):
+    def __init__(self, path, atlas_page=False, connections_page=False, lexical_page=False, textual_page=False, torres_page=False):
         super().__init__(convert_charrefs=True)
         self.lexical_page = lexical_page
         self.textual_page = textual_page
         self.atlas_page = atlas_page
         self.connections_page = connections_page
-        self.torres_nt_page = torres_nt_page
+        self.torres_page = torres_page
         self.ids = set()
         self.links = []
         self.scripts = []
@@ -162,7 +161,7 @@ class Page(HTMLParser):
         if not self.textual_page and tag == 'td' and 'data-score' in attrs:
             self.sim_cells.append(attrs)
         if tag == 'script':
-            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None}, {'src': '/torres-nt-index.js', 'defer': None})
+            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None}, {'src': '/torres-index.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             if attrs.get('rel') in ('icon', 'apple-touch-icon'):
@@ -180,7 +179,7 @@ class Page(HTMLParser):
                 assert not urlsplit(attrs[key]).netloc or (tag == 'a' and (attrs[key] in EXTERNAL or download or (
                     self.atlas_page and attrs[key] in ATLAS_EXTERNAL) or (
                     self.connections_page and attrs[key] in CONNECTIONS_EXTERNAL) or (
-                    self.torres_nt_page and attrs[key] in TORRES_NT_EXTERNAL)))
+                    self.torres_page and attrs[key] in TORRES_EXTERNAL)))
         if tag == 'article' and 'data-atlas-book' in attrs:
             self.atlas.append({'code': attrs['data-atlas-book'], 'id': identifier, 'metrics': {}, 'links': []})
         if tag == 'data' and self.lexical_page:
@@ -663,7 +662,7 @@ def main():
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
-    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-nt-index.js', 'version.json'}
+    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'}
     brand = {'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'brand/logo-1024.png'}
     paths.update(brand)
     for edition in ('torres', 'webc'):
@@ -677,7 +676,7 @@ def main():
     assert (root / 'continuity.js').read_bytes() == (WEB / 'public/continuity.js').read_bytes()
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
-    assert (root / 'torres-nt-index.js').read_bytes() == (WEB / 'src/public-site/assets/torres-nt-index.js').read_bytes()
+    assert (root / 'torres-index.js').read_bytes() == (WEB / 'src/public-site/assets/torres-index.js').read_bytes()
     assert (root / 'similarity.js').read_bytes() == (WEB / 'src/public-site/assets/similarity.js').read_bytes()
     assert (root / 'text-similarity.js').read_bytes() == (WEB / 'src/public-site/assets/text-similarity.js').read_bytes()
     pages = {}
@@ -700,7 +699,7 @@ def main():
             assert raw.count('http-equiv="refresh"') == 1 and '<meta http-equiv="refresh" content="0; url=/deep/">' in raw
             assert 'analytics' not in raw
         elif path.endswith('.html'):
-            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html', textual_page=path == textual_path, torres_nt_page=path == 'deep/torres/index.html')
+            page = pages['/' + path.removesuffix('index.html')] = Page(root / path, atlas_page=path == 'atlas/index.html', connections_page=path == 'atlas/conexiones/index.html', lexical_page=path == 'atlas/huellas-lexicas/index.html', textual_page=path == textual_path, torres_page=path == 'deep/torres/index.html')
             assert page.meta['robots'] == 'index, follow' and page.meta['s73-build'] == 'public'
             assert page.icons == [
                 {'rel': 'icon', 'type': 'image/png', 'sizes': '32x32', 'href': '/favicon-32x32.png'},
@@ -722,28 +721,26 @@ def main():
             if path == 'deep/index.html' or path.startswith('read/webc/'):
                 assert page.scripts == ['/analytics.js', '/continuity.js']
             elif path == 'deep/torres/index.html':
-                assert page.scripts == ['/analytics.js', '/torres-nt-index.js']
+                assert page.scripts == ['/analytics.js', '/torres-index.js']
             else:
                 assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; img-src 'self'; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
-            nt_page = path == 'deep/torres/index.html'
-            if nt_page:
-                assert 'archive.org/details/AI159' in raw and 'https://creativecommons.org/publicdomain/mark/1.0/' in raw
-                assert raw.count('https://archive.org/details/AI159') == 1
-                assert '260/260' in raw and 'Solo Nuevo Testamento' in raw
+            if path == 'deep/torres/index.html':
+                assert all(raw.count(f'href="{source}"') == 1 for source in TORRES_SOURCES) and TORRES_PDM in raw
+                assert '1334/1334' in raw and '73 libros' in raw and 'Solo Nuevo Testamento' not in raw
                 assert 'no es una licencia ni una garantía' in raw
-                assert 'nt-books' in raw and 'nt-chapters' in raw and 'deep-books' not in raw
-                for marker in ('source_scan', 'ficha_source', 'Scriptura', 'Advertencias', 'iiif', '/home/', str(Path('.local') / 'share')):
-                    assert marker not in raw
+                assert 'torres-books' in raw and 'torres-chapters' in raw and 'deep-books' not in raw
+                for marker in ('source_scan', 'ficha_source', 'ficha', 'Scriptura', 'iiif', 'escaneo', 'recorte', '/home/', str(Path('.local') / 'share')):
+                    assert marker not in raw, marker
             else:
                 assert 'archive.org' not in raw
                 assert 'creativecommons.org/publicdomain/mark/1.0/' not in raw
             if path.startswith('read/torres/'):
                 code = path.split('/')[2].upper()
                 linked = f'/deep/torres/#book-{code.lower()}' in raw
-                assert linked == (code in NT_CODES), path
+                assert linked, path
             elif path not in {'deep/index.html', 'deep/torres/index.html'}:
                 assert '/deep/torres/' not in raw, path
     assert len(pages) == PROFILE['pages'] == 156
@@ -812,7 +809,7 @@ def main():
     assert home.count(RELEASES) == len(DOWNLOADS)
     for url, page in pages.items():
         for link in page.links:
-            if link in EXTERNAL or (url == '/atlas/' and link in ATLAS_EXTERNAL) or (url == '/atlas/conexiones/' and link in CONNECTIONS_EXTERNAL) or (url == '/deep/torres/' and link in TORRES_NT_EXTERNAL):
+            if link in EXTERNAL or (url == '/atlas/' and link in ATLAS_EXTERNAL) or (url == '/atlas/conexiones/' and link in CONNECTIONS_EXTERNAL) or (url == '/deep/torres/' and link in TORRES_EXTERNAL):
                 continue
             parsed = urlsplit(link)
             assert not parsed.scheme and not parsed.netloc
@@ -917,109 +914,181 @@ def main():
     expected_preview = {'commit': os.environ['S73_PREVIEW_COMMIT'], 'build_id': os.environ['S73_PREVIEW_BUILD_ID']} if 'S73_PREVIEW_COMMIT' in os.environ else None
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
-    check_torres_nt(root / 'deep/torres/index.html', pages, torres_books, catalogue)
-    print(f'{len(files)} allowlisted files; 156 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified; Torres NT native index 27 books and 260/260 chapters.')
+    check_torres_index(root / 'deep/torres/index.html', pages, torres_books, canon)
+    print(f'{len(files)} allowlisted files; 156 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified; Torres Amat native index 73 books and 1334/1334 chapters.')
 
 
-class TorresNtPage(HTMLParser):
+class TorresIndexPage(HTMLParser):
+    """Collect the rendered index; text is gathered per marked paragraph."""
+
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
-        self.books = []
-        self.chapters = []
-        self.selector = []
-        self.current = None
+        self.books, self.chapters, self.selector, self.general = {}, [], [], {}
+        self.book = self.chapter = self.part = self.paratext = self.general_id = None
         self.capture = None
+        self.stack = []
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag in self.VOID:
+            return
+        opened = None
         if tag == 'nav' and attrs.get('aria-label') == 'Vistas de índices':
-            self.capture = 'selector'
-        if tag == 'a' and self.capture == 'selector':
-            self.selector.append((attrs.get('href'), ''))
-        if tag == 'details' and 'data-nt-book' in attrs:
-            self.books.append(attrs['data-nt-book'])
-        if tag == 'li' and 'data-nt-chapter' in attrs:
-            self.current = {
-                'locator': attrs['data-nt-chapter'], 'label': attrs.get('data-chapter'),
-                'first': attrs.get('data-first'), 'last': attrs.get('data-last'),
-                'heading': None, 'argument': '', 'links': [], 'null_heading': False,
-            }
-            self.chapters.append(self.current)
-        if self.current is not None and tag == 'p' and 'data-printed-heading' in attrs:
-            self.current['heading'] = attrs['data-printed-heading']
-        if self.current is not None and tag == 'p' and 'data-null-heading' in attrs:
-            self.current['null_heading'] = True
-        if self.current is not None and tag == 'p' and 'data-argument' in attrs:
-            self.capture = 'argument'
-        if self.current is not None and tag == 'a' and attrs.get('href'):
-            self.current['links'].append(attrs['href'])
+            opened = 'selector'
+        elif tag == 'details' and 'data-torres-book' in attrs:
+            opened, self.book = 'book', {'printed_title': None, 'paratexts': []}
+            assert attrs['data-torres-book'] not in self.books
+            self.books[attrs['data-torres-book']] = self.book
+        elif tag == 'li' and 'data-torres-chapter' in attrs:
+            opened = 'chapter'
+            self.chapter = {'locator': attrs['data-torres-chapter'], 'label': attrs['data-chapter'],
+                            'first': attrs['data-first'], 'last': attrs['data-last'],
+                            'heading': None, 'argument': None, 'parts': [], 'links': [], 'nulls': []}
+            self.chapters.append(self.chapter)
+        elif tag == 'li' and 'data-part' in attrs:
+            opened = 'part'
+            self.part = {'kind': attrs['data-part'], 'anchor': attrs['data-anchor'],
+                         'end': attrs.get('data-end'), 'position': attrs['data-position'], 'text': None}
+            self.chapter['parts'].append(self.part)
+        elif tag == 'details' and 'data-paratext' in attrs:
+            opened, self.paratext = 'paratext', {'kind': attrs['data-paratext'], 'paragraphs': []}
+            self.book['paratexts'].append(self.paratext)
+        elif tag == 'details' and 'data-general-paratext' in attrs:
+            opened = 'general'
+            self.general_id = attrs['data-general-paratext']
+            self.general[self.general_id] = []
+        if tag == 'a':
+            if 'selector' in self.stack:
+                self.selector.append([attrs.get('href'), ''])
+            elif self.chapter is not None:
+                self.chapter['links'].append(attrs['href'])
+        if tag == 'p':
+            if self.chapter is not None:
+                for key, name in (('data-printed-heading', 'heading'), ('data-argument', 'argument'), ('data-part-text', 'part')):
+                    if key in attrs:
+                        self.capture = name
+                        self.buffer = ''
+                for key in ('data-null-heading', 'data-null-argument'):
+                    if key in attrs:
+                        self.chapter['nulls'].append(key)
+            for key, name in (('data-paragraph', 'paragraph'), ('data-printed-title', 'title')):
+                if key in attrs:
+                    self.capture = name
+                    self.buffer = ''
+        self.stack.append(opened or tag)
 
     def handle_endtag(self, tag):
-        if tag == 'p' and self.capture == 'argument':
+        if tag in self.VOID:
+            return
+        closed = self.stack.pop()
+        if tag == 'p' and self.capture:
+            if self.capture in ('heading', 'argument'):
+                self.chapter[self.capture] = self.buffer
+            elif self.capture == 'part':
+                self.part['text'] = self.buffer
+            elif self.capture == 'title':
+                self.book['printed_title'] = self.buffer
+            elif self.general_id:
+                self.general[self.general_id].append(self.buffer)
+            else:
+                self.paratext['paragraphs'].append(self.buffer)
             self.capture = None
-        if tag == 'nav' and self.capture == 'selector':
-            self.capture = None
-        if tag == 'li' and self.current is not None:
-            self.current = None
+        if closed == 'book':
+            self.book = None
+        elif closed == 'chapter':
+            self.chapter = None
+        elif closed == 'part':
+            self.part = None
+        elif closed == 'paratext':
+            self.paratext = None
+        elif closed == 'general':
+            self.general_id = None
 
     def handle_data(self, data):
-        if self.capture == 'argument' and self.current is not None:
-            self.current['argument'] += data
-        if self.capture == 'selector' and self.selector:
-            href, text = self.selector[-1]
-            self.selector[-1] = (href, text + data)
+        if self.capture:
+            self.buffer += data
+        elif self.selector and 'selector' in self.stack:
+            self.selector[-1][1] += data
 
 
-def check_torres_nt(path, pages, torres_books, catalogue):
-    raw = (WEB / 'data/torres-nt-index.json').read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == TORRES_NT_SHA256
-    approval = (WEB.parent / 'releases/v0.11.0-torres-nt-approval.json').read_bytes()
-    assert hashlib.sha256(approval).hexdigest() == TORRES_NT_APPROVAL_SHA256
+def check_torres_index(path, pages, torres_books, canon):
+    raw = (WEB / 'data/torres-native-index.json').read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == TORRES_INDEX_SHA256
+    approval = (WEB.parent / 'releases/v0.11.1-torres-full-approval.json').read_bytes()
+    assert hashlib.sha256(approval).hexdigest() == TORRES_APPROVAL_SHA256
     decision = json.loads(approval)
-    assert decision['decision'] == 'S73-20261226-TORRES-NT-01'
-    assert decision['artifact']['sha256'] == TORRES_NT_SHA256
-    assert decision['artifact']['path'] == 'web/data/torres-nt-index.json'
+    assert decision['decision'] == 'S73-20261229-TORRES-FULL-01'
+    assert decision['artifact']['sha256'] == TORRES_INDEX_SHA256
+    assert decision['artifact']['path'] == 'web/data/torres-native-index.json'
     data = json.loads(raw)
-    assert data['schema'] == 's73.torres.nt-native-index/1' and data['edition'] == 'es-torres-amat-1884'
-    assert list(data) == ['schema', 'edition', 'source', 'chapters']
-    assert list(data['source']) == ['title', 'author', 'publication', 'holding_institution', 'identifier', 'public_domain_mark']
-    assert len(data['chapters']) == 260
-    page = TorresNtPage(path)
+    fields = decision['artifact']['fields']
+    assert data['schema'] == 's73.torres.native-index/2' and data['edition'] == 'es-torres-amat-1884'
+    assert list(data) == fields['top'] and list(data['source']) == fields['source']
+    assert all(list(item) == fields['volume'] for item in data['source']['volumes'])
+    assert list(data['omissions']) == fields['omissions']
+    page = TorresIndexPage(path)
     assert [href for href, _ in page.selector] == ['/deep/', '/deep/torres/']
-    assert [text.strip() for _, text in page.selector] == ['Sacra73 · Índice canónico', 'Torres Amat · NT']
+    assert [text.strip() for _, text in page.selector] == ['Sacra73 · Índice canónico', 'Torres Amat']
     deep = pages['/deep/']
     assert '/deep/torres/' in deep.links and '/deep/webc/' not in deep.links
-    assert '/deep/torres/' in pages['/deep/torres/'].links and '/deep/webc/' not in pages['/deep/torres/'].links
-    assert page.books == NT_CODES and len(page.books) == 27
-    assert [chapter['locator'] for chapter in page.chapters] == [row['locator'] for row in data['chapters']]
-    assert [chapter['locator'] for chapter in page.chapters if chapter['null_heading']] == NULL_HEADINGS
-    col4 = next(chapter for chapter in page.chapters if chapter['locator'] == 'COL.4')
-    assert col4['label'] == '4' and col4['heading'] == 'CAPITULO VI'
-    rendered = path.read_text(encoding='utf-8')
-    assert 'Capítulo 4' in rendered and 'CAPITULO VI' in rendered
-    assert 'no incluye el Antiguo Testamento' in rendered
-    for row, chapter in zip(data['chapters'], page.chapters, strict=True):
-        assert list(row) == ['locator', 'heading', 'argument', 'first', 'last']
-        native, label = row['locator'].split('.')
-        book = next(item for item in torres_books.values() if item['native'] == native)
-        corpus = next(item for item in book['chapters'] if item['label'] == label)
-        verses = [f"{book['native']}.{corpus['label']}.{verse}" for verse, _ in corpus['verses']]
-        assert row['first'] == verses[0] and row['last'] == verses[-1]
-        assert chapter['label'] == label and chapter['first'] == row['first'] and chapter['last'] == row['last']
-        assert chapter['argument'] == row['argument']
-        if row['heading'] is None:
-            assert chapter['heading'] is None and chapter['null_heading']
-        else:
-            assert chapter['heading'] == row['heading']
+    index_page = pages['/deep/torres/']
+    assert '/deep/webc/' not in index_page.links
+    assert TORRES_EXTERNAL <= set(index_page.links)
+    # Canonical order comes from the published reference outline, not from the artifact.
+    order = [book['code'] for book in data['books']]
+    assert list(page.books) == order == canon and len(order) == 73
+    rows = [chapter for book in data['books'] for chapter in book['chapters']]
+    assert [chapter['locator'] for chapter in page.chapters] == [row['locator'] for row in rows]
+    assert len(rows) == 1334
+    assert [row['locator'] for row in rows if row['heading'] is None] == NULL_HEADINGS
+    assert [row['locator'] for row in rows if row['argument'] is None] == NULL_ARGUMENTS
+    rendered = dict(zip((row['locator'] for row in rows), page.chapters, strict=True))
+    verses_checked = 0
+    for book in data['books']:
+        assert list(book) == fields['book']
+        released = torres_books[book['code']]
+        assert book['native'] == released['native']
+        shown = page.books[book['code']]
+        assert shown['printed_title'] == (book['printed_title'] and ' '.join(book['printed_title']))
+        assert all(list(item) == fields['book_paratext'] for item in book['paratexts'])
+        assert shown['paratexts'] == [{'kind': item['kind'], 'paragraphs': item['paragraphs']} for item in book['paratexts']]
         reader = f"/read/torres/{book['code'].lower()}/"
-        assert chapter['links'] == [f"{reader}#chapter-{label}", f"{reader}#{row['first']}", f"{reader}#{row['last']}"]
         reader_page = pages[reader]
-        assert f'chapter-{label}' in reader_page.ids and row['first'] in reader_page.ids and row['last'] in reader_page.ids
         assert f"/deep/torres/#book-{book['code'].lower()}" in reader_page.links
-    assert len(page.chapters) == 260
-    assert TORRES_NT_EXTERNAL <= set(pages['/deep/torres/'].links)
-    print('Torres NT native index: digest, schema, 27 books, 260/260 arguments, native ranges, COL.4 and four null headings verified.')
+        assert f"book-{book['code'].lower()}" in index_page.ids
+        for row, corpus in zip(book['chapters'], released['chapters'], strict=True):
+            assert list(row) == fields['chapter']
+            verses = [f"{released['native']}.{corpus['label']}.{verse}" for verse, _ in corpus['verses']]
+            verses_checked += len(verses)
+            assert row['locator'] == f"{released['native']}.{corpus['label']}"
+            assert row['first'] == verses[0] and row['last'] == verses[-1]
+            chapter = rendered[row['locator']]
+            assert (chapter['label'], chapter['first'], chapter['last']) == (corpus['label'], row['first'], row['last'])
+            assert chapter['heading'] == row['heading'] and chapter['argument'] == row['argument']
+            assert chapter['nulls'] == [key for key, value in (('data-null-heading', row['heading']), ('data-null-argument', row['argument'])) if value is None]
+            expected = []
+            assert len(chapter['parts']) == len(row['parts'])
+            for part, shown_part in zip(row['parts'], chapter['parts'], strict=True):
+                assert list(part) == fields['part']
+                assert shown_part == {key: part[key] for key in ('kind', 'anchor', 'end', 'position', 'text')}
+                assert part['anchor'] in verses and (part['end'] is None or part['end'] in verses)
+                expected += [f"{reader}#{locator}" for locator in (part['anchor'], part['end']) if locator]
+            expected += [f"{reader}#chapter-{corpus['label']}", f"{reader}#{row['first']}", f"{reader}#{row['last']}"]
+            assert chapter['links'] == expected, row['locator']
+            assert all(link.split('#')[1] in reader_page.ids for link in expected), row['locator']
+    assert verses_checked == 35807
+    assert [list(item) == fields['general_paratext'] for item in data['general_paratexts']] == [True, True]
+    assert page.general == {item['id']: item['paragraphs'] for item in data['general_paratexts']}
+    # Every New Testament row published in v0.11.0 stays identical.
+    previous = (WEB / 'data/torres-nt-index.json').read_bytes()
+    assert hashlib.sha256(previous).hexdigest() == NT_SHA256
+    full = {row['locator']: row for row in rows}
+    for row in json.loads(previous)['chapters']:
+        assert {key: full[row['locator']][key] for key in row} == row, row['locator']
+    print('Torres Amat native index: digest, schema, 73 books, 1334/1334 headings and arguments, native ranges, printed parts, paratexts, same-edition anchors and 260 unchanged NT rows verified.')
 
 
 if __name__ == '__main__':
