@@ -1221,7 +1221,9 @@
       "torres_index": {
         "route": "/deep/torres/",
         "decision": "S73-20261229-TORRES-FULL-01",
-        "status": "pending Director approval",
+        "status": "approved-scoped",
+        "director_acceptance": "v0.11.1-torres-full-director-acceptance.json",
+        "director_acceptance_sha256": "6cc3aa11aab469efde066eddb8a71a991be7c41469e37b5250376940779dd169",
         "approval": "v0.11.1-torres-full-approval.json",
         "approval_sha256": "bed011c431b462339db3916c61f5f3b4a84290108240a21838910c0499e18c5b",
         "path": "web/data/torres-native-index.json",

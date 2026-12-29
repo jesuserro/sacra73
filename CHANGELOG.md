@@ -2,7 +2,7 @@
 
 ## v0.11.1
 
-- Extended the public Torres Amat native index at `/deep/torres/` to the complete edition: 73 books, 1,334 chapters, printed parts and historical paratexts, with same-edition reader links. Candidate pending Director approval. See [release notes](releases/v0.11.1.md).
+- Extended the public Torres Amat native index at `/deep/torres/` to the complete edition: 73 books, 1,334 chapters, printed parts and historical paratexts, with same-edition reader links. Exact scoped Director approval recorded. See [release notes](releases/v0.11.1.md).
 
 ## v0.11.0
 

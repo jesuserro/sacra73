@@ -493,12 +493,12 @@ Private and synthetic profiles do not load the artifact. Prior scopes,
 including S73-20261223-TORRES-01, remain unchanged. Publication requires
 Director review of the exact candidate.
 
-## v0.11.1 complete Torres Amat native index (candidate)
+## v0.11.1 complete Torres Amat native index
 
 On 2026-12-29 the operator asked for a v0.11.1 candidate with the complete
 native index. [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json)
-records the candidate scope. It is **pending exact Director approval** and
-authorizes no publication.
+records the historical candidate scope. The Director separately accepted the exact
+artifact and restricted distribution under [the acceptance record](../releases/v0.11.1-torres-full-director-acceptance.json) on 2026-12-29. Hosted gates and exact deployment verification remain required.
 
 The source is the Universidad de Sevilla holding of *La Sagrada Biblia*,
 volumes 1–4 (Félix Torres Amat, Barcelona, Montaner y Simón, 1883–1884), at
@@ -509,7 +509,7 @@ intellectual-property law article 41 permits use of public-domain works
 respecting authorship and integrity. The mark describes a catalogued status
 and is not a licence or a guarantee.
 
-The candidate artifact is `web/data/torres-native-index.json`: 73 books and
+The approved artifact is `web/data/torres-native-index.json`: 73 books and
 1,334 chapters with printed titles, rubrics, arguments, printed parts, book
 paratexts and the two general Advertencias, using only the field lists in the
 scope record. It replaces the NT-only artifact at `/deep/torres/`; the v0.11.0

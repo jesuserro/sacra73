@@ -381,6 +381,6 @@ Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas p
 
 Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 156 pages and excludes raw connection assets.
 
-Public-only `/deep/torres/` loads the tracked `web/data/torres-native-index.json` after an independent SHA-256 pin in `src/public-torres-index.ts`. The candidate scope is [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json), pending Director approval.
+Public-only `/deep/torres/` loads the tracked `web/data/torres-native-index.json` after an independent SHA-256 pin in `src/public-torres-index.ts`. The candidate scope is [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json), approved by the [separate Director acceptance](../releases/v0.11.1-torres-full-director-acceptance.json).
 
 The public-only `/atlas/huellas-lexicas/` uses the existing pinned corpora. See [lexical method](../docs/lexical.md); run `node --experimental-strip-types test/lexical.mjs` and the public verifier.

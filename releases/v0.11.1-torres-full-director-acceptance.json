@@ -1,0 +1,38 @@
+{
+  "decision": "S73-20261229-TORRES-FULL-01",
+  "status": "approved-scoped",
+  "date": "2026-12-29",
+  "authority": "Jesús Erro authorized the editorial closure and publication at 18:37 CET. Dot, acting as Director, independently accepted the exact candidate and scope.",
+  "candidate_commit": "2e69a7f131696bd0206fd36a1d1841b09376793c",
+  "candidate_tree": "c87c85e02088c411e98ca20b0310c50174f0540c",
+  "scope_record": "v0.11.1-torres-full-approval.json",
+  "scope_sha256": "bed011c431b462339db3916c61f5f3b4a84290108240a21838910c0499e18c5b",
+  "artifact": {
+    "path": "web/data/torres-native-index.json",
+    "sha256": "c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e",
+    "books": 73,
+    "chapters": 1334,
+    "native_numbered_verses": 35807,
+    "printed_parts": 53,
+    "unchanged_nt_rows": 260
+  },
+  "source_review": {
+    "volumes": [
+      "https://archive.org/details/AI156",
+      "https://archive.org/details/AI157",
+      "https://archive.org/details/AI158",
+      "https://archive.org/details/AI159"
+    ],
+    "catalogue_status": "Public Domain Mark 1.0; historical 1883–1884 printed text only, not a licence or guarantee",
+    "law": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a41"
+  },
+  "editorial_review": {
+    "independent_AI_reviewer": "Claude, separate session from original fiche transcribers",
+    "pending_chapters_reviewed": 10,
+    "legacy_entries_normalized": 23,
+    "initial_entries_normalized": 13,
+    "director_evidence": "Validated 30 review evidence hashes and inspected selected facsimile crops including ESG.16; checked all 1334 source chapter fields and 4143 rendered same-edition links.",
+    "limits": "Visual rubrics/arguments, not exhaustive word-for-word collation. Omissions and single-read paratexts explicitly described in scoped candidate and page."
+  },
+  "publication": "Only exact artifact and static HTML scope enumerated by the candidate record, with its exclusions, subject to green PR/main gates and exact built deployment. No other material or changes authorized."
+}
