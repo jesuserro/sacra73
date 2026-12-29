@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.3
+
+- Candidate, pending Director review: the public Torres Amat index adds the printed Advertencias of Song of Songs, John, Acts and Romans and the printed titles of John, Acts and Romans. No chapter, verse or corpus change. See [release notes](releases/v0.11.3.md).
+
 ## v0.11.2
 
 - Candidate, pending Director review: both similarity maps list the ten nearest books of the selected book, with selection, pair explanation and reader links; the Atlas groups and labels the two maps. No data, formula or corpus change. See [release notes](releases/v0.11.2.md).

@@ -34,17 +34,8 @@
   ]
  },
  "omissions": {
-  "printed_title": [
-   "JHN",
-   "ACT",
-   "ROM"
-  ],
-  "book_paratext": [
-   "SNG",
-   "JHN",
-   "ACT",
-   "ROM"
-  ]
+  "printed_title": [],
+  "book_paratext": []
  },
  "general_paratexts": [
   {
@@ -6851,7 +6842,26 @@
     "EL CANTAR DE CANTARES",
     "DE SALOMON"
    ],
-   "paratexts": [],
+   "paratexts": [
+    {
+     "kind": "advertencia",
+     "heading": [
+      "ADVERTENCIA"
+     ],
+     "paragraphs": [
+      "El Cantar de Cantares, llamado así por los Hebreos para expresar su excelencia, se atribuye á Salomon; cuyo nombre lleva en el texto hebreo y en la antigua version griega. La Escritura dice que Salomon compuso muchos Cantares, así como lo dice tambien de David, y el nombre de Salomon se encuentra en muchos pasajes del libro de los Cánticos ó Cantares, de que tratamos. La Iglesia en el oficio eclesiástico le cita en número plural, Cantica canticorum, tal vez para denotar que es un conjunto de siete cantares, que á manera de diálogos poéticos se cantaban en los siete dias de las bodas. Cada uno de estos Cantares incluye su accion ó suceso propio, aunque todos forman un mismo epitalamio en la letra, y unos mismos misterios en el sentido espiritual.",
+      "Al examinar algunos, con la sola luz natural, el sentido literal ó gramatical de este libro, le han creido puramente profano, y hecho únicamente por Salomon para celebrar sus amores con la hija del rey Pharaon, la mas querida de sus esposas. Tal fué el sentir del hereje Teodoro de Mopsuesta en el siglo IV, que han abrazado los anabaptistas, y algunos impíos de los últimos siglos.",
+      "El sábio y piadoso obispo señor Bossuet, y otros Expositores dicen que este libro es un epitalamio, esto es, un poema que se hizo para ser cantado en los siete dias que duraba entre los Judíos la celebracion de las bodas, como vemos en la Escritura que duraron las de Jacob, de Samson, de Tobías, etc. En estos siete dias los novios estaban acompañados, de dia y de noche, de cierto número de jóvenes de su sexo y edad, que se les destinaban para su obsequio, y se llamaban amigos del esposo; de que se hace mencion repetidas veces en las Escrituras. Durante estos dias los recien desposados no se veian sino raras veces, y con mucha ceremonia. Y estas vistas de Salomon con su esposa en los siete primeros dias, ó siete noches, de las bodas, bajo diferentes formas ó representaciones, hacen el objeto histórico de estos ocho capítulos ó Cantares; cuya distribucion en siete diálogos, ó entrevistas de los esposos, explica el citado señor Bossuet.",
+      "Algunos protestantes, y sobre todo un famoso incrédulo del siglo pasado, han traducido tan maliciosamente este libro, como si hubiesen querido alarmar á todo lector honesto y piadoso, llamando siempre su atencion á aquellas expresiones, que á primera vista pueden parecer á algun lector vicioso algo licenciosas ó indecentes; sin hacerle observar que no lo parecian en aquellos remotos tiempos, y en pueblos de tan diversas costumbres, como son aun ahora mismo los del Oriente. Pero un crítico muy hábil en las lenguas orientales, el sábio Michaelis en sus Notas sobre Lowth, prueba casi con evidencia que el objeto del Cántico de Salomon no es el pintar el amor licencioso de dos personas libres, ni aun el de dos jóvenes esposos en el tiempo de sus bodas, sino el casto amor de dos esposos unidos ya de mucho tiempo con el vínculo del matrimonio. A la verdad no parece conforme esta última idea con nuestras costumbres; pero es muy análoga á las de los orientales, entre los cuales las mujeres de distincion, casi siempre encerradas, no ven todas las veces que ellas quieren á sus maridos, ni tienen comunicacion alguna con los demás hombres; y por otra parte están sujetas á todas las pasiones que inspiran el ardoroso clima, el mismo encierro ó reclusion en que viven, y la poligamia, que allí es comun.",
+      "Observa dicho crítico que esta falta de sociedad ó trato social entre los dos sexos, es causa de que los hombres acostumbren á expresarse con mas libertad en las conversaciones que tienen ya entre ellos, ya con sus mismas esposas; y que las esposas no crean que ofende al pudor la viveza de sus expresiones amorosas para con sus maridos: libertad de hablar ó licencia, que no hace allí mas impresion que la casi total desnudez de los dos sexos, tan comun en aquellos climas ardientes. Y de todo eso infiere cuán injustamente (aun mirado esto sin la luz de la fe) han querido algunos presentar como escandalosas ciertas expresiones de este libro, y otras semejantes del Profeta Ezechiel, y de varios Libros Sagrados; y se ve tambien la temeridad ó indiscrecion de algunos traductores de la Escritura en conservar ciertas metáforas, ó modismos y locuciones de los Hebreos en las modernas lenguas de los pueblos, cuyas costumbres y usos son tan diferentes de los antiguos orientales. Entre estos ha habido siempre poetas que han tratado las sublimes materias de la Religion, ó de la teología afectiva ó mística, bajo el velo de la alegoría, y en un estilo que pareceria el de un grosero libertinaje en otras naciones ó climas.",
+      "Los doctores de los Judíos, y los Santos Padres de la Iglesia han mirado, pues, con mucha razon este libro de los Cantares como un poema alegórico, y no como una obra profana. Los primeros, bajo la imágen de una perfecta union conyugal, han visto la alianza de Dios con la Synagoga. Ezechiel y otros profetas representaron esta union del mismo modo; y este es el sentido que ha seguido la Paráfrasis chaldaica. Los Padres de la Iglesia han descubierto con mayor fundamento la alianza perpétua á indisoluble de Dios con la Iglesia; la cual en muchos pasajes del Nuevo Testamento se llama esposa de Jesu-Christo: y este mismo Señor nos representó el establecimiento de ella, bajo la figura de unas bodas. Solamente entendidos los Cantares de Salomon en este sentido, usa la Iglesia de ellos en el oficio divino, y aun esto con todas las precauciones necesarias; y de aquí es que sus ministros y los fieles Cristianos, acostumbrados á no ver en este libro sagrado sino un sentido espiritual y alegórico, están bien libres de toda idea profana, contraria á la pureza y á la piedad.",
+      "Son muy débiles las objeciones que se han hecho contra la divinidad de este libro. Dícese que no se halla citado en el Nuevo Testamento; ni se encuentra en él el nombre de Dios. Pero otros libros hay del Viejo Testamento que tampoco se hallan citados en el Nuevo; y si el nombre de Dios no se lee expresamente, es porque todo su objeto es el mismo Dios. Por lo mismo que no debe leerse este libro con ideas profanas, tampoco debe reprenderse á aquellos que se forman una leccion de piedad en cada capítulo de este libro. No nos le ha dado Dios para aumentar conocimientos de mera curiosidad, sino para excitarnos á la virtud. Así es como San Pablo nos dice que hemos de mirar las Sagradas Escrituras. Toda escritura divinamente inspirada (nos dice) es propia para enseñar, para convencer, para corregir, para dirigir en la justicia ó virtud, para que el hombre de Dios sea perfecto, y esté apercibido para toda obra buena. De poco nos serviria el Cántico de Salomon si nos ciñésemos al sentido que parece mas literal. Debemos pues tener siempre presente que la mística y espiritual union de Jesu-Christo con su Iglesia, y con las almas, que están unidas con él, no como quiera, sino con los mas estrechos lazos de una viva, perfecta y encendida caridad, son el objeto principal de este divino Cantar; y por eso cuanto las almas están mas íntimamente unidas con su Dios, y de consiguiente mas separadas de todo lo carnal y terreno, tanto mas gustan y se aprovechan de la lectura de este libro, hallando en él dulzuras y consolaciones inefables.",
+      "Pero en cuanto al sentido literal, es siempre muy difícil su inteligencia. Porque primeramente, como observa muy bien el Mtro. Fr. Luis de Leon en su prólogo á este libro, se halla muy grande dificultad en todas aquellas escrituras, á donde se explican algunas grandes pasiones ó afectos, mayormente de amor, que al parecer van las razones cortadas y desconcertadas; aunque á la verdad, entendido una vez el hilo de la pasion que mueven, responden maravillosamente á los afectos que explican, los cuales nacen unos de otros por natural concierto. Y la causa de parecer ansi cortadas es que en el ánimo enseñoreado de alguna vehemente pasion, no alcanza la lengua al corazon, ni se puede decir tanto como se siente; y aun eso que se puede, no se dice todo, sino á partes y cortadamente, unas veces el principio de la razon, y otras el fin sin el principio: que así como el que ama siente mucho lo que dice, ansi le parece que apuntándolo él, está por los demás entendido; y la pasion con su fuerza, y con increible presteza le arrebata la lengua y corazon de un afecto en otro. Y de aquí son sus razones cortadas y llenas de oscuridad. Parecen tambien desconcertadas entre sí, porque responden al movimiento que hace la pasion en el ánimo del que las dice; la cual, quien no la siente, ó no vee, juzga mal dellas; como juzgaria por cosa de desvarío y de mal seso los meneos de los que bailan, el que viéndolos de lejos no percibiese el son á quien siguen. Lo cual es mucho de advertir en este libro, y en todos los semejantes.",
+      "Lo segundo que pone oscuridad (prosigue el citado Mtro. Leon) es ser la lengua hebrea, en que se escribió, de su propiedad y condicion lengua de pocas palabras, y de cortas razones, y esas llenas de diversidad de sentidos; y juntamente con esto, por ser el estilo y juicio de las cosas en aquel tiempo, y en aquella gente, tan diferente de lo que se platica agora. De donde nasce parecernos nuevas y extrañas, y fuera de todo buen primor, las comparaciones de que usa este libro, cuando el esposo ó la esposa quieren mas loar la belleza del otro: como cuando compara el cuello á una torre, y los dientes á un rebaño de ovejas, y ansi otras semejantes. Como á la verdad cada lengua y cada gente tenga sus propiedades de hablar, adonde la costumbre usada y recibida hace que sea primor y gentileza, lo que en otra lengua y otras gentes paresciera muy tosco. Y así es de creer que todo esto, que agora por su novedad y por ser ageno de nuestro uso, nos desagrada, era todo el bien hablar, y toda la cortesanía de aquel tiempo entre aquella gente. Porque claro es que Salomon era no solamente muy sábio, sino Rey, y hijo de Rey; y que cuando no lo alcanzara por letras y por doctrina, por la crianza sola, y por el trato de su casa y corte, supiera hablar su lengua mejor y mas cortesanamente que otro ninguno. Hasta aquí el sábio Mtro. Leon: con cuyas oportunas advertencias y el espíritu de sólida é ilustrada piedad, con que debe leerse este divino libro, podrán sacar mucho fruto de su lectura las almas que, abrasadas en amor divino, se acerquen á beber las aguas puras de esta cristalina fuente; á la que no pueden ni deben aplicar sus impuros labios los que sumidos en el cieno de sus pasiones, no piensan ni siguen otra cosa que la inmundicia de las obras de la carne."
+     ],
+     "covers": null
+    }
+   ],
    "chapters": [
     {
      "locator": "SNG.1",
@@ -10829,8 +10839,25 @@
    "code": "JHN",
    "native": "JHN",
    "volume": "IV",
-   "printed_title": null,
-   "paratexts": [],
+   "printed_title": [
+    "EL SANTO EVANGELIO",
+    "DE",
+    "NUESTRO SEÑOR JESU-CHRISTO",
+    "SEGUN",
+    "SAN JUAN"
+   ],
+   "paratexts": [
+    {
+     "kind": "advertencia",
+     "heading": [
+      "ADVERTENCIA"
+     ],
+     "paragraphs": [
+      "SAN JUAN era natural de Bethsaida en Galiléa, cerca del mar ó lago de Tiberiade, hijo de Zebedéo y de Salomé, y hermano de Santiago el Mayor, con quien fué llamado al apostolado, estando los dos con su padre componiendo las redes en la barca. Siendo despues obispo en Épheso, fué llevado á Roma en la persecucion del emperador Domiciano, hácia el año 95 de Jesu-Christo, y echado en una caldera de aceite hirviendo, de donde salió mas remozado y vigoroso. Desterrado por el mismo emperador á la isla de Pathmos, escribió allí el Apocalypsi. Muerto Domiciano, volvió San Juan á Épheso, donde, á peticion de los obispos de Asia, escribió su Evangelio, contra Cerinto y otros herejes: especialmente para refutar el error que empezaban á extender los Ebionitas, negando la Divinidad de Jesu-Christo. (Tert., Præscript., cap. XXXVI.—S. Hier. cont. Jov. lib. I, cap. XIV: et De Script. Eccl.—S. Iren., lib. III, cap. I.) Le escribió en griego y hácia el año 96 de Jesu-Christo, y suple muchas cosas que los otros tres Evangelistas dejaron, como nota San Agustin. Permaneció siempre vírgen; y murió muy viejo el año 68 despues de muerto el Señor, ó en el 102 de Jesu-Christo y 35 despues de la ruina de Jerusalem, como asegura San Gerónimo."
+     ],
+     "covers": null
+    }
+   ],
    "chapters": [
     {
      "locator": "JHN.1",
@@ -11006,8 +11033,21 @@
    "code": "ACT",
    "native": "ACT",
    "volume": "IV",
-   "printed_title": null,
-   "paratexts": [],
+   "printed_title": [
+    "LOS HECHOS DE LOS APÓSTOLES"
+   ],
+   "paratexts": [
+    {
+     "kind": "advertencia",
+     "heading": [
+      "ADVERTENCIA"
+     ],
+     "paragraphs": [
+      "EL título de este libro parece que promete la historia de los hechos de todos los Apóstoles: no obstante San Lucas, que es su autor, solo refiere lo que pasó despues de la Ascension del Señor, y lo que hicieron despues de la venida del Espíritu Santo para la formacion de la Iglesia, hasta que fueron por las provincias á predicar el Evangelio. Mas como San Lucas era discípulo de San Pablo, y su compañero en los viajes apostólicos, refiere particularmente lo que pertenece á dicho Apóstol hasta el año 63 de Jesu-Christo, el segundo despues de llegado á Roma San Pablo. No ha escrito, decia San Agustin (De Cons. Evang. IV, cap. VIII), sino lo que creyó bastante para la edificacion de sus lectores; pero lo ha escrito con tanta sinceridad, que entre un grande número de libros sobre la historia de los Apóstoles, la Iglesia siempre ha juzgado á este digno de fe, y ha desechado todos los demás."
+     ],
+     "covers": null
+    }
+   ],
    "chapters": [
     {
      "locator": "ACT.1",
@@ -11239,8 +11279,24 @@
    "code": "ROM",
    "native": "ROM",
    "volume": "IV",
-   "printed_title": null,
-   "paratexts": [],
+   "printed_title": [
+    "EPÍSTOLA",
+    "DEL",
+    "APÓSTOL SAN PABLO",
+    "A LOS ROMANOS"
+   ],
+   "paratexts": [
+    {
+     "kind": "advertencia",
+     "heading": [
+      "ADVERTENCIA"
+     ],
+     "paragraphs": [
+      "AUNQUE esta carta no es la primera que escribió el Apóstol, se halla siempre en primer lugar en el órden que sigue la version de la Vulgata, tal vez por la sublimidad de los misterios que comprende, ó por la preeminencia de la Iglesia de Roma, á quien va dirigida. Escribióla San Pablo en Corintho el año 58 de Christo, cuando iba á llevar á Jerusalem las limosnas que habia recogido. Manifiesta á los Romanos los deseos que tiene de verlos al paso que vaya á España. Pero el principal objeto fué cortar toda division entre los Cristianos convertidos del judaismo y los convertidos de la gentilidad. Aquellos, siempre celosos de sus ceremonias, se gloriaban en su Ley, y en que el Mesías solamente habia predicado entre ellos. Los Gentiles, envanecidos con sus filósofos, despreciaban á los Judíos, y les echaban en cara el haber rechazado al Mesías. El Apóstol procura humillarlos á todos: confunde á los Gentiles haciéndoles ver la ceguedad de sus filósofos; y humilla á los Judíos haciéndoles ver que caian en los mismos vicios que los Paganos. Quita á unos y á otros el orgullo del propio mérito, y reune á ambos pueblos en la piedra angular Jesu-Christo, probándoles que su salvacion ni puede venirles de sus sábios, ni de su Ley, sino solamente de la gracia de Jesu-Christo. Sirvió de amanuense al Apóstol un tal Tercio, y tal vez este mismo la tradujo al latin."
+     ],
+     "covers": null
+    }
+   ],
    "chapters": [
     {
      "locator": "ROM.1",

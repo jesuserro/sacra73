@@ -65,6 +65,7 @@ its artifacts are separate gates.
 | v0.11.0 | [Public Torres NT native index](../releases/v0.11.0.md). Historical New Testament chapter index, 27 books and 260 chapters, at `/deep/torres/`. Dot review pending. |
 | v0.11.1 | [Complete Torres Amat native index](../releases/v0.11.1.md). All 73 books and 1,334 chapters at `/deep/torres/`. Exact scoped Director approval recorded. |
 | v0.11.2 | [Similarity exploration](../releases/v0.11.2.md). Ten nearest books per book on the structural and textual maps, using the published scores. Candidate pending Director review. |
+| v0.11.3 | [Torres Amat omitted paratexts](../releases/v0.11.3.md). Four printed book Advertencias and three printed titles. Candidate pending Director review. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |
 | v0.9 | Metrics. Publish reproducible definitions, coverage, and calculations. |

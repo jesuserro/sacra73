@@ -12,6 +12,10 @@ const paratextLabel = { advertencia: 'Advertencia impresa', prologue: 'Prólogo 
 const partLabel = { section: 'Sección impresa', rubric: 'Rúbrica intercalada', interior_heading: 'Encabezado interno' };
 const sharedFrom = (code: string) => books.find(book => book.code !== code && book.paratexts.some(item => item.covers?.includes(code)));
 const bookId = (code: string) => `book-${code.toLowerCase()}`;
+const omitted = [
+  ...(omissions.bookParatext.length > 0 ? [`la advertencia de ${omissions.bookParatext.join(', ')}`] : []),
+  ...(omissions.printedTitle.length > 0 ? [`el título impreso de ${omissions.printedTitle.join(', ')}`] : []),
+];
 ---
 <Study title="Índice nativo · Torres Amat">
   <script is:inline src="/torres-index.js" defer></script>
@@ -91,7 +95,7 @@ const bookId = (code: string) => `book-${code.toLowerCase()}`;
       <ul>
         {source.volumes.map(volume => <li><a href={torresSourceUrl(volume.identifier)}>Tomo {volume.volume} · {volume.identifier}</a> · {volume.year}</li>)}
       </ul>
-      {omissions.bookParatext.length > 0 && <p class="muted" data-omissions>No se incluyen la advertencia de {omissions.bookParatext.join(', ')} ni el título impreso de {omissions.printedTitle.join(', ')}: falta una transcripción completa.</p>}
+      {omitted.length > 0 && <p class="muted" data-omissions>Sin transcripción completa, no se incluye: {omitted.join('; ')}.</p>}
       <p class="muted">Las coordenadas y la cobertura se contrastan con el corpus público CC0 de Torres Amat. No se reutilizan imágenes del facsímil.</p>
     </section>
   </div>

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { publicMode } from './profile';
 import { bookUrl, catalogue, witnesses } from './study';
 
-export const TORRES_INDEX_SHA256 = 'c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e';
+export const TORRES_INDEX_SHA256 = 'ae15b224ba87c82d7660e8067d84175142adb838daa8e1f3d6a455d07bafc117';
 export const TORRES_PDM = 'https://creativecommons.org/publicdomain/mark/1.0/';
 export const torresSourceUrl = (identifier: string) => `https://archive.org/details/${identifier}`;
 

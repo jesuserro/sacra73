@@ -52,8 +52,8 @@ CONNECTIONS_EXTERNAL = {
 TORRES_PDM = 'https://creativecommons.org/publicdomain/mark/1.0/'
 TORRES_SOURCES = [f'https://archive.org/details/AI{number}' for number in (156, 157, 158, 159)]
 TORRES_EXTERNAL = {*TORRES_SOURCES, TORRES_PDM}
-TORRES_INDEX_SHA256 = 'c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e'
-TORRES_APPROVAL_SHA256 = 'bed011c431b462339db3916c61f5f3b4a84290108240a21838910c0499e18c5b'
+TORRES_INDEX_SHA256 = 'ae15b224ba87c82d7660e8067d84175142adb838daa8e1f3d6a455d07bafc117'
+TORRES_APPROVAL_SHA256 = '7ecdd865af49632d7201feebfabf44e1e72596469477941431c05dd5d1bb211f'
 NT_SHA256 = '38de865ee10e24e084d695a15718ffe3f5fcc61c65845950a5871ab3f9897658'
 NULL_HEADINGS = ['PHM.1', '2JN.1', '3JN.1', 'JUD.1']
 NULL_ARGUMENTS = ['SNG.1', 'SNG.2', 'SNG.4']
@@ -1018,10 +1018,10 @@ class TorresIndexPage(HTMLParser):
 def check_torres_index(path, pages, torres_books, canon):
     raw = (WEB / 'data/torres-native-index.json').read_bytes()
     assert hashlib.sha256(raw).hexdigest() == TORRES_INDEX_SHA256
-    approval = (WEB.parent / 'releases/v0.11.1-torres-full-approval.json').read_bytes()
+    approval = (WEB.parent / 'releases/v0.11.3-torres-paratext-approval.json').read_bytes()
     assert hashlib.sha256(approval).hexdigest() == TORRES_APPROVAL_SHA256
     decision = json.loads(approval)
-    assert decision['decision'] == 'S73-20261229-TORRES-FULL-01'
+    assert decision['decision'] == 'S73-20261229-TORRES-PARATEXT-01'
     assert decision['artifact']['sha256'] == TORRES_INDEX_SHA256
     assert decision['artifact']['path'] == 'web/data/torres-native-index.json'
     data = json.loads(raw)
@@ -1030,6 +1030,9 @@ def check_torres_index(path, pages, torres_books, canon):
     assert list(data) == fields['top'] and list(data['source']) == fields['source']
     assert all(list(item) == fields['volume'] for item in data['source']['volumes'])
     assert list(data['omissions']) == fields['omissions']
+    assert data['omissions'] == {'printed_title': [], 'book_paratext': []}
+    assert Counter(item['kind'] for book in data['books'] for item in book['paratexts']) == decision['artifact']['book_paratexts']
+    assert 'data-omissions' not in path.read_text(encoding='utf-8')
     page = TorresIndexPage(path)
     assert [href for href, _ in page.selector] == ['/deep/', '/deep/torres/']
     assert [text.strip() for _, text in page.selector] == ['Sacra73 · Índice canónico', 'Torres Amat']

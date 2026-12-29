@@ -1,0 +1,204 @@
+{
+  "decision": "S73-20261229-TORRES-PARATEXT-01",
+  "status": "candidate; pending exact Director approval; not approved for publication",
+  "date": "2026-12-29",
+  "authority": "Operator GO 2026-12-29 to close only the printed book paratexts omitted in v0.11.1; the Director gate on the exact candidate is still required",
+  "extends": {
+    "decision": "S73-20261229-TORRES-FULL-01",
+    "scope_record": "v0.11.1-torres-full-approval.json",
+    "artifact_sha256": "c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e"
+  },
+  "source": {
+    "author": "Félix Torres Amat (1772–1847)",
+    "publication": "Barcelona, Montaner y Simón, 1883–1884",
+    "holding_institution": "Biblioteca de la Universidad de Sevilla, A I/156–159",
+    "volumes": [
+      {
+        "volume": "I",
+        "identifier": "AI156",
+        "title": "La Sagrada Biblia T. 1",
+        "year": "1883",
+        "catalogue_url": "https://archive.org/details/AI156",
+        "rights": "Public Domain Mark 1.0"
+      },
+      {
+        "volume": "II",
+        "identifier": "AI157",
+        "title": "La Sagrada Biblia T. 2",
+        "year": "1884",
+        "catalogue_url": "https://archive.org/details/AI157",
+        "rights": "Public Domain Mark 1.0"
+      },
+      {
+        "volume": "III",
+        "identifier": "AI158",
+        "title": "La Sagrada Biblia T. 3",
+        "year": "1884",
+        "catalogue_url": "https://archive.org/details/AI158",
+        "rights": "Public Domain Mark 1.0"
+      },
+      {
+        "volume": "IV",
+        "identifier": "AI159",
+        "title": "La Sagrada Biblia T. 4",
+        "year": "1884",
+        "catalogue_url": "https://archive.org/details/AI159",
+        "rights": "Public Domain Mark 1.0"
+      }
+    ],
+    "rights_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "law": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a41",
+    "checked_on": "2026-12-29",
+    "scope_basis": "Historical text published 1883–1884; each volume's Internet Archive record, uploaded by the holding library, states Public Domain Mark 1.0. Article 41 allows use of public-domain works respecting authorship and integrity. Independent transcription from the printed facsimile; no reuse of images, illustrations, OCR or modern headings."
+  },
+  "artifact": {
+    "path": "web/data/torres-native-index.json",
+    "sha256": "ae15b224ba87c82d7660e8067d84175142adb838daa8e1f3d6a455d07bafc117",
+    "schema": "s73.torres.native-index/2",
+    "fields": {
+      "top": [
+        "schema",
+        "edition",
+        "source",
+        "omissions",
+        "general_paratexts",
+        "books"
+      ],
+      "source": [
+        "author",
+        "publisher",
+        "holding_institution",
+        "public_domain_mark",
+        "volumes"
+      ],
+      "volume": [
+        "volume",
+        "identifier",
+        "title",
+        "year"
+      ],
+      "omissions": [
+        "printed_title",
+        "book_paratext"
+      ],
+      "general_paratext": [
+        "id",
+        "before",
+        "heading",
+        "paragraphs"
+      ],
+      "book": [
+        "code",
+        "native",
+        "volume",
+        "printed_title",
+        "paratexts",
+        "chapters"
+      ],
+      "book_paratext": [
+        "kind",
+        "heading",
+        "paragraphs",
+        "covers"
+      ],
+      "chapter": [
+        "locator",
+        "heading",
+        "argument",
+        "first",
+        "last",
+        "parts"
+      ],
+      "part": [
+        "kind",
+        "label",
+        "text",
+        "anchor",
+        "end",
+        "position"
+      ]
+    },
+    "books": 73,
+    "chapters": 1334,
+    "null_printed_headings": [
+      "PHM.1",
+      "2JN.1",
+      "3JN.1",
+      "JUD.1"
+    ],
+    "null_general_arguments": [
+      "SNG.1",
+      "SNG.2",
+      "SNG.4"
+    ],
+    "printed_parts": {
+      "section": 15,
+      "rubric": 15,
+      "interior_heading": 23
+    },
+    "book_paratexts": {
+      "advertencia": 66,
+      "prologue": 1,
+      "colophon": 1
+    },
+    "general_paratexts": 2,
+    "format": "tracked sanitized JSON; static HTML /deep/torres/ with native reader links",
+    "rights": "Historical text public domain (PDM 1.0); factual coordinates CC0 where permitted; code Apache-2.0; original presentation CC BY 4.0 where rights held"
+  },
+  "corpus_pin": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+  "delta": {
+    "books": [
+      "SNG",
+      "JHN",
+      "ACT",
+      "ROM"
+    ],
+    "fields": [
+      "printed_title",
+      "paratexts",
+      "omissions"
+    ],
+    "advertencias_added": [
+      "SNG",
+      "JHN",
+      "ACT",
+      "ROM"
+    ],
+    "printed_titles_added": [
+      "JHN",
+      "ACT",
+      "ROM"
+    ],
+    "printed_title_confirmed_unchanged": [
+      "SNG"
+    ],
+    "omissions": {
+      "printed_title": [],
+      "book_paratext": []
+    },
+    "preserved": "1334 chapter rows, 2 general paratexts, source block and the other 69 book objects are byte-identical"
+  },
+  "review": {
+    "scans": {
+      "SNG": "AI158 scan 106",
+      "JHN": "AI159 scan 110",
+      "ACT": "AI159 scan 140",
+      "ROM": "AI159 scan 185"
+    },
+    "method": "Line-by-line reading of full-resolution crops of the historical facsimile; no OCR.",
+    "conventions": "Footnote calls omitted; line-break hyphens joined; italics not marked; historical spelling and apparent misprints kept, including «á indisoluble» in SNG; opening small capitals follow the casing already published for the same volume.",
+    "limits": "Single non-blind visual reading by one AI reviewer."
+  },
+  "omitted": [
+    "footnotes, footnote calls and footnote references",
+    "editorial annotations, observations and uncertainty notes"
+  ],
+  "excluded": [
+    "facsimile images and IIIF pointers",
+    "OCR data and Scriptura",
+    "private fichas, projections, provenance paths, scan coordinates",
+    "database or schema changes",
+    "new tracking and alternate editions"
+  ],
+  "publication": "Candidate exact diff, data hash and build/verification subject to Director gate; no publication delegated to implementer."
+}

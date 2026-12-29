@@ -522,3 +522,15 @@ Scriptura, private fichas, provenance paths, scan coordinates, database changes
 and new tracking. Rubrics and arguments were checked visually rather than
 collated word for word; the Advertencias and the prologue come from a single
 reading.
+
+## v0.11.3 Torres Amat omitted book paratexts
+
+[S73-20261229-TORRES-PARATEXT-01](../releases/v0.11.3-torres-paratext-approval.json) is a candidate pending
+exact Director approval. It adds the printed Advertencias of Song of Songs,
+John, Acts and Romans and the printed titles of John, Acts and Romans to
+`web/data/torres-native-index.json`, read from AI158 (scan 106) and AI159
+(scans 110, 140 and 185) of the same Universidad de Sevilla holding, under the
+same Public Domain Mark 1.0 status and article 41 basis as
+S73-20261229-TORRES-FULL-01. Chapter rows are unchanged. Footnotes and their
+calls, facsimile images, OCR and editorial annotations stay excluded. Each
+addition comes from a single visual reading.
