@@ -1221,7 +1221,9 @@
       "torres_index": {
         "route": "/deep/torres/",
         "decision": "S73-20261229-TORRES-PARATEXT-01",
-        "status": "candidate subject to Director review",
+        "status": "approved-scoped",
+        "director_acceptance": "v0.11.3-torres-paratext-director-acceptance.json",
+        "director_acceptance_sha256": "5e3418c8e0d1c05c4c5ac7b267af35a44b8f0896cebc4bba4f2470c29d41ff33",
         "approval": "v0.11.3-torres-paratext-approval.json",
         "approval_sha256": "7ecdd865af49632d7201feebfabf44e1e72596469477941431c05dd5d1bb211f",
         "path": "web/data/torres-native-index.json",

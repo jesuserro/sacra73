@@ -2,7 +2,7 @@
 
 ## v0.11.3
 
-- Candidate, pending Director review: the public Torres Amat index adds the printed Advertencias of Song of Songs, John, Acts and Romans and the printed titles of John, Acts and Romans. No chapter, verse or corpus change. See [release notes](releases/v0.11.3.md).
+- Director-approved scoped addition: the public Torres Amat index adds the printed Advertencias of Song of Songs, John, Acts and Romans and the printed titles of John, Acts and Romans. No chapter, verse or corpus change. See [release notes](releases/v0.11.3.md).
 
 ## v0.11.2
 

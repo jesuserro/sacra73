@@ -525,8 +525,8 @@ reading.
 
 ## v0.11.3 Torres Amat omitted book paratexts
 
-[S73-20261229-TORRES-PARATEXT-01](../releases/v0.11.3-torres-paratext-approval.json) is a candidate pending
-exact Director approval. It adds the printed Advertencias of Song of Songs,
+[S73-20261229-TORRES-PARATEXT-01](../releases/v0.11.3-torres-paratext-approval.json) records the candidate scope, accepted separately in
+[the Director acceptance](../releases/v0.11.3-torres-paratext-director-acceptance.json). It adds the printed Advertencias of Song of Songs,
 John, Acts and Romans and the printed titles of John, Acts and Romans to
 `web/data/torres-native-index.json`, read from AI158 (scan 106) and AI159
 (scans 110, 140 and 185) of the same Universidad de Sevilla holding, under the
