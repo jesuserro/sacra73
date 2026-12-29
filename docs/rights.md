@@ -534,3 +534,13 @@ same Public Domain Mark 1.0 status and article 41 basis as
 S73-20261229-TORRES-FULL-01. Chapter rows are unchanged. Footnotes and their
 calls, facsimile images, OCR and editorial annotations stay excluded. Each
 addition comes from a single visual reading.
+
+## v0.12.0 Acts connections pilot
+
+The [pending scope](../releases/v0.12.0-acts-connections-scope.json) binds
+the exact proposal digest and proposed payload hashes for `s73.xref.act`
+revision 1. The source is numbered WEBC wording only. Sacra73 proposes
+CC-BY-4.0 for original English evidence and CC0-1.0 for factual identifiers
+and locators. The proposed web display is limited to the existing connections
+page. Dot must independently review the proposal and approve the precise
+distribution scope before export or publication.

@@ -6,6 +6,7 @@ import { bookUrl } from './study';
 import { formatInteger as int, formatDecimal as dec, type AtlasBook } from './atlas';
 
 import { publicAtlas } from './public-atlas';
+import { connectionTotals } from './public-connections';
 const { books, totals } = publicAtlas;
 // Bar widths are presentation only; every displayed value comes from the CSV or WEBC counts.
 const maxPositions = Math.max(...books.map(book => book.positions));
@@ -30,7 +31,7 @@ const groups: [string, AtlasBook[]][] = [
     <p><a class="button" href="/atlas/similitud-textual/">Explorar similitud textual entre libros</a><br/>Afinidad léxica: palabras compartidas en Torres Amat o en WEBC.</p>
   </section>
 
-  <p><a class="button" href="/atlas/conexiones/">Explorar conexiones bíblicas revisadas</a></p>
+  <p><a class="button" href="/atlas/conexiones/">Explorar conexiones bíblicas</a><br/>{connectionTotals.count} conexiones en los cuatro Evangelios y el piloto de Hechos.</p>
 
   <p><a class="button" href="/atlas/huellas-lexicas/">Explorar huellas léxicas por edición</a></p>
 

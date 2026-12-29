@@ -7,6 +7,7 @@ const sources = [
   { code: 'MRK', release: 'v0.5.3', decision: 'S73-20261218-CONNECTIONS-02', count: 25, mapped: 20 },
   { code: 'LUK', release: 'v0.6.5', decision: 'S73-20261219-CONNECTIONS-03', count: 30, mapped: 28 },
   { code: 'JHN', release: 'v0.6.5', decision: 'S73-20261219-CONNECTIONS-04', count: 23, mapped: 16 },
+  { code: 'ACT', release: 'v0.12.0', decision: 'Piloto pendiente de revisión', count: 11, mapped: 10 },
 ];
 type Passage = { passage: string; range: [string, string]; native_locators: string[] };
 type Connection = {
@@ -68,8 +69,14 @@ export const connections = sources.map(group => {
     }) };
 });
 const all = connections.flatMap(group => group.rows);
-if (ids.size !== 102 || all.filter(row => row.relation === 'explicit-quotation').length !== 69 ||
-    all.filter(row => row.confidence === 'high').length !== 66 ||
-    all.filter(row => row.confidence === 'medium').length !== 21) {
+export const connectionTotals = {
+  count: ids.size,
+  mapped: all.filter(row => row.resolution === 'mapped').length,
+  quotations: all.filter(row => row.relation === 'explicit-quotation').length,
+  high: all.filter(row => row.confidence === 'high').length,
+  medium: all.filter(row => row.confidence === 'medium').length,
+};
+const { count, mapped, quotations, high, medium } = connectionTotals;
+if (count !== 113 || mapped !== 97 || quotations !== 80 || high !== 74 || medium !== 23) {
   throw new Error('Unexpected connection totals.');
 }

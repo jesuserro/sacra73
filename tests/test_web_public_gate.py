@@ -339,7 +339,10 @@ def test_v080_public_torres_scope_and_pins() -> None:
     v080_pins = {key: profile["sha256"][key] for key in V080_PUBLIC_INPUTS}
     assert set(profile["sha256"]) == set(V080_PUBLIC_INPUTS) | {
         "S73_PUBLIC_OBSERVATORY",
-        *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
+        *[
+            "S73_PUBLIC_CONNECTIONS_" + code
+            for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
+        ],
     }
     assert v080_pins == {
         "S73_PUBLIC_WEBC": v072["sources"]["webc"]["sha256"],
@@ -472,7 +475,10 @@ def test_v090_public_atlas_scope_and_pin() -> None:
     assert list(profile["sha256"]) == [
         *V080_PUBLIC_INPUTS,
         "S73_PUBLIC_OBSERVATORY",
-        *["S73_PUBLIC_CONNECTIONS_" + code for code in ("MAT", "MRK", "LUK", "JHN")],
+        *[
+            "S73_PUBLIC_CONNECTIONS_" + code
+            for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
+        ],
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
     assert profile["pages"] == 156
@@ -868,3 +874,64 @@ def test_v0113_public_torres_omitted_paratexts_candidate_scope() -> None:
     published = json.loads((WEB / "data/torres-nt-index.json").read_bytes())
     for row in published["chapters"]:
         assert {key: rows[row["locator"]][key] for key in row} == row
+
+
+def test_v0120_acts_candidate_scope_and_pins() -> None:
+    previous = json.loads((ROOT / "releases/v0.11.3.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.12.0.json").read_bytes())
+    assert current["software_version"] == "0.12.0"
+    assert current["datasets"][:-1] == previous["datasets"]
+    assert current["growth_bundles"] == previous["growth_bundles"]
+    assert current["database_schema_version"] == previous["database_schema_version"]
+    connections = current["study_web"]["public_site"]["connections"]
+    gospel = previous["study_web"]["public_site"]["connections"]
+    candidate = connections.pop("acts_candidate")
+    coverage = connections.pop("coverage")
+    connections["coverage"] = connections.pop("gospel_coverage")
+    assert connections == gospel
+    assert candidate["status"] == "pending"
+    raw = (ROOT / "releases" / candidate["scope_record"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == candidate["scope_sha256"]
+    record = json.loads(raw)
+    scope = record["proposed_scope"]
+    assert record["public_export"] == "denied"
+    assert scope["status"] == "proposed" and scope["review"] is None
+    dataset = current["datasets"][-1]
+    assert dataset["dataset"] == scope["dataset"] == "s73.xref.act"
+    assert dataset["content_sha256"] == scope["content_sha256"]
+    assert dataset["status"] == "pending" and dataset["manifest_sha256"] is None
+    assert set(dataset["assets"]) == {
+        "connections.json",
+        "connections.csv",
+        "NOTICE.txt",
+        "manifest.json",
+        "SHA256SUMS",
+    }
+    for name, url in dataset["assets"].items():
+        assert (
+            url
+            == f"https://github.com/jesuserro/sacra73/releases/download/v0.12.0/{name}"
+        )
+    variable = candidate["variable"]
+    assert variable == "S73_PUBLIC_CONNECTIONS_ACT"
+    assert profiles()["public"]["sha256"][variable] == candidate["sha256"]
+    assert candidate["sha256"] == scope["payload_sha256"]["connections.json"]
+    assert all(
+        variable not in profiles()[mode]["sha256"] for mode in ("synthetic", "private")
+    )
+    metrics = record["metrics"]
+    assert metrics["coverage"] == "partial"
+    added = {
+        "rows": metrics["links"],
+        **metrics["resolution"],
+        "explicit_quotation": metrics["relation"]["explicit-quotation"],
+        "explicit_reference": 0,
+        "high": metrics["confidence"]["high"],
+        "medium": metrics["confidence"]["medium"],
+    }
+    assert {key: candidate[key] for key in ("rows", "mapped", "unresolved")} == {
+        key: added[key] for key in ("rows", "mapped", "unresolved")
+    }
+    assert coverage == {
+        key: count + added[key] for key, count in gospel["coverage"].items()
+    }

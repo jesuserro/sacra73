@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.0
+
+- The [Acts pilot](releases/v0.12.0.md) adds eleven explicit quotations to the public Atlas candidate, bringing the partial selection to 113 connections. Independent review and approval are pending.
+
 ## v0.11.3
 
 - Director-approved scoped addition: the public Torres Amat index adds the printed Advertencias of Song of Songs, John, Acts and Romans and the printed titles of John, Acts and Romans. No chapter, verse or corpus change. See [release notes](releases/v0.11.3.md).

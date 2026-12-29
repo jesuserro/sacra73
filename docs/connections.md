@@ -22,6 +22,17 @@ and
 The four-Gospel relational observatory display is approved under
 [S73-20261219-OBSERVATORY-03](../releases/v0.6.5-observatory-approval.json).
 
+## Acts pilot for v0.12.0
+
+The pending dataset `s73.xref.act` revision 1 selects eleven quotations in
+Acts 2, 3, 4, 8 and 13. The evidence describes how the speaker or narrator
+introduces each citation and how the surrounding passage relates it to Jesus.
+Confidence concerns the identification of the WEBC target. Acts 3.22–23
+maps only the opening to Deuteronomy 18.15. Acts 3.25 leaves the Abrahamic
+blessing unresolved because the wording and addressee point to different
+passages. The [pending scope](../releases/v0.12.0-acts-connections-scope.json)
+requires independent review and a separate distribution decision.
+
 ## Source gate decision
 
 The Director recorded the source decision for this pilot on 2026-12-18.
@@ -94,7 +105,7 @@ immutable.
 
 Each dataset has exactly one registered source book: `s73.xref.mat` for
 Matthew, `s73.xref.mrk` for Mark, `s73.xref.luk` for Luke and
-`s73.xref.jhn` for John. Registration is the only model change for a new
+`s73.xref.jhn` for John and `s73.xref.act` for Acts. Registration is the only model change for a new
 source book. The `004-connections` schema already accepts any
 `s73.xref.<book>` dataset, and an isolated database test loads a second
 dataset beside the first and reuses their shared endpoints.
