@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
 import { checkContinuity } from './continuity.mjs';
+import { checkSimilarityExplore } from './similarity-explore-browser.mjs';
 import { pathToFileURL } from 'node:url';
 const imported = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
 const chromium = imported.chromium ?? imported.default?.chromium;
@@ -196,6 +197,7 @@ try {
     await noOverflow();
 
     await checkContinuity(page, base);
+    await checkSimilarityExplore(page, base);
 
     // Structural atlas: one shared nav link, 73 compact cards in canonical order, no extra requests.
     await page.goto(base + '/deep/');

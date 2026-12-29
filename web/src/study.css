@@ -196,6 +196,19 @@ footer:has(.analytics-card:not([hidden])) { padding-bottom: 12rem; }
 .similarity-caption { text-align: left; padding: .3rem; }
 .similarity-digest { overflow-wrap: anywhere; }
 @media (max-width: 540px) { .similarity-components { grid-template-columns: 1fr; } }
+.similarity-explore { display: grid; gap: 1.25rem; margin-top: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.similarity-neighbors ol { margin: 0; padding-left: 1.8rem; }
+.similarity-neighbors li { margin-bottom: .25rem; }
+.similarity-neighbors button { display: flex; justify-content: space-between; gap: .75rem; width: 100%; min-height: 2.75rem; align-items: center; font: inherit; text-align: left; color: var(--ink); background: var(--white); border: 1px solid #82999d; border-radius: .35rem; padding: .35rem .6rem; cursor: pointer; }
+.similarity-neighbors button span:last-child { font-variant-numeric: tabular-nums; }
+.similarity-neighbors button[aria-pressed="true"] { border: 2px solid var(--accent); background: #3d3223; font-weight: 650; }
+.similarity-panel h3 { scroll-margin-top: 1rem; }
+.similarity-links { padding-left: 1.1rem; }
+.similarity-back { font: inherit; color: var(--ink); background: var(--white); border: 1px solid #82999d; border-radius: .35rem; min-height: 2.75rem; padding: .5rem .75rem; }
+@media (min-width: 48rem) {
+  .similarity-explore:has(> .similarity-neighbors:not([hidden])) { grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); align-items: start; }
+  .similarity-back { display: none; }
+}
 
 .connections-list { display: grid; gap: .75rem; padding-left: 1.5rem; }
 .connections-list > li { border-bottom: 1px solid currentColor; padding: .5rem 0 1rem; overflow-wrap: anywhere; }
