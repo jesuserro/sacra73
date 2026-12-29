@@ -2,7 +2,7 @@
 
 ## v0.12.0
 
-- The [Acts pilot](releases/v0.12.0.md) adds eleven explicit quotations to the public Atlas candidate, bringing the partial selection to 113 connections. Independent review and approval are pending.
+- The [Acts pilot](releases/v0.12.0.md) adds eleven explicit quotations to the public Atlas, bringing the partial selection to 113 connections. Independent review and scoped approval completed.
 
 ## v0.11.3
 

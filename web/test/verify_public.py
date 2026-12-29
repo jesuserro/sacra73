@@ -345,7 +345,7 @@ def check_connections(path, books, locators, catalogue):
              ('MRK', 25, 20, 'v0.5.3', '20261218', '02'),
              ('LUK', 30, 28, 'v0.6.5', '20261219', '03'),
              ('JHN', 23, 16, 'v0.6.5', '20261219', '04'),
-             ('ACT', 11, 10, 'v0.12.0', None, None)]
+             ('ACT', 11, 10, 'v0.12.0', '20261229', '05')]
     counts = Counter()
     seen = set()
     for group, (code, size, mapped, release, date, decision) in zip(page.groups, specs, strict=True):
@@ -354,7 +354,7 @@ def check_connections(path, books, locators, catalogue):
         assert len(expected) == len(group['rows']) == size
         assert sum(row['resolution'] == 'mapped' for row in expected) == mapped
         if code == 'ACT':
-            assert 'Piloto pendiente de revisión' in group['text']
+            assert 'S73-20261229-CONNECTIONS-05' in group['text']
             assert all(row['relation'] == 'explicit-quotation' for row in expected)
         else:
             assert f'S73-{date}-CONNECTIONS-{decision}' in group['text']

@@ -24,14 +24,13 @@ The four-Gospel relational observatory display is approved under
 
 ## Acts pilot for v0.12.0
 
-The pending dataset `s73.xref.act` revision 1 selects eleven quotations in
+The approved dataset `s73.xref.act` revision 1 selects eleven quotations in
 Acts 2, 3, 4, 8 and 13. The evidence describes how the speaker or narrator
 introduces each citation and how the surrounding passage relates it to Jesus.
 Confidence concerns the identification of the WEBC target. Acts 3.22–23
 maps only the opening to Deuteronomy 18.15. Acts 3.25 leaves the Abrahamic
 blessing unresolved because the wording and addressee point to different
-passages. The [pending scope](../releases/v0.12.0-acts-connections-scope.json)
-requires independent review and a separate distribution decision.
+passages. The [candidate scope](../releases/v0.12.0-acts-connections-scope.json) was independently reviewed and accepted under [S73-20261229-CONNECTIONS-05](../releases/v0.12.0-acts-connections-approval.json).
 
 ## Source gate decision
 

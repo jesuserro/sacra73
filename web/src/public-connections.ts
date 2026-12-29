@@ -7,7 +7,7 @@ const sources = [
   { code: 'MRK', release: 'v0.5.3', decision: 'S73-20261218-CONNECTIONS-02', count: 25, mapped: 20 },
   { code: 'LUK', release: 'v0.6.5', decision: 'S73-20261219-CONNECTIONS-03', count: 30, mapped: 28 },
   { code: 'JHN', release: 'v0.6.5', decision: 'S73-20261219-CONNECTIONS-04', count: 23, mapped: 16 },
-  { code: 'ACT', release: 'v0.12.0', decision: 'Piloto pendiente de revisión', count: 11, mapped: 10 },
+  { code: 'ACT', release: 'v0.12.0', decision: 'S73-20261229-CONNECTIONS-05', count: 11, mapped: 10 },
 ];
 type Passage = { passage: string; range: [string, string]; native_locators: string[] };
 type Connection = {

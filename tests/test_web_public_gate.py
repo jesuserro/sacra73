@@ -889,7 +889,7 @@ def test_v0120_acts_candidate_scope_and_pins() -> None:
     coverage = connections.pop("coverage")
     connections["coverage"] = connections.pop("gospel_coverage")
     assert connections == gospel
-    assert candidate["status"] == "pending"
+    assert candidate["status"] == "approved-scoped"
     raw = (ROOT / "releases" / candidate["scope_record"]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == candidate["scope_sha256"]
     record = json.loads(raw)
@@ -899,7 +899,21 @@ def test_v0120_acts_candidate_scope_and_pins() -> None:
     dataset = current["datasets"][-1]
     assert dataset["dataset"] == scope["dataset"] == "s73.xref.act"
     assert dataset["content_sha256"] == scope["content_sha256"]
-    assert dataset["status"] == "pending" and dataset["manifest_sha256"] is None
+    assert dataset["status"] == "approved-scoped"
+    assert dataset["manifest_sha256"] == (
+        "e22e26613fb9d4f3cd13a7dcba8e0059c908e709820f58c4f028a5880f23e191"
+    )
+    assert dataset["checksums_sha256"] == (
+        "695da39f807326cc8a00e8c2cb2ac9887fc9238e4db20ab096f178b3c9364614"
+    )
+    accepted_raw = (ROOT / "releases" / candidate["approval"]).read_bytes()
+    assert hashlib.sha256(accepted_raw).hexdigest() == candidate["approval_sha256"]
+    accepted = json.loads(accepted_raw)
+    assert accepted["status"] == "approved"
+    assert accepted["decision"] == candidate["decision"]
+    assert accepted["review"]["status"] == "accepted"
+    assert accepted["review"]["content_sha256"] == dataset["content_sha256"]
+    assert accepted["payload_sha256"] == scope["payload_sha256"]
     assert set(dataset["assets"]) == {
         "connections.json",
         "connections.csv",

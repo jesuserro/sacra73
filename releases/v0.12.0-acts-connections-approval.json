@@ -1,0 +1,36 @@
+{
+  "status": "approved",
+  "dataset": "s73.xref.act",
+  "revision": 1,
+  "content_sha256": "bd3375785fa1b0675b6417987f7829108550a2a24ea6d55949fa721fe3c26e0d",
+  "review": {
+    "status": "accepted",
+    "content_sha256": "bd3375785fa1b0675b6417987f7829108550a2a24ea6d55949fa721fe3c26e0d",
+    "reviewer": "Dot (Sacra73 Director, independent of Codex author)",
+    "reviewed_on": "2026-12-29"
+  },
+  "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "fields": [
+    "ids",
+    "direction",
+    "relation",
+    "native-locators",
+    "resolution",
+    "confidence",
+    "editorial-evidence"
+  ],
+  "payload_sha256": {
+    "connections.json": "eac393d66589a1850f81c20929224bb0c2d565cb3af79145d9bfcbac81240c17",
+    "connections.csv": "158285c3e893b0135a5dcc2e0983f6d2bd0cef532faed55301b56b68527182b8",
+    "NOTICE.txt": "96d7f8bdccc1cb8cef8bce0d6976c9958ac6a80c2f702daa0f911cf92fcb0a3d"
+  },
+  "use": "public-distribution",
+  "editorial_license": "CC-BY-4.0",
+  "factual_license": "CC0-1.0",
+  "approved_by": "Sacra73 Director",
+  "decision": "S73-20261229-CONNECTIONS-05"
+}
