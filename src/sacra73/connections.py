@@ -45,6 +45,7 @@ SOURCE_BOOKS = {
     "s73.xref.mrk": "MRK",
     "s73.xref.luk": "LUK",
     "s73.xref.jhn": "JHN",
+    "s73.xref.act": "ACT",
 }
 WITNESS = (*webc_load.KEY, webc.DIGEST)
 VERSIFICATION = webc_load.VERSIFICATION

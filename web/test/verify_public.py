@@ -46,7 +46,7 @@ ATLAS_EXTERNAL = {
 }
 CONNECTIONS_EXTERNAL = {
     'https://github.com/jesuserro/sacra73/releases/tag/' + tag
-    for tag in ('v0.5.0', 'v0.5.3', 'v0.6.5')
+    for tag in ('v0.5.0', 'v0.5.3', 'v0.6.5', 'v0.12.0')
 }
 # Attribution links allowed only on the public Torres Amat native index.
 TORRES_PDM = 'https://creativecommons.org/publicdomain/mark/1.0/'
@@ -344,7 +344,8 @@ def check_connections(path, books, locators, catalogue):
     specs = [('MAT', 24, 23, 'v0.5.0', '20261218', '01'),
              ('MRK', 25, 20, 'v0.5.3', '20261218', '02'),
              ('LUK', 30, 28, 'v0.6.5', '20261219', '03'),
-             ('JHN', 23, 16, 'v0.6.5', '20261219', '04')]
+             ('JHN', 23, 16, 'v0.6.5', '20261219', '04'),
+             ('ACT', 11, 10, 'v0.12.0', '20261229', '05')]
     counts = Counter()
     seen = set()
     for group, (code, size, mapped, release, date, decision) in zip(page.groups, specs, strict=True):
@@ -352,7 +353,11 @@ def check_connections(path, books, locators, catalogue):
         assert group['book'] == code
         assert len(expected) == len(group['rows']) == size
         assert sum(row['resolution'] == 'mapped' for row in expected) == mapped
-        assert f'S73-{date}-CONNECTIONS-{decision}' in group['text']
+        if code == 'ACT':
+            assert 'S73-20261229-CONNECTIONS-05' in group['text']
+            assert all(row['relation'] == 'explicit-quotation' for row in expected)
+        else:
+            assert f'S73-{date}-CONNECTIONS-{decision}' in group['text']
         assert group['links'] == ['https://github.com/jesuserro/sacra73/releases/tag/' + release]
         assert f'{size} conexiones' in group['text']
         for row, rendered in zip(expected, group['rows'], strict=True):
@@ -377,6 +382,9 @@ def check_connections(path, books, locators, catalogue):
                 if side == 'source':
                     assert canonical == code
                     assert row['evidence']['formula_locator'] in passage['native_locators']
+                    assert row['evidence']['formula_locator'] in rendered['text']
+                elif code == 'ACT':
+                    assert canonical in ('JOL', 'PSA', 'DEU', 'ISA')
                 order = [unit['locator'] for units in books[canonical].values() for unit in units]
                 assert order.index(start) <= order.index(end)
                 assert order[order.index(start):order.index(end)+1] == passage['native_locators']
@@ -387,10 +395,15 @@ def check_connections(path, books, locators, catalogue):
                     links.append((side + '-end', f'/read/webc/{canonical.lower()}/#{end}'))
             assert rendered['links'] == links
             counts.update([row['relation'], row['resolution'], row['confidence'] or 'unknown'])
-    assert len(seen) == 102
-    assert counts == {'explicit-quotation': 69, 'explicit-reference': 33, 'mapped': 87,
-                      'unresolved': 15, 'high': 66, 'medium': 21, 'unknown': 15}
-    print('102 exact directed connections, evidence, native endpoints, order and provenance verified.')
+    assert len(seen) == 113
+    assert counts == {'explicit-quotation': 80, 'explicit-reference': 33, 'mapped': 97,
+                      'unresolved': 16, 'high': 74, 'medium': 23, 'unknown': 16}
+    html = path.read_text(encoding='utf-8')
+    assert '113 conexiones · 97 con destino identificado · 16 sin resolver' in html
+    assert '80 citas explícitas · 33 referencias explícitas' in html
+    assert 'Confianza alta (74), media (23) y sin determinar (16)' in html
+    assert '113 conexiones' in (path.parents[1] / 'index.html').read_text(encoding='utf-8')
+    print('102 Gospel and 11 Acts connections, evidence, native endpoints, order and provenance verified.')
 
 
 # Independent Unicode category scanner over the exact pinned verse records.

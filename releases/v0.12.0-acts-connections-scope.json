@@ -1,0 +1,79 @@
+{
+  "status": "pending Dot independent review and approval",
+  "public_export": "denied",
+  "basis": "s73-editorial-reading-of-webc-numbered-verse-wording",
+  "witness": [
+    "webc",
+    "eng-web-c",
+    "2026-12-07",
+    "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b"
+  ],
+  "versification": [
+    "webc-usfm",
+    "2026-12-07"
+  ],
+  "direction": "source-to-target",
+  "metrics": {
+    "dataset": "s73.xref.act",
+    "revision": 1,
+    "content_sha256": "bd3375785fa1b0675b6417987f7829108550a2a24ea6d55949fa721fe3c26e0d",
+    "coverage": "partial",
+    "links": 11,
+    "resolution": {
+      "mapped": 10,
+      "unresolved": 1
+    },
+    "relation": {
+      "explicit-quotation": 11
+    },
+    "confidence": {
+      "high": 8,
+      "medium": 2,
+      "none": 1
+    },
+    "target_books": {
+      "DEU": 1,
+      "ISA": 2,
+      "JOL": 1,
+      "PSA": 6
+    },
+    "endpoints": 21,
+    "source_units": 23,
+    "target_units": 18
+  },
+  "proposed_scope": {
+    "status": "proposed",
+    "dataset": "s73.xref.act",
+    "revision": 1,
+    "content_sha256": "bd3375785fa1b0675b6417987f7829108550a2a24ea6d55949fa721fe3c26e0d",
+    "review": null,
+    "witness_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b",
+    "formats": [
+      "json",
+      "csv"
+    ],
+    "fields": [
+      "ids",
+      "direction",
+      "relation",
+      "native-locators",
+      "resolution",
+      "confidence",
+      "editorial-evidence"
+    ],
+    "payload_sha256": {
+      "connections.json": "eac393d66589a1850f81c20929224bb0c2d565cb3af79145d9bfcbac81240c17",
+      "connections.csv": "158285c3e893b0135a5dcc2e0983f6d2bd0cef532faed55301b56b68527182b8",
+      "NOTICE.txt": "96d7f8bdccc1cb8cef8bce0d6976c9958ac6a80c2f702daa0f911cf92fcb0a3d"
+    },
+    "use": "public-distribution",
+    "editorial_license": "CC-BY-4.0",
+    "factual_license": "CC0-1.0"
+  },
+  "web": {
+    "route": "/atlas/conexiones/",
+    "format": "static HTML",
+    "variable": "S73_PUBLIC_CONNECTIONS_ACT",
+    "scope": "Original English editorial evidence and factual identifiers, relations, confidence and native WEBC locators. No verse wording, notes, raw data route or Torres Amat mapping."
+  }
+}

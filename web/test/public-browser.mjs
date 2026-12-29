@@ -265,14 +265,37 @@ try {
     if (process.env.S73_SCREENSHOTS) await page.screenshot({path: `${process.env.S73_SCREENSHOTS}/similarity-${viewport.width}.png`});
     await page.getByRole('link', {name: '← Atlas estructural'}).click();
     await page.waitForURL(base + '/atlas/');
-    await page.getByRole('link', {name: 'Explorar conexiones bíblicas revisadas'}).click();
+    await page.getByRole('link', {name: 'Explorar conexiones bíblicas'}).click();
     await page.waitForURL(base + '/atlas/conexiones/');
-    assert.equal(await page.locator('[data-connection]').count(), 102);
-    assert.equal(await page.locator('[data-resolution=unresolved]').count(), 15);
+    assert.equal(await page.locator('[data-connection]').count(), 113);
+    assert.equal(await page.locator('[data-resolution=unresolved]').count(), 16);
     assert.equal(await page.locator('[data-resolution=unresolved] [data-endpoint^=target]').count(), 0);
     await noOverflow();
     if (process.env.S73_SCREENSHOTS) await page.screenshot({path: `${process.env.S73_SCREENSHOTS}/connections-${viewport.width}.png`});
-    await page.getByRole('navigation', {name: 'Ir a un Evangelio'}).getByRole('link', {name: 'Juan'}).click();
+    const books = page.getByRole('navigation', {name: 'Ir a un libro'});
+    await books.getByRole('link', {name: 'Hechos de los Apóstoles'}).click();
+    await page.waitForURL(base + '/atlas/conexiones/#connections-ACT');
+    const acts = page.locator('#connections-ACT');
+    await acts.getByRole('heading', {name: 'Hechos de los Apóstoles · Piloto'}).waitFor();
+    assert.equal(await acts.locator('[data-connection]').count(), 11);
+    await acts.locator('[data-resolution=unresolved] summary').click();
+    assert(await acts.locator('[data-resolution=unresolved] [data-evidence=uncertainty]').isVisible());
+    await acts.locator('summary').first().click();
+    await acts.locator('[data-evidence=correspondence]').first().waitFor();
+    await noOverflow();
+    if (process.env.S73_SCREENSHOTS) await page.screenshot({path: `${process.env.S73_SCREENSHOTS}/acts-${viewport.width}.png`});
+    for (const [side, target] of Object.entries({
+      'source-start': 'act/#ACT.2.16', 'source-end': 'act/#ACT.2.21',
+      'target-start': 'jol/#JOL.2.28', 'target-end': 'jol/#JOL.2.32',
+    })) {
+      await acts.locator(`[data-endpoint="${side}"]`).first().click();
+      await page.waitForURL(base + '/read/webc/' + target);
+      await page.locator(`[id="${target.split('#')[1]}"]`).waitFor();
+      await page.goBack();
+      await page.waitForURL(base + '/atlas/conexiones/#connections-ACT');
+      await acts.locator('[data-connection]').last().waitFor();
+    }
+    await books.getByRole('link', {name: 'Juan'}).click();
     await page.waitForURL(base + '/atlas/conexiones/#connections-JHN');
     const unresolved = page.locator('#connections-JHN [data-resolution=unresolved]').first();
     await unresolved.locator('summary').click();
@@ -451,7 +474,7 @@ try {
     await noScript.locator('#book-psa > summary').press('Enter');
     assert(await noScript.locator('#book-psa .index-editions').isVisible());
     await noScript.close();
-    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, /read/ alias, 73x2 root edition links and back anchors, no-JS paths, 4-level WEBC index and anchors, structural atlas, similarity and 102 connections (jump, evidence, WEBC anchor, no overflow) passed.`);
+    console.log(`Public browser ${viewport.width}x${viewport.height}: download links, Spanish default, Spanish/English references and phrases, Psalms, Esther, Daniel, book switch, selectors, /read/ alias, 73x2 root edition links and back anchors, no-JS paths, 4-level WEBC index and anchors, structural atlas, similarity and 113 connections (Acts and Gospels) (jump, evidence, WEBC anchor, no overflow) passed.`);
   }
 } finally {
   await browser.close();

@@ -356,6 +356,7 @@ def test_mark_dataset_is_registered_with_the_same_gates() -> None:
         "s73.xref.mrk": "MRK",
         "s73.xref.luk": "LUK",
         "s73.xref.jhn": "JHN",
+        "s73.xref.act": "ACT",
     }
     link = mapped("MRK.1.1", "MRK.1.2", ("ISA.7.1", "ISA.7.1"))
     mark = proposal(link, unresolved("alpha"), dataset="s73.xref.mrk")
@@ -376,6 +377,20 @@ def test_mark_dataset_is_registered_with_the_same_gates() -> None:
     assert xref.Proposal.parse(raw) == mark
     with pytest.raises(ValueError, match="source must lie in MAT"):
         xref.validate(proposal(link), BOOKS)
+
+
+def test_acts_registration_and_source_gate() -> None:
+    books = [*BOOKS, book("ACT", 5, 51, b"\\c 2\n\\p\n\\v 25 J.\n\\v 26 K.\n")]
+    link = mapped("ACT.2.25", "ACT.2.26")
+    acts = proposal(link, dataset="s73.xref.act")
+    tree = xref.validate(acts, books)
+    assert tree[0].id == link.link_id(acts.dataset)
+    assert [unit.locator for unit in tree[0].source] == ["ACT.2.25", "ACT.2.26"]
+    with pytest.raises(ValueError, match="source must lie in ACT"):
+        xref.validate(replace(acts, links=(mapped(),)), books)
+    with pytest.raises(ValueError, match="outside the source"):
+        wrong = replace(link, evidence=evidence("ACT.2.27"))
+        xref.validate(replace(acts, links=(wrong,)), books)
 
 
 @pytest.mark.skipif(

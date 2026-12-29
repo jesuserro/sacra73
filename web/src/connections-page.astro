@@ -1,19 +1,19 @@
 ---
 import Study from './layouts/Study.astro';
-import { connections } from './public-connections';
+import { connections, connectionTotals as totals } from './public-connections';
 ---
 <Study title="Conexiones bíblicas">
   <p><a href="/atlas/">← Atlas estructural</a></p>
   <h1>Conexiones bíblicas</h1>
-  <p class="intro">Relaciones dirigidas de un pasaje de origen a un pasaje de destino, revisadas editorialmente por Sacra73. La similitud estructural compara rasgos de los índices de libros; estas conexiones documentan citas y referencias explícitas entre pasajes.</p>
-  <p>102 conexiones · 87 con destino identificado · 15 sin resolver. 69 citas explícitas · 33 referencias explícitas. Confianza alta: 66; media: 21; sin determinar: 15.</p>
-  <p>La cobertura de origen es parcial y se limita a los cuatro Evangelios. Los demás libros pueden contener relaciones aún no recogidas. Los recuentos no miden importancia. Todos los enlaces de pasaje usan las posiciones nativas de WEBC (inglés), sin equivalencia de numeración con Torres Amat.</p>
-  <nav aria-label="Ir a un Evangelio">
+  <p class="intro">Cada conexión parte de un pasaje del Nuevo Testamento que cita o menciona otro pasaje. La confianza indica la certeza con que Sacra73 identifica el destino.</p>
+  <p>{totals.count} conexiones · {totals.mapped} con destino identificado · {totals.count - totals.mapped} sin resolver. {totals.quotations} citas explícitas · {totals.count - totals.quotations} referencias explícitas. Confianza alta ({totals.high}), media ({totals.medium}) y sin determinar ({totals.count - totals.mapped}).</p>
+  <p>La selección parcial abarca los cuatro Evangelios y un piloto de Hechos revisado. En Hechos, la evidencia distingue la cita de su interpretación mesiánica en el relato o en el discurso. Todos los enlaces usan la numeración nativa de WEBC (inglés).</p>
+  <nav aria-label="Ir a un libro">
     <ul>{connections.map(group => <li><a href={`#connections-${group.code}`}>{group.name}</a> · {group.count}</li>)}</ul>
   </nav>
-  <p>Evidencia editorial original en inglés, Sacra73 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Presentación aprobada bajo S73-20261223-ATLAS-03.</p>
+  <p>Evidencia editorial original en inglés, Sacra73 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. S73-20261223-ATLAS-03 cubre los cuatro Evangelios; S73-20261229-CONNECTIONS-05, el piloto de Hechos.</p>
   {connections.map(group => <section class="section" id={`connections-${group.code}`} data-connections-book={group.code}>
-    <h2>{group.name}</h2>
+    <h2>{group.name}{group.code === 'ACT' && ' · Piloto'}</h2>
     <p>{group.count} conexiones · {group.mapped} identificadas · {group.count - group.mapped} sin resolver.</p>
     <p>Procedencia: <a href={`https://github.com/jesuserro/sacra73/releases/tag/${group.release}`}>{group.release}</a> · {group.decision}</p>
     <ol class="connections-list">
