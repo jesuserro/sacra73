@@ -39,7 +39,15 @@ const color = (score: number) => `hsl(190 55% ${96 - score * 65}%)`;
         </select>
       </label>)}
     </div>
+    <div class="similarity-explore">
+    <section class="similarity-neighbors" id="text-neighbors" aria-labelledby="text-neighbors-title" hidden>
+      <h3 id="text-neighbors-title"></h3>
+      <p>Los 10 primeros de otros 72 libros de la misma edición, por afinidad léxica y sin redondear para ordenar; los empates siguen el orden canónico. Elige uno como libro B.</p>
+      <ol></ol>
+    </section>
+    <div class="similarity-panel" id="text-result">
     <div aria-live="polite" aria-atomic="true">
+      <h3 tabindex="-1" id="text-names">{initial.books[0].name} · {initial.books[1].name}</h3>
       <p class="similarity-score"><strong id="text-score">{display(initial.matrix[0][1])}</strong> / 100</p>
       <p>Leer <a id="text-reader-A" href={initial.books[0].url}>{initial.books[0].name}</a> ·
         <a id="text-reader-B" href={initial.books[1].url}>{initial.books[1].name}</a></p>
@@ -61,7 +69,11 @@ const color = (score: number) => `hsl(190 55% ${96 - score * 65}%)`;
         <p>Solo en B: <span id="text-only-B"></span></p>
       </details>
     </div>
-    <noscript>Activa JavaScript para cambiar de edición o consultar un par con los selectores. La tabla de Torres Amat muestra todas sus puntuaciones.</noscript>
+      <p><a id="text-other" href="/atlas/similitud/">Ver este par en similitud estructural (otra medida)</a></p>
+      <button type="button" class="similarity-back" id="text-back">Volver al ranking</button>
+    </div>
+    </div>
+    <noscript>Sin JavaScript no hay ranking de libros más afines, cambio de edición ni selección de pares. La tabla de Torres Amat muestra todas sus puntuaciones.</noscript>
   </section>
   <h2>Mapa de calor</h2>
   <p>Cada edición tiene 5.329 celdas (73 × 73), con 73 diagonales y 2.628 pares distintos sin ordenar. Selecciona una celda o usa los selectores de libros con el teclado. Desplaza la tabla para recorrer los libros en orden canónico.</p>
@@ -97,5 +109,6 @@ const color = (score: number) => `hsl(190 55% ${96 - score * 65}%)`;
       <p>SHA-256 del corpus <code>{source.sha256}</code><br/>SHA-256 del manifiesto <code>{source.manifest_sha256}</code></p>
     </div>)}
   </section>
+  <script is:inline src="/similarity-ranking.js" defer></script>
   <script is:inline src="/text-similarity.js" defer></script>
 </Study>

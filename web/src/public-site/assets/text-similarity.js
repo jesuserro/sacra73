@@ -25,6 +25,16 @@
   const cache = new Map();
   const points = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const tolerance = 1e-10;
+  const other = document.querySelector('#text-other');
+  const ranking = s73Similarity.create({
+    section: document.querySelector('#text-neighbors'),
+    detail: document.querySelector('#text-result'),
+    back: document.querySelector('#text-back'),
+    pick: code => {
+      selectors[1].value = code;
+      show();
+    },
+  });
   let selected;
   let selection = 0;
 
@@ -138,6 +148,16 @@
       links[index].textContent = book.name;
       links[index].href = book.link;
     });
+    document.querySelector('#text-names').textContent = books.get(a).name + ' · ' + books.get(b).name;
+    const editionName = edition.value === 'torres' ? 'Torres Amat' : 'WEBC';
+    ranking({
+      key: edition.value + ':' + a, title: `Mayor afinidad léxica con ${books.get(a).name} · ${editionName}`,
+      codes: [...books.keys()], a, b,
+      score: code => Number(cells.get(a + ':' + code).dataset.score),
+      name: code => books.get(code).name,
+      format: (_, code) => cells.get(a + ':' + code).textContent,
+    });
+    other.href = `/atlas/similitud/#par=${a}:${b}`;
     void explain(edition.value, a, b);
   }
 
@@ -163,5 +183,8 @@
       show();
     });
   }
+  const pair = s73Similarity.takePair([...tables.get('torres').books.keys()]);
+  // Options are rebuilt by switchEdition, which keeps the selected codes.
+  if (pair) selectors.forEach((select, i) => { select.value = pair[i]; });
   switchEdition();
 })();

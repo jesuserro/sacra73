@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.2
+
+- Candidate, pending Director review: both similarity maps list the ten nearest books of the selected book, with selection, pair explanation and reader links; the Atlas groups and labels the two maps. No data, formula or corpus change. See [release notes](releases/v0.11.2.md).
+
 ## v0.11.1
 
 - Extended the public Torres Amat native index at `/deep/torres/` to the complete edition: 73 books, 1,334 chapters, printed parts and historical paratexts, with same-edition reader links. Exact scoped Director approval recorded. See [release notes](releases/v0.11.1.md).

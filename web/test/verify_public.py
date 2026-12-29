@@ -161,7 +161,7 @@ class Page(HTMLParser):
         if not self.textual_page and tag == 'td' and 'data-score' in attrs:
             self.sim_cells.append(attrs)
         if tag == 'script':
-            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None}, {'src': '/torres-index.js', 'defer': None})
+            assert attrs in ({'src': '/continuity.js', 'defer': None}, {'src': '/home-search.js', 'defer': None}, {'src': '/analytics.js', 'defer': None}, {'src': '/similarity-ranking.js', 'defer': None}, {'src': '/similarity.js', 'defer': None}, {'src': '/text-similarity.js', 'defer': None}, {'src': '/torres-index.js', 'defer': None})
             self.scripts.append(attrs['src'])
         if tag == 'link':
             if attrs.get('rel') in ('icon', 'apple-touch-icon'):
@@ -662,7 +662,7 @@ def main():
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
-    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'}
+    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'similarity-ranking.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'}
     brand = {'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'brand/logo-1024.png'}
     paths.update(brand)
     for edition in ('torres', 'webc'):
@@ -677,6 +677,7 @@ def main():
     assert (root / 'home-search.js').read_bytes() == (WEB / 'public/home-search.js').read_bytes()
     assert (root / 'analytics.js').read_bytes() == (WEB / 'src/public-site/assets/analytics.js').read_bytes()
     assert (root / 'torres-index.js').read_bytes() == (WEB / 'src/public-site/assets/torres-index.js').read_bytes()
+    assert (root / 'similarity-ranking.js').read_bytes() == (WEB / 'src/public-site/assets/similarity-ranking.js').read_bytes()
     assert (root / 'similarity.js').read_bytes() == (WEB / 'src/public-site/assets/similarity.js').read_bytes()
     assert (root / 'text-similarity.js').read_bytes() == (WEB / 'src/public-site/assets/text-similarity.js').read_bytes()
     pages = {}
@@ -723,7 +724,7 @@ def main():
             elif path == 'deep/torres/index.html':
                 assert page.scripts == ['/analytics.js', '/torres-index.js']
             else:
-                assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity.js'] if path == 'atlas/similitud/index.html' else ['/text-similarity.js'] if path == textual_path else [])
+                assert page.scripts == ['/analytics.js'] + (['/home-search.js'] if path == 'index.html' else ['/similarity-ranking.js', '/similarity.js'] if path == 'atlas/similitud/index.html' else ['/similarity-ranking.js', '/text-similarity.js'] if path == textual_path else [])
             assert page.meta['referrer'] == 'no-referrer'
             assert page.csp == ("default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
                                 "; img-src 'self'; script-src 'self' https://analytics.jesuserro.com; connect-src 'self' https://analytics.jesuserro.com")
@@ -756,11 +757,11 @@ def main():
     check_lexical(root / 'atlas/huellas-lexicas/index.html', canon, torres_books, numbered)
     textual_route = '/atlas/similitud-textual/'
     assert pages['/atlas/'].links.count(textual_route) == 1
-    assert all(textual_route not in page.links for url, page in pages.items() if url != '/atlas/')
+    assert all(page.links.count(textual_route) == (url == '/atlas/similitud/') for url, page in pages.items() if url != '/atlas/')
     check_text_similarity(root / textual_path, canon, catalogue, torres_books, numbered)
     sim = pages['/atlas/similitud/']
     assert pages['/atlas/'].links.count('/atlas/similitud/') == 1
-    assert all('/atlas/similitud/' not in page.links and not page.sim_cells and not page.sim_rows and page.sim_meta is None
+    assert all(page.links.count('/atlas/similitud/') == (url == textual_route) and not page.sim_cells and not page.sim_rows and page.sim_meta is None
                for url, page in pages.items() if url not in ('/atlas/', '/atlas/similitud/'))
     assert sim.sim_meta == {'id': 'similarity-matrix', 'data-method': 's73.sim.structure/1',
                             'data-source-sha256': PROFILE['sha256']['S73_PUBLIC_OBSERVATORY']}

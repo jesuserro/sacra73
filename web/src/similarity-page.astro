@@ -1,6 +1,7 @@
 ---
 import Study from './layouts/Study.astro';
 import { publicAtlas } from './public-atlas';
+import { bookUrl } from './study';
 import { profile } from './profile';
 import { METHOD, features, similarity } from './similarity';
 const books = publicAtlas.books.map(b => ({ code: b.code, name: b.es, metrics: features(b.reference), q1: b.reference.leafUnits.q1, q3: b.reference.leafUnits.q3 }));
@@ -20,8 +21,15 @@ const color = (score: number) => `hsl(190 55% ${96 - score * .65}%)`;
         </select>
       </label>)}
     </div>
-    <div aria-live="polite" aria-atomic="true" id="similarity-result">
-      <h3 id="similarity-names">{books[0].name} · {books[1].name}</h3>
+    <div class="similarity-explore">
+    <section class="similarity-neighbors" id="similarity-neighbors" aria-labelledby="similarity-neighbors-title" hidden>
+      <h3 id="similarity-neighbors-title"></h3>
+      <p>Los 10 primeros de otros 72 libros, por semejanza de estructura y sin redondear para ordenar; los empates siguen el orden canónico. Elige uno como libro B.</p>
+      <ol></ol>
+    </section>
+    <div class="similarity-panel" id="similarity-result">
+    <div aria-live="polite" aria-atomic="true">
+      <h3 tabindex="-1" id="similarity-names">{books[0].name} · {books[1].name}</h3>
       <p class="similarity-score"><strong id="similarity-score">{matrix[0][1].score.toFixed(1).replace('.', ',')}</strong> / 100</p>
       <div class="similarity-components">
         {[
@@ -35,8 +43,20 @@ const color = (score: number) => `hsl(190 55% ${96 - score * .65}%)`;
         </div>)}
       </div>
     </div>
+      <ul class="similarity-links">
+        {['A', 'B'].map((side, i) => <li>
+          <strong id={`similarity-book-${side}`}>{books[i].name}</strong>{': '}
+          <a id={`similarity-torres-${side}`} href={bookUrl('torres', books[i].code)} aria-label={`${books[i].name} en Torres Amat`}>Torres Amat</a>{' · '}
+          <a id={`similarity-webc-${side}`} href={bookUrl('webc', books[i].code)} aria-label={`${books[i].name} en WEBC`}>WEBC</a>{' · '}
+          <a id={`similarity-index-${side}`} href={`/deep/#book-${books[i].code.toLowerCase()}`} aria-label={`${books[i].name} en el índice canónico`}>Índice canónico</a>
+        </li>)}
+      </ul>
+      <p><a id="similarity-other" href="/atlas/similitud-textual/">Ver este par en similitud textual (otra medida)</a></p>
+      <button type="button" class="similarity-back" id="similarity-back">Volver al ranking</button>
+    </div>
+    </div>
     <p>Media aritmética de las cuatro similitudes × 100, con el mismo peso. Si ambos valores de un cociente son cero, su similitud es 1. Si Q1 + Q3 = 0, D = 0.</p>
-    <noscript>Activa JavaScript para consultar los detalles de cada par. Las puntuaciones están disponibles en las celdas del mapa.</noscript>
+    <noscript>Sin JavaScript no hay ranking de libros más parecidos ni cambio de par; los selectores no actualizan la página. Las puntuaciones están disponibles en las celdas del mapa.</noscript>
   </section>
   <h2>Mapa de calor</h2>
   <p>73 × 73 celdas (5.329), incluidas 73 diagonales de valor 100 y 2.628 pares distintos sin ordenar. Selecciona una celda o usa los selectores de libros. Desplaza el mapa para ver todos los libros en orden canónico.</p>
@@ -64,5 +84,6 @@ const color = (score: number) => `hsl(190 55% ${96 - score * .65}%)`;
     <p>SHA-256 del CSV <code class="similarity-digest">{profile.sha256.S73_PUBLIC_OBSERVATORY}</code></p>
     <p>Resultados factuales derivados bajo CC0 donde se permiten; diseño original Sacra73 bajo CC BY 4.0. Decisión S73-20261223-ATLAS-02.</p>
   </section>
+  <script is:inline src="/similarity-ranking.js" defer></script>
   <script is:inline src="/similarity.js" defer></script>
 </Study>

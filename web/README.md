@@ -379,6 +379,8 @@ S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 
 Public-only `/atlas/similitud/` uses the same pinned observatory CSV and Atlas provider. See [method and scope](../releases/v0.9.1.md). Generic visits are consent-gated; selected pairs stay in the page.
 
+Since v0.11.2 both similarity pages rank the ten nearest books from the scores already in the page (`similarity-ranking.js`); no new input or payload. A `#par=GEN:EXO` fragment carries a pair between the two views and is removed on load. Run `node test/similarity-ranking.mjs`; `test/public-browser.mjs` includes the browser checks. See [release notes](../releases/v0.11.2.md).
+
 Public-only /atlas/conexiones/ requires four additional pinned JSON arrays (S73_PUBLIC_CONNECTIONS_MAT, S73_PUBLIC_CONNECTIONS_MRK, S73_PUBLIC_CONNECTIONS_LUK, S73_PUBLIC_CONNECTIONS_JHN), documented in [the approval](../releases/v0.9.2-atlas-web-approval.json). The public profile emits 156 pages and excludes raw connection assets.
 
 Public-only `/deep/torres/` loads the tracked `web/data/torres-native-index.json` after an independent SHA-256 pin in `src/public-torres-index.ts`. The candidate scope is [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json), approved by the [separate Director acceptance](../releases/v0.11.1-torres-full-director-acceptance.json).

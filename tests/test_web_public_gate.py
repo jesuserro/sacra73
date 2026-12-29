@@ -42,6 +42,9 @@ PUBLISHED = {
     "src/public-atlas.ts",
     "src/similarity.ts",
     "src/similarity-page.astro",
+    "src/public-site/assets/similarity-ranking.js",
+    "test/similarity-ranking.mjs",
+    "test/similarity-explore-browser.mjs",
     "src/public-site/assets/similarity.js",
     "src/public-site/assets/text-similarity.js",
     "src/text-similarity-page.astro",
@@ -742,6 +745,20 @@ def test_v0110_public_torres_nt_index_scope() -> None:
 
 
 FULL_INDEX_SHA256 = "c72ac1d9142302f10410c145bab2a6c94865d33c6c24386fa13e0b2d105ab08e"
+
+
+def test_v0112_similarity_exploration_is_interface_only() -> None:
+    previous = json.loads((ROOT / "releases/v0.11.1.json").read_bytes())
+    current = json.loads((ROOT / "releases/v0.11.2.json").read_bytes())
+    assert current["software_version"] == "0.11.2"
+    assert current["datasets"] == previous["datasets"]
+    explorer = current["study_web"]["public_site"].pop("similarity_explorer")
+    assert current["study_web"] == previous["study_web"]
+    assert explorer["neighbours"] == 10 and explorer["candidates"] == 72
+    ranking = (WEB / "src/public-site/assets/similarity-ranking.js").read_text(
+        encoding="utf-8"
+    )
+    assert "fetch(" not in ranking and "const limit = 10;" in ranking
 
 
 def test_v0111_public_torres_full_index_candidate_scope() -> None:
