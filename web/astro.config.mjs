@@ -9,7 +9,7 @@ const publicRoutes = {
   '/read/[edition]/[book]': './src/pages/read/[edition]/[book].astro',
   '/privacidad/': './src/privacy-page.astro',
   '/deep/': './src/pages/deep/index.astro',
-  '/deep/torres/': './src/public-torres-nt-page.astro',
+  '/deep/torres/': './src/public-torres-index-page.astro',
   '/atlas/similitud-textual/[edition].json': './src/text-similarity-data.ts',
   '/atlas/similitud-textual/': './src/text-similarity-page.astro',
   '/atlas/similitud/': './src/similarity-page.astro',

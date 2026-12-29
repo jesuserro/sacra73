@@ -9,9 +9,10 @@
     }
     const target = id && document.getElementById(id);
     if (!target) return;
-    const book = target.matches('details[data-nt-book]') ? target : target.closest('details[data-nt-book]');
+    const book = target.matches('details[data-torres-book]') ? target : target.closest('details[data-torres-book]');
     if (book) book.open = true;
-    const chapter = target.closest('[data-nt-chapter]')?.querySelector('details');
+    for (let node = target.closest('details'); node; node = node.parentElement?.closest('details')) node.open = true;
+    const chapter = target.closest('[data-torres-chapter]')?.querySelector('details');
     if (chapter) chapter.open = true;
     target.scrollIntoView();
   }

@@ -20,10 +20,11 @@ At [sacra73.com](https://sacra73.com/), the [canonical index](https://sacra73.co
 is the default starting point for reading all 73 books in Spanish (Torres Amat)
 and English (WEBC).
 
-The latest release, [v0.11.0](releases/v0.11.0.md), adds the
+The latest published release, [v0.11.0](releases/v0.11.0.md), adds the
 [Spanish Torres Amat native index](https://sacra73.com/deep/torres/) for all
-27 New Testament books and 260 chapters. The Old Testament native index
-remains incomplete.
+27 New Testament books and 260 chapters. The
+[v0.11.1 candidate](releases/v0.11.1.md) extends it to all 73 books and 1,334
+chapters and is pending Director approval.
 
 ## Earlier releases
 

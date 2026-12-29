@@ -1,0 +1,98 @@
+---
+// Public only (injected by astro.config.mjs): historical Torres Amat chapter index.
+// Private and synthetic builds never route to or load this page.
+import './index.css';
+import './public-torres-index.css';
+import Study from './layouts/Study.astro';
+import IndexSelector from './components/IndexSelector.astro';
+import { publicTorresIndex, TORRES_PDM, torresSourceUrl } from './public-torres-index';
+if (!publicTorresIndex) throw new Error('Torres native index is public-only.');
+const { source, omissions, general, books, chapters } = publicTorresIndex;
+const paratextLabel = { advertencia: 'Advertencia impresa', prologue: 'Prólogo impreso', colophon: 'Colofón impreso' };
+const partLabel = { section: 'Sección impresa', rubric: 'Rúbrica intercalada', interior_heading: 'Encabezado interno' };
+const sharedFrom = (code: string) => books.find(book => book.code !== code && book.paratexts.some(item => item.covers?.includes(code)));
+const bookId = (code: string) => `book-${code.toLowerCase()}`;
+---
+<Study title="Índice nativo · Torres Amat">
+  <script is:inline src="/torres-index.js" defer></script>
+  <div class="torres-index" lang="es">
+    <a class="back" href="/deep/">← Índice canónico</a>
+    <p class="eyebrow">Torres Amat · numeración nativa</p>
+    <h1>Índice nativo de Torres Amat</h1>
+    <IndexSelector />
+    <p class="intro">{books.length} libros · {chapters}/1334 capítulos, en orden canónico, con rúbricas, argumentos y partes impresas. Las <a href="#advertencias-generales">advertencias generales</a> van en una sección aparte.</p>
+    <p class="notice">Texto transcrito del impreso de 1883–1884, con su grafía y sus erratas aparentes. Se ha cotejado visualmente, no palabra por palabra; las advertencias y prólogos proceden de una sola lectura. No se incluyen las notas al pie ni sus llamadas. La navegación usa el número nativo del corpus público; cuando la rúbrica impresa difiere, se conserva el texto impreso.</p>
+    <div class="torres-books">
+      {books.map(book => (
+        <details id={bookId(book.code)} data-torres-book={book.code} data-book={book.code}>
+          <summary><strong>{book.es}</strong><span>{book.chapters.length} cap.</span></summary>
+          <p class="muted">Identificador nativo {book.native} · tomo {book.volume.volume} · <a href={book.reader}>Leer {book.es}</a></p>
+          {book.printedTitle && <p class="printed-title" data-printed-title={book.code}>{book.printedTitle.join(' ')}</p>}
+          {sharedFrom(book.code) && <p class="muted" data-shared-paratext={book.code}>La advertencia común figura en <a href={`#${bookId(sharedFrom(book.code)!.code)}`}>{sharedFrom(book.code)!.es}</a>.</p>}
+          {book.paratexts.length > 0 && <section aria-label={`Paratextos históricos de ${book.es}`}>
+            {book.paratexts.map(item => (
+              <details class="paratext" data-paratext={item.kind}>
+                <summary>{paratextLabel[item.kind]}</summary>
+                {item.heading.length > 0 && <p><strong>{item.heading.join(' ')}</strong></p>}
+                {item.paragraphs.map(paragraph => <p data-paragraph>{paragraph}</p>)}
+              </details>
+            ))}
+          </section>}
+          <ul class="torres-chapters">
+            {book.chapters.map(chapter => (
+              <li data-torres-chapter={chapter.locator} data-chapter={chapter.label} data-first={chapter.first} data-last={chapter.last}>
+                <details class="torres-chapter">
+                  <summary>
+                    <strong>Capítulo {chapter.label}</strong>
+                    <span>{chapter.heading ?? 'Sin rúbrica impresa'}</span>
+                  </summary>
+                  {chapter.heading !== null && <p data-printed-heading={chapter.heading}>{chapter.heading}</p>}
+                  {chapter.heading === null && <p class="muted" data-null-heading={chapter.locator}>Sin rúbrica impresa en el ejemplar.</p>}
+                  {chapter.argument !== null && <p data-argument={chapter.locator}>{chapter.argument}</p>}
+                  {chapter.argument === null && <p class="muted" data-null-argument={chapter.locator}>Sin argumento general impreso.</p>}
+                  {chapter.parts.length > 0 && <ul class="printed-parts">
+                    {chapter.parts.map(part => (
+                      <li data-part={part.kind} data-anchor={part.anchor} data-end={part.end} data-position={part.position}>
+                        <p data-part-text>{part.text}</p>
+                        <p class="chapter-actions muted">
+                          <span>{partLabel[part.kind]}{part.label ? ` ${part.label}` : ''}</span>
+                          {part.position === 'span'
+                            ? <><a href={part.anchorHref}>Desde {part.anchor}</a><a href={part.endHref}>Hasta {part.end}</a></>
+                            : <a href={part.anchorHref}>{part.position === 'before' ? 'Antes de' : 'Después de'} {part.anchor}</a>}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>}
+                  <p class="chapter-actions">
+                    <a href={chapter.chapterHref}>Leer capítulo {chapter.label}</a>
+                    <a href={chapter.firstHref}>Inicio {chapter.first}</a>
+                    <a href={chapter.lastHref}>Fin {chapter.last}</a>
+                  </p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+    <section class="section" id="advertencias-generales">
+      <h2>Advertencias generales</h2>
+      {general.map(item => (
+        <details class="paratext" data-general-paratext={item.id}>
+          <summary>{item.heading.join(' ')}</summary>
+          <p class="muted">Impresa antes de <a href={`#${bookId(item.before)}`}>{books.find(book => book.code === item.before)!.es}</a>. No pertenece a ningún libro.</p>
+          {item.paragraphs.map(paragraph => <p data-paragraph>{paragraph}</p>)}
+        </details>
+      ))}
+    </section>
+    <section class="section attribution" data-torres-attribution>
+      <h2>Fuente y derechos</h2>
+      <p>La Sagrada Biblia. {source.author}. {source.publisher}, 1883–1884. {source.holding_institution}. El texto histórico está en el dominio público. El <a href={TORRES_PDM}>Public Domain Mark 1.0</a> describe ese estado catalogado y no es una licencia ni una garantía. Ejemplares catalogados en Internet Archive:</p>
+      <ul>
+        {source.volumes.map(volume => <li><a href={torresSourceUrl(volume.identifier)}>Tomo {volume.volume} · {volume.identifier}</a> · {volume.year}</li>)}
+      </ul>
+      {omissions.bookParatext.length > 0 && <p class="muted" data-omissions>No se incluyen la advertencia de {omissions.bookParatext.join(', ')} ni el título impreso de {omissions.printedTitle.join(', ')}: falta una transcripción completa.</p>}
+      <p class="muted">Las coordenadas y la cobertura se contrastan con el corpus público CC0 de Torres Amat. No se reutilizan imágenes del facsímil.</p>
+    </section>
+  </div>
+</Study>

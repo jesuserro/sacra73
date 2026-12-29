@@ -354,42 +354,66 @@ try {
     await page.waitForURL(base + '/read/torres/lev/');
     console.log(`Textual desktop/mobile ${viewport.width}: editions, keyboard, selectors, matrix click, scores, native links, scroll position and overflow passed.`);
 
-    // Public Torres NT native index: selector from the canonical tree, 27 books, COL.4 and a same-edition range link.
+    // Public Torres Amat native index: selector from the canonical tree, 73 books, printed parts and same-edition links.
     await page.goto(base + '/deep/');
     assert.equal(await page.locator('[data-index-node]').count(), 3401);
     const indexNav = page.getByRole('navigation', { name: 'Vistas de índices' });
     assert.deepEqual(await indexNav.locator('a').evaluateAll(anchors => anchors.map(a => [a.getAttribute('href'), a.textContent.trim()])),
-      [['/deep/', 'Sacra73 · Índice canónico'], ['/deep/torres/', 'Torres Amat · NT']]);
-    await indexNav.getByRole('link', { name: 'Torres Amat · NT', exact: true }).click();
+      [['/deep/', 'Sacra73 · Índice canónico'], ['/deep/torres/', 'Torres Amat']]);
+    await indexNav.getByRole('link', { name: 'Torres Amat', exact: true }).click();
     await page.waitForURL(base + '/deep/torres/');
-    await page.getByRole('heading', { name: 'Índice nativo del Nuevo Testamento' }).waitFor();
-    assert.equal(await page.locator('[data-nt-book]').count(), 27);
-    assert.equal(await page.locator('[data-nt-chapter]').count(), 260);
+    await page.getByRole('heading', { name: 'Índice nativo de Torres Amat' }).waitFor();
+    assert.equal(await page.locator('[data-torres-book]').count(), 73);
+    assert.equal(await page.locator('[data-torres-chapter]').count(), 1334);
     assert.equal(await page.locator('[data-null-heading]').count(), 4);
-    assert.match(await page.locator('body').innerText(), /260\/260/);
+    assert.equal(await page.locator('[data-null-argument]').count(), 3);
+    assert.equal(await page.locator('[data-part]').count(), 53);
+    assert.equal(await page.locator('[data-general-paratext]').count(), 2);
+    assert.match(await page.locator('body').innerText(), /1334\/1334/);
     assert.match(await page.locator('body').innerText(), /no es una licencia ni una garantía/);
     assert.equal(await page.locator('#book-col').evaluate(node => node.open), false);
-    assert.equal(await page.getByRole('link', { name: 'Internet Archive AI159' }).getAttribute('href'), 'https://archive.org/details/AI159');
+    for (const identifier of ['AI156', 'AI157', 'AI158', 'AI159']) {
+      assert.equal(await page.locator(`[data-torres-attribution] a[href="https://archive.org/details/${identifier}"]`).count(), 1);
+    }
     assert.equal(await page.getByRole('link', { name: 'Public Domain Mark 1.0' }).getAttribute('href'), 'https://creativecommons.org/publicdomain/mark/1.0/');
     const shots = process.env.S73_SCREENSHOTS;
-    if (shots) await page.screenshot({ path: `${shots}/torres-nt-collapsed-${viewport.width}.png`, fullPage: true });
-    await page.locator('#book-col > summary').focus();
-    assert.equal(await page.evaluate(() => document.activeElement?.closest('#book-col')?.id), 'book-col');
-    await page.locator('#book-col > summary').click();
-    const col4 = page.locator('[data-nt-chapter="COL.4"]');
-    await col4.locator('summary').click();
-    assert.match(await col4.innerText(), /Capítulo 4/);
-    assert.match(await col4.innerText(), /CAPITULO VI/);
-    if (shots) await page.screenshot({ path: `${shots}/torres-nt-chapter-open-${viewport.width}.png`, fullPage: false });
-    await col4.getByRole('link', { name: 'Inicio COL.4.1' }).click();
+    if (shots) await page.screenshot({ path: `${shots}/torres-index-collapsed-${viewport.width}.png`, fullPage: true });
+    await page.locator('#book-sng > summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#book-sng').evaluate(node => node.open), true);
+    const sng2 = page.locator('[data-torres-chapter="SNG.2"]');
+    await sng2.locator('summary').click();
+    assert.match(await sng2.innerText(), /Sin argumento general impreso/);
+    assert.equal(await sng2.locator('[data-part="section"]').count(), 3);
+    await noOverflow();
+    if (shots) await page.screenshot({ path: `${shots}/torres-index-chapter-open-${viewport.width}.png`, fullPage: false });
+    await sng2.getByRole('link', { name: 'Desde SNG.2.8' }).click();
+    await page.waitForURL(base + '/read/torres/sng/#SNG.2.8');
+    assert.equal(await page.evaluate(() => Boolean(document.getElementById('SNG.2.8'))), true);
+    await page.getByRole('link', { name: 'Índice nativo →' }).click();
+    await page.waitForURL(base + '/deep/torres/#book-sng');
+    await page.locator('#book-sng').waitFor();
+    assert.equal(await page.locator('#book-sng').evaluate(node => node.open), true);
+    // Preserved and special cases: Psalms, Greek Esther and Daniel, Ecclesiasticus 29 and Colossians 4.
+    for (const [book, locator, expected] of [['psa', 'PSA.9', /SALMO IX/], ['est', 'ESG.16', /CAPITULO XVI/],
+      ['dan', 'DAG.3', /Theodocion/], ['sir', 'SIR.29', /Capítulo 29/], ['col', 'COL.4', /CAPITULO VI/]]) {
+      await page.locator(`#book-${book} > summary`).click();
+      const chapter = page.locator(`[data-torres-chapter="${locator}"]`);
+      await chapter.locator('summary').click();
+      assert.match(await chapter.innerText(), expected);
+      await noOverflow();
+    }
+    const general = page.locator('[data-general-paratext="general_prophets"]');
+    await general.locator('summary').click();
+    assert.match(await general.innerText(), /LA PALABRA DE LOS PROFETAS/);
+    await page.locator('#book-gen > summary').click();
+    await page.locator('#book-gen [data-paratext="advertencia"] > summary').click();
+    assert.match(await page.locator('#book-gen [data-paratext="advertencia"]').innerText(), /Πεντάτευχος/);
+    await noOverflow();
+    await page.locator('[data-torres-chapter="COL.4"]').getByRole('link', { name: 'Inicio COL.4.1' }).click();
     await page.waitForURL(base + '/read/torres/col/#COL.4.1');
     assert.equal(await page.evaluate(() => Boolean(document.getElementById('COL.4.1'))), true);
-    await page.getByRole('link', { name: 'Índice nativo NT →' }).click();
-    await page.waitForURL(base + '/deep/torres/#book-col');
-    await page.locator('#book-col').waitFor();
-    assert.equal(await page.locator('#book-col').evaluate(node => node.open), true);
-    await noOverflow();
-    console.log(`Torres NT index desktop/mobile ${viewport.width}: selector, 27 books, 260 chapters, COL.4 and same-edition verse link passed.`);
+    console.log(`Torres Amat index desktop/mobile ${viewport.width}: selector, 73 books, 1334 chapters, printed parts, paratexts, special cases and same-edition links passed.`);
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     await page.close();
