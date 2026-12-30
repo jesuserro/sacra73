@@ -1,0 +1,44 @@
+---
+import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasRefs from './components/AtlasRefs.astro';
+import Related from './components/Related.astro';
+import Study from './layouts/Study.astro';
+import { atlasLandings } from './atlas-href';
+import { characters } from './public-characters';
+
+const labels: Record<string, string> = {
+  narrative: 'Relato', mention: 'Mención', retelling: 'Relectura', quotation: 'Cita',
+};
+
+export function getStaticPaths() {
+  return characters.map(person => ({ params: { id: person.id }, props: { person } }));
+}
+
+const { person } = Astro.props;
+---
+<Study title={person.name}>
+  <AtlasCrumb items={[
+    { href: '/deep/', label: 'Biblia' },
+    { href: '/atlas/', label: 'Atlas' },
+    { href: atlasLandings.person, label: 'Personajes' },
+    { label: person.name },
+  ]} />
+  <article class="atlas-ficha" data-atlas-ficha={person.id} data-atlas-kind="person">
+    <p class="eyebrow">Personaje</p>
+    <h1>{person.name}</h1>
+    {person.id === 'jesus-christ' && <p>De la encarnación a la resurrección, los Evangelios y la primera carta a los Corintios presentan la identidad de Jesús y el testimonio de sus discípulos.</p>}
+    <p>Torres Amat · {[...person.aliases.get('es-torres-amat-1884')!].join(', ')}<br/>
+      WEBC · <span lang="en">{[...person.aliases.get('webc')!].join(', ')}</span></p>
+    <Related id={person.id} />
+    <h2>Pasajes de {person.name}</h2>
+    <ol class="connections-list">
+      {person.passages.map(row => <li data-relation={row.type}>
+        <p><strong>{labels[row.type]}</strong> · {row.description}</p>
+        {row.uncertainty && <p>{row.uncertainty}</p>}
+        <AtlasRefs references={row.references} />
+      </li>)}
+    </ol>
+  </article>
+  <p>La selección es parcial. Una relectura vuelve sobre un episodio anterior y una cita recoge palabras de otro texto.</p>
+  <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. Fuentes y atribuciones al pie de página.</p>
+</Study>

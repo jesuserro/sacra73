@@ -33,6 +33,14 @@ PUBLISHED = {
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
     "src/atlas-page.astro",
+    "src/atlas-href.ts",
+    "src/atlas-map.ts",
+    "src/atlas-person-page.astro",
+    "src/atlas-event-page.astro",
+    "src/atlas-place-page.astro",
+    "src/components/AtlasCrumb.astro",
+    "src/components/AtlasRefs.astro",
+    "src/components/AtlasMap.astro",
     "src/places-page.astro",
     "src/places.ts",
     "src/public-places.ts",
@@ -505,7 +513,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_RELATIONS",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 159
+    assert profile["pages"] == 203
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -1258,7 +1266,8 @@ def test_v0124_places_scope() -> None:
     site = release["study_web"]["public_site"]
     places = site.pop("places")
     data = profiles()
-    assert site["html_pages"] == data["public"]["pages"] == 159
+    assert site["html_pages"] == 159
+    assert data["public"]["pages"] == 203
     site["html_pages"] = 158
     for key in (
         "software_version",

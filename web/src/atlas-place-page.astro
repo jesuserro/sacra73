@@ -1,0 +1,46 @@
+---
+import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasRefs from './components/AtlasRefs.astro';
+import Study from './layouts/Study.astro';
+import scope from '../../releases/v0.12.4-places-scope.json';
+import { atlasFicha, atlasLandings } from './atlas-href';
+import { places } from './public-places';
+
+const degrees = (value: number, positive: string, negative: string) =>
+  Math.abs(value).toString().replace('.', ',') + '° ' + (value < 0 ? negative : positive);
+
+export function getStaticPaths() {
+  return places.map(place => ({ params: { id: place.id }, props: { place } }));
+}
+
+const { place } = Astro.props;
+---
+<Study title={place.name}>
+  <AtlasCrumb items={[
+    { href: '/deep/', label: 'Biblia' },
+    { href: '/atlas/', label: 'Atlas' },
+    { href: atlasLandings.place, label: 'Lugares' },
+    { label: place.name },
+  ]} />
+  <article class="atlas-ficha" data-atlas-ficha={place.id} data-atlas-kind="place">
+    <p class="eyebrow">Lugar</p>
+    <h1>{place.name}</h1>
+    <p><strong>{place.kind}</strong> · {place.location ? 'Punto de referencia actual' : 'Localización sin determinar'}</p>
+    <p>{place.summary}</p>
+    {place.location ? <>
+      <p>Latitud {degrees(place.location.geometry.coordinates[1], 'N', 'S')} · Longitud {degrees(place.location.geometry.coordinates[0], 'E', 'O')}</p>
+      <p>Precisión aproximada de {place.location.accuracy_m} m · <a href={place.location.uri}>Pleiades {place.location.place_id}</a><br/>
+        {place.location.attribution} · <a href={scope.geography.license}>CC BY 3.0</a></p>
+    </> : <p>{place.reason}</p>}
+    <ol class="connections-list">
+      {place.passages.map(row => <li>
+        <p><strong>{row.role}</strong></p>
+        <AtlasRefs references={row.references} />
+        {row.people.map(person => <p><a href={atlasFicha('person', person.id)}>{person.name}</a> · {person.role}</p>)}
+        {row.event && <a href={atlasFicha('event', row.event)}>{row.episode}</a>}
+      </li>)}
+    </ol>
+  </article>
+  <p>Coordenadas WGS84 de <a href={scope.geography.rights}>Pleiades</a> y DARMC. Sacra73 presenta las coordenadas en grados decimales con indicación del hemisferio.</p>
+  <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Metadatos propios bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten.</p>
+</Study>

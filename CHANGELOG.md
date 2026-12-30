@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.1
+
+- [Fichas individuales del Atlas](releases/v0.13.1.md): 44 páginas estáticas, landings temáticas, mapa equirectangular de tres puntos aprobados y secuencia de acontecimientos sin fechas. Candidato pendiente de revisión.
+
 ## v0.13.0
 
 - [Navegación bidireccional](releases/v0.13.0.md) entre pasajes, personajes, acontecimientos y lugares de la selección parcial. El esquema 8 incorpora los 11 enlaces aprobados de Hechos y resuelve la referencia de Pentecostés. Candidato pendiente de revisión.
