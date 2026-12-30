@@ -220,3 +220,30 @@ can expose only the approved edition, revision and columns through a
 dedicated read surface with explicit grants to intended readers. Avoid
 granting reader access to the underlying native tables, which can later
 contain additional editions or revisions.
+
+## Torres Amat corpus and native index
+
+Changeset `007-torres-native-storage` keeps WEBC raw offsets mandatory and
+allows a null offset pair for the approved JSON projection. The corpus
+loader reads the pinned public gzip. `source.revision` records the publisher
+file digest; `ingestion_authorization.archive_sha256` records the approved
+public artifact. Native `ESG`/`DAG` stay distinct from canonical `EST`/`DAN`.
+The native-index loader stores printed titles, chapter headings, arguments,
+parts and paratexts against existing native locators. Verse wording is not
+duplicated. Both loaders validate before write, take a transaction advisory
+lock, replay identical rows as a no-op, and reject a changed hash or a
+partial revision. The worker rehearses on a disposable restore. Canonical
+activation remains a Director gate.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.torres_load \
+  "$S73_PUBLIC_TORRES" --manifest "$S73_PUBLIC_TORRES_MANIFEST" \
+  --port "$TEST_PORT" --authorize
+PYTHONPATH=src uv run --no-sync python -m sacra73.torres_load \
+  "$S73_PUBLIC_TORRES" --manifest "$S73_PUBLIC_TORRES_MANIFEST" \
+  --port "$TEST_PORT"
+PYTHONPATH=src uv run --no-sync python -m sacra73.torres_index_load \
+  web/data/torres-native-index.json --port "$TEST_PORT" --authorize
+PYTHONPATH=src uv run --no-sync python -m sacra73.torres_index_load \
+  web/data/torres-native-index.json --port "$TEST_PORT"
+```

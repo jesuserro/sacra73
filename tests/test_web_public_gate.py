@@ -1345,3 +1345,23 @@ def test_v0125_postgis_infra_release() -> None:
     assert release == previous
     package = json.loads((ROOT / "web/package.json").read_bytes())
     assert package["version"] == "0.12.4"
+
+
+def test_v0126_corpus_storage_release() -> None:
+    releases = ROOT / "releases"
+    previous = json.loads((releases / "v0.12.5.json").read_bytes())
+    release = json.loads((releases / "v0.12.6.json").read_bytes())
+    assert release["software_version"] == "0.12.6"
+    assert release["database_schema_version"] == 7
+    assert (releases / "v0.12.6.md").is_file()
+    for key in (
+        "software_version",
+        "database_schema_version",
+        "release_kind",
+        "dataset_changes",
+    ):
+        release.pop(key)
+        previous.pop(key)
+    assert release == previous
+    package = json.loads((ROOT / "web/package.json").read_bytes())
+    assert package["version"] == "0.12.4"
