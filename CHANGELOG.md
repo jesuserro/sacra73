@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.7
+
+- Infrastructure and storage only: [schema 8](releases/v0.12.7.md) loads the approved character, event and place Atlas layers into PostgreSQL. Public web 0.12.4 and published datasets stay unchanged.
+
 ## v0.12.6
 
 - Infrastructure and storage only: [schema 7](releases/v0.12.6.md) loads the approved Torres Amat public corpus and native printed index into PostgreSQL. Public web 0.12.4 and published datasets stay unchanged.

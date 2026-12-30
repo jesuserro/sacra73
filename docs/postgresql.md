@@ -247,3 +247,28 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.torres_index_load \
 PYTHONPATH=src uv run --no-sync python -m sacra73.torres_index_load \
   web/data/torres-native-index.json --port "$TEST_PORT"
 ```
+
+## Atlas characters, events and places
+
+Changeset `008-atlas-layers` keeps schema 7 bytes and reuses
+`atlas.place`, `atlas.location` and `atlas.event_time`. It stores the
+approved character, event and place proposals as relational rows with
+edition-native locator foreign keys. Verse wording is not copied. Event
+dates stay null with unknown precision. Only the three approved Pleiades
+points receive `geometry(Point,4326)`. A published Acts connection that
+is not yet loaded remains deferred evidence. The loader validates pins,
+approvals and licences before any write, takes a transaction advisory
+lock, replays identical rows as a no-op, and rejects a changed hash or a
+partial revision. Reader roles receive no raw Atlas grants. The worker
+rehearses on a disposable restore. Canonical activation remains a
+Director gate.
+
+```sh
+PYTHONPATH=src uv run --no-sync python -m sacra73.atlas_load \
+  --characters "$S73_PUBLIC_CHARACTERS" --events "$S73_PUBLIC_EVENTS" \
+  --places "$S73_PUBLIC_PLACES" --port "$TEST_PORT" --authorize
+PYTHONPATH=src uv run --no-sync python -m sacra73.atlas_load \
+  --characters "$S73_PUBLIC_CHARACTERS" --events "$S73_PUBLIC_EVENTS" \
+  --places "$S73_PUBLIC_PLACES" --port "$TEST_PORT"
+```
+

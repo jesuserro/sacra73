@@ -1,4 +1,4 @@
-# Atlas assertions · schema 6
+# Atlas assertions · schema 8
 
 Liquibase changeset `005-atlas-assertions` creates the owner-managed
 `atlas` schema. Changeset `006-native-geometry` stores each location as
@@ -87,3 +87,13 @@ Conversions need evidence and a separately attributed assertion. The
 cosmic axis makes no identification with biblical Creation. The only
 dated examples are synthetic tests. All fourteen pilot events have
 undetermined dates.
+
+## Approved layer storage
+
+Changeset `008-atlas-layers` loads the already approved character, event
+and place proposals. Person, event and place identities keep their
+published slugs. Native ranges keep edition, first and last locators,
+including `ESG`/`DAG`. Existing entity links stay evidence rows. A
+connection that is not yet stored remains deferred. Public reader roles
+still have no grant on these raw tables.
+

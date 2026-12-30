@@ -69,6 +69,7 @@ its artifacts are separate gates.
 | v0.12.4 | [Places Atlas](../releases/v0.12.4.md). Twelve places, sources and explicit unknowns. Schema 5 adds spatial and temporal assertions. Pending review. |
 | v0.12.5 | [Native PostGIS](../releases/v0.12.5.md). Infrastructure only. [Schema 6](atlas-assertions.md) stores native `geometry(Geometry,4326)`. Canonical cutover remains a Director gate. |
 | v0.12.6 | [Corpus and native index storage](../releases/v0.12.6.md). Schema 7 stores the approved Torres Amat corpus and printed index. Public web stays 0.12.4. Canonical activation remains a Director gate. |
+| v0.12.7 | [Atlas layer storage](../releases/v0.12.7.md). Schema 8 stores the approved characters, events and places. Public web stays 0.12.4. Canonical activation remains a Director gate. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
