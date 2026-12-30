@@ -1,0 +1,17 @@
+---
+import { related } from '../public-relations';
+const { id } = Astro.props;
+const evidence = related.get(id);
+---
+{evidence && <details data-related={id}>
+  <summary>Relaciones del Atlas · selección parcial</summary>
+  <ul class="connections-list">
+    {evidence.map(row => <li>
+      <a href={row.href}>{row.label}</a> · {row.role}
+      {row.references.map(ref => <div class="connection-passage">
+        <a href={ref.start}>{ref.edition} · {ref.label}{ref.end && ' · inicio'}</a>
+        {ref.end && <a href={ref.end} aria-label={ref.edition + ' · ' + ref.label + ' · fin'}>fin</a>}
+      </div>)}
+    </li>)}
+  </ul>
+</details>}

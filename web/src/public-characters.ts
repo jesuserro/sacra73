@@ -20,6 +20,7 @@ export function readerLinks(ref: { edition: keyof typeof routes; first: string; 
   const book = catalogue.find(b => b.code === code)!.es;
   const href = bookUrl(routes[ref.edition], code);
   return {
+    native: ref,
     label: `${book} ${chapter}:${first}${first === last ? '' : '–' + last}`,
     start: href + '#' + ref.first,
     end: first === last ? null : href + '#' + ref.last,

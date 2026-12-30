@@ -25,6 +25,7 @@ from sacra73 import (
     atlas_load,
     catalogue,
     native_outlines,
+    relations,
     structure_bundle,
     torres_index_load,
     torres_load,
@@ -2496,6 +2497,25 @@ def test_atlas_layer_storage(database: Database) -> None:
     ):
         atlas_load.load(ingest, changed, events, places, expected=expected)
     with database.connect("owner") as owner:
+        with owner.transaction(force_rollback=True):
+            owner.execute("""
+                INSERT INTO scripture.native_unit
+                SELECT edition_id, source_id, source_version, native_book,
+                       chapter_label, 'GEN.1.' || n, n::text, n, '', n, '',
+                       n, n, n+1, '[INVENTED]'
+                FROM scripture.native_unit CROSS JOIN (VALUES (2),(3),(4)) AS v(n)
+                WHERE edition_id='webc' AND locator='GEN.1.1';
+                UPDATE atlas.event_range SET last_locator='GEN.1.3'
+                WHERE edition_id='webc';
+            """)
+            ranges = relations.native_ranges(owner)
+            assert len(ranges) == 8
+            assert [r[-1] for r in ranges if r[0] == "event"] == [
+                ["GEN.1.1"],
+                ["GEN.1.1", "GEN.1.2", "GEN.1.3"],
+            ]
+            with pytest.raises(ValueError, match="incomplete"):
+                relations.project(owner)
         owner.execute("DELETE FROM atlas.place_role")
         owner.commit()
     with (

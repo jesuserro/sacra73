@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.0
+
+- [Navegación bidireccional](releases/v0.13.0.md) entre pasajes, personajes, acontecimientos y lugares de la selección parcial. El esquema 8 incorpora los 11 enlaces aprobados de Hechos y resuelve la referencia de Pentecostés. Candidato pendiente de revisión.
+
 ## v0.12.7
 
 - Infrastructure and storage only: [schema 8](releases/v0.12.7.md) loads the approved character, event and place Atlas layers into PostgreSQL. Public web 0.12.4 and published datasets stay unchanged.

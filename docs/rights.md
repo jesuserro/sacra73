@@ -560,3 +560,13 @@ descriptions and CC0 where permitted for Sacra73 factual metadata.
 The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
+
+## v0.13.0 navigation candidate
+
+The [candidate](../releases/v0.13.0.md) uses the approved Acts evidence and
+the scoped [characters](../releases/v0.12.2-characters-approval.json),
+[events](../releases/v0.12.3-events-approval.json) and
+[places](../releases/v0.12.4-places-approval.json) HTML grants. The SQL
+projection is a private build input. The public output is limited to
+rendered links, existing evidence and attribution. Dataset export remains
+denied. Publication requires a separate Director decision.

@@ -5,14 +5,16 @@ import { catalogue, editions, editionKeys, witnesses, bookUrl, chapterId } from 
 import type { Edition } from '../../../study';
 import { canonicalTargets } from '../../../indexes';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const navigation = publicMode ? await import('../../../public-relations') : null;
   const targets = canonicalTargets();
   return editionKeys.flatMap(edition => catalogue.map(meta => ({
     params: { edition, book: meta.code.toLowerCase() },
-    props: { edition, meta, book: witnesses[edition].get(meta.code)!, targets },
+    props: { edition, meta, book: witnesses[edition].get(meta.code)!, targets,
+      relations: navigation?.verseLinks(edition, witnesses[edition].get(meta.code)!.native) },
   })));
 }
-const { edition, meta, book, targets } = Astro.props;
+const { edition, meta, book, targets, relations } = Astro.props;
 const readerUrl = bookUrl(edition, meta.code);
 const target = (locator: string) => edition === 'webc' ? targets.get(readerUrl + '#' + locator) : undefined;
 const info = editions[edition as Edition];
@@ -50,7 +52,12 @@ const nativeOf = { [edition]: book.native, [other]: otherBook.native } as Record
       <section class="chapter" id={chapterId(chapter.label)} data-index-target={target(chapterId(chapter.label))}>
         <div class="chapter-header"><h2 lang={publicMode ? "es" : info.lang}>{publicMode || edition === 'torres' ? 'Capítulo' : 'Chapter'} {chapter.label}</h2><a href="#chapters" lang={publicMode ? "es" : "en"}>{publicMode ? "Capítulos ↑" : "Chapters ↑"}</a></div>
         {!publicMode && chapter.structural.length > 0 && <p class="muted" lang="en">Native structural units</p>}
-        {ordered.map(unit => !('label' in unit) ? <p class="structural" id={unit.locator} data-index-target={target(unit.locator)}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p> : <p class="verse" id={unit.locator} data-index-target={target(unit.locator)}><a class="verse-number" href={`#${unit.locator}`} aria-label={`${unit.locator} ${publicMode ? "enlace permanente" : "permalink"}`}>{unit.label}</a><span class="wording">{unit.wording}</span></p>)}
+        {ordered.map(unit => !('label' in unit) ? <p class="structural" id={unit.locator} data-index-target={target(unit.locator)}><small lang="en">{unit.kind} · {unit.marker}</small><span class="wording">{unit.wording}</span></p> : <><p class="verse" id={unit.locator} data-index-target={target(unit.locator)}><a class="verse-number" href={`#${unit.locator}`} aria-label={`${unit.locator} ${publicMode ? "enlace permanente" : "permalink"}`}>{unit.label}</a><span class="wording">{unit.wording}</span></p>
+          {relations?.[unit.locator] && <details class="verse-relations" lang="es" data-passage={unit.locator}>
+            <summary>Relaciones · selección parcial ({relations[unit.locator].length})</summary>
+            {relations[unit.locator].map(link => <a href={link.href}>{link.label}</a>)}
+          </details>}
+        </>)}
       </section>
     ); })}
   </article>
@@ -59,3 +66,11 @@ const nativeOf = { [edition]: book.native, [other]: otherBook.native } as Record
     {next && <a class="button" href={bookUrl(edition, next.code)}>{next[publicMode ? "es" : info.lang]} →</a>}
   </nav>
 </Study>
+{relations && Object.keys(relations).length > 0 && <style is:inline>
+  .verse-relations { margin: -.35rem 0 1rem 3.85rem; font-size: .85rem; }
+  .verse-relations summary { color: var(--accent); cursor: pointer; }
+  .verse-relations a { display: block; padding: .25rem 0; overflow-wrap: anywhere; }
+  @media (max-width: 36rem) {
+    .verse-relations { margin-left: 2.9rem; }
+  }
+</style>}
