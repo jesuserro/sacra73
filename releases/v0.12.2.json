@@ -1,7 +1,7 @@
 {
   "software_version": "0.12.2",
   "database_schema_version": 4,
-  "release_kind": "Character Atlas expansion pending independent review and scoped approval",
+  "release_kind": "Character Atlas expansion with independent editorial review and scoped static HTML approval",
   "dataset_changes": "Partial character selection: 18 profiles, 95 passage rows, 190 native ranges and 342 reader links. Static HTML only. No dataset export.",
   "datasets": [
     {
@@ -1303,10 +1303,13 @@
       },
       "characters": {
         "route": "/atlas/personajes/",
-        "status": "pending",
+        "status": "approved-scoped",
         "scope_record": "v0.12.2-characters-scope.json",
         "scope_sha256": "f14ff88c5809aade4927bb50e1c0164fd79e7e44188991428f4581c5d96b23a9",
-        "proposal_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2"
+        "proposal_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2",
+        "approval": "v0.12.2-characters-approval.json",
+        "approval_sha256": "da333d7251f0eb3d7e92f575aedc14cc37b799072f5a0a9b88261b1b1bc49586",
+        "decision": "S73-20261230-CHARACTERS-02"
       }
     }
   }
