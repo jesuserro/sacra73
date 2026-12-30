@@ -120,6 +120,9 @@ class Page(HTMLParser):
         self.torres_page = torres_page
         self.ids = set()
         self.links = []
+        self.navigation = {}
+        self.nav_links = None
+        self.original_links = []
         self.scripts = []
         self.units = []
         self.index_targets = {}
@@ -173,6 +176,10 @@ class Page(HTMLParser):
                 self.icons.append(attrs)
             else:
                 assert attrs.get('rel') == 'stylesheet'
+        if 'data-passage' in attrs or 'data-related' in attrs:
+            key = attrs.get('data-passage') or attrs['data-related']
+            assert tag == 'details' and key not in self.navigation
+            self.nav_links = self.navigation[key] = []
         if 'data-s73-download' in attrs:
             assert tag == 'a' and set(attrs) == {'href', 'data-s73-download'}, attrs
             self.downloads.append((attrs['data-s73-download'], attrs['href']))
@@ -181,6 +188,10 @@ class Page(HTMLParser):
                 download = attrs[key].startswith(RELEASES) and attrs[key].removeprefix(RELEASES) in DOWNLOADS.values()
                 if not download:
                     self.links.append(attrs[key])
+                    if self.nav_links is not None:
+                        self.nav_links.append(attrs[key])
+                    else:
+                        self.original_links.append(attrs[key])
                 assert not urlsplit(attrs[key]).netloc or (tag == 'a' and (attrs[key] in EXTERNAL or attrs[key] in self.places_external or download or (
                     self.atlas_page and attrs[key] in ATLAS_EXTERNAL) or (
                     self.connections_page and attrs[key] in CONNECTIONS_EXTERNAL) or (
@@ -213,6 +224,8 @@ class Page(HTMLParser):
             self.capture = 'kind'
 
     def handle_endtag(self, tag):
+        if tag == 'details':
+            self.nav_links = None
         if tag in {'small', 'span', 'a', 'p'}:
             self.capture = None
         if tag == 'data':
@@ -318,7 +331,9 @@ class ConnectionPage(HTMLParser):
         if 'data-connection' in attrs:
             self.row = {'attrs': attrs, 'links': [], 'evidence': {}, 'text': ''}
             self.groups[-1]['rows'].append(self.row)
-        if tag == 'a' and self.row is not None:
+        if tag == 'a' and 'data-event' in attrs:
+            self.row['event'] = attrs['href']
+        elif tag == 'a' and self.row is not None:
             self.row['links'].append((attrs['data-endpoint'], attrs['href']))
         elif tag == 'a' and self.groups and self.field != 'closed':
             self.groups[-1]['links'].append(attrs['href'])
@@ -345,6 +360,9 @@ class ConnectionPage(HTMLParser):
 
 
 def check_connections(path, books, locators, catalogue):
+    event_links = {row['connection']: '/atlas/acontecimientos/#' + event['id']
+                   for event in pinned('S73_PUBLIC_EVENTS')['events']
+                   for row in event['passages'] if 'connection' in row}
     page = ConnectionPage(path)
     specs = [('MAT', 24, 23, 'v0.5.0', '20261218', '01'),
              ('MRK', 25, 20, 'v0.5.3', '20261218', '02'),
@@ -399,6 +417,10 @@ def check_connections(path, books, locators, catalogue):
                 if start != end:
                     links.append((side + '-end', f'/read/webc/{canonical.lower()}/#{end}'))
             assert rendered['links'] == links
+            assert rendered.get('event') == event_links.get(row['id'])
+            if row['target']:
+                labels = ('cita a', 'citado por') if row['relation'] == 'explicit-quotation' else ('hace referencia a', 'mencionado por')
+                assert all(label in rendered['text'] for label in labels)
             counts.update([row['relation'], row['resolution'], row['confidence'] or 'unknown'])
     assert len(seen) == 113
     assert counts == {'explicit-quotation': 80, 'explicit-reference': 33, 'mapped': 97,
@@ -642,6 +664,44 @@ def check_text_similarity(path, canon, catalogue, torres_books, numbered):
         print(f'Textual {edition}: 5329 raw-corpus scores (absolute tolerance 2e-14), 73 diagonals, 2701 explanations (rankings, counts, contributions and remainder), sources and canonical links verified')
 
 
+def check_navigation(pages):
+    projection = pinned('S73_PUBLIC_RELATIONS')
+    expected = defaultdict(lambda: defaultdict(set))
+    routes = {'person': 'personajes', 'event': 'acontecimientos', 'place': 'lugares'}
+    editions = {'es-torres-amat-1884': 'torres', 'webc': 'webc'}
+
+    def reader(edition, locator):
+        native = locator.split('.')[0]
+        code = {'DAG': 'DAN', 'ESG': 'EST'}.get(native, native)
+        return f'/read/{editions[edition]}/{code.lower()}/'
+
+    references = defaultdict(list)
+    for kind, entity, position, edition, first, last, span in projection['ranges']:
+        url = reader(edition, first)
+        order = [unit['locator'] for unit in pages[url].units if unit['class'] == 'verse']
+        assert span == order[order.index(first):order.index(last)+1]
+        assert all(locator.split('.')[:2] == first.split('.')[:2] for locator in span)
+        href = f'/atlas/{routes[kind]}/#{entity}'
+        for locator in span:
+            expected[url][locator].add(href)
+        references[entity, position].append(url + '#' + first)
+        if last != first:
+            references[entity, position].append(url + '#' + last)
+    for kind, entity, position, target, role in projection['roles']:
+        route = '/atlas/acontecimientos/' if kind == 'place-event' else '/atlas/personajes/'
+        origin = routes['place' if kind == 'place-event' else kind]
+        expected[route][target].add(f'/atlas/{origin}/#{entity}')
+        expected[route][target].update(references[entity, position])
+    for connection, source, target, relation, confidence in projection['links']:
+        for locator in source + (target or []):
+            expected[reader('webc', locator)][locator].add('/atlas/conexiones/#' + connection)
+    for url, page in pages.items():
+        assert {k: set(v) for k, v in page.navigation.items()} == expected[url], url
+        if url.startswith('/read/'):
+            assert all(len(links) == len(set(links)) for links in page.navigation.values())
+    print('Navigation: 286 native ranges, 51 roles and 113 directed citations verified.')
+
+
 def check_places(pages, root):
     route = '/atlas/lugares/'
     assert [url for url, page in pages.items() if route in page.links] == ['/atlas/']
@@ -738,7 +798,7 @@ def check_events(pages, root):
             if 'connection' in row:
                 expected.append('/atlas/conexiones/#' + row['connection'])
     assert re.findall(r'data-relation="([^"]+)"', html) == kinds and len(kinds) == 30
-    assert [link for link in page.links if link.startswith(('/read/', '/atlas/personajes/#', '/atlas/conexiones/#'))] == expected
+    assert [link for link in page.original_links if link.startswith(('/read/', '/atlas/personajes/#', '/atlas/conexiones/#'))] == expected
     assert [sum(link.startswith(prefix) for link in expected) for prefix in ('/read/', '/atlas/personajes/', '/atlas/conexiones/')] == [114, 37, 3]
     print('Event Atlas: 14 events, 30 rows, 114 reader links, 37 character links and three connections verified.')
 
@@ -778,7 +838,7 @@ def check_characters(pages, root):
                 span = [units[f'{prefix}.{n}'] for n in range(int(start), int(last.split('.')[-1]) + 1)]
                 if ref['alias']:
                     assert ref['alias'] in html and ref['alias'] in re.findall(r'\w+(?:-\w+)*', ' '.join(span))
-    assert [link for link in page.links if link.startswith('/read/')] == expected
+    assert [link for link in page.original_links if link.startswith('/read/')] == expected
     assert html.count('data-relation=') == 95 and len(expected) == 342
     print('Character Atlas: 18 profiles, 95 passages, 190 native ranges and 342 reader links verified.')
 
@@ -916,6 +976,7 @@ def main():
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
     assert pages['/atlas/'].links.count('/atlas/conexiones/') == 1
     assert all('/atlas/conexiones/' not in page.links for url, page in pages.items() if url != '/atlas/')
+    check_navigation(pages)
     check_characters(pages, root)
     check_events(pages, root)
     check_places(pages, root)

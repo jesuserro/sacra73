@@ -1,4 +1,5 @@
 ---
+import { eventLinks } from './public-relations';
 import Study from './layouts/Study.astro';
 import { connections, connectionTotals as totals } from './public-connections';
 ---
@@ -19,15 +20,16 @@ import { connections, connectionTotals as totals } from './public-connections';
     <ol class="connections-list">
       {group.rows.map(row => <li id={row.id} data-connection={row.id} data-relation={row.relation} data-resolution={row.resolution} data-confidence={row.confidence ?? 'unresolved'}>
         <p><strong>{row.relation === 'explicit-quotation' ? 'Cita explícita' : 'Referencia explícita'}</strong> · {row.resolution === 'mapped' ? 'Destino identificado' : 'Sin resolver'} · Confianza {row.confidence === 'high' ? 'alta' : row.confidence === 'medium' ? 'media' : 'sin determinar'}</p>
-        <div class="connection-passage"><strong>Origen</strong> {row.source.label}
+        <div class="connection-passage"><strong>Origen{row.target && (row.relation === 'explicit-quotation' ? ' · cita a' : ' · hace referencia a')}</strong> {row.source.label}
           <a data-endpoint="source-start" href={row.source.href + '#' + row.source.first}>WEBC (EN) · inicio</a>
           {row.source.first !== row.source.last && <a data-endpoint="source-end" href={row.source.href + '#' + row.source.last}>WEBC (EN) · fin</a>}
         </div>
-        <div class="connection-passage"><strong>→ Destino</strong> {row.target ? <>
+        <div class="connection-passage"><strong>→ Destino{row.target && (row.relation === 'explicit-quotation' ? ' · citado por' : ' · mencionado por')}</strong> {row.target ? <>
           {row.target.label}
           <a data-endpoint="target-start" href={row.target.href + '#' + row.target.first}>WEBC (EN) · inicio</a>
           {row.target.first !== row.target.last && <a data-endpoint="target-end" href={row.target.href + '#' + row.target.last}>WEBC (EN) · fin</a>}
         </> : <>Sin destino único{row.namedBook ? ` · Libro mencionado: ${row.namedBook}` : ''}</>}</div>
+        {eventLinks.has(row.id) && <p>Acontecimiento · <a data-event href={eventLinks.get(row.id)!.href}>{eventLinks.get(row.id)!.label}</a></p>}
         <details>
           <summary>Evidencia editorial original (inglés)</summary>
           <dl>

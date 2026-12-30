@@ -31,7 +31,7 @@ function passage(value: Passage) {
       JSON.stringify(complete) !== JSON.stringify(value.native_locators)) {
     throw new Error('Invalid published connection range.');
   }
-  return { code, first, last, label: `${name(code)} · ${first}${first === last ? '' : '–' + last}`,
+  return { code, first, last, locators: complete, label: `${name(code)} · ${first}${first === last ? '' : '–' + last}`,
     href: bookUrl('webc', code) };
 }
 export const connections = sources.map(group => {

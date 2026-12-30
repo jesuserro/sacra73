@@ -174,12 +174,15 @@ export S73_PUBLIC_PLACES="$S73_PUBLIC_DIR/places.json"
 export S73_PUBLIC_EVENTS="$S73_PUBLIC_DIR/events.json"
 export S73_PUBLIC_CHARACTERS="$S73_PUBLIC_DIR/characters.json"
 export S73_PUBLIC_CONNECTIONS_ACT="$S73_PUBLIC_DIR/acts-connections.json"
+export S73_PUBLIC_RELATIONS="$S73_PUBLIC_DIR/relations.json"
 export S73_TEST_SITE=/path/outside/repo/public-site
 npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build -- --outDir "$S73_TEST_SITE"
-npm test
+python3 test/verify_public.py
 node test/public-profile.mjs
 ```
+
+Generate the private relations input using the [schema 8 procedure](../releases/v0.13.0.md). The public build checks its SHA-256 and matches native ranges, roles and directed citations against the approved inputs. Keep the file outside the site. Run `node test/relations-browser.mjs` with the same local server and Playwright variables as the public browser check.
 
 For candidate identity, set both preview variables before the build and test.
 Generate the output checksum manifest beside the site directory, so it covers

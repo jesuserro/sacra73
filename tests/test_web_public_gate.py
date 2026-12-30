@@ -36,6 +36,8 @@ PUBLISHED = {
     "src/places-page.astro",
     "src/places.ts",
     "src/public-places.ts",
+    "src/public-relations.ts",
+    "src/components/Related.astro",
     "src/events-page.astro",
     "src/events.ts",
     "src/public-events.ts",
@@ -119,6 +121,7 @@ PUBLISHED = {
     "test/places.mjs",
     "test/events.mjs",
     "test/public-profile.mjs",
+    "test/relations-browser.mjs",
     "test/verify_indexes.py",
 }
 # The exact private inputs of the validated study build. Never relax these.
@@ -355,6 +358,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
         "S73_PUBLIC_CHARACTERS",
         "S73_PUBLIC_EVENTS",
         "S73_PUBLIC_PLACES",
+        "S73_PUBLIC_RELATIONS",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
@@ -498,6 +502,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_CHARACTERS",
         "S73_PUBLIC_EVENTS",
         "S73_PUBLIC_PLACES",
+        "S73_PUBLIC_RELATIONS",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
     assert profile["pages"] == 159
@@ -1343,8 +1348,6 @@ def test_v0125_postgis_infra_release() -> None:
         release.pop(key)
         previous.pop(key)
     assert release == previous
-    package = json.loads((ROOT / "web/package.json").read_bytes())
-    assert package["version"] == "0.12.4"
 
 
 def test_v0126_corpus_storage_release() -> None:
@@ -1363,8 +1366,6 @@ def test_v0126_corpus_storage_release() -> None:
         release.pop(key)
         previous.pop(key)
     assert release == previous
-    package = json.loads((ROOT / "web/package.json").read_bytes())
-    assert package["version"] == "0.12.4"
 
 
 def test_v0127_atlas_storage_release() -> None:
@@ -1383,5 +1384,3 @@ def test_v0127_atlas_storage_release() -> None:
         release.pop(key)
         previous.pop(key)
     assert release == previous
-    package = json.loads((ROOT / "web/package.json").read_bytes())
-    assert package["version"] == "0.12.4"

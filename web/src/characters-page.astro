@@ -1,4 +1,5 @@
 ---
+import Related from './components/Related.astro';
 import Study from './layouts/Study.astro';
 import { characters } from './public-characters';
 const labels: Record<string, string> = {
@@ -27,6 +28,7 @@ const groups = [
           </>}
           <p>Torres Amat · {[...person.aliases.get('es-torres-amat-1884')!].join(', ')}<br/>
             WEBC · <span lang="en">{[...person.aliases.get('webc')!].join(', ')}</span></p>
+          <Related id={person.id} />
           <details>
             <summary>Pasajes de {person.name}</summary>
             <ol class="connections-list">

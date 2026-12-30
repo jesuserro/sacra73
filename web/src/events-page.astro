@@ -1,4 +1,5 @@
 ---
+import Related from './components/Related.astro';
 import Study from './layouts/Study.astro';
 import { groups } from './public-events';
 
@@ -26,6 +27,7 @@ const labels: Record<string, string> = {
         <h3 id={event.id + '-title'}><a href={'#' + event.id}>{event.title}</a></h3>
         <p>Sin fecha determinada</p>
         <p>{event.summary}</p>
+        <Related id={event.id} />
         <ol class="connections-list">
           {event.passages.map(row => <li data-relation={row.kind}>
             <p><strong>{labels[row.kind]}</strong> · {row.description}</p>
