@@ -2,6 +2,8 @@
 import AtlasCrumb from './components/AtlasCrumb.astro';
 import Study from './layouts/Study.astro';
 import { atlasFicha } from './atlas-href';
+import { era, place, yearsLabel } from './chronology';
+import { dated, of, timeline, titles, undated } from './public-chronology';
 import { groups } from './public-events';
 ---
 <Study title="Acontecimientos bíblicos">
@@ -11,9 +13,32 @@ import { groups } from './public-events';
     { label: 'Acontecimientos' },
   ]} />
   <h1>Acontecimientos bíblicos</h1>
-  <p class="intro">Catorce acontecimientos en el orden de presentación bíblica. Los relatos paralelos cuentan el mismo episodio desde otro Evangelio. Las relecturas, comparaciones y citas muestran cómo otro pasaje lo recuerda o interpreta.</p>
-  <p>Secuencia de acontecimientos según los relatos bíblicos. No es una cronología fechada.</p>
-  <p>14 acontecimientos con fecha indeterminada</p>
+  <p class="intro">Catorce acontecimientos, con las fechas que se han propuesto y en el orden de presentación bíblica. Los relatos paralelos cuentan el mismo episodio desde otro Evangelio. Las relecturas, comparaciones y citas muestran cómo otro pasaje lo recuerda o interpreta.</p>
+  <p>{dated} acontecimientos con alguna fecha propuesta · {undated.length} acontecimientos con fecha indeterminada</p>
+  <section class="section" aria-labelledby="cronologia">
+    <h2 id="cronologia">Cronología fechada</h2>
+    <p>Fechas propuestas por fuentes concretas. Ninguna es definitiva y las alternativas no se promedian. Un intervalo expresa incertidumbre sobre el año, no la duración del acontecimiento. Cada tramo tiene su propia escala.</p>
+    {timeline.map((segment, index) => <section aria-labelledby={'tramo-' + (index + 1)}>
+      <h3 id={'tramo-' + (index + 1)}>{yearsLabel([segment.min, segment.max])}</h3>
+      <p class="atlas-chrono-scale"><span>{era(segment.min)}</span><span>{era(segment.max)}</span></p>
+      <ol class="atlas-chrono">
+        {segment.rows.map(row => {
+          const bar = place(segment, row.years);
+          return <li data-event={row.event_id} data-years={row.years.join(' ')}>
+            <p><strong>{yearsLabel(row.years)}</strong> · <a href={atlasFicha('event', row.event_id) + '#cronologia'}>{titles.get(row.event_id)}</a></p>
+            <span class="atlas-chrono-track" aria-hidden="true"><span style={`left:${bar.left}%;width:${bar.width}%`}></span></span>
+            <p class="atlas-chrono-source">{row.kind} · {row.attribution}</p>
+          </li>;
+        })}
+      </ol>
+    </section>)}
+  </section>
+  <section class="section" aria-labelledby="sin-fecha">
+    <h2 id="sin-fecha">Acontecimientos sin fecha</h2>
+    <p>Las fuentes revisadas no permiten fijarles un año.</p>
+    <ul>{undated.map(event => <li><a href={'#' + event.id}>{event.title}</a></li>)}</ul>
+  </section>
+  <p>Secuencia de acontecimientos según los relatos bíblicos, en su orden de presentación.</p>
   <details class="atlas-jump">
     <summary>Ir a un acontecimiento</summary>
     <nav aria-label="Acontecimientos">
@@ -26,7 +51,8 @@ import { groups } from './public-events';
     <ol class="atlas-timeline">
       {group.events.map(event => <li class="atlas-card" id={event.id} aria-labelledby={event.id + '-title'}>
         <h3 id={event.id + '-title'}><a href={atlasFicha('event', event.id)}>{event.title}</a></h3>
-        <p>Sin fecha determinada</p>
+        {of(event.id).length === 0 ? <p>Sin fecha determinada</p>
+          : <p>Fechas propuestas, no definitivas: {[...new Set(of(event.id).map(row => yearsLabel(row.years)))].join('; ')}</p>}
       </li>)}
     </ol>
   </section>)}

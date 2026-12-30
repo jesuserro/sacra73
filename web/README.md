@@ -183,7 +183,7 @@ python3 test/verify_public.py
 node test/public-profile.mjs
 ```
 
-Generate the private relations input using the [schema 8 procedure](../releases/v0.13.0.md). The public build checks its SHA-256 and matches native ranges, roles and directed citations against the approved inputs. Keep the file outside the site. v0.13.1 adds individual fichas under the three Atlas landings; see [the candidate notes](../releases/v0.13.1.md). v0.13.2 also reads the private geography projection produced by `sacra73.geography`; see [its notes](../releases/v0.13.2.md). Run `node test/relations-browser.mjs` with the same local server and Playwright variables as the public browser check.
+Generate the private relations input using the [schema 8 procedure](../releases/v0.13.0.md). The public build checks its SHA-256 and matches native ranges, roles and directed citations against the approved inputs. Keep the file outside the site. v0.13.1 adds individual fichas under the three Atlas landings; see [the candidate notes](../releases/v0.13.1.md). v0.13.2 also reads the private geography projection produced by `sacra73.geography`; see [its notes](../releases/v0.13.2.md). v0.13.3 reads the private chronology projection produced by `sacra73.chronology` as `S73_PUBLIC_CHRONOLOGY`; see [its notes](../releases/v0.13.3.md). Run `node test/relations-browser.mjs` with the same local server and Playwright variables as the public browser check.
 
 For candidate identity, set both preview variables before the build and test.
 Generate the output checksum manifest beside the site directory, so it covers

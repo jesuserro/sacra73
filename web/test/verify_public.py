@@ -12,6 +12,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from decimal import ROUND_HALF_EVEN, Decimal
 from fractions import Fraction
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -116,6 +117,8 @@ class Page(HTMLParser):
             self.places_external.update(place['location']['uri'] for place in pinned('S73_PUBLIC_PLACES')['places'] if place['location'])
             self.places_external.add(GEO_SCOPE['rights']['terms'])
             self.places_external.update(row['uri'] for row in pinned('S73_PUBLIC_GEOGRAPHY')['observations'])
+        if 'atlas' in path.parts and 'acontecimientos' in path.parts:
+            self.places_external = {row['uri'] for row in pinned('S73_PUBLIC_CHRONOLOGY')['assertions']}
         self.lexical_page = lexical_page
         self.textual_page = textual_page
         self.atlas_page = atlas_page
@@ -852,12 +855,23 @@ def check_events(pages, root):
     assert proposal['sources'] == {'webc': PROFILE['sha256']['S73_PUBLIC_WEBC'],
                                    'es-torres-amat-1884': PROFILE['sha256']['S73_PUBLIC_TORRES']}
     assert proposal['characters_sha256'] == PROFILE['sha256']['S73_PUBLIC_CHARACTERS']
-    assert len(events) == 14 and html.count("Sin fecha determinada") == 14
-    assert '14 acontecimientos con fecha indeterminada' in html
+    chronology = pinned('S73_PUBLIC_CHRONOLOGY')['assertions']
+    dates = defaultdict(list)
+    for row in chronology:
+        dates[row['event_id']].append(row)
+    assert len(events) == 14 and (len(chronology), len(dates)) == (10, 6)
+    assert html.count("Sin fecha determinada") == 14 - len(dates)
+    assert f'{len(dates)} acontecimientos con alguna fecha propuesta' in html
+    assert f'{14 - len(dates)} acontecimientos con fecha indeterminada' in html
+    drawn = re.findall(r'<li data-event="([^"]+)" data-years="(-?\d+) (-?\d+)"', html)
+    assert drawn == [(r['event_id'], str(r['years'][0]), str(r['years'][1]))
+                     for r in sorted(chronology, key=lambda r: tuple(r['years']))]
+    assert re.findall(r'<h3 id="tramo-\d">([^<]+)</h3>', html) == ['1300–1201 a.C.', '7 a.C.–34 d.C.']
+    assert not re.search(r'\b0 (a|d)\.C\.', html)
     assert 'Secuencia de acontecimientos según los relatos bíblicos' in html
     assert 'calendario' not in html.lower()
     assert re.findall(r'<(?:li|article) class="atlas-card" id="([^"]+)"', html) == [e['id'] for e in events]
-    assert re.findall(r'<h2 id="([^"]+)"', html) == ['fundamentos', 'vida-de-cristo', 'iglesia-apostolica']
+    assert re.findall(r'<h2 id="([^"]+)"', html) == ['cronologia', 'sin-fecha', 'fundamentos', 'vida-de-cristo', 'iglesia-apostolica']
     kinds = []
     reader_links = person_links = connections = 0
     for event in events:
@@ -866,7 +880,21 @@ def check_events(pages, root):
         ficha_html = (root / f'atlas/acontecimientos/{event["id"]}/index.html').read_text()
         ficha = pages[route + event['id'] + '/']
         assert event['title'] in ficha_html and event['summary'] in ficha_html
-        assert 'Sin fecha determinada' in ficha_html
+        own = dates.get(event['id'], [])
+        assert ('Sin fecha determinada' in ficha_html) == (not own)
+        assert ('Fecha no definitiva' in ficha_html) == bool(own)
+        assert re.findall(r'<li data-years="(-?\d+) (-?\d+)"', ficha_html) == [
+            (str(r['years'][0]), str(r['years'][1])) for r in own]
+        assert 'undefined' not in ficha_html
+        if own:
+            stated = ' · '.join(
+                ('WEBC ' if ref['edition'] == 'webc' else 'Torres Amat ') + ref['first']
+                + ('' if ref['first'] == ref['last'] else '–' + ref['last'])
+                for ref in event['passages'][0]['references'])
+            assert f'<a href="#relato">{stated}</a>' in ficha_html
+        for row in own:
+            assert f'href="{row["uri"]}"' in ficha_html
+            assert all(row[key] in unescape(ficha_html) for key in ('attribution', 'note', 'locator'))
         expected = []
         for row in event['passages']:
             kinds.append(row['kind'])

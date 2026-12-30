@@ -1,0 +1,265 @@
+{
+  "schema": "s73.chronology-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "02f07669514a7bc0c428abd3321ac860466c589932a68469ce3076aa64317f57",
+  "projection_sha256": "9edf5e8e27b37b87eeb24f9fe8ba46cc179a18bcaf96163536640f0cf008791b",
+  "events_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644",
+  "rights": {
+    "years": "Factual numerical assertions attributed to each source.",
+    "notes": "Original Spanish explanations by Sacra73, CC-BY-4.0.",
+    "sources": "Links and locators only. No source text is copied or published and no licence over the cited works is claimed. Retrieval copies stay private."
+  },
+  "conventions": {
+    "axis": "astronomical_gregorian: year 0 is 1 BC, -1 is 2 BC.",
+    "precision": "Year only. No month, day or Julian-to-Gregorian day conversion.",
+    "alternatives": "One row per proposal; never averaged."
+  },
+  "sources": [
+    {
+      "source_id": "catholic-encyclopedia",
+      "source_version": "maas-1910-life-of-jesus",
+      "uri": "https://www.newadvent.org/cathen/08377a.htm",
+      "authors": "Anthony Maas",
+      "title": "Chronology of the Life of Jesus Christ (The Catholic Encyclopedia, vol. 8)",
+      "year": 1910,
+      "retrieved": "2026-12-30",
+      "sha256": "4e981c0a87beb55199f3df68f196af67eadcc1c6c44b14be113e9ca5f6d04335"
+    },
+    {
+      "source_id": "catholic-encyclopedia",
+      "source_version": "keating-1908-christianity",
+      "uri": "https://www.newadvent.org/cathen/03712a.htm",
+      "authors": "Joseph Keating",
+      "title": "Christianity (The Catholic Encyclopedia, vol. 3)",
+      "year": 1908,
+      "retrieved": "2026-12-30",
+      "sha256": "3674f9ac5125109c46a6786ce59cc29e9bd90594b4600011486a74e80b3659d3"
+    },
+    {
+      "source_id": "usccb-nabre-introductions",
+      "source_version": "genesis-2026-12-30",
+      "uri": "https://bible.usccb.org/bible/genesis/0",
+      "authors": "United States Conference of Catholic Bishops",
+      "title": "The Book of Genesis (introducción)",
+      "year": null,
+      "retrieved": "2026-12-30",
+      "sha256": "b8a9adeb7bea5309682eea8c60afbb541d3e42976f2ad422ed556b450fbff88e"
+    },
+    {
+      "source_id": "tyndale-bulletin",
+      "source_version": "humphreys-waddington-1992-43-2",
+      "uri": "https://www.tyndalebulletin.org/article/30487",
+      "authors": "Colin J. Humphreys y W. G. Waddington",
+      "title": "The Jewish Calendar, a Lunar Eclipse and the Date of Christ's Crucifixion (Tyndale Bulletin 43.2)",
+      "year": 1992,
+      "retrieved": "2026-12-30",
+      "sha256": "dd37faace3b486f6e8d784dda7f55732e8a24b00334ff856f6b5a0a30e5b9bb2"
+    },
+    {
+      "source_id": "new-testament-studies",
+      "source_version": "bond-2013-59-4",
+      "uri": "https://www.cambridge.org/core/journals/new-testament-studies/article/dating-the-death-of-jesus-memory-and-the-religious-imagination/0458FC0CA55BEF810BCC411AC2765860",
+      "authors": "Helen K. Bond",
+      "title": "Dating the Death of Jesus: Memory and the Religious Imagination (New Testament Studies 59.4)",
+      "year": 2013,
+      "retrieved": "2026-12-30",
+      "sha256": "2252ea105802a7aa33e52bc0182a5183406d3afd5113b598ea5d91f84ff62a23"
+    }
+  ],
+  "assertions": [
+    {
+      "event_id": "pascua-de-egipto",
+      "source_id": "usccb-nabre-introductions",
+      "source_version": "genesis-2026-12-30",
+      "locator": "Génesis, introducción: Genesis 11–50",
+      "axis": "astronomical_gregorian",
+      "years": [
+        -1299,
+        -1200
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Inferencia contextual",
+      "attribution": "Introducción al Génesis de la USCCB",
+      "note": "La introducción sitúa en general el éxodo en el siglo XIII a.C. Sacra73 aplica ese marco a este episodio del mismo relato; la fuente no lo fecha por separado."
+    },
+    {
+      "event_id": "cruce-del-mar",
+      "source_id": "usccb-nabre-introductions",
+      "source_version": "genesis-2026-12-30",
+      "locator": "Génesis, introducción: Genesis 11–50",
+      "axis": "astronomical_gregorian",
+      "years": [
+        -1299,
+        -1200
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Inferencia contextual",
+      "attribution": "Introducción al Génesis de la USCCB",
+      "note": "La introducción sitúa en general el éxodo en el siglo XIII a.C. Sacra73 aplica ese marco a este episodio del mismo relato; la fuente no lo fecha por separado."
+    },
+    {
+      "event_id": "nacimiento",
+      "source_id": "catholic-encyclopedia",
+      "source_version": "maas-1910-life-of-jesus",
+      "locator": "The year of the birth of Christ",
+      "axis": "astronomical_gregorian",
+      "years": [
+        -6,
+        -4
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Hipótesis de autor",
+      "attribution": "A. Maas, 1910",
+      "note": "Propone los años 747–749 desde la fundación de Roma, con 754 = 1 d.C., a partir de la muerte de Herodes. Es su reconstrucción, no doctrina de la Iglesia."
+    },
+    {
+      "event_id": "nacimiento",
+      "source_id": "tyndale-bulletin",
+      "source_version": "humphreys-waddington-1992-43-2",
+      "locator": "§ XI y tabla 4",
+      "axis": "astronomical_gregorian",
+      "years": [
+        -4,
+        -4
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Hipótesis de autor",
+      "attribution": "Humphreys y Waddington, 1992",
+      "note": "Proponen la primavera del 5 a.C. y la relacionan con el cometa estudiado en un artículo anterior."
+    },
+    {
+      "event_id": "bautismo",
+      "source_id": "tyndale-bulletin",
+      "source_version": "humphreys-waddington-1992-43-2",
+      "locator": "§ XI y tabla 4",
+      "axis": "astronomical_gregorian",
+      "years": [
+        29,
+        29
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Hipótesis de autor",
+      "attribution": "Humphreys y Waddington, 1992",
+      "note": "Proponen como más probable el otoño del 29 d.C., con interrogante en su tabla, a partir de Lucas 3."
+    },
+    {
+      "event_id": "crucifixion",
+      "source_id": "catholic-encyclopedia",
+      "source_version": "maas-1910-life-of-jesus",
+      "locator": "The year of the death of Christ",
+      "axis": "astronomical_gregorian",
+      "years": [
+        29,
+        29
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Tradición recogida",
+      "attribution": "Tradición patrística expuesta por A. Maas, 1910",
+      "note": "La enciclopedia recoge testimonios patrísticos que apuntan al año 29 d.C."
+    },
+    {
+      "event_id": "crucifixion",
+      "source_id": "new-testament-studies",
+      "source_version": "bond-2013-59-4",
+      "locator": "Conclusion",
+      "axis": "astronomical_gregorian",
+      "years": [
+        29,
+        34
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Intervalo prudente",
+      "attribution": "Helen K. Bond, 2013",
+      "note": "Concluye que la fecha exacta ya no puede recuperarse: Jesús murió hacia una Pascua entre los años 29 y 34 d.C."
+    },
+    {
+      "event_id": "crucifixion",
+      "source_id": "new-testament-studies",
+      "source_version": "bond-2013-59-4",
+      "locator": "Why 7 April 30 CE?",
+      "axis": "astronomical_gregorian",
+      "years": [
+        30,
+        30
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Hipótesis extendida",
+      "attribution": "Preferencia de muchos estudiosos, descrita por H. K. Bond, 2013",
+      "note": "Bond describe el año 30 d.C. como la opción muy extendida y la discute; no la da por demostrada."
+    },
+    {
+      "event_id": "crucifixion",
+      "source_id": "tyndale-bulletin",
+      "source_version": "humphreys-waddington-1992-43-2",
+      "locator": "Conclusions",
+      "axis": "astronomical_gregorian",
+      "years": [
+        33,
+        33
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Hipótesis de autor",
+      "attribution": "Humphreys y Waddington, 1992",
+      "note": "Proponen el año 33 d.C. por cálculo del calendario judío y un eclipse lunar. Otros autores no aceptan ese método como decisivo."
+    },
+    {
+      "event_id": "pentecostes",
+      "source_id": "catholic-encyclopedia",
+      "source_version": "keating-1908-christianity",
+      "locator": "Christianity, introducción",
+      "axis": "astronomical_gregorian",
+      "years": [
+        29,
+        29
+      ],
+      "precision": "year",
+      "certainty": "uncertain",
+      "kind": "Cronología convencional citada",
+      "attribution": "J. Keating, 1908",
+      "note": "El artículo da el año 29 d.C. según la cronología que entonces consideraba aceptada."
+    }
+  ],
+  "undated": [
+    {
+      "event_id": "creacion",
+      "reason": "No direct calendar, geological or cosmic age is assigned to the biblical creation account."
+    },
+    {
+      "event_id": "diluvio",
+      "reason": "No reliable direct evidence; genealogies are not computed."
+    },
+    {
+      "event_id": "sacrificio-de-isaac",
+      "reason": "The reviewed introduction gives only a broad patriarchal frame, not this episode."
+    },
+    {
+      "event_id": "serpiente-de-bronce",
+      "reason": "No reviewed source dates this wilderness episode."
+    },
+    {
+      "event_id": "jonas-y-el-pez",
+      "reason": "No reviewed source dates the narrative episode."
+    },
+    {
+      "event_id": "anunciacion",
+      "reason": "Deriving a year from the nativity proposals would add unsourced certainty."
+    },
+    {
+      "event_id": "transfiguracion",
+      "reason": "No reviewed source gives a year for this episode."
+    },
+    {
+      "event_id": "resurreccion",
+      "reason": "No reviewed source states a separate dated hypothesis; the narrative order is already recorded."
+    }
+  ]
+}

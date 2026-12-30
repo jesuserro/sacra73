@@ -4,6 +4,8 @@ import AtlasRefs from './components/AtlasRefs.astro';
 import Related from './components/Related.astro';
 import Study from './layouts/Study.astro';
 import { atlasFicha, atlasLandings } from './atlas-href';
+import { yearsLabel } from './chronology';
+import { of } from './public-chronology';
 import { groups } from './public-events';
 
 const labels: Record<string, string> = {
@@ -15,6 +17,10 @@ export function getStaticPaths() {
 }
 
 const { event } = Astro.props;
+const dates = of(event.id);
+const native = event.passages[0].references
+  .map(({ edition, native: { first, last } }) => edition + ' ' + first + (first === last ? '' : '–' + last))
+  .join(' · ');
 ---
 <Study title={event.title}>
   <AtlasCrumb items={[
@@ -26,11 +32,24 @@ const { event } = Astro.props;
   <article class="atlas-ficha" data-atlas-ficha={event.id} data-atlas-kind="event">
     <p class="eyebrow">Acontecimiento</p>
     <h1>{event.title}</h1>
-    <p>Sin fecha determinada</p>
     <p>{event.summary}</p>
+    <section aria-labelledby="cronologia">
+      <h2 id="cronologia">Cronología</h2>
+      {dates.length === 0 ? <p>Sin fecha determinada</p> : <>
+        <p>Fecha no definitiva. {dates.length === 1 ? 'Es una propuesta atribuida.' : 'Son propuestas distintas, cada una con su fuente.'}</p>
+        <ul class="atlas-dates">
+          {dates.map(row => <li data-years={row.years.join(' ')}>
+            <p><strong>{yearsLabel(row.years)}</strong> · {row.kind} · incierta</p>
+            <p>{row.attribution}. {row.note}</p>
+            <p><a href={row.uri} rel="external noreferrer">Consultar la fuente</a> · {row.locator} · consultada el {row.retrieved}</p>
+          </li>)}
+        </ul>
+        <p>Relato que se fecha: <a href="#relato">{native}</a></p>
+      </>}
+    </section>
     <Related id={event.id} />
     <ol class="connections-list">
-      {event.passages.map(row => <li data-relation={row.kind}>
+      {event.passages.map((row, index) => <li id={index === 0 ? 'relato' : undefined} data-relation={row.kind}>
         <p><strong>{labels[row.kind]}</strong> · {row.description}</p>
         <AtlasRefs references={row.references} />
         {row.people.map(person => <p><a href={atlasFicha('person', person.id)}>{person.name}</a> · {person.role}</p>)}

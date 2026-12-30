@@ -38,6 +38,8 @@ PUBLISHED = {
     "src/geography.ts",
     "src/levant-basemap.json",
     "src/public-geography.ts",
+    "src/chronology.ts",
+    "src/public-chronology.ts",
     "src/atlas-person-page.astro",
     "src/atlas-event-page.astro",
     "src/atlas-place-page.astro",
@@ -371,6 +373,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
         "S73_PUBLIC_PLACES",
         "S73_PUBLIC_RELATIONS",
         "S73_PUBLIC_GEOGRAPHY",
+        "S73_PUBLIC_CHRONOLOGY",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
@@ -516,6 +519,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_PLACES",
         "S73_PUBLIC_RELATIONS",
         "S73_PUBLIC_GEOGRAPHY",
+        "S73_PUBLIC_CHRONOLOGY",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
     assert profile["pages"] == 203
