@@ -1226,3 +1226,11 @@ def test_v0123_events_scope() -> None:
     assert rights["route"] == events["route"]
     assert rights["format"] == scope["web"]["format"]
     assert rights["terms"] == scope["proposed_terms"]
+    assert approval["characters_sha256"] == scope["characters_sha256"]
+    assert approval["connections"] == scope["connections"]
+    for source in approval["source_rights"]:
+        record = (releases / source["record"]).read_bytes()
+        assert hashlib.sha256(record).hexdigest() == source["record_sha256"]
+    assert {r["input_sha256"] for r in approval["source_rights"]} == {
+        record["sha256"] for record in scope["sources"].values()
+    }

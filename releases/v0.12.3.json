@@ -1,7 +1,7 @@
 {
   "software_version": "0.12.3",
   "database_schema_version": 4,
-  "release_kind": "Selected biblical events Atlas candidate pending independent editorial review and scoped rights decision",
+  "release_kind": "Selected biblical events Atlas, independently reviewed and scoped static HTML approved",
   "dataset_changes": "14 selected events in three groups, 30 passage rows, 60 native ranges, 114 reader links, 37 character links and three links to existing connections. Static HTML only. Dataset export denied.",
   "datasets": [
     {
@@ -1313,10 +1313,13 @@
       },
       "events": {
         "route": "/atlas/acontecimientos/",
-        "status": "pending",
+        "status": "approved-scoped",
         "scope_record": "v0.12.3-events-scope.json",
         "scope_sha256": "8258bb04dc211367fc7094176b58219b93dd7f9c463838d23eb6e7603b09d356",
-        "proposal_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644"
+        "proposal_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644",
+        "approval": "v0.12.3-events-approval.json",
+        "approval_sha256": "45c6c18fbe9f891bd9578ac51220a9c85fe7ef456f5ba92ae93f3a589f694ad0",
+        "decision": "S73-20261230-EVENTS-01"
       }
     }
   }
