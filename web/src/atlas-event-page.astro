@@ -1,5 +1,6 @@
 ---
 import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasGraph from './components/AtlasGraph.astro';
 import AtlasRefs from './components/AtlasRefs.astro';
 import Related from './components/Related.astro';
 import Study from './layouts/Study.astro';
@@ -47,6 +48,7 @@ const native = event.passages[0].references
         <p>Relato que se fecha: <a href="#relato">{native}</a></p>
       </>}
     </section>
+    <p><a href="#grafo">Grafo de esta ficha</a> · <a href="/atlas/grafo/">Índice del grafo</a></p>
     <Related id={event.id} />
     <ol class="connections-list">
       {event.passages.map((row, index) => <li id={index === 0 ? 'relato' : undefined} data-relation={row.kind}>
@@ -56,6 +58,7 @@ const native = event.passages[0].references
         {row.connection && <a href={'/atlas/conexiones/#' + row.connection}>Ver conexión en WEBC</a>}
       </li>)}
     </ol>
+    <AtlasGraph kind="event" id={event.id} />
   </article>
   <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. Fuentes y atribuciones al pie de página.</p>
 </Study>

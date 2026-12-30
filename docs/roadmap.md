@@ -74,6 +74,7 @@ its artifacts are separate gates.
 | v0.13.1 | [Individual Atlas pages and thematic landings](../releases/v0.13.1.md). 44 static fichas, compact indexes, local map and narrative event sequence. Pending Director review. |
 | v0.13.2 | [Contemporary geography](../releases/v0.13.2.md). Offline Natural Earth basemap, one river course, one lake extent and one summit point. Pending Director review. |
 | v0.13.3 | [Source-backed event chronology](../releases/v0.13.3.md). Ten attributed year assertions for six events; eight stay undated. Pending Director review. |
+| v0.14.0 | [Four-layer Atlas graph](../releases/v0.14.0.md). Static explorer of people, events, places and native passages. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |

@@ -1,5 +1,6 @@
 ---
 import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasGraph from './components/AtlasGraph.astro';
 import AtlasRefs from './components/AtlasRefs.astro';
 import Related from './components/Related.astro';
 import Study from './layouts/Study.astro';
@@ -29,6 +30,7 @@ const { person } = Astro.props;
     {person.id === 'jesus-christ' && <p>De la encarnación a la resurrección, los Evangelios y la primera carta a los Corintios presentan la identidad de Jesús y el testimonio de sus discípulos.</p>}
     <p>Torres Amat · {[...person.aliases.get('es-torres-amat-1884')!].join(', ')}<br/>
       WEBC · <span lang="en">{[...person.aliases.get('webc')!].join(', ')}</span></p>
+    <p><a href="#grafo">Grafo de esta ficha</a> · <a href="/atlas/grafo/">Índice del grafo</a></p>
     <Related id={person.id} />
     <h2>Pasajes de {person.name}</h2>
     <ol class="connections-list">
@@ -38,6 +40,7 @@ const { person } = Astro.props;
         <AtlasRefs references={row.references} />
       </li>)}
     </ol>
+    <AtlasGraph kind="person" id={person.id} />
   </article>
   <p>La selección es parcial. Una relectura vuelve sobre un episodio anterior y una cita recoge palabras de otro texto.</p>
   <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. Fuentes y atribuciones al pie de página.</p>

@@ -1,0 +1,104 @@
+---
+import { graphKindLabel, graphOf, type GraphKind } from '../public-graph';
+
+const { kind, id, preview = false } = Astro.props as { kind: GraphKind; id: string; preview?: boolean };
+const view = graphOf(kind, id);
+const titleId = preview ? 'grafo-ejemplo' : 'grafo-titulo';
+const cols = 3;
+const nodeW = 108;
+const nodeH = 46;
+const gapX = 10;
+const gapY = 12;
+const width = 360;
+function positions(count: number, top: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const col = index % cols;
+    const row = Math.floor(index / cols);
+    const rowCount = Math.min(cols, count - row * cols);
+    const rowWidth = rowCount * nodeW + (rowCount - 1) * gapX;
+    const left = (width - rowWidth) / 2 + col * (nodeW + gapX);
+    return { x: left + nodeW / 2, y: top + row * (nodeH + gapY) + nodeH / 2, left, top: top + row * (nodeH + gapY) };
+  });
+}
+const neighborPos = positions(view.visualNeighbors.length, 16);
+const neighborRows = Math.max(1, Math.ceil(Math.max(view.visualNeighbors.length, 1) / cols));
+const centerY = 16 + neighborRows * (nodeH + gapY) + 28;
+const passageTop = centerY + 40;
+const passagePos = positions(view.visualPassages.length, passageTop);
+const passageRows = Math.max(1, Math.ceil(Math.max(view.visualPassages.length, 1) / cols));
+const height = passageTop + passageRows * (nodeH + gapY) + 8;
+const heading = preview ? 'Ejemplo: ' + view.entity.name : 'Grafo de ' + view.entity.name;
+const clip = (value: string) => value.length > 16 ? value.slice(0, 15) + '…' : value;
+---
+<section class="atlas-graph" id={preview ? undefined : 'grafo'} data-atlas-graph={view.entity.id} data-atlas-kind={view.entity.kind} aria-labelledby={titleId}>
+  <h2 id={titleId}>{heading}</h2>
+  <p>Cuatro capas: personas, acontecimientos, lugares y pasajes nativos. Las aristas son roles documentados o intervalos de una ficha. Un rol se recorre en ambos sentidos y no afirma causa. No hay arista directa entre personas.</p>
+  <figure>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={titleId + '-desc'}>
+      <desc id={titleId + '-desc'}>Red visual de {view.entity.name}: {view.neighbors.length} roles documentados y {view.passages.length} grupos de pasaje. La lista siguiente recoge la evidencia completa.</desc>
+      {neighborPos.map(point => <line class="atlas-graph-edge" data-graph-edge="role" x1={width / 2} y1={centerY} x2={point.x} y2={point.y} />)}
+      {passagePos.map(point => <line class="atlas-graph-edge" data-graph-edge="range" x1={width / 2} y1={centerY} x2={point.x} y2={point.y} />)}
+      {view.visualNeighbors.map((node, index) => {
+        const point = neighborPos[index];
+        return <a href={node.graph} data-graph-node={node.id} data-graph-kind={node.kind}>
+          <rect class={'atlas-graph-node atlas-graph-' + node.kind} x={point.left} y={point.top} width={nodeW} height={nodeH} rx="6" />
+          <text x={point.x} y={point.y - 6} text-anchor="middle">{clip(node.name)}</text>
+          <text class="atlas-graph-kind" x={point.x} y={point.y + 12} text-anchor="middle">{graphKindLabel[node.kind]}</text>
+        </a>;
+      })}
+      <g data-graph-node={view.entity.id} data-graph-kind={view.entity.kind} data-graph-center="">
+        <rect class="atlas-graph-node atlas-graph-center" x={width / 2 - 70} y={centerY - 24} width="140" height="48" rx="8" />
+        <text x={width / 2} y={centerY - 2} text-anchor="middle">{clip(view.entity.name)}</text>
+        <text class="atlas-graph-kind" x={width / 2} y={centerY + 14} text-anchor="middle">{graphKindLabel[view.entity.kind]}</text>
+      </g>
+      {view.visualPassages.map((node, index) => {
+        const point = passagePos[index];
+        const label = node.references[0].label;
+        return <a href={'#grafo-pasaje-' + node.position} data-graph-node={'pasaje-' + node.position} data-graph-kind="passage">
+          <rect class="atlas-graph-node atlas-graph-passage" x={point.left} y={point.top} width={nodeW} height={nodeH} rx="6" />
+          <text x={point.x} y={point.y - 6} text-anchor="middle">{clip(label)}</text>
+          <text class="atlas-graph-kind" x={point.x} y={point.y + 12} text-anchor="middle">Pasaje</text>
+        </a>;
+      })}
+    </svg>
+    <figcaption>
+      {view.compact
+        ? `Selección visual compacta: ${view.visualNeighbors.length} de ${view.neighbors.length} vecinos y ${view.visualPassages.length} de ${view.passages.length} grupos de pasaje. La lista de evidencia está completa.`
+        : `Se dibujan los ${view.neighbors.length} roles y los ${view.passages.length} grupos de pasaje de esta ficha.`}
+      {' '}Leyenda: el recuadro central es la entidad elegida; alrededor, vecinos con rol documentado; debajo, pasajes nativos. Cada recuadro es un enlace.
+    </figcaption>
+  </figure>
+  <ul class="atlas-key atlas-graph-legend">
+    <li><span class="atlas-graph-swatch atlas-graph-person"></span> Persona</li>
+    <li><span class="atlas-graph-swatch atlas-graph-event"></span> Acontecimiento</li>
+    <li><span class="atlas-graph-swatch atlas-graph-place"></span> Lugar</li>
+    <li><span class="atlas-graph-swatch atlas-graph-passage"></span> Pasaje nativo</li>
+  </ul>
+  <h3>Evidencia accesible</h3>
+  {view.neighbors.length === 0 && <p>Esta ficha no tiene roles documentados con otra entidad de la selección.</p>}
+  <ol class="connections-list" data-graph-roles={view.entity.id}>
+    {view.neighbors.map(node => <li data-graph-role={`${node.roleKind}|${node.origin}|${node.position}|${node.target}|${node.role}`}>
+      <a href={node.graph}>{node.name}</a> · {graphKindLabel[node.kind]} · {node.role}
+    </li>)}
+  </ol>
+  <ol class="connections-list" data-graph-passages={view.entity.id}>
+    {view.passages.map(row => <li id={'grafo-pasaje-' + row.position} data-graph-passage={row.position}>
+      <p><strong>Pasaje {row.position}</strong> · intervalos nativos de esta ficha, sin equivalencia entre ediciones.</p>
+      {row.ranges.map(range => <p data-graph-range={`${range[0]}|${range[1]}|${range[2]}|${range[3]}|${range[4]}|${range[5]}`}>
+        {range[3] === 'webc' ? 'WEBC' : 'Torres Amat'} · {range[4]}{range[4] === range[5] ? '' : '–' + range[5]}
+      </p>)}
+      {row.references.map(ref => <div class="connection-passage">
+        <a href={ref.start}>{ref.edition} · {ref.label}{ref.end && ' · inicio'}</a>
+        {ref.end && <a href={ref.end} aria-label={ref.edition + ' · ' + ref.label + ' · fin'}>fin</a>}
+      </div>)}
+      {row.citations.length > 0 && <div data-graph-citations={row.position}>
+        <p>Conexiones del pasaje</p>
+        <ul>
+          {row.citations.map(citation => <li>
+            <a href={citation.href}>{citation.relation === 'explicit-quotation' ? 'Cita' : 'Referencia'} · {citation.source}{citation.target ? ' → ' + citation.target : ' · destino sin resolver'}</a>
+          </li>)}
+        </ul>
+      </div>}
+    </li>)}
+  </ol>
+</section>

@@ -1,5 +1,6 @@
 ---
 import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasGraph from './components/AtlasGraph.astro';
 import AtlasRefs from './components/AtlasRefs.astro';
 import Study from './layouts/Study.astro';
 import scope from '../../releases/v0.12.4-places-scope.json';
@@ -30,6 +31,7 @@ const headline = place.location ? 'Punto de referencia actual'
     <h1>{place.name}</h1>
     <p><strong>{place.kind}</strong> · {headline}</p>
     <p>{place.summary}</p>
+    <p><a href="#grafo">Grafo de esta ficha</a> · <a href="/atlas/grafo/">Índice del grafo</a></p>
     {place.location ? <>
       <p>Latitud {degrees(place.location.geometry.coordinates[1], 'N', 'S')} · Longitud {degrees(place.location.geometry.coordinates[0], 'E', 'O')}</p>
       <p>Precisión aproximada de {place.location.accuracy_m} m · <a href={place.location.uri}>Pleiades {place.location.place_id}</a><br/>
@@ -51,6 +53,7 @@ const headline = place.location ? 'Punto de referencia actual'
         {row.event && <a href={atlasFicha('event', row.event)}>{row.episode}</a>}
       </li>)}
     </ol>
+    <AtlasGraph kind="place" id={place.id} />
   </article>
   <p>Coordenadas WGS84 de <a href={scope.geography.rights}>Pleiades</a> y DARMC. Sacra73 presenta las coordenadas en grados decimales con indicación del hemisferio.</p>
   <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Metadatos propios bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten.</p>

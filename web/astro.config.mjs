@@ -20,6 +20,7 @@ const publicRoutes = {
   '/atlas/personajes/[id]/': './src/atlas-person-page.astro',
   '/atlas/personajes/': './src/characters-page.astro',
   '/atlas/conexiones/': './src/connections-page.astro',
+  '/atlas/grafo/': './src/graph-page.astro',
   '/atlas/huellas-lexicas/': './src/lexical-page.astro',
   '/atlas/': './src/atlas-page.astro',
   '/search/[edition]/[kind].json': './src/pages/search/[edition]/[kind].json.ts',
