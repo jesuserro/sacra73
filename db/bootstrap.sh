@@ -12,6 +12,11 @@ ALTER DATABASE sacra73 OWNER TO s73_owner;
 REVOKE ALL ON DATABASE sacra73 FROM PUBLIC;
 GRANT CONNECT ON DATABASE sacra73 TO s73_ingest, s73_reader;
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
+-- PostGIS image init runs first and may grant PUBLIC usage on topology.
+REVOKE ALL ON SCHEMA topology FROM PUBLIC;
+GRANT USAGE ON SCHEMA topology TO s73_owner;
+GRANT SELECT ON ALL TABLES IN SCHEMA topology TO s73_owner;
+GRANT SELECT ON ALL SEQUENCES IN SCHEMA topology TO s73_owner;
 COMMIT;
 SQL
 

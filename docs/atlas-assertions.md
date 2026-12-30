@@ -1,10 +1,11 @@
-# Atlas assertions · schema 5
+# Atlas assertions · schema 6
 
 Liquibase changeset `005-atlas-assertions` creates the owner-managed
-`atlas` schema. The static proposal is an independent, hash-pinned input.
-The migration creates empty tables. Loading reviewed assertions requires
-a separate decision. A source revision records evidence and does not
-grant publication rights.
+`atlas` schema. Changeset `006-native-geometry` stores each location as
+native `geometry(Geometry,4326)`. The static proposal is an independent,
+hash-pinned input. The migrations create empty tables. Loading reviewed
+assertions requires a separate decision. A source revision records
+evidence and does not grant publication rights.
 
 ## Identity and evidence
 
@@ -37,28 +38,26 @@ verses for each association.
 
 ## Coordinates
 
-The pinned PG19 image lacks PostGIS. `geometry` stores a two-dimensional
-[RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html) geometry as JSONB
-with only `type` and `coordinates`. Use WGS84 decimal degrees in
-[longitude, latitude] order. Read a point via `geometry->'coordinates'->0`
-and `->1`. The project reserves [0,0] as a rejected placeholder.
-Point, LineString, Polygon and their multi forms are supported.
-Split antimeridian crossings before insertion. Rings must close,
-follow exterior counterclockwise and interior clockwise winding,
-enclose nonzero area and avoid self-intersection. The portable checks
-use planar PostgreSQL primitives for topology and compare edge pairs
-quadratically. Use them for modest features. Review intricate boundaries
-with a GIS before loading. The subset rejects overlapping component
-shells and excludes collections, extra dimensions and custom CRS.
+Schema 5 stored a two-dimensional [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html)
+geometry as JSONB. Schema 6 keeps one nullable `geometry(Geometry,4326)`
+column. Use WGS84 decimal degrees in [longitude, latitude] order. Insert
+with `ST_SetSRID(ST_GeomFromGeoJSON(...),4326)`. The project still
+reserves [0,0] as a rejected placeholder. Point, LineString, Polygon and
+their multi forms are supported. Split antimeridian crossings before
+insertion. Rings must close, follow exterior counterclockwise winding,
+enclose nonzero area and avoid self-intersection. Validation uses native
+`ST_IsValid`, SRID, dimension and type checks. Collections, extra
+dimensions and custom CRS stay excluded. The GeoJSON reader may rewind a
+clockwise ring or drop an unclosed empty hole; store WKT or EWKB when
+the vertex order itself must be rejected.
 
-A future reviewed migration on a compatible image can stage a nullable
-`geometry(Geometry,4326)` column, populate it with
-`ST_SetSRID(ST_GeomFromGeoJSON(geometry),4326)` for non-null rows and
-check SRID, dimension, shape, coordinate order, null parity and
-`ST_IsValid` before switching readers. Reconcile rejected records with
-their sources. Use a [partial GiST index](https://postgis.net/docs/manual-dev/en/using_postgis_query.html)
-on the native column where it is non-null and test spatial predicates
-with representative data. Keep one authoritative geometry after cutover.
+Changeset `006-native-geometry` stages the native column, converts
+non-null JSONB with `ST_SetSRID(ST_GeomFromGeoJSON(geometry),4326)`,
+checks SRID, dimension, shape, coordinate order, null parity and
+`ST_IsValid`, then drops the JSONB column and the obsolete JSONB helpers.
+A [partial GiST index](https://postgis.net/docs/manual-dev/en/using_postgis_query.html)
+covers non-null geometries. Query with native predicates such as
+`ST_DWithin` and `ST_Intersects`. Time axes are unchanged.
 
 ## Time
 

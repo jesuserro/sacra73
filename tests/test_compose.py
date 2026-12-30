@@ -52,7 +52,7 @@ def test_canonical_binds_only_fixed_loopback_port() -> None:
     # A port inherited from db/services.yml would be appended to this list.
     rendered = config("compose.yml")
     assert rendered["name"] == "sacra73-canonical"
-    assert rendered["volumes"]["pgdata"] == {"name": "sacra73-canonical-pg19"}
+    assert rendered["volumes"]["pgdata"] == {"name": "sacra73-canonical-pg19-postgis"}
     assert rendered["services"]["db"]["ports"] == [
         {
             "host_ip": "127.0.0.1",

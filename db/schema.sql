@@ -824,3 +824,133 @@ CREATE TABLE atlas.event_time (
 CREATE INDEX event_time_event ON atlas.event_time (event_id, axis);
 CREATE INDEX event_time_source ON atlas.event_time (source_id, source_version);
 CREATE INDEX event_time_years ON atlas.event_time USING gist (years) WHERE years IS NOT NULL;
+
+--changeset sacra73:006-native-geometry splitStatements:false
+-- Convert schema-5 JSONB GeoJSON to native geometry(Geometry,4326).
+-- PostGIS must already exist; the image admin or an explicit admin
+-- CREATE EXTENSION installs it. Application roles are not elevated.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') THEN
+        RAISE EXCEPTION 'postgis extension is required before 006-native-geometry';
+    END IF;
+END;
+$$;
+
+CREATE FUNCTION atlas.valid_native_geometry(geom geometry) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE STRICT
+SET search_path = pg_catalog, public AS $$
+DECLARE
+    kind text;
+    dumped record;
+    i integer;
+BEGIN
+    IF ST_SRID(geom) <> 4326 OR ST_NDims(geom) <> 2 OR ST_Zmflag(geom) <> 0
+        OR ST_IsEmpty(geom) OR NOT ST_IsValid(geom) THEN
+        RETURN false;
+    END IF;
+    kind := GeometryType(geom);
+    IF kind NOT IN (
+        'POINT', 'LINESTRING', 'POLYGON',
+        'MULTIPOINT', 'MULTILINESTRING', 'MULTIPOLYGON'
+    ) THEN
+        RETURN false;
+    END IF;
+    IF ST_XMin(geom) < -180 OR ST_XMax(geom) > 180
+        OR ST_YMin(geom) < -90 OR ST_YMax(geom) > 90 THEN
+        RETURN false;
+    END IF;
+    -- Keep the schema-5 placeholder ban: no vertex may be [0,0].
+    FOR dumped IN SELECT (ST_DumpPoints(geom)).geom AS vertex LOOP
+        IF ST_X(dumped.vertex) = 0 AND ST_Y(dumped.vertex) = 0 THEN
+            RETURN false;
+        END IF;
+    END LOOP;
+    -- Schema 5 also rejected antimeridian jumps and clockwise exteriors.
+    IF EXISTS (
+        SELECT 1
+        FROM ST_DumpSegments(geom) AS seg
+        WHERE abs(ST_X(ST_StartPoint(seg.geom)) - ST_X(ST_EndPoint(seg.geom))) > 180
+           OR (
+                ST_X(ST_StartPoint(seg.geom)) = ST_X(ST_EndPoint(seg.geom))
+                AND ST_Y(ST_StartPoint(seg.geom)) = ST_Y(ST_EndPoint(seg.geom))
+           )
+    ) THEN
+        RETURN false;
+    END IF;
+    IF kind IN ('POLYGON', 'MULTIPOLYGON') THEN
+        IF ST_Area(geom) <= 0
+            OR NOT ST_OrderingEquals(geom, ST_ForcePolygonCCW(geom)) THEN
+            RETURN false;
+        END IF;
+        FOR dumped IN SELECT (ST_Dump(geom)).geom AS part LOOP
+            FOR i IN 1..ST_NumInteriorRings(dumped.part) LOOP
+                IF ST_Area(ST_MakePolygon(ST_InteriorRingN(dumped.part, i))) <= 0 THEN
+                    RETURN false;
+                END IF;
+            END LOOP;
+        END LOOP;
+    END IF;
+    RETURN true;
+END;
+$$;
+
+ALTER TABLE atlas.location ADD COLUMN geom geometry(Geometry, 4326);
+
+UPDATE atlas.location
+SET geom = ST_SetSRID(ST_GeomFromGeoJSON(geometry::text), 4326)
+WHERE geometry IS NOT NULL;
+
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM atlas.location
+        WHERE (geometry IS NULL) <> (geom IS NULL)
+           OR (
+                geometry IS NOT NULL AND (
+                    geom IS NULL
+                    OR NOT ST_IsValid(geom)
+                    OR ST_SRID(geom) <> 4326
+                    OR ST_NDims(geom) <> 2
+                    OR GeometryType(geom) <> upper(geometry->>'type')
+                    OR NOT ST_OrderingEquals(
+                        geom,
+                        ST_SetSRID(ST_GeomFromGeoJSON(geometry::text), 4326)
+                    )
+                    OR NOT atlas.valid_native_geometry(geom)
+                )
+           )
+    ) THEN
+        RAISE EXCEPTION 'native geometry conversion failed parity, SRID or validity';
+    END IF;
+END;
+$$;
+
+ALTER TABLE atlas.location DROP COLUMN geometry;
+ALTER TABLE atlas.location RENAME COLUMN geom TO geometry;
+
+ALTER TABLE atlas.location
+    ADD CONSTRAINT location_geometry_native
+        CHECK (geometry IS NULL OR atlas.valid_native_geometry(geometry)),
+    ADD CONSTRAINT location_geometry_reason
+        CHECK (geometry IS NOT NULL OR (reason IS NOT NULL AND btrim(reason) <> '')),
+    ADD CONSTRAINT location_located_geometry
+        CHECK (status <> 'located' OR geometry IS NOT NULL),
+    ADD CONSTRAINT location_unknown_geometry
+        CHECK (status NOT IN ('unknown', 'unlocated') OR geometry IS NULL),
+    ADD CONSTRAINT location_accuracy_geometry
+        CHECK (geometry IS NOT NULL OR accuracy_m IS NULL),
+    ADD CONSTRAINT location_representative_point
+        CHECK (
+            role <> 'modern_representative'
+            OR geometry IS NULL
+            OR GeometryType(geometry) = 'POINT'
+        );
+
+CREATE INDEX location_geometry ON atlas.location USING gist (geometry)
+    WHERE geometry IS NOT NULL;
+
+DROP FUNCTION atlas.valid_geometry(jsonb);
+DROP FUNCTION atlas.valid_path(jsonb, boolean, boolean);
+DROP FUNCTION atlas.valid_position(jsonb);

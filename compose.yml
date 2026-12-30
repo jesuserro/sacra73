@@ -12,4 +12,4 @@ services:
       service: migrate
 volumes:
   pgdata:
-    name: sacra73-canonical-pg19
+    name: sacra73-canonical-pg19-postgis

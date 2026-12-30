@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:19.0-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+    image: postgis/postgis:19-3.7@sha256:be7283bbe397ca1462e9706e9d667be18792332f9e14bac07f7562f7731a5201
     environment:
       POSTGRES_DB: sacra73
       POSTGRES_HOST_AUTH_METHOD: scram-sha-256

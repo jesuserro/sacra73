@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.5
+
+- Infrastructure-only [native PostGIS](releases/v0.12.5.md) on the pinned `postgis/postgis:19-3.7` image. Schema 6 converts atlas JSONB geometry to `geometry(Geometry,4326)`. No new public atlas content.
+
 ## v0.12.4
 
 - [Places Atlas candidate](releases/v0.12.4.md) with twelve places, explicit unknowns and an additive schema for spatial and temporal assertions. Pending Director review.

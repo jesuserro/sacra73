@@ -209,19 +209,48 @@ def check_passages(owner: psycopg.Connection[tuple[object, ...]]) -> None:
     owner.rollback()
 
 
+def geojson(shape: str, coords: object) -> str:
+    return json.dumps(dict(type=shape, coordinates=coords))
+
+
+def enable_postgis(database: Database, dbname: str) -> None:
+    database.run(
+        "exec",
+        "-T",
+        "db",
+        "psql",
+        "-X",
+        "-U",
+        "postgres",
+        "-d",
+        dbname,
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-c",
+        "CREATE EXTENSION IF NOT EXISTS postgis;",
+    )
+
+
+CHANGELOG = [
+    ("001-foundation",),
+    ("002-native-scripture",),
+    ("003-native-outlines",),
+    ("004-connections",),
+    ("005-atlas-assertions",),
+    ("006-native-geometry",),
+]
+
+
 def test_atlas_assertions(database: Database) -> None:
     database.run("run", "--rm", "--build", "migrate")
     database.run("run", "--rm", "migrate")
     with database.connect("owner") as db:
-        assert (
-            db.execute(
-                "SELECT name FROM pg_available_extensions WHERE name = 'postgis'"
-            ).fetchall()
-            == []
-        )
+        assert db.execute(
+            "SELECT extname FROM pg_extension WHERE extname = 'postgis'"
+        ).fetchone() == ("postgis",)
         assert db.execute(
             "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
-        ).fetchone() == ("005-atlas-assertions",)
+        ).fetchone() == ("006-native-geometry",)
         db.execute("""
             INSERT INTO source.revision
             VALUES ('fixture','1',repeat('a',64),'synthetic');
@@ -252,30 +281,38 @@ def test_atlas_assertions(database: Database) -> None:
                 INSERT INTO atlas.location
                     (place_id,source_id,source_version,locator,attribution,
                      role,status,geometry,valid_years)
-                VALUES ('a','fixture','1','x','test','extent','uncertain',%s,'[-50,0]')
+                VALUES ('a','fixture','1','x','test','extent','uncertain',
+                    ST_SetSRID(ST_GeomFromGeoJSON(%s),4326),'[-50,0]')
             """,
-                (json.dumps(dict(type=shape, coordinates=coords)),),
+                (geojson(shape, coords),),
             )
         db.execute("""
             INSERT INTO atlas.location
                 (place_id,source_id,source_version,locator,attribution,
                      role,status,geometry,valid_years)
             VALUES ('b','fixture','1','y','test','course','located',
-                '{"type":"LineString","coordinates":[[10,20],[11,21]]}','[0,)'),
+                ST_SetSRID(ST_GeomFromGeoJSON(
+                    '{"type":"LineString","coordinates":[[10,20],[11,21]]}'),4326),'[0,)'),
                 ('b','fixture','1','z','test','ancient_site','uncertain',
-                '{"type":"Point","coordinates":[9,21]}','(,0]');
+                ST_SetSRID(ST_GeomFromGeoJSON(
+                    '{"type":"Point","coordinates":[9,21]}'),4326),'(,0]');
         """)
         assert db.execute(
             "SELECT count(*) FROM atlas.location WHERE place_id='a'"
         ).fetchone() == (7,)
+        assert db.execute(
+            """
+            SELECT GeometryType(geometry), ST_SRID(geometry), ST_NDims(geometry),
+                   ST_X(geometry), ST_Y(geometry)
+            FROM atlas.location
+            WHERE place_id='a' AND GeometryType(geometry)='POINT'
+            """
+        ).fetchone() == ("POINT", 4326, 2, 10.0, 20.0)
         invalid: list[tuple[str, object]] = [
             ("Point", [0, 0]),
             ("Point", [181, 0]),
             ("Point", [0, -91]),
             ("Point", [1, 2, 3]),
-            ("Point", ["1", 2]),
-            ("Point", [None, 2]),
-            ("Point", {"lon": 1, "lat": 2}),
             ("LineString", [[170, 1], [-170, 1]]),
             ("MultiPoint", []),
             ("MultiPoint", [point, [0, 100]]),
@@ -283,25 +320,28 @@ def test_atlas_assertions(database: Database) -> None:
             ("LineString", [point, point]),
             ("MultiLineString", [line, [point]]),
             ("Polygon", [ring[:-1]]),
-            ("Polygon", [ring[::-1]]),
             ("Polygon", [ring, other[::-1]]),
             ("Polygon", [ring, hole, hole]),
-            ("Polygon", [ring, [[10, 21], [11, 21.5], [11, 21], [10, 21]]]),
-            ("Polygon", [ring, []]),
             ("Polygon", [[point, [12, 22], [10, 22], [12, 20], point]]),
             ("Polygon", [[point, [13, 23], [10, 22], [12, 20], point]]),
             ("MultiPolygon", [[ring], [ring]]),
             ("GeometryCollection", [point]),
         ]
         for shape, coords in invalid:
-            with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
+            with pytest.raises(psycopg.Error), db.transaction():
                 db.execute(
-                    "UPDATE atlas.location SET geometry=%s"
+                    "UPDATE atlas.location SET geometry="
+                    "ST_SetSRID(ST_GeomFromGeoJSON(%s),4326)"
                     " WHERE status='uncertain' AND place_id='a'",
-                    (json.dumps(dict(type=shape, coordinates=coords)),),
+                    (geojson(shape, coords),),
                 )
+        with pytest.raises(psycopg.Error), db.transaction():
+            db.execute(
+                "UPDATE atlas.location SET geometry="
+                "ST_GeomFromText('POLYGON((10 20, 10 22, 12 22, 12 20, 10 20))',4326)"
+                " WHERE status='uncertain' AND place_id='a'"
+            )
         for change in (
-            "geometry = geometry || jsonb_build_object('crs', 1)",
             "geometry = NULL",
             "status = 'unknown'",
             "accuracy_m = -1",
@@ -312,6 +352,7 @@ def test_atlas_assertions(database: Database) -> None:
                 db.execute(
                     f"UPDATE atlas.location SET {change}"
                     " WHERE status='uncertain' AND place_id='a'"
+                    " AND GeometryType(geometry) <> 'POINT'"
                 )
         with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
             db.execute(
@@ -365,6 +406,142 @@ def test_atlas_assertions(database: Database) -> None:
         db.rollback()
 
 
+def test_native_spatial_predicates(database: Database) -> None:
+    database.run("run", "--rm", "--build", "migrate")
+    with database.connect("owner") as db:
+        db.execute("""
+            INSERT INTO source.revision
+            VALUES ('fixture','1',repeat('a',64),'synthetic');
+            INSERT INTO atlas.place VALUES ('a','A','region');
+            INSERT INTO atlas.location
+                (place_id,source_id,source_version,locator,attribution,
+                 role,status,geometry)
+            VALUES
+                ('a','fixture','1','p','test','extent','located',
+                 ST_SetSRID(ST_GeomFromGeoJSON(
+                    '{"type":"Point","coordinates":[10,20]}'),4326)),
+                ('a','fixture','1','q','test','extent','located',
+                 ST_SetSRID(ST_GeomFromGeoJSON(
+                    '{"type":"Polygon","coordinates":[[[9,19],[11,19],[11,21],[9,21],[9,19]]]}'),4326));
+        """)
+        nearby = db.execute(
+            """
+            SELECT ST_DWithin(
+                a.geometry::geography, b.geometry::geography, 250000)
+            FROM atlas.location a, atlas.location b
+            WHERE a.locator='p' AND b.locator='q'
+            """
+        ).fetchone()
+        assert nearby == (True,)
+        assert db.execute(
+            """
+            SELECT ST_Intersects(a.geometry, b.geometry)
+            FROM atlas.location a, atlas.location b
+            WHERE a.locator='p' AND b.locator='q'
+            """
+        ).fetchone() == (True,)
+        indexdef = db.execute(
+            """
+            SELECT indexdef FROM pg_indexes
+            WHERE schemaname='atlas' AND indexname='location_geometry'
+            """
+        ).fetchone()
+        assert indexdef is not None
+        assert str(indexdef[0]).startswith(
+            "CREATE INDEX location_geometry ON atlas.location USING gist (geometry)"
+        )
+        db.execute("SET enable_seqscan = off")
+        plan = "\n".join(
+            str(row[0])
+            for row in db.execute(
+                """
+                EXPLAIN SELECT assertion_id FROM atlas.location
+                WHERE geometry && ST_SetSRID(ST_MakeEnvelope(9,19,11,21),4326)
+                """
+            )
+        )
+        assert "location_geometry" in plan
+        db.rollback()
+
+
+def test_schema_five_to_native_geometry(database: Database) -> None:
+    database.run(
+        "run",
+        "--rm",
+        "--build",
+        "migrate",
+        "--search-path=/liquibase/changelog",
+        "--changelog-file=schema.sql",
+        "update-count",
+        "--count=5",
+    )
+    with database.connect("owner") as db:
+        assert db.execute(
+            "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
+        ).fetchone() == ("005-atlas-assertions",)
+        db.execute("""
+            INSERT INTO source.revision
+            VALUES ('fixture','1',repeat('a',64),'synthetic');
+            INSERT INTO atlas.place VALUES ('a','A','region');
+            INSERT INTO atlas.location
+                (place_id,source_id,source_version,locator,attribution,
+                 role,status,reason)
+            VALUES ('a','fixture','1','n','test','extent','unknown','missing');
+            INSERT INTO atlas.location
+                (place_id,source_id,source_version,locator,attribution,
+                 role,status,geometry)
+            VALUES
+                ('a','fixture','1','p','test','modern_representative','located',
+                 '{"type":"Point","coordinates":[10,20]}'),
+                ('a','fixture','1','l','test','course','located',
+                 '{"type":"LineString","coordinates":[[10,20],[12,20]]}'),
+                ('a','fixture','1','g','test','extent','uncertain',
+                 '{"type":"Polygon","coordinates":[[[10,20],[12,20],[12,22],[10,22],[10,20]]]}');
+        """)
+        db.commit()
+    database.run("run", "--rm", "migrate")
+    database.run("run", "--rm", "migrate")
+    with database.connect("owner") as db:
+        assert (
+            db.execute(
+                "SELECT id FROM databasechangelog ORDER BY orderexecuted"
+            ).fetchall()
+            == CHANGELOG
+        )
+        rows = db.execute(
+            """
+            SELECT locator, geometry IS NULL, GeometryType(geometry),
+                   ST_SRID(geometry), ST_AsGeoJSON(geometry, 15, 0)::json
+            FROM atlas.location ORDER BY locator
+            """
+        ).fetchall()
+        assert rows[0][0:2] == ("g", False)
+        assert rows[0][2:] == (
+            "POLYGON",
+            4326,
+            {
+                "type": "Polygon",
+                "coordinates": [[[10, 20], [12, 20], [12, 22], [10, 22], [10, 20]]],
+            },
+        )
+        assert rows[1] == (
+            "l",
+            False,
+            "LINESTRING",
+            4326,
+            {"type": "LineString", "coordinates": [[10, 20], [12, 20]]},
+        )
+        assert rows[2] == ("n", True, None, None, None)
+        assert rows[3] == (
+            "p",
+            False,
+            "POINT",
+            4326,
+            {"type": "Point", "coordinates": [10, 20]},
+        )
+        db.rollback()
+
+
 def test_postgresql_foundation(
     database: Database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -374,15 +551,12 @@ def test_postgresql_foundation(
 
     with database.connect("owner") as owner:
         assert owner.execute("SHOW server_version_num").fetchone() == ("190000",)
-        assert owner.execute(
-            "SELECT id FROM databasechangelog ORDER BY orderexecuted"
-        ).fetchall() == [
-            ("001-foundation",),
-            ("002-native-scripture",),
-            ("003-native-outlines",),
-            ("004-connections",),
-            ("005-atlas-assertions",),
-        ]
+        assert (
+            owner.execute(
+                "SELECT id FROM databasechangelog ORDER BY orderexecuted"
+            ).fetchall()
+            == CHANGELOG
+        )
         for role in ("s73_owner", "s73_ingest", "s73_reader"):
             assert owner.execute(
                 "SELECT rolsuper, rolcreatedb, rolcreaterole"
@@ -535,18 +709,37 @@ def test_postgresql_foundation(
         " GRANT CONNECT ON DATABASE s73_restore TO s73_ingest, s73_reader;"
         " REVOKE ALL ON SCHEMA public FROM PUBLIC;",
     )
+    enable_postgis(database, "s73_restore")
     database.run(
         "exec",
         "-T",
         "db",
         "pg_restore",
         "-U",
-        "s73_owner",
+        "postgres",
         "--exit-on-error",
         "--single-transaction",
         "-d",
         "s73_restore",
         data=archive.read_bytes(),
+    )
+    database.run(
+        "exec",
+        "-T",
+        "db",
+        "psql",
+        "-X",
+        "-U",
+        "postgres",
+        "-d",
+        "s73_restore",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-c",
+        "REVOKE ALL ON SCHEMA topology FROM PUBLIC;"
+        " GRANT USAGE ON SCHEMA topology TO s73_owner;"
+        " GRANT SELECT ON ALL TABLES IN SCHEMA topology TO s73_owner;"
+        " GRANT SELECT ON ALL SEQUENCES IN SCHEMA topology TO s73_owner;",
     )
     with database.connect("reader", dbname="s73_restore") as reader:
         assert records(reader) == rows
@@ -556,15 +749,15 @@ def test_postgresql_foundation(
         assert owner.execute(
             "SELECT format, license FROM source.publication_approval ORDER BY format"
         ).fetchall() == [("CSV", "CC0-1.0"), ("JSON", "CC0-1.0")]
+        assert (
+            owner.execute(
+                "SELECT id FROM databasechangelog ORDER BY orderexecuted"
+            ).fetchall()
+            == CHANGELOG
+        )
         assert owner.execute(
-            "SELECT id FROM databasechangelog ORDER BY orderexecuted"
-        ).fetchall() == [
-            ("001-foundation",),
-            ("002-native-scripture",),
-            ("003-native-outlines",),
-            ("004-connections",),
-            ("005-atlas-assertions",),
-        ]
+            "SELECT extname FROM pg_extension WHERE extname = 'postgis'"
+        ).fetchone() == ("postgis",)
 
 
 def test_webc_ingest_transaction(
