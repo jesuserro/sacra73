@@ -381,8 +381,23 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
         approval["decision"],
     )
     paths = git("ls-tree", "-r", "--name-only", BASE, "--", "releases").split()
-    paths += [b"src/sacra73/fingerprint.py", b"db"]
+    paths += [b"src/sacra73/fingerprint.py"]
     assert not git("diff", "--name-only", BASE, "--", *(p.decode() for p in paths))
+
+    # Only the approved 005 changeset may extend the historical database.
+    assert git("diff", "--name-only", BASE, "--", "db") == b"db/schema.sql\n"
+    historical = git("show", f"{BASE}:db/schema.sql")
+    before_005 = "443b192dedee1e49a58612e2f323dec434d613ba"
+    assert historical == git("show", f"{before_005}:db/schema.sql")
+    schema = (ROOT / "db/schema.sql").read_bytes()
+    assert schema.startswith(historical)
+    suffix = schema[len(historical) :]
+    marker = b"\n--changeset sacra73:005-atlas-assertions splitStatements:false\n"
+    assert suffix.startswith(marker) and suffix.count(b"--changeset") == 1
+    assert hashlib.sha256(suffix).hexdigest() == (
+        "d1e85018263afc5c9c16286fc8f87bb620a513760f57eea4329f3f92a423e9b0"
+    )
+
     # The connections model only registers further source books.
     changed = [
         line
