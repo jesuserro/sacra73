@@ -33,6 +33,9 @@ PUBLISHED = {
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
     "src/atlas-page.astro",
+    "src/events-page.astro",
+    "src/events.ts",
+    "src/public-events.ts",
     "src/characters-page.astro",
     "src/characters.ts",
     "src/public-characters.ts",
@@ -109,6 +112,7 @@ PUBLISHED = {
     "test/analytics-browser.mjs",
     "test/atlas.mjs",
     "test/characters.mjs",
+    "test/events.mjs",
     "test/public-profile.mjs",
     "test/verify_indexes.py",
 }
@@ -344,6 +348,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
     assert set(profile["sha256"]) == set(V080_PUBLIC_INPUTS) | {
         "S73_PUBLIC_OBSERVATORY",
         "S73_PUBLIC_CHARACTERS",
+        "S73_PUBLIC_EVENTS",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
@@ -485,9 +490,10 @@ def test_v090_public_atlas_scope_and_pin() -> None:
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
         ],
         "S73_PUBLIC_CHARACTERS",
+        "S73_PUBLIC_EVENTS",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 157
+    assert profile["pages"] == 158
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -964,8 +970,7 @@ def test_v0121_character_candidate_scope() -> None:
     assert release["datasets"] == previous["datasets"]
     site = release["study_web"]["public_site"]
     character = site.pop("characters")
-    data = profiles()
-    assert site["html_pages"] == data["public"]["pages"] == 157
+    assert site["html_pages"] == 157
     assert {**site, "html_pages": 156} == previous["study_web"]["public_site"]
     raw = (ROOT / "releases" / character["scope_record"]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == character["scope_sha256"]
@@ -1099,6 +1104,130 @@ def test_v0122_character_expansion_scope() -> None:
     assert rights["route"] == character["route"]
     assert rights["format"] == scope["web"]["format"]
     assert rights["terms"] == scope["proposed_terms"]
+    for source in approval["source_rights"]:
+        record = (releases / source["record"]).read_bytes()
+        assert hashlib.sha256(record).hexdigest() == source["record_sha256"]
+    assert {r["input_sha256"] for r in approval["source_rights"]} == {
+        record["sha256"] for record in scope["sources"].values()
+    }
+
+
+def test_v0123_events_scope() -> None:
+    releases = ROOT / "releases"
+    previous = json.loads((releases / "v0.12.2.json").read_bytes())
+    release = json.loads((releases / "v0.12.3.json").read_bytes())
+    assert release["software_version"] == "0.12.3"
+    assert (releases / "v0.12.3.md").is_file()
+    site = release["study_web"]["public_site"]
+    events = site.pop("events")
+    data = profiles()
+    assert site["html_pages"] == data["public"]["pages"] == 158
+    site["html_pages"] = 157
+    assert {
+        k: v
+        for k, v in release.items()
+        if k not in {"software_version", "release_kind", "dataset_changes"}
+    } == {
+        k: v
+        for k, v in previous.items()
+        if k not in {"software_version", "release_kind", "dataset_changes"}
+    }
+    assert events["scope_record"] == "v0.12.3-events-scope.json"
+    raw = (releases / events["scope_record"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == events["scope_sha256"]
+    scope = json.loads(raw)
+    assert scope["schema"] == "s73.events-scope/1"
+    assert scope["status"] == "pending" and scope["coverage"] == "partial"
+    assert scope["editorial_review"] is scope["rights_decision"] is None
+    assert scope["public_export"] == "denied"
+    assert scope["web"] == {
+        "route": "/atlas/acontecimientos/",
+        "format": "static HTML only",
+        "input": "S73_PUBLIC_EVENTS",
+    }
+    assert scope["web"]["route"] == events["route"]
+    assert scope["groups"] == {
+        "fundamentos": [
+            "creacion",
+            "diluvio",
+            "sacrificio-de-isaac",
+            "pascua-de-egipto",
+            "cruce-del-mar",
+            "serpiente-de-bronce",
+            "jonas-y-el-pez",
+        ],
+        "vida-de-cristo": [
+            "anunciacion",
+            "nacimiento",
+            "bautismo",
+            "transfiguracion",
+            "crucifixion",
+            "resurreccion",
+        ],
+        "iglesia-apostolica": ["pentecostes"],
+    }
+    assert scope["counts"] == {
+        "events": 14,
+        "rows": 30,
+        "native_ranges": 60,
+        "reader_links": 114,
+        "character_links": 37,
+        "connection_links": 3,
+    }
+    assert scope["proposed_terms"] == {
+        "Sacra73 Spanish titles, summaries, descriptions and roles": "CC-BY-4.0",
+        "factual identifiers and native locators": "CC0-1.0 where permitted",
+    }
+    pins = data["public"]["sha256"]
+    assert (
+        scope["proposal_sha256"]
+        == events["proposal_sha256"]
+        == pins["S73_PUBLIC_EVENTS"]
+    )
+    assert (
+        scope["characters_sha256"]
+        == site["characters"]["proposal_sha256"]
+        == pins["S73_PUBLIC_CHARACTERS"]
+    )
+    prior_scope = json.loads(
+        (releases / site["characters"]["scope_record"]).read_bytes()
+    )
+    assert scope["sources"] == prior_scope["sources"]
+    assert set(prior_scope["excludes"]) <= set(scope["excludes"])
+    assert "raw proposal" in scope["excludes"]
+    assert scope["connections"] == {
+        k: v for k, v in pins.items() if k.startswith("S73_PUBLIC_CONNECTIONS_")
+    }
+    for mode in ("private", "synthetic"):
+        assert "S73_PUBLIC_EVENTS" not in data[mode]["sha256"]
+
+    if events["status"] == "pending":
+        assert not {"approval", "approval_sha256", "decision"} & events.keys()
+        return
+    assert events["status"] == "approved-scoped"
+    assert events["approval"] == "v0.12.3-events-approval.json"
+    approved = (releases / events["approval"]).read_bytes()
+    assert hashlib.sha256(approved).hexdigest() == events["approval_sha256"]
+    approval = json.loads(approved)
+    assert re.fullmatch(r"S73-[0-9]{8}-EVENTS-[0-9]{2}", events["decision"])
+    for field in (
+        "status",
+        "decision",
+        "scope_record",
+        "scope_sha256",
+        "proposal_sha256",
+    ):
+        assert approval[field] == events[field]
+    review = approval["editorial_review"]
+    assert review["status"] == "accepted"
+    assert {key: review[key] for key in scope["counts"]} == scope["counts"]
+    rights = approval["rights_decision"]
+    assert rights["status"] == "approved" and rights["dataset_export"] == "denied"
+    assert rights["route"] == events["route"]
+    assert rights["format"] == scope["web"]["format"]
+    assert rights["terms"] == scope["proposed_terms"]
+    assert approval["characters_sha256"] == scope["characters_sha256"]
+    assert approval["connections"] == scope["connections"]
     for source in approval["source_rights"]:
         record = (releases / source["record"]).read_bytes()
         assert hashlib.sha256(record).hexdigest() == source["record_sha256"]

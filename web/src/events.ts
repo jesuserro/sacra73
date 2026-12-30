@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: Apache-2.0
+const editions = ['es-torres-amat-1884', 'webc'] as const;
+type Edition = typeof editions[number];
+type Reference = { edition: Edition; first: string; last: string };
+type Row = {
+  kind: string; description: string; references: Reference[];
+  people: { id: string; role: string }[]; connection?: string;
+};
+type Event = { id: string; title: string; summary: string; passages: Row[] };
+type Pins = { sources: Record<Edition, string>; characters_sha256: string };
+type Reader = (edition: Edition, book: string, chapter: string) =>
+  { locator: string; wording: string }[] | undefined;
+type Range = { first: string; last: string };
+type Connection = { id: string; source: Range; target: Range | null };
+
+function contains(span: string[], range: Range) {
+  return span.includes(range.first) && span.includes(range.last);
+}
+
+// Bind each editorial role to its own passage, including roles in later readings.
+type Context = [kind: string, chapter: string, ...people: string[]];
+const selection: Record<string, Context[]> = {
+  creacion: [['narrative', 'GEN.1'], ['theology', 'JHN.1'], ['theology', 'HEB.11']],
+  diluvio: [['narrative', 'GEN.7', 'noah'], ['comparison', '1PE.3', 'noah', 'jesus-christ']],
+  'sacrificio-de-isaac': [['narrative', 'GEN.22', 'abraham', 'isaac'], ['retelling', 'HEB.11', 'abraham', 'isaac']],
+  'pascua-de-egipto': [['narrative', 'EXO.12', 'moses'], ['comparison', '1CO.5', 'jesus-christ']],
+  'cruce-del-mar': [['narrative', 'EXO.14', 'moses'], ['retelling', '1CO.10', 'moses', 'jesus-christ']],
+  'serpiente-de-bronce': [['narrative', 'NUM.21', 'moses'], ['comparison', 'JHN.3', 'moses']],
+  'jonas-y-el-pez': [['narrative', 'JON.2', 'jonah'], ['comparison', 'MAT.12', 'jonah']],
+  anunciacion: [['narrative', 'LUK.1', 'mary-mother', 'jesus-christ']],
+  nacimiento: [['narrative', 'LUK.2', 'mary-mother'], ['parallel', 'MAT.1', 'jesus-christ']],
+  bautismo: [['narrative', 'MAT.3', 'john-baptist', 'jesus-christ'], ['parallel', 'MRK.1', 'john-baptist', 'jesus-christ']],
+  transfiguracion: [['narrative', 'MAT.17', 'jesus-christ', 'peter', 'moses', 'elijah'], ['parallel', 'LUK.9', 'peter', 'jesus-christ']],
+  crucifixion: [['narrative', 'JHN.19', 'jesus-christ'], ['parallel', 'MAT.27', 'jesus-christ']],
+  resurreccion: [['narrative', 'LUK.24', 'jesus-christ'], ['parallel', 'MAT.28', 'jesus-christ'], ['retelling', '1CO.15', 'jesus-christ']],
+  pentecostes: [['narrative', 'ACT.2'], ['quotation', 'ACT.2', 'peter'], ['retelling', 'ACT.2', 'jesus-christ']],
+};
+
+function check(valid: unknown): asserts valid {
+  if (!valid) throw new Error('Invalid event proposal.');
+}
+function fields(value: object, keys: string) {
+  check(value && !Array.isArray(value) && Object.keys(value).sort().join(' ') === keys);
+}
+function text(value: string) {
+  check(typeof value === 'string' && value.trim() === value && value.length > 0 &&
+    value.length <= 280 && !/[<>\p{C}]/u.test(value));
+}
+function span(ref: Reference, edition: Edition, context: string, read: Reader) {
+  fields(ref, 'edition first last');
+  check(ref.edition === edition);
+  text(ref.first);
+  text(ref.last);
+  const [book, chapter] = context.split('.');
+  const verses = read(edition, book, chapter);
+  check(verses);
+  const start = verses.findIndex(v => v.locator === ref.first);
+  const end = verses.findIndex(v => v.locator === ref.last);
+  check(start >= 0 && end >= start && end - start < 10);
+  const first = Number(ref.first.split('.')[2]);
+  const range = verses.slice(start, end + 1);
+  check(range.every((v, i) => v.wording && v.locator === context + '.' + (first + i)));
+  return range.map(v => v.locator);
+}
+
+export function validateEvents(raw: string, pins: Pins, read: Reader,
+  profiles: Set<string>, connections: Connection[]) {
+  const data: Pins & { schema: string; coverage: string; events: Event[] } = JSON.parse(raw);
+  check(raw === JSON.stringify(data) + '\n');
+  fields(data, 'characters_sha256 coverage events schema sources');
+  check(data.schema === 's73.events/1' && data.coverage === 'partial');
+  fields(data.sources, 'es-torres-amat-1884 webc');
+  for (const edition of editions) {
+    check(/^[a-f0-9]{64}$/.test(pins.sources[edition]) && data.sources[edition] === pins.sources[edition]);
+  }
+  check(/^[a-f0-9]{64}$/.test(pins.characters_sha256) && data.characters_sha256 === pins.characters_sha256);
+  const ids = Object.keys(selection);
+  check(Array.isArray(data.events) && data.events.length === ids.length);
+  const used = new Set<string>();
+  for (const [index, event] of data.events.entries()) {
+    fields(event, 'id passages summary title');
+    check(event.id === ids[index]);
+    text(event.title);
+    text(event.summary);
+    const contexts = selection[event.id];
+    check(Array.isArray(event.passages) && event.passages.length === contexts.length);
+    let narrative: string[] = [];
+    for (const [i, row] of event.passages.entries()) {
+      fields(row, row.connection === undefined ? 'description kind people references' : 'connection description kind people references');
+      const [kind, chapter, ...roles] = contexts[i];
+      check(row.kind === kind);
+      text(row.description);
+      check(Array.isArray(row.people) && row.people.length === roles.length);
+      for (const [j, person] of row.people.entries()) {
+        fields(person, 'id role');
+        check(person.id === roles[j] && profiles.has(person.id));
+        text(person.role);
+      }
+      check(Array.isArray(row.references) && row.references.length === editions.length);
+      const [ta, webc] = row.references;
+      const spanish = span(ta, editions[0], chapter, read);
+      const english = span(webc, editions[1], chapter === 'JON.2' ? 'JON.1' : chapter, read);
+      if (chapter === 'JON.2') {
+        check(ta.first === 'JON.2.1' && webc.first === 'JON.1.17' && spanish.length === 1 && english.length === 1);
+      } else {
+        check(ta.first === webc.first && ta.last === webc.last);
+      }
+      for (const locator of english) {
+        check(!used.has(locator));
+        used.add(locator);
+      }
+      if (kind === 'narrative') narrative = english;
+      if (row.connection !== undefined) {
+        const link = connections.find(c => c.id === row.connection);
+        check(link?.target && contains(english, link.source));
+        check(kind === 'quotation' || (kind === 'comparison' && contains(narrative, link.target)));
+      }
+    }
+  }
+  return data.events;
+}
