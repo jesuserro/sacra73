@@ -13,6 +13,7 @@ const publicRoutes = {
   '/atlas/similitud-textual/[edition].json': './src/text-similarity-data.ts',
   '/atlas/similitud-textual/': './src/text-similarity-page.astro',
   '/atlas/similitud/': './src/similarity-page.astro',
+  '/atlas/lugares/': './src/places-page.astro',
   '/atlas/acontecimientos/': './src/events-page.astro',
   '/atlas/personajes/': './src/characters-page.astro',
   '/atlas/conexiones/': './src/connections-page.astro',

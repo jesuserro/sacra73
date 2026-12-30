@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { pinnedJson, profile, pinnedBytes } from '../src/profile.ts';
 import { validateEvents } from '../src/events.ts';
-import { gunzipSync } from 'node:zlib';
+import { read } from './atlas-reader.mjs';
 
 const sha = profile.sha256;
 const pins = {
@@ -13,22 +13,6 @@ const people = new Set(pinnedJson('S73_PUBLIC_CHARACTERS').characters.map(p => p
 const range = passage => passage && { first: passage.range[0], last: passage.range[1] };
 const links = Object.keys(sha).filter(k => k.startsWith('S73_PUBLIC_CONNECTIONS_'))
   .flatMap(k => pinnedJson(k).map(row => ({ id: row.id, source: range(row.source), target: range(row.target) })));
-const chapters = new Map();
-for (const book of JSON.parse(gunzipSync(pinnedBytes('S73_PUBLIC_TORRES'))).books) {
-  for (const chapter of book.chapters) {
-    const key = 'es-torres-amat-1884.' + book.native + '.' + chapter.label;
-    chapters.set(key, chapter.verses.map(([n, wording]) => ({
-      locator: book.native + '.' + chapter.label + '.' + n, wording,
-    })));
-  }
-}
-for (const row of JSON.parse(gunzipSync(pinnedBytes('S73_PUBLIC_WEBC'))).native_units) {
-  if (row.unit_type !== 'numbered-verse') continue;
-  const key = 'webc.' + row.native_book + '.' + row.chapter;
-  if (!chapters.has(key)) chapters.set(key, []);
-  chapters.get(key).push(row);
-}
-const read = (...parts) => chapters.get(parts.join('.'));
 const raw = pinnedBytes('S73_PUBLIC_EVENTS').toString('utf8');
 const validate = (value, input = pins) => validateEvents(value, input, read, people, links);
 assert.equal(validate(raw).length, 14);

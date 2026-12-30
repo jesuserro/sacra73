@@ -24,6 +24,7 @@ const labels: Record<string, string> = {
     <div class="atlas-grid">
       {group.events.map(event => <article class="atlas-card" id={event.id} aria-labelledby={event.id + '-title'}>
         <h3 id={event.id + '-title'}><a href={'#' + event.id}>{event.title}</a></h3>
+        <p>Sin fecha determinada</p>
         <p>{event.summary}</p>
         <ol class="connections-list">
           {event.passages.map(row => <li data-relation={row.kind}>

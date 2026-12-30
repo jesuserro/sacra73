@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
-const editions = ['es-torres-amat-1884', 'webc'] as const;
+export const editions = ['es-torres-amat-1884', 'webc'] as const;
 type Edition = typeof editions[number];
-type Reference = { edition: Edition; first: string; last: string };
+export type Reference = { edition: Edition; first: string; last: string };
 type Row = {
   kind: string; description: string; references: Reference[];
   people: { id: string; role: string }[]; connection?: string;
 };
 type Event = { id: string; title: string; summary: string; passages: Row[] };
 type Pins = { sources: Record<Edition, string>; characters_sha256: string };
-type Reader = (edition: Edition, book: string, chapter: string) =>
+export type Reader = (edition: Edition, book: string, chapter: string) =>
   { locator: string; wording: string }[] | undefined;
 type Range = { first: string; last: string };
 type Connection = { id: string; source: Range; target: Range | null };
@@ -39,14 +39,14 @@ const selection: Record<string, Context[]> = {
 function check(valid: unknown): asserts valid {
   if (!valid) throw new Error('Invalid event proposal.');
 }
-function fields(value: object, keys: string) {
+export function fields(value: object, keys: string) {
   check(value && !Array.isArray(value) && Object.keys(value).sort().join(' ') === keys);
 }
-function text(value: string) {
+export function text(value: string) {
   check(typeof value === 'string' && value.trim() === value && value.length > 0 &&
     value.length <= 280 && !/[<>\p{C}]/u.test(value));
 }
-function span(ref: Reference, edition: Edition, context: string, read: Reader) {
+export function span(ref: Reference, edition: Edition, context: string, read: Reader) {
   fields(ref, 'edition first last');
   check(ref.edition === edition);
   text(ref.first);

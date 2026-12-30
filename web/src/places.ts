@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: Apache-2.0
+import { editions, fields, span, text, type Reader, type Reference } from './events.ts';
+
+type Location = {
+  role: string;
+  geometry: { type: string; coordinates: [number, number] };
+  place_id: string; location_id: string; uri: string; revision: string; retrieved: string;
+  sha256: string; accuracy_m: number; attribution: string; license: string;
+};
+type Passage = {
+  role: string; references: Reference[]; people: { id: string; role: string }[]; event: string | null;
+};
+type Place = {
+  id: string; name: string; kind: string; summary: string; status: string;
+  reason: string | null; location: Location | null; passages: Passage[];
+};
+type Pins = {
+  sources: Record<Reference['edition'], string>; characters_sha256: string; events_sha256: string;
+};
+type Context = [range: string, event: string | null, ...people: string[]];
+type Selection = { kind: string; rows: Context[]; record?: string; disputed?: boolean };
+
+// Keep homonyms and roles bound to their own native passages.
+const selection: Record<string, Selection> = {
+  belen: { kind: 'Ciudad', rows: [
+    ['LUK.2.4-7', 'nacimiento', 'mary-mother'], ['MAT.2.1', null, 'jesus-christ'],
+  ] },
+  nazaret: { kind: 'Ciudad', record: '678299/darmc-location-13888', rows: [
+    ['LUK.1.26-31', 'anunciacion', 'mary-mother'], ['MRK.1.9', null, 'jesus-christ'],
+  ] },
+  jerusalen: { kind: 'Ciudad', record: '687928/darmc-location-18044', rows: [
+    ['ACT.2.5-6', 'pentecostes'], ['MAT.2.1', null],
+  ] },
+  cafarnaum: { kind: 'Ciudad', record: '678231/darmc-location-13090', rows: [
+    ['MRK.1.21-22', null, 'jesus-christ'],
+  ] },
+  'betania-cerca-de-jerusalen': { kind: 'Aldea', rows: [['JHN.11.1', null], ['JHN.11.18', null]] },
+  'betania-al-otro-lado-del-jordan': { kind: 'Lugar de bautismo', disputed: true, rows: [
+    ['JHN.1.28', null, 'john-baptist'],
+  ] },
+  'rio-jordan': { kind: 'Río', rows: [
+    ['MRK.1.9-10', 'bautismo', 'john-baptist', 'jesus-christ'], ['JHN.1.28', null],
+  ] },
+  'mar-de-galilea': { kind: 'Lago', rows: [['JHN.6.1', null, 'jesus-christ']] },
+  judea: { kind: 'Territorio', rows: [['LUK.1.5', null], ['LUK.2.4', null]] },
+  samaria: { kind: 'Región', rows: [['JHN.4.3-4', null]] },
+  cedron: { kind: 'Torrente', rows: [['JHN.18.1', null, 'jesus-christ']] },
+  hermon: { kind: 'Monte', rows: [['DEU.3.8-9', null]] },
+};
+
+function check(valid: unknown): asserts valid {
+  if (!valid) throw new Error('Invalid place proposal.');
+}
+
+function geography(place: Place, expected: Selection) {
+  const loc = place.location;
+  if (!expected.record) {
+    check(loc === null && place.status === (expected.disputed ? 'uncertain' : 'unlocated'));
+    check(place.reason !== null);
+    text(place.reason);
+    return;
+  }
+  check(loc && place.reason === null && place.status === 'located');
+  fields(loc, 'accuracy_m attribution geometry license location_id place_id retrieved revision role sha256 uri');
+  check(loc.role === 'modern_representative' && loc.license === 'CC-BY-3.0' && loc.accuracy_m === 10);
+  check(loc.place_id + '/' + loc.location_id === expected.record &&
+    loc.uri === 'https://pleiades.stoa.org/places/' + expected.record);
+  check(loc.retrieved === '2026-12-30' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(loc.revision) &&
+    /^[a-f0-9]{64}$/.test(loc.sha256));
+  text(loc.attribution);
+  fields(loc.geometry, 'coordinates type');
+  const pair = loc.geometry.coordinates;
+  check(loc.geometry.type === 'Point' && Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite));
+  const [lon, lat] = pair;
+  check(Math.abs(lon) <= 180 && Math.abs(lat) <= 90 && (lon !== 0 || lat !== 0));
+}
+
+export function validatePlaces(raw: string, pins: Pins, read: Reader, people: Set<string>, events: Set<string>) {
+  const data: Pins & { schema: string; coverage: string; places: Place[] } = JSON.parse(raw);
+  check(raw === JSON.stringify(data) + '\n');
+  fields(data, 'characters_sha256 coverage events_sha256 places schema sources');
+  check(data.schema === 's73.places/1' && data.coverage === 'partial');
+  fields(data.sources, 'es-torres-amat-1884 webc');
+  for (const edition of editions) {
+    check(/^[a-f0-9]{64}$/.test(pins.sources[edition]) && data.sources[edition] === pins.sources[edition]);
+  }
+  for (const key of ['characters_sha256', 'events_sha256'] as const) {
+    check(/^[a-f0-9]{64}$/.test(pins[key]) && data[key] === pins[key]);
+  }
+  const ids = Object.keys(selection);
+  check(Array.isArray(data.places) && data.places.length === ids.length);
+  for (const [i, place] of data.places.entries()) {
+    fields(place, 'id kind location name passages reason status summary');
+    check(place.id === ids[i]);
+    const expected = selection[place.id];
+    check(place.kind === expected.kind);
+    text(place.name);
+    text(place.summary);
+    geography(place, expected);
+    check(Array.isArray(place.passages) && place.passages.length === expected.rows.length);
+    for (const [j, row] of place.passages.entries()) {
+      fields(row, 'event people references role');
+      text(row.role);
+      const [range, event, ...roles] = expected.rows[j];
+      check(row.event === event && (event === null || events.has(event)));
+      check(Array.isArray(row.people) && row.people.length === roles.length);
+      for (const [k, person] of row.people.entries()) {
+        fields(person, 'id role');
+        check(person.id === roles[k] && people.has(person.id));
+        text(person.role);
+      }
+      check(Array.isArray(row.references) && row.references.length === editions.length);
+      const [first, end] = range.split('-');
+      const chapter = first.slice(0, first.lastIndexOf('.'));
+      for (const [k, ref] of row.references.entries()) {
+        check(ref.first === first && ref.last === (end ? chapter + '.' + end : first));
+        span(ref, editions[k], chapter, read);
+      }
+    }
+  }
+  return data.places;
+}

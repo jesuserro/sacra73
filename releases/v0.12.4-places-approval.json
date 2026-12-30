@@ -1,0 +1,105 @@
+{
+  "decision": "S73-20261230-PLACES-01",
+  "status": "approved-scoped",
+  "date": "2026-12-30",
+  "authority": "Jesús Erro authorized the v0.12.4 roadmap on 2026-12-30; Dot independently reviewed the exact proposal and rights scope.",
+  "candidate_commit": "82100594cbc8a50d657d6c8a07e33bda59c775e3",
+  "candidate_tree": "470eb925efa9a899d48d4b72d46d256880754bd5",
+  "scope_record": "v0.12.4-places-scope.json",
+  "scope_sha256": "a44d016a23049de8555d72bd9e3219cd3514be5fa7f01f6ed9c7de300d0386b8",
+  "proposal_sha256": "bc2e6dfb9af2d413ae2b07abf82ffad907cb27fd44bd31cedaed4690223a211f",
+  "source_rights": [
+    {
+      "decision": "S73-20261223-TORRES-01",
+      "record": "v0.8.0-torres-public-approval.json",
+      "record_sha256": "4352611de7a41e8472d36968d4f1815c3174214d0f8a0d261558b773a66319b8",
+      "input_sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1"
+    },
+    {
+      "decision": "S73-20261223-WEB-01",
+      "record": "v0.7.2-web-format-approval.json",
+      "record_sha256": "647a8b576b7d1c22bbce908ab0bc84e6a15f794b1d9648c1f3b40760579631d6",
+      "input_sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+    }
+  ],
+  "characters_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2",
+  "events_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644",
+  "geography": {
+    "provider": "Pleiades",
+    "rights": "https://pleiades.stoa.org/home/copyright",
+    "license": "https://creativecommons.org/licenses/by/3.0/us/",
+    "scope": "DARMC representative points only. Decimal degrees displayed with hemisphere labels. Attribution per location.",
+    "records": {
+      "nazaret": {
+        "role": "modern_representative",
+        "place_id": "678299",
+        "location_id": "darmc-location-13888",
+        "uri": "https://pleiades.stoa.org/places/678299/darmc-location-13888",
+        "revision": "2020-04-07T18:19:52Z",
+        "retrieved": "2026-12-30",
+        "sha256": "7a75d7f7f29630f9d60472d05a4c63a6d1c1817d501228d9c8ee081c89387d47",
+        "accuracy_m": 10,
+        "attribution": "J.P. Brown, E.M. Meyers, DARMC, R. Talbert, T. Elliott, S. Gillies",
+        "license": "CC-BY-3.0"
+      },
+      "jerusalen": {
+        "role": "modern_representative",
+        "place_id": "687928",
+        "location_id": "darmc-location-18044",
+        "uri": "https://pleiades.stoa.org/places/687928/darmc-location-18044",
+        "revision": "2026-01-24T20:49:33Z",
+        "retrieved": "2026-12-30",
+        "sha256": "e816491b3e470d52fd50c9725e00e4917ce6a6359348b1658bdce3e2fd5dfa45",
+        "accuracy_m": 10,
+        "attribution": "B. Isaac, DARMC, R. Talbert, T. Elliott, S. Gillies",
+        "license": "CC-BY-3.0"
+      },
+      "cafarnaum": {
+        "role": "modern_representative",
+        "place_id": "678231",
+        "location_id": "darmc-location-13090",
+        "uri": "https://pleiades.stoa.org/places/678231/darmc-location-13090",
+        "revision": "2025-09-16T01:22:59Z",
+        "retrieved": "2026-12-30",
+        "sha256": "08e3bef92e1541adfe95b11b220798ea1d6315eddf208d904b8edfc5be263e5f",
+        "accuracy_m": 10,
+        "attribution": "J.P. Brown, E.M. Meyers, DARMC, R. Talbert, T. Elliott, S. Gillies",
+        "license": "CC-BY-3.0"
+      }
+    }
+  },
+  "editorial_review": {
+    "status": "accepted",
+    "reviewer": "Dot (AI Director)",
+    "coverage": "partial",
+    "places": 12,
+    "rows": 18,
+    "native_ranges": 36,
+    "reader_links": 50,
+    "character_links": 10,
+    "event_links": 4,
+    "representative_points": 3,
+    "undetermined_locations": 9,
+    "undetermined_dates": 14,
+    "review_sha256": "2cc3317df39a084d5bdea2a65c9cd21fa9dbac24cadff29d9d845066bc7cc02b",
+    "findings": [
+      "All 18 rows were independently checked against direct exact pinned source corpora in both editions; row semantics unchanged after normalization of precision 10.0 to 10. Bethany near Jerusalem and beyond Jordan are distinct textual places; no claim that Al-Maghtas is the exact baptism site.",
+      "All three Pleiades/DARMC points match the specific source records, attribution, source revision digest, and explicit CC BY 3.0. They are representative modern reference points, not historical site boundaries or episode coordinates. Pleiades published these historical DARMC inputs in 2011 as part of their collaboration; no current Harvard dataset or OSM geometry is reproduced.",
+      "Nine places remain without vetted geometry; all fourteen events retain undetermined dates. Native PG19 image does not offer PostGIS; migration uses portable checked GeoJSON and numeric ranges, tested in disposable local PG19. No production migration or data loading authorized.",
+      "Existing 95 character rows, 113 connection rows, 30 event rows and all corpus text remain unchanged. Candidate HTML and browser evidence checked."
+    ]
+  },
+  "rights_decision": {
+    "status": "approved",
+    "format": "static HTML only",
+    "route": "/atlas/lugares/",
+    "terms": {
+      "Sacra73 Spanish summaries, descriptions and roles": "CC-BY-4.0",
+      "Sacra73 factual identifiers and native locators": "CC0-1.0 where permitted",
+      "Pleiades coordinates": "CC-BY-3.0, retained separately"
+    },
+    "scope": "Only exact static HTML rendering of original Spanish editorial fields, factual IDs/native locators and three credited Pleiades representative point coordinates; explicit undetermined date labels on the prior event page. No bulk dataset, source verse wording on new page, third-party maps/tiles, private evidence, source data or production migration. Pleiades CC BY 3.0 attribution and notice preserved; source records acquired 2026-12-30 and identified in scope.",
+    "dataset_export": "denied",
+    "conditions": "Exact green PR/main checks, static verifier and production verification."
+  }
+}

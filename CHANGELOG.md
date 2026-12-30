@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.4
+
+- [Places Atlas candidate](releases/v0.12.4.md) with twelve places, explicit unknowns and an additive schema for spatial and temporal assertions. Pending Director review.
+
 ## v0.12.1
 
 - The [character Atlas](releases/v0.12.1.md) adds four Spanish profiles, 23 selected passage rows and native links in both public editions. Independent review and scoped HTML approval completed; no dataset export.
