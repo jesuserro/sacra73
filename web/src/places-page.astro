@@ -4,10 +4,16 @@ import AtlasMap from './components/AtlasMap.astro';
 import Study from './layouts/Study.astro';
 import scope from '../../releases/v0.12.4-places-scope.json';
 import { atlasFicha } from './atlas-href';
-import { places } from './public-places';
+import { mapped as places, observationLabels } from './public-geography';
 
-const located = places.filter(place => place.location);
-const unknown = places.filter(place => !place.location);
+const points = places.filter(place => place.shapes.some(shape => shape.role === 'modern_representative'));
+const contemporary = places.filter(place => !points.includes(place) && place.shapes.length);
+const unknown = places.filter(place => !place.shapes.length);
+const sections = [
+  { id: 'lugares-localizados', title: 'Puntos de referencia actuales', rows: points },
+  { id: 'lugares-contemporaneos', title: 'Curso y extensión contemporáneos', rows: contemporary },
+  { id: 'lugares-sin-determinar', title: 'Localización sin determinar', rows: unknown },
+];
 ---
 <Study title="Lugares bíblicos">
   <AtlasCrumb items={[
@@ -17,33 +23,30 @@ const unknown = places.filter(place => !place.location);
   ]} />
   <h1>Lugares bíblicos</h1>
   <p class="intro">Doce lugares en Torres Amat y WEBC. Las fichas distinguen las dos Betanias y muestran cómo cada pasaje sitúa a sus protagonistas.</p>
-  <p>Los puntos de referencia actuales sirven para orientarse. La precisión indicada corresponde al punto publicado por Pleiades. El lugar exacto de cada episodio y los límites antiguos quedan abiertos.</p>
-  <AtlasMap places={places} />
-  <p class="atlas-legend">Leyenda: el círculo marca un punto de referencia actual publicado. Nueve lugares de esta selección no tienen geometría y no aparecen en el mapa.</p>
+  <p>Los puntos de referencia actuales sirven para orientarse. La precisión indicada corresponde al punto publicado por Pleiades. El lugar exacto de cada episodio y los límites antiguos quedan abiertos. El curso del río y la extensión del lago son contexto geográfico actual, no reconstrucciones antiguas.</p>
+  <AtlasMap />
+  <ul class="atlas-legend atlas-key">
+    <li><span class="atlas-key-point" aria-hidden="true"></span> Punto de referencia actual</li>
+    <li><span class="atlas-key-course" aria-hidden="true"></span> Curso contemporáneo de un río</li>
+    <li><span class="atlas-key-extent" aria-hidden="true"></span> Extensión contemporánea de un lago</li>
+    <li>{unknown.length} lugares de esta selección no tienen geometría y no aparecen en el mapa: {unknown.map((place, index) => <>{index ? ', ' : ''}<a href={atlasFicha('place', place.id)}>{place.name}</a></>)}.</li>
+  </ul>
   <details class="atlas-jump">
     <summary>Ir a un lugar</summary>
     <nav aria-label="Lugares">
       <ol>{places.map(place => <li><a href={'#' + place.id}>{place.name}</a></li>)}</ol>
     </nav>
   </details>
-  <section aria-labelledby="lugares-localizados">
-    <h2 id="lugares-localizados">Puntos de referencia actuales</h2>
+  {sections.map(section => <section aria-labelledby={section.id}>
+    <h2 id={section.id}>{section.title}</h2>
     <ul class="atlas-index atlas-grid">
-      {located.map(place => <li class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
+      {section.rows.map(place => <li class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
         <h3 id={place.id + '-title'}><a href={atlasFicha('place', place.id)}>{place.name}</a></h3>
-        <p><strong>{place.kind}</strong> · Punto de referencia actual</p>
+        <p><strong>{place.kind}</strong> · {place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
       </li>)}
     </ul>
-  </section>
-  <section aria-labelledby="lugares-sin-determinar">
-    <h2 id="lugares-sin-determinar">Localización sin determinar</h2>
-    <ul class="atlas-index atlas-grid">
-      {unknown.map(place => <li class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
-        <h3 id={place.id + '-title'}><a href={atlasFicha('place', place.id)}>{place.name}</a></h3>
-        <p><strong>{place.kind}</strong> · Localización sin determinar</p>
-      </li>)}
-    </ul>
-  </section>
+  </section>)}
   <p>Coordenadas WGS84 de <a href={scope.geography.rights}>Pleiades</a> y DARMC. <a href={scope.geography.license}>CC BY 3.0</a>. Sacra73 presenta las coordenadas en grados decimales con indicación del hemisferio.</p>
+  <p>Costa, lagos, ríos, curso, extensión y punto del Hermón: Natural Earth 5.1.2, dominio público. Cota del Hermón en la fuente: «From PeakBagger.com, with kind permission.»</p>
   <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Metadatos propios bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten.</p>
 </Study>

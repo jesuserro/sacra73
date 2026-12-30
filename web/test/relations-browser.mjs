@@ -72,16 +72,60 @@ try {
     await follow(page.locator('#nazaret'), place('nazaret'));
 
     await visit('/atlas/lugares/');
-    assert.equal(await page.locator('[data-marker]').count(), 3);
-    assert.equal(await page.locator('[data-marker="belen"]').count(), 0);
-    await page.locator('[data-marker="nazaret"]').click();
-    await checkFicha(place('nazaret'));
-    await follow(page.locator('.atlas-crumb'), '/atlas/lugares/');
-    await page.locator('[data-marker="jerusalen"]').click();
-    await checkFicha(place('jerusalen'));
-    await visit('/atlas/lugares/');
-    await page.locator('[data-marker="cafarnaum"]').click();
-    await checkFicha(place('cafarnaum'));
+    const markers = await page.locator('[data-marker]').evaluateAll(nodes => nodes.map(node => node.dataset.marker));
+    assert.deepEqual([...markers].sort(), ['cafarnaum', 'hermon', 'jerusalen', 'mar-de-galilea', 'nazaret', 'rio-jordan']);
+    // Rendered names are legible, inside the map and clear of one another.
+    const layout = await page.locator('.atlas-map svg').evaluate(svg => ({
+      frame: svg.getBoundingClientRect().toJSON(),
+      names: [...svg.querySelectorAll('a text, .atlas-map-context')].map(node => ({ text: node.textContent, ...node.getBoundingClientRect().toJSON() })),
+    }));
+    for (const [index, name] of layout.names.entries()) {
+      assert.ok(name.height >= 10, name.text);
+      assert.ok(name.left >= layout.frame.left && name.right <= layout.frame.right
+        && name.top >= layout.frame.top && name.bottom <= layout.frame.bottom, name.text);
+      for (const other of layout.names.slice(index + 1)) {
+        const width = Math.min(name.right, other.right) - Math.max(name.left, other.left);
+        const height = Math.min(name.bottom, other.bottom) - Math.max(name.top, other.top);
+        assert.ok(width <= 1 || height <= 1, name.text + ' overlaps ' + other.text);
+      }
+    }
+    if (process.env.S73_SCREENSHOTS) {
+      await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/lugares-' + width + '.png', fullPage: true });
+    }
+    for (const id of markers) {
+      await visit('/atlas/lugares/');
+      await page.locator('[data-marker="' + id + '"] text').click();
+      await checkFicha(place(id));
+      await visit('/atlas/lugares/');
+      await page.locator('[data-marker="' + id + '"]').focus();
+      await page.keyboard.press('Enter');
+      await checkFicha(place(id));
+      await follow(page.locator('.atlas-crumb'), '/atlas/lugares/');
+    }
+    // The shapes themselves are targets, not only their names.
+    for (const id of ['nazaret', 'jerusalen', 'cafarnaum', 'hermon']) {
+      await visit('/atlas/lugares/');
+      await page.locator('[data-marker="' + id + '"] .atlas-map-point').click();
+      await checkFicha(place(id));
+    }
+    for (const [id, part, fraction] of [['mar-de-galilea', 'path.atlas-map-extent', null], ['rio-jordan', 'path.atlas-map-course', 0.6]]) {
+      await visit('/atlas/lugares/');
+      const shape = page.locator('[data-marker="' + id + '"] ' + part);
+      await shape.scrollIntoViewIfNeeded();
+      const at = await shape.evaluate((node, along) => {
+        const local = along === null
+          ? { x: node.getBBox().x + node.getBBox().width / 2, y: node.getBBox().y + node.getBBox().height / 2 }
+          : node.getPointAtLength(node.getTotalLength() * along);
+        const point = new DOMPoint(local.x, local.y).matrixTransform(node.getScreenCTM());
+        return { x: point.x, y: point.y };
+      }, fraction);
+      await page.mouse.click(at.x, at.y);
+      await checkFicha(place(id));
+    }
+    if (process.env.S73_SCREENSHOTS) {
+      await visit(place('rio-jordan'));
+      await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/jordan-' + width + '.png', fullPage: true });
+    }
 
     await visit('/atlas/acontecimientos/');
     assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 14);

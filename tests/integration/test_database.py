@@ -24,6 +24,7 @@ from sacra73 import alternative_outline as alt
 from sacra73 import (
     atlas_load,
     catalogue,
+    geography,
     native_outlines,
     relations,
     structure_bundle,
@@ -2529,3 +2530,55 @@ def test_atlas_layer_storage(database: Database) -> None:
         reader.transaction(),
     ):
         reader.execute("SELECT name FROM atlas.person")
+    _check_geography_append(database)
+
+
+def _check_geography_append(database: Database) -> None:
+    """Append, replay and conflict with invented shapes and the real identities."""
+    shapes: dict[str, Any] = {
+        "Point": [35.5, 33.0],
+        "MultiLineString": [[[35.5, 32.0], [35.6, 32.1]]],
+        # Clockwise on purpose: the native constraint must reject it.
+        "Polygon": [[[35.5, 32.7], [35.5, 32.8], [35.6, 32.7], [35.5, 32.7]]],
+    }
+    observations = [
+        {
+            **spec.record(),
+            "geometry": {
+                "type": spec.geometry_type,
+                "coordinates": shapes[spec.geometry_type],
+            },
+        }
+        for spec in geography.FEATURES
+    ]
+    proposal: dict[str, Any] = {"observations": observations}
+    approval = {"decision": "TEST", "reviewer": "test", "decided_on": "2026-12-30"}
+    with database.connect("owner") as owner:
+        with owner.cursor() as cursor:
+            cursor.executemany(
+                "INSERT INTO atlas.place VALUES (%s, %s, 'Monte')",
+                [(spec.place_id, spec.name) for spec in geography.FEATURES],
+            )
+        owner.commit()
+        with pytest.raises(ValueError, match="invalid geometry"), owner.transaction():
+            geography.apply(owner, proposal, approval)
+        cast(list[Any], observations[1]["geometry"]["coordinates"][0]).reverse()
+        with owner.transaction():
+            assert geography.apply(owner, proposal, approval)
+        with owner.transaction():
+            assert not geography.apply(owner, proposal, approval)
+            assert not geography.apply(owner, proposal, approval, verify_only=True)
+        projected = json.loads(geography.project(owner))["observations"]
+        assert [row["place_id"] for row in projected] == [
+            spec.place_id for spec in geography.FEATURES
+        ]
+        assert projected[1]["geometry"] == observations[1]["geometry"]
+        owner.commit()
+        observations[2]["geometry"]["coordinates"] = [35.7, 33.0]
+        with pytest.raises(ValueError, match="conflicts"), owner.transaction():
+            geography.apply(owner, proposal, approval)
+    with (
+        database.connect("ingest") as ingest,
+        pytest.raises(PermissionError),
+    ):
+        geography.run(ingest, proposal, approval, ({}, {}, {}))

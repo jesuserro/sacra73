@@ -4,16 +4,19 @@ import AtlasRefs from './components/AtlasRefs.astro';
 import Study from './layouts/Study.astro';
 import scope from '../../releases/v0.12.4-places-scope.json';
 import { atlasFicha, atlasLandings } from './atlas-href';
-import { places } from './public-places';
+import { basemap, mapped, observationLabels } from './public-geography';
 
 const degrees = (value: number, positive: string, negative: string) =>
   Math.abs(value).toString().replace('.', ',') + '° ' + (value < 0 ? negative : positive);
 
 export function getStaticPaths() {
-  return places.map(place => ({ params: { id: place.id }, props: { place } }));
+  return mapped.map(place => ({ params: { id: place.id }, props: { place } }));
 }
 
 const { place } = Astro.props;
+const headline = place.location ? 'Punto de referencia actual'
+  : place.observations.length ? 'Localización antigua sin determinar · ' + place.observations.map(row => observationLabels[row.role]).join(' · ')
+  : 'Localización sin determinar';
 ---
 <Study title={place.name}>
   <AtlasCrumb items={[
@@ -25,13 +28,21 @@ const { place } = Astro.props;
   <article class="atlas-ficha" data-atlas-ficha={place.id} data-atlas-kind="place">
     <p class="eyebrow">Lugar</p>
     <h1>{place.name}</h1>
-    <p><strong>{place.kind}</strong> · {place.location ? 'Punto de referencia actual' : 'Localización sin determinar'}</p>
+    <p><strong>{place.kind}</strong> · {headline}</p>
     <p>{place.summary}</p>
     {place.location ? <>
       <p>Latitud {degrees(place.location.geometry.coordinates[1], 'N', 'S')} · Longitud {degrees(place.location.geometry.coordinates[0], 'E', 'O')}</p>
       <p>Precisión aproximada de {place.location.accuracy_m} m · <a href={place.location.uri}>Pleiades {place.location.place_id}</a><br/>
         {place.location.attribution} · <a href={scope.geography.license}>CC BY 3.0</a></p>
     </> : <p>{place.reason}</p>}
+    {place.observations.map(row => <section class="atlas-observation" data-observation={row.role}>
+      <h2>{observationLabels[row.role]}</h2>
+      <p>{row.period_label}</p>
+      {row.geometry.type === 'Point' && <p>Latitud {degrees(row.geometry.coordinates[1], 'N', 'S')} · Longitud {degrees(row.geometry.coordinates[0], 'E', 'O')}</p>}
+      <p><a href={row.uri}>Natural Earth · {row.locator}</a><br/>
+        {row.attribution} · {row.source_revision} · <a href={basemap.terms}>dominio público</a></p>
+      <p>Contexto geográfico actual: no identifica el lugar de ningún episodio ni reconstruye la geografía antigua.</p>
+    </section>)}
     <ol class="connections-list">
       {place.passages.map(row => <li>
         <p><strong>{row.role}</strong></p>
