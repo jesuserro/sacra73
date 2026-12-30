@@ -965,7 +965,6 @@ def test_v0121_character_candidate_scope() -> None:
     site = release["study_web"]["public_site"]
     character = site.pop("characters")
     data = profiles()
-    pins = data["public"]["sha256"]
     assert site["html_pages"] == data["public"]["pages"] == 157
     assert {**site, "html_pages": 156} == previous["study_web"]["public_site"]
     raw = (ROOT / "releases" / character["scope_record"]).read_bytes()
@@ -1002,6 +1001,63 @@ def test_v0121_character_candidate_scope() -> None:
     assert scope["public_export"] == "denied"
     assert scope["web"]["route"] == character["route"] == "/atlas/personajes/"
     assert scope["web"]["input"] == "S73_PUBLIC_CHARACTERS"
+    assert scope["proposal_sha256"] == character["proposal_sha256"]
+    assert character["proposal_sha256"] == (
+        "0412ed78ec7c8d9c68b7e6cb9b3787eed8761d501c2f895d0b5b2cba6f11ba41"
+    )
+
+
+def test_v0122_character_expansion_scope() -> None:
+    releases = ROOT / "releases"
+    previous = json.loads((releases / "v0.12.1.json").read_bytes())
+    release = json.loads((releases / "v0.12.2.json").read_bytes())
+    assert release["software_version"] == "0.12.2"
+    assert release["datasets"] == previous["datasets"]
+    assert release["database_schema_version"] == previous["database_schema_version"]
+    character = release["study_web"]["public_site"].pop("characters")
+    prior = previous["study_web"]["public_site"].pop("characters")
+    assert release["study_web"] == previous["study_web"]
+    assert character["scope_record"] == "v0.12.2-characters-scope.json"
+    raw = (releases / character["scope_record"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == character["scope_sha256"]
+    scope = json.loads(raw)
+    assert scope["status"] == "pending" and scope["revision"] == 2
+    assert scope["editorial_review"] is scope["rights_decision"] is None
+    assert scope["public_export"] == "denied"
+    assert scope["previous_proposal_sha256"] == prior["proposal_sha256"]
+    assert scope["coverage"] == "partial"
+    assert scope["characters"] == [
+        "melchizedek",
+        "abraham",
+        "moses",
+        "david",
+        "adam",
+        "noah",
+        "isaac",
+        "jacob",
+        "joseph-egypt",
+        "elijah",
+        "isaiah",
+        "jonah",
+        "daniel",
+        "mary-mother",
+        "john-baptist",
+        "peter",
+        "paul",
+        "jesus-christ",
+    ]
+    assert scope["passages"] == [8, 6, 7, 5, 5, 5, 5, 4, 4, 5, 5, 5, 5, 5, 5, 5, 4, 7]
+    assert scope["web"] == {
+        "route": "/atlas/personajes/",
+        "format": "static HTML only",
+        "input": "S73_PUBLIC_CHARACTERS",
+    }
+    assert scope["web"]["route"] == character["route"]
+    old_scope = json.loads((releases / prior["scope_record"]).read_bytes())
+    for field in ("sources", "excludes", "proposed_terms"):
+        assert scope[field] == old_scope[field]
+    data = profiles()
+    pins = data["public"]["sha256"]
     assert (
         scope["proposal_sha256"]
         == character["proposal_sha256"]
@@ -1013,3 +1069,39 @@ def test_v0121_character_candidate_scope() -> None:
     )
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_CHARACTERS" not in data[mode]["sha256"]
+
+    if character["status"] == "pending":
+        assert not {"approval", "approval_sha256", "decision"} & character.keys()
+        return
+    assert character["status"] == "approved-scoped"
+    assert character["approval"] == "v0.12.2-characters-approval.json"
+    approved = (releases / character["approval"]).read_bytes()
+    assert hashlib.sha256(approved).hexdigest() == character["approval_sha256"]
+    approval = json.loads(approved)
+    for field in (
+        "status",
+        "decision",
+        "scope_record",
+        "scope_sha256",
+        "proposal_sha256",
+    ):
+        assert approval[field] == character[field]
+    review = approval["editorial_review"]
+    assert review["status"] == "accepted"
+    assert (
+        review["profiles"],
+        review["rows"],
+        review["native_ranges"],
+        review["reader_links"],
+    ) == (18, 95, 190, 342)
+    rights = approval["rights_decision"]
+    assert rights["status"] == "approved" and rights["dataset_export"] == "denied"
+    assert rights["route"] == character["route"]
+    assert rights["format"] == scope["web"]["format"]
+    assert rights["terms"] == scope["proposed_terms"]
+    for source in approval["source_rights"]:
+        record = (releases / source["record"]).read_bytes()
+        assert hashlib.sha256(record).hexdigest() == source["record_sha256"]
+    assert {r["input_sha256"] for r in approval["source_rights"]} == {
+        record["sha256"] for record in scope["sources"].values()
+    }
