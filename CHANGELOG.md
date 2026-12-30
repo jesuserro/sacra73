@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.2
+
+- [Geografía actual del Atlas](releases/v0.13.2.md): mapa local con costa, lagos y ríos de Natural Earth; curso del Jordán, extensión del mar de Galilea y punto del Hermón añadidos en PostGIS. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.13.1
 
 - [Fichas individuales del Atlas](releases/v0.13.1.md): 44 páginas estáticas, landings temáticas, mapa equirectangular de tres puntos aprobados y secuencia de acontecimientos sin fechas. Candidato pendiente de revisión.

@@ -20,6 +20,7 @@ from typing import Any, LiteralString, cast
 import psycopg
 from psycopg import sql
 
+from sacra73 import geography
 from sacra73.catalogue import json_bytes
 from sacra73.torres_load import KEY as TA_KEY
 from sacra73.webc_load import KEY as WEBC_KEY
@@ -207,8 +208,8 @@ TABLES: tuple[tuple[str, LiteralString], ...] = (
 LOCATION_SELECT = """
     SELECT place_id, source_id, source_version, locator, attribution, license,
            role, status, reason, period_label, valid_years::text,
-           CASE WHEN geometry IS NULL THEN NULL ELSE ST_X(geometry) END,
-           CASE WHEN geometry IS NULL THEN NULL ELSE ST_Y(geometry) END,
+           CASE WHEN GeometryType(geometry) = 'POINT' THEN ST_X(geometry) END,
+           CASE WHEN GeometryType(geometry) = 'POINT' THEN ST_Y(geometry) END,
            accuracy_m, source_revision, retrieved_on::text
     FROM atlas.location
     ORDER BY place_id COLLATE "C", source_id COLLATE "C", source_version COLLATE "C"
@@ -878,14 +879,14 @@ def load(
             place_roles,
             times,
         )
-        actual = _read_all(conn)
+        actual = _without_geography(conn, _read_all(conn))
         present = tuple(bool(rows) for rows in actual)
         if any(present) and not all(present):
             raise ValueError("partial Atlas layer revision is not accepted")
         inserted = not verify_only and not any(present)
         if inserted:
             _insert(conn, expected_groups)
-            actual = _read_all(conn)
+            actual = _without_geography(conn, _read_all(conn))
         if not _same(actual, expected_groups):
             raise ValueError(
                 "stored Atlas layers conflict with the exact source records"
@@ -1046,6 +1047,24 @@ def _read_all(conn: Connection) -> tuple[list[Row], ...]:
                 ).fetchall()
             )
     return tuple(rows)
+
+
+def _without_geography(
+    conn: Connection, actual: tuple[list[Row], ...]
+) -> tuple[list[Row], ...]:
+    """Set aside the later geography append, only when it is exactly that revision.
+
+    Any other location row, or a changed geography row, stays in the comparison
+    and makes it fail.
+    """
+    index = [table for table, _ in TABLES].index("location")
+    later = [row for row in actual[index] if row[1] == geography.SOURCE_ID]
+    if not later:
+        return actual
+    if geography.rows_digest(geography.stored_rows(conn)) != geography.ROWS_SHA256:
+        return actual
+    kept = [row for row in actual[index] if row[1] != geography.SOURCE_ID]
+    return (*actual[:index], kept, *actual[index + 1 :])
 
 
 def _same(actual: tuple[list[Row], ...], expected: tuple[Sequence[Row], ...]) -> bool:

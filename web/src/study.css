@@ -184,15 +184,34 @@ footer:has(.analytics-card:not([hidden])) { padding-bottom: 12rem; }
 .atlas-timeline .atlas-card { position: relative; }
 .atlas-timeline .atlas-card::before { content: ""; position: absolute; left: -1.48rem; top: 1.15rem; width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); }
 .atlas-map { margin: 1.5rem 0; }
-.atlas-map svg { display: block; width: 100%; max-width: 28rem; height: auto; background: var(--white); border: 1px solid var(--line); border-radius: .35rem; }
-.atlas-map-sea { fill: #1e2422; }
-.atlas-map-grid { stroke: #45443d; stroke-width: 1; }
-.atlas-map-tick, .atlas-map svg text { fill: var(--muted); font: 11px system-ui, sans-serif; }
-.atlas-map a { color: var(--ink); }
-.atlas-map a circle { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
-.atlas-map a text { fill: var(--ink); font: 12px Georgia, serif; }
-.atlas-map a:focus-visible circle, .atlas-map a:hover circle { stroke: #eae5da; stroke-width: 3; }
+.atlas-map svg { display: block; width: 100%; max-width: 34rem; height: auto; border: 1px solid var(--line); border-radius: .35rem; }
+.atlas-map-sea { fill: #16242b; }
+.atlas-map-land { fill: #2b2f29; stroke: #6f7565; stroke-width: .8; }
+.atlas-map-water { fill: #16242b; stroke: #5d8496; stroke-width: .6; }
+.atlas-map-river { fill: none; stroke: #5d8496; stroke-width: .8; }
+.atlas-map-grid { stroke: #8a8878; stroke-width: .5; opacity: .25; }
+.atlas-map svg text { fill: var(--muted); font: 10px system-ui, sans-serif; }
+.atlas-map svg .atlas-map-context { font: italic 11px Georgia, serif; fill: #8fb1c0; }
+.atlas-map svg a text { fill: var(--ink); font: 12px Georgia, serif; paint-order: stroke; stroke: #1b1f1d; stroke-width: 2.5px; }
+.atlas-map-point { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.atlas-map-course { fill: none; stroke: #6cc4ea; stroke-width: 2.2; stroke-linejoin: round; }
+.atlas-map-extent { fill: #3f8fb5; stroke: #bfe8fa; stroke-width: 1.2; }
+.atlas-map-hit { fill: transparent; stroke: transparent; stroke-width: 10; pointer-events: all; }
+path.atlas-map-hit { fill: none; pointer-events: stroke; }
+circle.atlas-map-hit { stroke-width: 0; }
+.atlas-map-leader { stroke: var(--muted); stroke-width: .7; }
+.atlas-map a:focus-visible text, .atlas-map a:hover text { text-decoration: underline; }
+.atlas-map a:focus-visible .atlas-map-point, .atlas-map a:hover .atlas-map-point,
+.atlas-map a:focus-visible .atlas-map-course, .atlas-map a:hover .atlas-map-course,
+.atlas-map a:focus-visible .atlas-map-extent, .atlas-map a:hover .atlas-map-extent { stroke: #fff; stroke-width: 3.5; }
+.atlas-map-scale path { fill: none; stroke: var(--muted); stroke-width: 1.2; }
 .atlas-map-north polygon { fill: var(--accent); }
+.atlas-key { list-style: none; padding: 0; }
+.atlas-key span { display: inline-block; width: 1.4rem; vertical-align: middle; margin-right: .3rem; }
+.atlas-key .atlas-key-point { width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); margin: 0 .7rem 0 .35rem; }
+.atlas-key .atlas-key-course { height: 3px; background: #6cc4ea; }
+.atlas-key .atlas-key-extent { height: .8rem; background: #3f8fb5; border: 1px solid #bfe8fa; }
+.atlas-observation h2 { font-size: 1.15rem; }
 .atlas-map figcaption { margin-top: .75rem; font-size: .85rem; color: var(--muted); max-width: 40rem; }
 
 /* Structural similarity matrix */
@@ -259,3 +278,4 @@ footer:has(.analytics-card:not([hidden])) { padding-bottom: 12rem; }
 .text-contributions :is(th, td), #text-explanation details {
   overflow-wrap: anywhere;
 }
+.atlas-map ~ section h2 { margin-top: 1.75rem; }

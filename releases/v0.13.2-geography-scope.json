@@ -1,0 +1,100 @@
+{
+  "schema": "s73.geography-scope/1",
+  "software_version": "0.13.2",
+  "status": "candidate-pending-director-review",
+  "coverage": "partial",
+  "proposal_sha256": "72f0b4e0151873630a158ad5f3ba192355b93bb5b61082c268abb3b74e398a76",
+  "projection_sha256": "8601ccddda48c44f253d209e73a87bd580348114c125a959cd19ebfe3a1f8a06",
+  "places_sha256": "bc2e6dfb9af2d413ae2b07abf82ffad907cb27fd44bd31cedaed4690223a211f",
+  "basemap": {
+    "path": "web/src/levant-basemap.json",
+    "sha256": "7a9698a373f328448ca1c561644423b98caa02421d27ebd9729a4feb3a8e60fc",
+    "bounds": [
+      33.9,
+      30.9,
+      36.5,
+      33.8
+    ],
+    "derivation": "scripts/derive_geography.py"
+  },
+  "rights": {
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "license": "Natural Earth public domain",
+    "release": "v5.1.2",
+    "release_commit": "f1890d9f152c896d250a77557a5751a93d494776",
+    "retrieved": "2026-12-30"
+  },
+  "sources": [
+    {
+      "layer": "ne_10m_land",
+      "version": "5.1.1",
+      "uri": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+    },
+    {
+      "layer": "ne_10m_lakes",
+      "version": "5.0.0",
+      "uri": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson",
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+    },
+    {
+      "layer": "ne_10m_rivers_lake_centerlines",
+      "version": "5.0.0",
+      "uri": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+    },
+    {
+      "layer": "ne_10m_geography_regions_elevation_points",
+      "version": "5.0.0",
+      "uri": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_geography_regions_elevation_points.geojson",
+      "sha256": "f98a16867867146ec4146d6d4b18c823eeedb2825947de666116cf9a4e3f43cb"
+    }
+  ],
+  "observations": [
+    {
+      "place_id": "rio-jordan",
+      "role": "course",
+      "locator": "ne_10m_rivers_lake_centerlines rivernum=229 featurecla=River",
+      "source_version": "v5.1.2/ne_10m_rivers_lake_centerlines/rivernum=229 featurecla=River",
+      "attribution": "Natural Earth",
+      "license": "Natural Earth public domain",
+      "geometry_type": "MultiLineString"
+    },
+    {
+      "place_id": "mar-de-galilea",
+      "role": "extent",
+      "locator": "ne_10m_lakes ne_id=1159114879",
+      "source_version": "v5.1.2/ne_10m_lakes/ne_id=1159114879",
+      "attribution": "Natural Earth",
+      "license": "Natural Earth public domain",
+      "geometry_type": "Polygon"
+    },
+    {
+      "place_id": "hermon",
+      "role": "modern_representative",
+      "locator": "ne_10m_geography_regions_elevation_points ne_id=1159105831",
+      "source_version": "v5.1.2/ne_10m_geography_regions_elevation_points/ne_id=1159105831",
+      "attribution": "Natural Earth; cota: From PeakBagger.com, with kind permission.",
+      "license": "Natural Earth public domain",
+      "geometry_type": "Point"
+    }
+  ],
+  "unresolved": [
+    "belen",
+    "betania-cerca-de-jerusalen",
+    "betania-al-otro-lado-del-jordan",
+    "judea",
+    "samaria",
+    "cedron"
+  ],
+  "excludes": [
+    "political boundaries",
+    "ancient reconstructions",
+    "OpenStreetMap-derived records",
+    "remote tiles",
+    "dataset export",
+    "verse wording",
+    "historical dates",
+    "production migration or ingestion"
+  ]
+}

@@ -88,6 +88,15 @@ cosmic axis makes no identification with biblical Creation. The only
 dated examples are synthetic tests. All fourteen pilot events have
 undetermined dates.
 
+## Contemporary geography append
+
+`sacra73.geography` appends one pinned proposal of Natural Earth observations
+after a scoped approval. Each row has its own source revision, a `course`,
+`extent` or `modern_representative` role and a contemporary period label, with
+no `valid_years`. The layer loader recognises the append only when its readback
+matches the pinned digest. Any other added or changed location row fails the
+replay. The [release note](../releases/v0.13.2.md) describes the sources.
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

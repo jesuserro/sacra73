@@ -21,6 +21,7 @@ from verify_indexes import Tree
 WEB = Path(__file__).resolve().parents[1]
 PROFILE = json.loads((WEB / 'profiles.json').read_bytes())['public']
 PLACES_GEO = json.loads((WEB.parent / 'releases/v0.12.4-places-scope.json').read_bytes())['geography']
+GEO_SCOPE = json.loads((WEB.parent / 'releases/v0.13.2-geography-scope.json').read_bytes())
 PRIVACY_LINKS = {
     'mailto:hello@jesuserro.com',
     'https://www.aepd.es/',
@@ -113,6 +114,8 @@ class Page(HTMLParser):
         if 'atlas' in path.parts and 'lugares' in path.parts:
             self.places_external = {PLACES_GEO['rights'], PLACES_GEO['license']}
             self.places_external.update(place['location']['uri'] for place in pinned('S73_PUBLIC_PLACES')['places'] if place['location'])
+            self.places_external.add(GEO_SCOPE['rights']['terms'])
+            self.places_external.update(row['uri'] for row in pinned('S73_PUBLIC_GEOGRAPHY')['observations'])
         self.lexical_page = lexical_page
         self.textual_page = textual_page
         self.atlas_page = atlas_page
@@ -702,12 +705,18 @@ def check_navigation(pages):
     print('Navigation: 286 native ranges, 51 roles and 113 directed citations verified.')
 
 
-MAP = {'lonMin': 34.9, 'lonMax': 35.9, 'latMin': 31.5, 'latMax': 33.2, 'scale': 220, 'pad': 36}
+def basemap():
+    raw = (WEB / 'src/levant-basemap.json').read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == GEO_SCOPE['basemap']['sha256']
+    return json.loads(raw)
 
 
 def project_point(lon, lat):
-    return (MAP['pad'] + (lon - MAP['lonMin']) * MAP['scale'],
-            MAP['pad'] + (MAP['latMax'] - lat) * MAP['scale'])
+    """Independent equirectangular projection with the standard parallel mid-frame."""
+    west, south, east, north = basemap()['bounds']
+    squeeze = math.cos(math.radians((south + north) / 2))
+    scale = 360 / ((east - west) * squeeze)
+    return (lon - west) * squeeze * scale, (north - lat) * scale
 
 
 def check_places(pages, root):
@@ -726,7 +735,15 @@ def check_places(pages, root):
     cards = re.findall(r'<(?:li|article) class="atlas-card" id="([^"]+)"', html)
     located = [place for place in places if place['location']]
     unknown = [place for place in places if not place['location']]
-    assert cards == [place['id'] for place in located + unknown]
+    geography = pinned('S73_PUBLIC_GEOGRAPHY')
+    assert geography['proposal_sha256'] == GEO_SCOPE['proposal_sha256']
+    observed = {row['place_id']: row for row in geography['observations']}
+    assert len(observed) == len(geography['observations']) == 3
+    assert not set(observed) & {place['id'] for place in located}
+    points = [p for p in places if p['location'] or observed.get(p['id'], {}).get('role') == 'modern_representative']
+    linear = [p for p in places if p not in points and p['id'] in observed]
+    bare = [p for p in places if p not in points and p not in linear]
+    assert cards == [place['id'] for place in points + linear + bare]
     assert [place['id'] for place in places if place['id'] in cards] == [place['id'] for place in places]
     for place in places:
         assert place['name'] in html and f'href="/atlas/lugares/{place["id"]}/"' in html
@@ -745,8 +762,22 @@ def check_places(pages, root):
             assert 'CC BY 3.0' in ficha_html and 'Punto de referencia actual' in ficha_html
             assert 'Latitud' not in html and location['uri'] not in html
         else:
-            assert place['reason'] in ficha_html and 'Localización sin determinar' in ficha_html
+            assert place['reason'] in ficha_html
+        observation = observed.get(place['id'])
+        if observation:
+            assert observation['uri'] in ficha.links and observation['attribution'] in ficha_html
+            assert observation['locator'] in ficha_html and 'Contexto geográfico actual' in ficha_html
+            assert f'data-observation="{observation["role"]}"' in ficha_html
+        else:
+            assert 'data-observation=' not in ficha_html
+        if not location and observation and observation['geometry']['type'] == 'Point':
+            lon, lat = observation['geometry']['coordinates']
+            assert 'Latitud ' + spanish(str(lat)) + '° N' in ficha_html
+            assert 'Longitud ' + spanish(str(lon)) + '° E' in ficha_html
+        elif not location:
             assert 'Latitud' not in ficha_html and 'Longitud' not in ficha_html
+        if not location and not observation:
+            assert 'Localización sin determinar' in ficha_html
         for row in place['passages']:
             assert row['role'] in ficha_html
             for ref in row['references']:
@@ -771,31 +802,41 @@ def check_places(pages, root):
         assert [link for link in ficha.links if link.startswith('https://pleiades.stoa.org/places/')] == records
         assert ficha.links.count(route) == 1
     prefixes = ('/read/', '/atlas/personajes/', '/atlas/acontecimientos/')
-    landing_expected = ['/atlas/lugares/' + place['id'] + '/' for place in located] + [
-        '/atlas/lugares/' + place['id'] + '/' for place in unknown]
+    landing_expected = [
+        '/atlas/lugares/' + place['id'] + '/' for place in places]
     # Landing markers plus index links; jump list uses fragments, not ficha paths.
     marker_and_index = [link for link in page.links if link.startswith('/atlas/lugares/') and link != route]
     assert marker_and_index.count('/atlas/lugares/nazaret/') >= 2
     assert set(landing_expected) <= set(marker_and_index)
     assert all(link.startswith('/atlas/lugares/') and link.endswith('/') for link in marker_and_index)
-    markers = re.findall(r'data-marker="([^"]+)" data-lon="([^"]+)" data-lat="([^"]+)"', html)
-    assert [row[0] for row in markers] == [place['id'] for place in located] == ['nazaret', 'jerusalen', 'cafarnaum']
-    for place, (_, lon, lat) in zip(located, markers, strict=True):
-        coords = place['location']['geometry']['coordinates']
-        assert [float(lon), float(lat)] == coords
-        x, y = project_point(*coords)
+    markers = dict(re.findall(r'data-marker="([^"]+)" data-role="([^"]+)"', html))
+    expected_roles = {p['id']: 'modern_representative' for p in located}
+    expected_roles.update({key: row['role'] for key, row in observed.items()})
+    assert markers == expected_roles and html.count('data-marker=') == len(expected_roles) == 6
+    for place in places:
+        if place['id'] not in markers:
+            continue
         block = re.search(rf'data-marker="{place["id"]}"[^>]*>.*?</a>', html, re.S).group(0)
-        circle = re.search(r'<circle cx="([^"]+)" cy="([^"]+)"', block)
-        assert abs(float(circle.group(1)) - round(x, 6)) < 1e-9 and abs(float(circle.group(2)) - round(y, 6)) < 1e-9
+        assert place['name'] in block
+        shape = observed.get(place['id'], {}).get('geometry') or place['location']['geometry']
+        if shape['type'] == 'Point':
+            x, y = project_point(*shape['coordinates'])
+            circle = re.search(r'<circle class="atlas-map-point" cx="([^"]+)" cy="([^"]+)"', block)
+            assert abs(float(circle.group(1)) - x) <= 0.006 and abs(float(circle.group(2)) - y) <= 0.006
+        else:
+            parts = shape['coordinates']
+            drawn = re.search(rf'<path class="atlas-map-{markers[place["id"]]}" d="([^"]+)"', block).group(1)
+            vertices = [tuple(map(float, pair.split())) for pair in re.findall(r'[\d.]+ [\d.]+', drawn)]
+            source = [project_point(*pair) for part in parts for pair in part]
+            assert len(vertices) == len(source)
+            assert all(abs(a - c) <= 0.006 and abs(b - d) <= 0.006 for (a, b), (c, d) in zip(vertices, source))
     assert 'data-marker=' not in ''.join(
-        (root / f'atlas/lugares/{place["id"]}/index.html').read_text() for place in unknown)
-    assert html.count('data-marker=') == 3
-    assert all(place['id'] not in html.split('data-marker=')[0] or True for place in unknown)
-    assert not any(f'data-marker="{place["id"]}"' in html for place in unknown)
-    assert html.count('Localización sin determinar') == 10
-    assert 'Proyección equirectangular' in html and 'no muestra costa' in html
+        (root / f'atlas/lugares/{place["id"]}/index.html').read_text() for place in places)
+    assert html.count('Localización sin determinar') == len(bare) + 1 == 7
+    assert 'Proyección equirectangular' in html and 'sin fronteras ni reconstrucción antigua' in html
+    assert GEO_SCOPE['rights']['terms'] in html and '<image' not in html
     assert PLACES_GEO['rights'] in html and PLACES_GEO['license'] in html
-    print('Place Atlas: 12 places, 3 representative points, 9 undetermined, landing map and individual fichas verified.')
+    print('Place Atlas: 12 places, 4 points, 1 course, 1 extent, 6 without geometry; map and individual fichas verified.')
 
 
 def check_events(pages, root):

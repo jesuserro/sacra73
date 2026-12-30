@@ -72,6 +72,7 @@ its artifacts are separate gates.
 | v0.12.7 | [Atlas layer storage](../releases/v0.12.7.md). Schema 8 stores the approved characters, events and places. Public web stays 0.12.4. Canonical activation remains a Director gate. |
 | v0.13.0 | [Native navigation and Acts reconciliation](../releases/v0.13.0.md). Partial Atlas and directed citations, schema 8. Pending Director review. |
 | v0.13.1 | [Individual Atlas pages and thematic landings](../releases/v0.13.1.md). 44 static fichas, compact indexes, local map and narrative event sequence. Pending Director review. |
+| v0.13.2 | [Contemporary geography](../releases/v0.13.2.md). Offline Natural Earth basemap, one river course, one lake extent and one summit point. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |

@@ -561,6 +561,19 @@ The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
 
+## v0.13.2 geography candidate
+
+The [candidate](../releases/v0.13.2.md) proposes
+[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) v5.1.2
+public-domain data. The tracked `web/src/levant-basemap.json` is a crop of the
+1:10m land, lakes and rivers layers; its header records source digests. Three
+observations use one river, one lake and one elevation feature. The elevation
+layer notes that its value came "From PeakBagger.com, with kind permission";
+the Director decides whether to accept it. The
+[scope](../releases/v0.13.2-geography-scope.json) is a candidate, not an
+approval. OpenStreetMap-derived records and political boundaries are excluded.
+The projection stays a private build input and dataset export remains denied.
+
 ## v0.13.1 Atlas cards candidate
 
 The [candidate](../releases/v0.13.1.md) renders the same approved character,

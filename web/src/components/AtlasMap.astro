@@ -1,50 +1,82 @@
 ---
 import { atlasFicha } from '../atlas-href';
-import { atlasMap, atlasMapGrid, atlasMapLabels, atlasMapSize, projectPoint } from '../atlas-map';
+import { anchor, frame, labelBox, path, placeLabels } from '../atlas-map';
+import type { Pair } from '../atlas-map';
+import { basemap, mapped, observationLabels } from '../public-geography';
 
-const { places } = Astro.props;
-const located = places.filter((place: { location: unknown }) => place.location);
-const size = atlasMapSize();
-const grid = atlasMapGrid();
-const format = (value: number) => value.toString().replace('.', ',');
+const map = frame(basemap.bounds);
+const [west, south, east, north] = basemap.bounds;
+const degrees = (from: number, to: number) =>
+  Array.from({ length: Math.floor(to) - Math.ceil(from) + 1 }, (_, index) => Math.ceil(from) + index);
+
+// Painting order: areas, then lines, then points, so small targets stay on top.
+const order = { extent: 0, course: 1, modern_representative: 2 };
+const features = mapped
+  .flatMap(place => place.shapes.map(shape => ({ place, ...shape })))
+  .sort((a, b) => order[a.role] - order[b.role]);
+
+const context = ([['Mar Mediterráneo', [34.4, 32.6]], ['Mar Muerto', [36.0, 31.4]]] as [string, Pair][])
+  .map(([text, at]) => { const [x, y] = map.project(at); return { text, x, y }; });
+// Points claim their label positions first; they have the least room to move.
+const ranked = [...features].reverse();
+const placed = placeLabels(map, ranked.map(item => ({ text: item.place.name, shape: item.geometry })),
+  context.map(item => labelBox(item.x, item.y, item.text, 'middle')));
+const labels = new Map(ranked.map((item, index) => [item, placed[index]]));
+const bar = map.kilometres(50);
 ---
 <figure class="atlas-map">
-  <svg viewBox={`0 0 ${size.width} ${size.height}`} role="img" aria-labelledby="atlas-map-title atlas-map-desc">
-    <title id="atlas-map-title">Puntos de referencia actuales</title>
-    <desc id="atlas-map-desc">Proyección equirectangular de Nazaret, Jerusalén y Cafarnaúm con los grados de longitud y latitud a la misma escala. No incluye costa, fronteras ni geometría inferida.</desc>
-    <rect x="0" y="0" width={size.width} height={size.height} class="atlas-map-sea" />
-    {grid.lons.map(lon => {
-      const x = projectPoint(lon, atlasMap.latMax).x;
+  <svg viewBox={`0 0 ${map.width} ${map.height}`} role="group" aria-labelledby="atlas-map-title atlas-map-desc">
+    <title id="atlas-map-title">Mapa del Mediterráneo oriental y el Levante actuales</title>
+    <desc id="atlas-map-desc">Costa, lagos y ríos actuales generalizados. Cada marca enlaza con la ficha de su lugar. No muestra fronteras ni reconstruye la geografía antigua.</desc>
+    <rect x="0" y="0" width={map.width} height={map.height} class="atlas-map-sea" />
+    <path class="atlas-map-land" fill-rule="evenodd" d={path(map, { type: 'MultiPolygon', coordinates: basemap.land })} />
+    {degrees(west, east).map(lon => {
+      const [x] = map.project([lon, north]);
       return <>
-        <line x1={x} y1={atlasMap.pad} x2={x} y2={size.height - atlasMap.pad} class="atlas-map-grid" />
-        <text x={x} y={size.height - 12} class="atlas-map-tick" text-anchor="middle">{format(lon)}° E</text>
+        <line x1={x} y1="0" x2={x} y2={map.height} class="atlas-map-grid" />
+        <text x={x + 3} y={map.height - 4} class="atlas-map-tick">{lon}° E</text>
       </>;
     })}
-    {grid.lats.map(lat => {
-      const y = projectPoint(atlasMap.lonMin, lat).y;
+    {degrees(south, north).map(lat => {
+      const [, y] = map.project([west, lat]);
       return <>
-        <line x1={atlasMap.pad} y1={y} x2={size.width - atlasMap.pad} y2={y} class="atlas-map-grid" />
-        <text x="8" y={y + 4} class="atlas-map-tick">{format(lat)}° N</text>
+        <line x1="0" y1={y} x2={map.width} y2={y} class="atlas-map-grid" />
+        <text x="3" y={y - 3} class="atlas-map-tick">{lat}° N</text>
       </>;
     })}
-    <g class="atlas-map-north" transform={`translate(${size.width - 28} 22)`}>
+    <path class="atlas-map-water" fill-rule="evenodd" d={path(map, { type: 'MultiPolygon', coordinates: basemap.water })} />
+    <path class="atlas-map-river" d={path(map, { type: 'MultiLineString', coordinates: basemap.rivers })} />
+    {context.map(item => <text x={item.x} y={item.y} class="atlas-map-context" text-anchor="middle">{item.text}</text>)}
+    {features.map(item => {
+      const label = labels.get(item)!;
+      const point = item.geometry.type === 'Point' ? item.geometry.coordinates : null;
+      const [x, y] = anchor(map, item.geometry).point;
+      const d = point ? '' : path(map, item.geometry);
+      return <a href={atlasFicha('place', item.place.id)} aria-label={`${item.place.name}: ${observationLabels[item.role].toLowerCase()}`}
+        data-marker={item.place.id} data-role={item.role} data-lon={point?.[0]} data-lat={point?.[1]}>
+        {label.leader && <line class="atlas-map-leader" x1={label.leader[0]} y1={label.leader[1]} x2={label.leader[2]} y2={label.leader[3]} />}
+        {point ? <>
+          <circle class="atlas-map-hit" cx={x} cy={y} r="8" />
+          <circle class="atlas-map-point" cx={x} cy={y} r="5" />
+        </> : <>
+          <path class="atlas-map-hit" d={d} />
+          <path class={'atlas-map-' + item.role} d={d} />
+        </>}
+        <text x={label.x} y={label.y} text-anchor={label.anchor}>{item.place.name}</text>
+      </a>;
+    })}
+    <g class="atlas-map-scale" transform={`translate(${map.width - bar - 14} ${map.height - 24})`}>
+      <path d={`M0 -4V0H${bar}V-4`} />
+      <text x={bar / 2} y="-7" text-anchor="middle">50 km</text>
+    </g>
+    <g class="atlas-map-north" transform={`translate(${map.width - 20} 20)`}>
       <polygon points="0,-12 5,8 -5,8" />
       <text y="22" text-anchor="middle">N</text>
     </g>
-    {located.map((place: { id: string; name: string; location: { geometry: { coordinates: [number, number] } } }) => {
-      const [lon, lat] = place.location.geometry.coordinates;
-      const { x, y } = projectPoint(lon, lat);
-      const label = atlasMapLabels[place.id];
-      return <a href={atlasFicha('place', place.id)} aria-label={place.name} data-marker={place.id} data-lon={lon} data-lat={lat}>
-        <circle cx={x} cy={y} r="6" />
-        <text x={x + label.dx} y={y + label.dy} text-anchor={label.anchor}>{place.name}</text>
-      </a>;
-    })}
   </svg>
   <figcaption>
-    Proyección equirectangular (grados iguales) · WGS84 ·
-    límites {format(atlasMap.lonMin)}–{format(atlasMap.lonMax)}° E, {format(atlasMap.latMin)}–{format(atlasMap.latMax)}° N ·
-    escala: 1° de latitud y 1° de longitud ocupan la misma longitud en el dibujo.
-    El mapa no muestra costa, fronteras ni el relieve antiguo.
+    Proyección equirectangular con paralelo central · WGS84 · {west}–{east}° E, {south}–{north}° N.
+    Contexto contemporáneo generalizado (escala 1:10 000 000), sin fronteras ni reconstrucción antigua.{' '}
+    <a href={basemap.terms}>{basemap.credit}</a>
   </figcaption>
 </figure>
