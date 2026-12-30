@@ -1,0 +1,83 @@
+{
+  "schema": "s73.events-scope/1",
+  "status": "pending",
+  "editorial_review": null,
+  "rights_decision": null,
+  "public_export": "denied",
+  "dataset": "s73.events",
+  "revision": 1,
+  "coverage": "partial",
+  "groups": {
+    "fundamentos": [
+      "creacion",
+      "diluvio",
+      "sacrificio-de-isaac",
+      "pascua-de-egipto",
+      "cruce-del-mar",
+      "serpiente-de-bronce",
+      "jonas-y-el-pez"
+    ],
+    "vida-de-cristo": [
+      "anunciacion",
+      "nacimiento",
+      "bautismo",
+      "transfiguracion",
+      "crucifixion",
+      "resurreccion"
+    ],
+    "iglesia-apostolica": [
+      "pentecostes"
+    ]
+  },
+  "counts": {
+    "events": 14,
+    "rows": 30,
+    "native_ranges": 60,
+    "reader_links": 114,
+    "character_links": 37,
+    "connection_links": 3
+  },
+  "proposal_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644",
+  "web": {
+    "route": "/atlas/acontecimientos/",
+    "format": "static HTML only",
+    "input": "S73_PUBLIC_EVENTS"
+  },
+  "sources": {
+    "es-torres-amat-1884": {
+      "version": "1.0.0",
+      "decision": "S73-20261223-TORRES-01",
+      "sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+      "source_sha256": "b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a"
+    },
+    "webc": {
+      "revision": "2026-12-07",
+      "decision": "S73-20261223-WEB-01",
+      "sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6",
+      "source_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b"
+    }
+  },
+  "characters_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2",
+  "connections": {
+    "S73_PUBLIC_CONNECTIONS_MAT": "11b088088a1983b35cc6efc7d1d50dcbc6f042c9f733e0a5691cc5d9c5ba49d2",
+    "S73_PUBLIC_CONNECTIONS_MRK": "3669ade0ef8652bf53daa3f59beedef80c4b4415232df9f9df1e5aaeb43e7092",
+    "S73_PUBLIC_CONNECTIONS_LUK": "4217839b7868dc9a6b90b16515ae2fe4e91a96819af85b8f71fcfa8e27ab1611",
+    "S73_PUBLIC_CONNECTIONS_JHN": "075d3496a452d503afaf1b2a66ff4fd68f6c0834d9f2e8f70dcd60ebaed2d683",
+    "S73_PUBLIC_CONNECTIONS_ACT": "eac393d66589a1850f81c20929224bb0c2d565cb3af79145d9bfcbac81240c17"
+  },
+  "proposed_terms": {
+    "Sacra73 Spanish titles, summaries, descriptions and roles": "CC-BY-4.0",
+    "factual identifiers and native locators": "CC0-1.0 where permitted"
+  },
+  "excludes": [
+    "verse wording",
+    "notes",
+    "private evidence and paths",
+    "third-party indices",
+    "Navarra",
+    "data downloads",
+    "raw proposal",
+    "translation comparisons",
+    "historical chronology"
+  ]
+}

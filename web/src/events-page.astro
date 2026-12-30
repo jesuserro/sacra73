@@ -1,0 +1,43 @@
+---
+import Study from './layouts/Study.astro';
+import { groups } from './public-events';
+
+const labels: Record<string, string> = {
+  narrative: 'Relato', parallel: 'Relato paralelo', theology: 'Afirmación teológica',
+  retelling: 'Relectura', comparison: 'Comparación explícita', quotation: 'Cita explícita',
+};
+---
+<Study title="Acontecimientos bíblicos">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Acontecimientos bíblicos</h1>
+  <p class="intro">Catorce acontecimientos en el orden de presentación bíblica. Los relatos paralelos cuentan el mismo episodio desde otro Evangelio. Las relecturas, comparaciones y citas muestran cómo otro pasaje lo recuerda o interpreta.</p>
+  <p>Los enlaces siguen la numeración de cada edición. En los intervalos puedes abrir el primer o el último versículo. Cada personaje se vincula al pasaje que describe su papel.</p>
+  <details class="atlas-jump">
+    <summary>Ir a un acontecimiento</summary>
+    <nav aria-label="Acontecimientos">
+      <ol>{groups.flatMap(group => group.events).map(event =>
+        <li><a href={'#' + event.id}>{event.title}</a></li>)}</ol>
+    </nav>
+  </details>
+  {groups.map(group => <section class="section" aria-labelledby={group.id}>
+    <h2 id={group.id}>{group.title}</h2>
+    <div class="atlas-grid">
+      {group.events.map(event => <article class="atlas-card" id={event.id} aria-labelledby={event.id + '-title'}>
+        <h3 id={event.id + '-title'}><a href={'#' + event.id}>{event.title}</a></h3>
+        <p>{event.summary}</p>
+        <ol class="connections-list">
+          {event.passages.map(row => <li data-relation={row.kind}>
+            <p><strong>{labels[row.kind]}</strong> · {row.description}</p>
+            {row.references.map(ref => <div class="connection-passage">
+              <a href={ref.start}>{ref.edition} · {ref.label}{ref.end && ' · inicio'}</a>
+              {ref.end && <a href={ref.end} aria-label={ref.edition + ' · ' + ref.label + ' · fin'}>fin</a>}
+            </div>)}
+            {row.people.map(person => <p><a href={'/atlas/personajes/#' + person.id}>{person.name}</a> · {person.role}</p>)}
+            {row.connection && <a href={'/atlas/conexiones/#' + row.connection}>Ver conexión en WEBC</a>}
+          </li>)}
+        </ol>
+      </article>)}
+    </div>
+  </section>)}
+  <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. Fuentes y atribuciones al pie de página.</p>
+</Study>
