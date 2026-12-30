@@ -954,3 +954,143 @@ CREATE INDEX location_geometry ON atlas.location USING gist (geometry)
 DROP FUNCTION atlas.valid_geometry(jsonb);
 DROP FUNCTION atlas.valid_path(jsonb, boolean, boolean);
 DROP FUNCTION atlas.valid_position(jsonb);
+
+--changeset sacra73:007-torres-native-storage splitStatements:false
+-- Additive Torres Amat native storage. Existing WEBC rows keep their
+-- raw USFM offsets. JSON projections may omit both offsets together.
+ALTER TABLE scripture.native_unit
+    ALTER COLUMN start_byte DROP NOT NULL,
+    ALTER COLUMN end_byte DROP NOT NULL;
+ALTER TABLE scripture.native_unit DROP CONSTRAINT native_unit_check;
+ALTER TABLE scripture.native_unit
+    ADD CONSTRAINT native_unit_offset_pair CHECK (
+        (start_byte IS NULL AND end_byte IS NULL)
+        OR (
+            start_byte IS NOT NULL
+            AND end_byte IS NOT NULL
+            AND start_byte >= 0
+            AND end_byte > start_byte
+        )
+    ),
+    ADD CONSTRAINT native_unit_webc_offsets CHECK (
+        edition_id <> 'webc'
+        OR (start_byte IS NOT NULL AND end_byte IS NOT NULL)
+    );
+
+CREATE TABLE scripture.native_index_authorization (
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    index_source_id text NOT NULL,
+    index_source_version text NOT NULL,
+    artifact_sha256 text NOT NULL CHECK (artifact_sha256 ~ '^[0-9a-f]{64}$'),
+    schema_id text NOT NULL CHECK (schema_id <> ''),
+    PRIMARY KEY (edition_id, source_id, source_version),
+    FOREIGN KEY (edition_id, source_id, source_version)
+        REFERENCES source.ingestion_authorization,
+    FOREIGN KEY (index_source_id, index_source_version)
+        REFERENCES source.revision
+);
+
+CREATE TABLE scripture.native_printed_book (
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    native_book text NOT NULL,
+    volume text NOT NULL CHECK (volume <> ''),
+    printed_title jsonb NOT NULL CHECK (
+        jsonb_typeof(printed_title) = 'array' AND printed_title <> '[]'::jsonb
+    ),
+    PRIMARY KEY (edition_id, source_id, source_version, native_book),
+    FOREIGN KEY (edition_id, source_id, source_version, native_book)
+        REFERENCES scripture.native_book
+);
+
+CREATE TABLE scripture.native_chapter_heading (
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    native_book text NOT NULL,
+    chapter_label text NOT NULL,
+    heading text CHECK (heading IS NULL OR heading <> ''),
+    argument text CHECK (argument IS NULL OR argument <> ''),
+    first_locator text NOT NULL CHECK (first_locator <> ''),
+    last_locator text NOT NULL CHECK (last_locator <> ''),
+    PRIMARY KEY (edition_id, source_id, source_version, native_book, chapter_label),
+    FOREIGN KEY (edition_id, source_id, source_version, native_book, chapter_label)
+        REFERENCES scripture.native_chapter,
+    FOREIGN KEY (edition_id, source_id, source_version, first_locator)
+        REFERENCES scripture.native_unit,
+    FOREIGN KEY (edition_id, source_id, source_version, last_locator)
+        REFERENCES scripture.native_unit
+);
+
+CREATE TABLE scripture.native_chapter_part (
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    native_book text NOT NULL,
+    chapter_label text NOT NULL,
+    position integer NOT NULL CHECK (position > 0),
+    kind text NOT NULL CHECK (kind IN ('section', 'rubric', 'interior_heading')),
+    label text CHECK (label IS NULL OR label <> ''),
+    part_text text NOT NULL CHECK (part_text <> ''),
+    anchor_locator text NOT NULL CHECK (anchor_locator <> ''),
+    end_locator text CHECK (end_locator IS NULL OR end_locator <> ''),
+    placement text NOT NULL CHECK (placement IN ('span', 'before', 'after')),
+    PRIMARY KEY (
+        edition_id, source_id, source_version, native_book, chapter_label, position
+    ),
+    FOREIGN KEY (edition_id, source_id, source_version, native_book, chapter_label)
+        REFERENCES scripture.native_chapter,
+    FOREIGN KEY (edition_id, source_id, source_version, anchor_locator)
+        REFERENCES scripture.native_unit,
+    FOREIGN KEY (edition_id, source_id, source_version, end_locator)
+        REFERENCES scripture.native_unit,
+    CHECK (
+        (placement = 'span' AND end_locator IS NOT NULL)
+        OR (placement <> 'span' AND end_locator IS NULL)
+    )
+);
+
+CREATE TABLE scripture.native_book_paratext (
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    native_book text NOT NULL,
+    position integer NOT NULL CHECK (position > 0),
+    kind text NOT NULL CHECK (kind IN ('advertencia', 'prologue', 'colophon')),
+    heading jsonb NOT NULL CHECK (jsonb_typeof(heading) = 'array'),
+    paragraphs jsonb NOT NULL CHECK (
+        jsonb_typeof(paragraphs) = 'array' AND paragraphs <> '[]'::jsonb
+    ),
+    covers jsonb CHECK (covers IS NULL OR jsonb_typeof(covers) = 'array'),
+    PRIMARY KEY (edition_id, source_id, source_version, native_book, position),
+    FOREIGN KEY (edition_id, source_id, source_version, native_book)
+        REFERENCES scripture.native_book
+);
+
+CREATE TABLE scripture.native_general_paratext (
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    position integer NOT NULL CHECK (position > 0),
+    paratext_id text NOT NULL CHECK (paratext_id <> ''),
+    before_book text NOT NULL REFERENCES scripture.book,
+    heading jsonb NOT NULL CHECK (
+        jsonb_typeof(heading) = 'array' AND heading <> '[]'::jsonb
+    ),
+    paragraphs jsonb NOT NULL CHECK (
+        jsonb_typeof(paragraphs) = 'array' AND paragraphs <> '[]'::jsonb
+    ),
+    PRIMARY KEY (edition_id, source_id, source_version, position),
+    UNIQUE (edition_id, source_id, source_version, paratext_id),
+    FOREIGN KEY (edition_id, source_id, source_version)
+        REFERENCES source.ingestion_authorization
+);
+
+GRANT SELECT ON scripture.native_index_authorization TO s73_ingest;
+GRANT SELECT, INSERT ON scripture.native_printed_book,
+    scripture.native_chapter_heading, scripture.native_chapter_part,
+    scripture.native_book_paratext, scripture.native_general_paratext
+    TO s73_ingest;

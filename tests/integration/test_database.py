@@ -13,6 +13,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 from time import perf_counter
+from typing import Any, cast
 from uuid import uuid4
 from zipfile import ZipFile
 
@@ -24,6 +25,8 @@ from sacra73 import (
     catalogue,
     native_outlines,
     structure_bundle,
+    torres_index_load,
+    torres_load,
     webc,
     webc_candidate,
     webc_load,
@@ -238,6 +241,7 @@ CHANGELOG = [
     ("004-connections",),
     ("005-atlas-assertions",),
     ("006-native-geometry",),
+    ("007-torres-native-storage",),
 ]
 
 
@@ -250,7 +254,7 @@ def test_atlas_assertions(database: Database) -> None:
         ).fetchone() == ("postgis",)
         assert db.execute(
             "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
-        ).fetchone() == ("006-native-geometry",)
+        ).fetchone() == ("007-torres-native-storage",)
         db.execute("""
             INSERT INTO source.revision
             VALUES ('fixture','1',repeat('a',64),'synthetic');
@@ -2242,3 +2246,158 @@ def test_structure_batch_full_source(database: Database) -> None:
         with owner.transaction():
             assert load_all(owner, proposals) == [False] * 7
         assert counts(owner) == persisted
+
+
+def _torres_fixtures() -> tuple[
+    dict[str, Any], dict[str, Any], dict[str, int], dict[str, int]
+]:
+    aliases = {"EST": "ESG", "DAN": "DAG"}
+    books: list[dict[str, Any]] = []
+    index_books: list[dict[str, Any]] = []
+    for book in catalogue.load_books((ROOT / "src/sacra73/books.tsv").read_bytes()):
+        native = aliases.get(book["id"], book["id"])
+        books.append(
+            {
+                "code": book["id"],
+                "native": native,
+                "title": f"[INVENTED] {native}",
+                "chapters": [
+                    {"label": "1", "verses": [["1", f"[INVENTED] {native} 1:1"]]}
+                ],
+            }
+        )
+        index_books.append(
+            {
+                "code": book["id"],
+                "native": native,
+                "volume": "I",
+                "printed_title": [f"[INVENTED TITLE] {native}"],
+                "paratexts": [],
+                "chapters": [
+                    {
+                        "locator": f"{native}.1",
+                        "heading": None if native == "PHM" else f"[INVENTED] {native}",
+                        "argument": None if native == "SNG" else "[INVENTED ARG]",
+                        "first": f"{native}.1.1",
+                        "last": f"{native}.1.1",
+                        "parts": [],
+                    }
+                ],
+            }
+        )
+    corpus = {
+        "schema": "s73-torres-public/1",
+        "edition": {
+            "id": "es-torres-amat-1884",
+            "version": "1.0.0",
+            "language": "es",
+            "licence": "CC0-1.0",
+        },
+        "source": {"sha256": torres_load.SOURCE_SHA256},
+        "books": books,
+    }
+    index = {
+        "schema": "s73.torres.native-index/2",
+        "edition": "es-torres-amat-1884",
+        "books": index_books,
+        "general_paratexts": [
+            {
+                "id": "general_prophets",
+                "before": "ISA",
+                "heading": ["[INVENTED]"],
+                "paragraphs": ["[INVENTED]"],
+            }
+        ],
+    }
+    expected_corpus = {"books": 73, "chapters": 73, "numbered_units": 73}
+    expected_index = {
+        "books": 73,
+        "chapters": 73,
+        "parts": 0,
+        "book_paratexts": 0,
+        "general_paratexts": 1,
+        "null_headings": 1,
+        "null_arguments": 1,
+    }
+    return corpus, index, expected_corpus, expected_index
+
+
+def test_torres_native_storage(database: Database) -> None:
+    database.run("run", "--rm", "--build", "migrate")
+    corpus, index, expected_corpus, expected_index = _torres_fixtures()
+    with database.connect("owner") as owner:
+        assert owner.execute(
+            "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
+        ).fetchone() == ("007-torres-native-storage",)
+    with database.connect("ingest") as ingest:
+        load_catalogue(ingest)
+        with pytest.raises(PermissionError):
+            torres_load.load(ingest, corpus, expected=expected_corpus)
+    with database.connect("owner") as owner:
+        torres_load.authorize(owner)
+        torres_index_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        first = torres_load.load(ingest, corpus, expected=expected_corpus)
+        second = torres_load.load(ingest, corpus, expected=expected_corpus)
+        assert first.inserted and not second.inserted
+        assert first.source_sha256 == first.database_sha256 == second.database_sha256
+        changed, _, _, _ = _torres_fixtures()
+        books = changed["books"]
+        assert isinstance(books, list)
+        chapter = cast(list[dict[str, Any]], books[0]["chapters"])[0]
+        verses = cast(list[list[str]], chapter["verses"])
+        verses[0][1] = "[INVENTED CHANGED]"
+        with pytest.raises(ValueError, match="conflicts"):
+            torres_load.load(ingest, changed, expected=expected_corpus)
+        with pytest.raises(psycopg.errors.InsufficientPrivilege), ingest.transaction():
+            ingest.execute(
+                "DELETE FROM scripture.native_unit WHERE edition_id = %s",
+                (torres_load.KEY[0],),
+            )
+    with database.connect("owner") as owner:
+        owner.execute(
+            "DELETE FROM scripture.native_unit WHERE edition_id = %s",
+            (torres_load.KEY[0],),
+        )
+        owner.commit()
+    with (
+        database.connect("ingest") as ingest,
+        pytest.raises(ValueError, match="partial"),
+    ):
+        torres_load.load(ingest, corpus, expected=expected_corpus)
+    with database.connect("owner") as owner:
+        owner.execute(
+            "DELETE FROM scripture.native_chapter WHERE edition_id = %s",
+            (torres_load.KEY[0],),
+        )
+        owner.execute(
+            "DELETE FROM scripture.native_book WHERE edition_id = %s",
+            (torres_load.KEY[0],),
+        )
+        owner.commit()
+    with database.connect("ingest") as ingest:
+        restored = torres_load.load(ingest, corpus, expected=expected_corpus)
+        assert restored.inserted
+        indexed = torres_index_load.load(ingest, index, expected=expected_index)
+        replay = torres_index_load.load(ingest, index, expected=expected_index)
+        assert indexed.inserted and not replay.inserted
+        assert indexed.database_sha256 == replay.database_sha256
+        assert ingest.execute(
+            """
+            SELECT count(*), count(*) FILTER (
+                WHERE start_byte IS NULL AND end_byte IS NULL
+            )
+            FROM scripture.native_unit WHERE edition_id = %s
+            """,
+            (torres_load.KEY[0],),
+        ).fetchone() == (73, 73)
+        assert ingest.execute(
+            "SELECT heading FROM scripture.native_chapter_heading"
+            " WHERE native_book = 'PHM'"
+        ).fetchone() == (None,)
+    with (
+        database.connect("reader") as reader,
+        pytest.raises(psycopg.errors.InsufficientPrivilege),
+        reader.transaction(),
+    ):
+        reader.execute("SELECT wording FROM scripture.native_unit")

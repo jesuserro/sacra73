@@ -402,11 +402,22 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
     assert hashlib.sha256(suffix_005).hexdigest() == (
         "d1e85018263afc5c9c16286fc8f87bb620a513760f57eea4329f3f92a423e9b0"
     )
-    suffix_006 = schema[len(released) :]
-    assert suffix_006.startswith(
-        b"\n--changeset sacra73:006-native-geometry splitStatements:false\n"
+    marker_006 = b"\n--changeset sacra73:006-native-geometry splitStatements:false\n"
+    marker_007 = (
+        b"\n--changeset sacra73:007-torres-native-storage splitStatements:false\n"
     )
+    after_005 = schema[len(released) :]
+    assert after_005.startswith(marker_006)
+    start_007 = after_005.find(marker_007)
+    assert start_007 > 0
+    suffix_006 = after_005[:start_007]
+    suffix_007 = after_005[start_007:]
     assert suffix_006.count(b"--changeset") == 1
+    assert hashlib.sha256(suffix_006).hexdigest() == (
+        "11fcd08e57c1e7d00c19416b6e93f47a052fd9eb16f8d4adc3dcc54376bf6b12"
+    )
+    assert suffix_007.startswith(marker_007)
+    assert suffix_007.count(b"--changeset") == 1
 
     # The connections model only registers further source books.
     changed = [
