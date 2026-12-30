@@ -20,6 +20,7 @@ from verify_indexes import Tree
 
 WEB = Path(__file__).resolve().parents[1]
 PROFILE = json.loads((WEB / 'profiles.json').read_bytes())['public']
+PLACES_GEO = json.loads((WEB.parent / 'releases/v0.12.4-places-scope.json').read_bytes())['geography']
 PRIVACY_LINKS = {
     'mailto:hello@jesuserro.com',
     'https://www.aepd.es/',
@@ -110,8 +111,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.places_external = set()
         if path.parts[-3:] == ('atlas', 'lugares', 'index.html'):
-            geography = json.loads((WEB.parent / 'releases/v0.12.4-places-scope.json').read_bytes())['geography']
-            self.places_external = {geography['rights'], geography['license']}
+            self.places_external = {PLACES_GEO['rights'], PLACES_GEO['license']}
             self.places_external.update(place['location']['uri'] for place in pinned('S73_PUBLIC_PLACES')['places'] if place['location'])
         self.lexical_page = lexical_page
         self.textual_page = textual_page
@@ -664,8 +664,8 @@ def check_places(pages, root):
             assert location['uri'] in card and location['attribution'] in card
             records.append(location['uri'])
             lon, lat = location['geometry']['coordinates']
-            assert 'Latitud ' + spanish(lat) + '° N' in card
-            assert 'Longitud ' + spanish(lon) + '° E' in card
+            assert 'Latitud ' + spanish(str(lat)) + '° N' in card
+            assert 'Longitud ' + spanish(str(lon)) + '° E' in card
             assert 'CC BY 3.0' in card and 'Punto de referencia actual' in card
         else:
             assert place['reason'] in card and 'Localización sin determinar' in card
@@ -847,7 +847,13 @@ def main():
         assert (root / path).read_bytes() == (WEB / 'src/public-site/assets' / path).read_bytes(), path
     for path in files - {name for name in brand if name.endswith('.png')}:
         raw = (root / path).read_text(encoding='utf-8')
-        assert not any(marker in raw for marker in forbidden), path
+        # The exact Pleiades rights link contains the public URL segment /home/.
+        # Keep the private-path check on every other attribute and all visible text.
+        scanned = raw
+        if path == 'atlas/lugares/index.html':
+            rights = PLACES_GEO['rights']
+            scanned = raw.replace(f'href="{rights}"', '')
+        assert not any(marker in scanned for marker in forbidden), path
         if path == 'read/index.html':
             # Compatibility alias only: static refresh plus a plain no-JS link, no scripts or analytics.
             legacy = pages['/read/'] = Page(root / path)
