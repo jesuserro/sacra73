@@ -384,19 +384,29 @@ def test_historical_methods_payloads_and_releases_are_unchanged() -> None:
     paths += [b"src/sacra73/fingerprint.py"]
     assert not git("diff", "--name-only", BASE, "--", *(p.decode() for p in paths))
 
-    # Only the approved 005 changeset may extend the historical database.
-    assert git("diff", "--name-only", BASE, "--", "db") == b"db/schema.sql\n"
+    # 001-005 stay byte-identical. Later additive work may change only the
+    # pinned image, bootstrap grants and a new changeset after 005.
+    changed_db = git("diff", "--name-only", BASE, "--", "db").decode().split()
+    assert set(changed_db) <= {"db/schema.sql", "db/services.yml", "db/bootstrap.sh"}
     historical = git("show", f"{BASE}:db/schema.sql")
     before_005 = "443b192dedee1e49a58612e2f323dec434d613ba"
     assert historical == git("show", f"{before_005}:db/schema.sql")
     schema = (ROOT / "db/schema.sql").read_bytes()
     assert schema.startswith(historical)
-    suffix = schema[len(historical) :]
+    released = git("show", "b1e8acd952e7c3c67281037ad0d5a43bef3eef53:db/schema.sql")
+    assert released.startswith(historical)
+    assert schema.startswith(released)
+    suffix_005 = released[len(historical) :]
     marker = b"\n--changeset sacra73:005-atlas-assertions splitStatements:false\n"
-    assert suffix.startswith(marker) and suffix.count(b"--changeset") == 1
-    assert hashlib.sha256(suffix).hexdigest() == (
+    assert suffix_005.startswith(marker) and suffix_005.count(b"--changeset") == 1
+    assert hashlib.sha256(suffix_005).hexdigest() == (
         "d1e85018263afc5c9c16286fc8f87bb620a513760f57eea4329f3f92a423e9b0"
     )
+    suffix_006 = schema[len(released) :]
+    assert suffix_006.startswith(
+        b"\n--changeset sacra73:006-native-geometry splitStatements:false\n"
+    )
+    assert suffix_006.count(b"--changeset") == 1
 
     # The connections model only registers further source books.
     changed = [

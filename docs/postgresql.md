@@ -3,10 +3,12 @@
 The Director activates the canonical database after reviewing the exact
 candidate and the isolated restore evidence. Use the canonical checkout on
 the registered WSL Docker host. Keep one canonical Compose project named
-`sacra73-canonical` with volume `sacra73-canonical-pg19`. PostgreSQL 19
+`sacra73-canonical`. The v0.12.5 candidate records volume
+`sacra73-canonical-pg19-postgis` for a controlled cutover. The previous
+volume `sacra73-canonical-pg19` stays unmodified as rollback. PostgreSQL 19
 stores its cluster in `/var/lib/postgresql/19/docker` under the mounted
 `/var/lib/postgresql` parent. Never run `down -v` against the canonical
-project or delete its volume during routine maintenance.
+project or delete either canonical volume during routine maintenance.
 
 ## Start, migrate, and stop
 
@@ -116,10 +118,22 @@ the explicit Compose command for that isolated project. Validate the
 database and its ACLs before considering a recovery cutover. A restore
 includes the Liquibase history, so start with bootstrap only. Use
 `--single-transaction` to avoid leaving partially restored objects.
+A dump taken after PostGIS is enabled includes extension objects owned
+by `postgres`. Create `postgis` as admin, restore as `postgres`, then
+reapply the topology grants. An older dump without PostGIS restores onto
+the initialized cluster; enable any missing extension as admin before
+changeset 006.
 
 ```sh
-restore exec -T db pg_restore -U s73_owner --exit-on-error \
+restore exec -T db psql -X -U postgres -d sacra73 -v ON_ERROR_STOP=1 \
+  -c "CREATE EXTENSION IF NOT EXISTS postgis;"
+restore exec -T db pg_restore -U postgres --exit-on-error \
   --single-transaction -d sacra73 < "$dump"
+restore exec -T db psql -X -U postgres -d sacra73 -v ON_ERROR_STOP=1 \
+  -c "REVOKE ALL ON SCHEMA topology FROM PUBLIC;
+      GRANT USAGE ON SCHEMA topology TO s73_owner;
+      GRANT SELECT ON ALL TABLES IN SCHEMA topology TO s73_owner;
+      GRANT SELECT ON ALL SEQUENCES IN SCHEMA topology TO s73_owner;"
 ```
 
 `make db-check` runs the automated local restore drill. It uses
@@ -134,11 +148,33 @@ approval and migration records, and the reader's restricted grants.
 
 ## Pinned upstream components
 
-- PostgreSQL `19.0-trixie` index `sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e`.
+- PostGIS `19-3.7` index `sha256:be7283bbe397ca1462e9706e9d667be18792332f9e14bac07f7562f7731a5201`
+  (linux/amd64 manifest `sha256:841244e10267550cd3b24f21ddac990f8012d69e2ba38159ca2900fea41ed0a5`).
+  The image reports PostgreSQL 19.0, PostGIS 3.7.0, GEOS 3.15.1 and
+  PROJ 9.9.0. Upstream still recommends `18-3.7` for new production
+  until PostgreSQL 19 matures; this project stays on 19 and does not
+  downgrade. [docker-postgis](https://github.com/postgis/docker-postgis)
+- Previous rollback image: PostgreSQL `19.0-trixie` index
+  `sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e`.
   [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/)
 - Liquibase Community `5.0.5` index `sha256:215960c6d9530618ebd13d89fdd350df624b99c6f553d91a8ca4656baea2df1f`.
   The upstream image runs as UID 1001. The local Dockerfile adds pgJDBC
   42.7.15 with a pinned SHA-256. [Liquibase release](https://github.com/liquibase/liquibase/releases/tag/v5.0.5) · [pgJDBC artifact](https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.15/)
+
+The image initializes `postgis` and `postgis_topology` as `postgres`.
+`s73_owner` can use native geometry. Application roles keep no public or
+topology usage. Bind-mounted `db/bootstrap.sh` must be readable by the
+container user.
+
+## Canonical PostGIS cutover rehearsal
+
+The worker rehearses on an isolated Compose project and never starts the
+canonical cutover. After Director approval, keep project name
+`sacra73-canonical` and port `127.0.0.1:49340`, restore a fresh dump into
+`sacra73-canonical-pg19-postgis`, migrate through schema 6, then verify
+counts, digests and grants. Roll back by stopping that project and
+starting the previous Compose revision against `sacra73-canonical-pg19`
+and `postgres:19.0-trixie`. Do not rename or delete either volume.
 
 ## WEBC ingestion
 

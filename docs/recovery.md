@@ -51,8 +51,11 @@ Treat a changed checksum as a recovery event and compare with the pins above.
    Check them with the inventory. Never regenerate a review or approval record
    to make a check pass, because they are authorization evidence.
 3. Restore the database into an empty isolated Compose project as described in
-   [PostgreSQL operations](postgresql.md). Check the
-   Liquibase history, row counts and role ACLs before any cutover.
+   [PostgreSQL operations](postgresql.md). Enable PostGIS as admin when the
+   dump includes those extensions. Check the Liquibase history, row counts
+   and role ACLs before any cutover. Keep the previous
+   `sacra73-canonical-pg19` volume until the Director accepts the new
+   `sacra73-canonical-pg19-postgis` cluster.
 
 ## Off-device copy
 
