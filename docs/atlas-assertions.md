@@ -96,4 +96,3 @@ published slugs. Native ranges keep edition, first and last locators,
 including `ESG`/`DAG`. Existing entity links stay evidence rows. A
 connection that is not yet stored remains deferred. Public reader roles
 still have no grant on these raw tables.
-

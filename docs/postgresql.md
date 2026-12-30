@@ -271,4 +271,3 @@ PYTHONPATH=src uv run --no-sync python -m sacra73.atlas_load \
   --characters "$S73_PUBLIC_CHARACTERS" --events "$S73_PUBLIC_EVENTS" \
   --places "$S73_PUBLIC_PLACES" --port "$TEST_PORT"
 ```
-
