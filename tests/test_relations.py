@@ -66,7 +66,7 @@ def test_v0131_atlas_cards_keep_pins_and_add_static_pages() -> None:
         previous.pop(field)
     assert release == previous
     profiles = json.loads((root / "web/profiles.json").read_bytes())
-    assert profiles["public"]["pages"] == 203
+    assert profiles["public"]["pages"] == 204
     assert profiles["synthetic"]["pages"] == 160
     assert cards["pages"] == 44
     assert cards["projection_sha256"] == (

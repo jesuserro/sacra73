@@ -24,6 +24,7 @@ import { connections, connectionTotals as totals } from './public-connections';
           <a data-endpoint="source-start" href={row.source.href + '#' + row.source.first}>WEBC (EN) · inicio</a>
           {row.source.first !== row.source.last && <a data-endpoint="source-end" href={row.source.href + '#' + row.source.last}>WEBC (EN) · fin</a>}
         </div>
+        <p class="atlas-graph-cite" data-connection-graph={row.id}><span>Origen · {row.source.label}</span><span aria-hidden="true">→</span>{row.target ? <span>Destino · {row.target.label}</span> : <span>Destino sin resolver</span>}</p>
         <div class="connection-passage"><strong>→ Destino{row.target && (row.relation === 'explicit-quotation' ? ' · citado por' : ' · mencionado por')}</strong> {row.target ? <>
           {row.target.label}
           <a data-endpoint="target-start" href={row.target.href + '#' + row.target.first}>WEBC (EN) · inicio</a>

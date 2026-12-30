@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.0
+
+- [Grafo del Atlas](releases/v0.14.0.md): explorador estático de cuatro capas (personas, acontecimientos, lugares y pasajes nativos) en `/atlas/grafo/` y en el ancla `#grafo` de las 44 fichas. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.13.3
 
 - [Cronología con fuentes](releases/v0.13.3.md): diez propuestas de año atribuidas para seis acontecimientos, con línea fechada por tramos y detalle en cada ficha. Ocho acontecimientos siguen sin fecha. Candidato pendiente de revisión y de decisión de derechos.

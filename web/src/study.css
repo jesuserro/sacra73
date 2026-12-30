@@ -288,3 +288,22 @@ circle.atlas-map-hit { stroke-width: 0; }
 .atlas-chrono-track > span { position: absolute; top: 0; bottom: 0; min-width: 4px; background: var(--accent); border-radius: .2rem; }
 .atlas-chrono-source { font-size: .85rem; color: var(--muted); }
 .atlas-dates { padding-left: 1.2rem; overflow-wrap: anywhere; }
+.atlas-graph { margin: 1.5rem 0; max-width: 45rem; }
+.atlas-graph figure { margin: 0 0 1rem; }
+.atlas-graph svg { display: block; width: 100%; max-width: 34rem; height: auto; border: 1px solid var(--line); border-radius: .35rem; background: #1b1f1d; }
+.atlas-graph-edge { stroke: #8a8878; stroke-width: 1.2; }
+.atlas-graph-node { stroke: var(--line); stroke-width: 1; }
+.atlas-graph-person { fill: #3d4a3a; }
+.atlas-graph-event { fill: #3d3a32; }
+.atlas-graph-place { fill: #2f3d44; }
+.atlas-graph-passage { fill: #3a342c; }
+.atlas-graph-center { fill: #4a3b28; stroke: var(--accent); }
+.atlas-graph svg text { fill: var(--ink); font: 11px system-ui, sans-serif; }
+.atlas-graph svg .atlas-graph-kind { fill: var(--muted); font-size: 9px; }
+.atlas-graph svg a:focus-visible rect, .atlas-graph svg a:hover rect { stroke: #fff; stroke-width: 2.5; }
+.atlas-graph figcaption { margin-top: .75rem; font-size: .85rem; color: var(--muted); }
+.atlas-graph-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.atlas-graph-swatch { display: inline-block; width: .85rem; height: .85rem; border: 1px solid var(--line); vertical-align: middle; margin-right: .3rem; }
+.atlas-graph-index { margin: 1.5rem 0; }
+.atlas-graph-cite { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center; margin: .4rem 0; }
+.atlas-graph-cite span { border: 1px solid var(--line); border-radius: .25rem; padding: .15rem .45rem; }

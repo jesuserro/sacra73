@@ -1,0 +1,31 @@
+---
+import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasGraph from './components/AtlasGraph.astro';
+import Study from './layouts/Study.astro';
+import { graphDefault, graphGroups, graphTotals } from './public-graph';
+---
+<Study title="Grafo del Atlas">
+  <AtlasCrumb items={[
+    { href: '/deep/', label: 'Biblia' },
+    { href: '/atlas/', label: 'Atlas' },
+    { label: 'Grafo' },
+  ]} />
+  <h1>Grafo del Atlas</h1>
+  <p class="intro">Explora una entidad cada vez. El grafo muestra vecinos con rol documentado y los pasajes nativos de esa ficha. La selección es parcial: {graphTotals.entities} identidades, {graphTotals.ranges} intervalos nativos y {graphTotals.roles} roles documentados.</p>
+  <p>Hay {graphTotals.people} personajes, {graphTotals.events} acontecimientos y {graphTotals.places} lugares. Las {graphTotals.citations} conexiones dirigidas de WEBC siguen en <a href="/atlas/conexiones/#connections-MAT">Conexiones bíblicas</a>: {graphTotals.mapped} con destino identificado y {graphTotals.unresolved} sin resolver. Un pasaje del grafo enlaza esas conexiones solo cuando el intervalo nativo se solapa con el origen o el destino ya publicados.</p>
+  <p>El grafo no infiere relaciones por coincidencia de versículos ni crea páginas nuevas para cada conexión. Elige una ficha para abrir su ancla <a href={graphDefault.entity.graph}>#grafo</a>.</p>
+  <AtlasGraph kind="person" id="jesus-christ" preview />
+  <p><a href={graphDefault.entity.graph}>Abrir el grafo de {graphDefault.entity.name} en su ficha</a></p>
+  <nav class="atlas-graph-index" aria-label="Identidades del grafo">
+    {graphGroups.map(group => <section>
+      <h2>{group.title}</h2>
+      <ul class="atlas-index atlas-grid">
+        {group.entities.map(row => <li class="atlas-card" id={'grafo-' + row.id}>
+          <h3><a href={row.graph}>{row.name}</a></h3>
+          <p><a href={row.href}>Ficha</a></p>
+        </li>)}
+      </ul>
+    </section>)}
+  </nav>
+  <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. La proyección de relaciones permanece privada; esta página solo renderiza HTML.</p>
+</Study>

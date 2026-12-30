@@ -561,6 +561,14 @@ The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
 
+## v0.14.0 graph candidate
+
+The [candidate](../releases/v0.14.0.md) renders the already approved Atlas
+relations as static HTML. It adds no dataset, inferred relationship or
+downloadable graph. The SQL projection remains a private build input.
+Dataset export remains denied. Publication requires a separate Director
+decision.
+
 ## v0.13.3 chronology candidate
 
 The [candidate](../releases/v0.13.3.md) publishes attributed years, source

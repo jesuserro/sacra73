@@ -36,9 +36,8 @@ def test_scope_matches_the_code_and_pins() -> None:
     assert pin == SCOPE["projection_sha256"]
     release = json.loads((ROOT / "releases/v0.13.3.json").read_bytes())
     assert release["database_schema_version"] == 8
-    for name in ("package.json", "package-lock.json"):
-        package = json.loads((ROOT / "web" / name).read_bytes())
-        assert package["version"] == release["software_version"] == "0.13.3"
+    assert release["software_version"] == "0.13.3"
+    assert release["study_web"]["public_site"]["html_pages"] == 203
 
 
 def test_signed_years_read_back_canonically() -> None:

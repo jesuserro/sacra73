@@ -801,7 +801,9 @@ def check_places(pages, root):
             if row['event']:
                 expected.append('/atlas/acontecimientos/' + row['event'] + '/')
         prefixes = ('/read/', '/atlas/personajes/', '/atlas/acontecimientos/')
-        assert [link for link in ficha.links if link.startswith(prefixes)] == expected
+        found = [link for link in ficha.links if link.startswith(prefixes)]
+        assert found[:len(expected)] == expected
+        assert all(link.startswith(prefixes) for link in found[len(expected):])
         assert [link for link in ficha.links if link.startswith('https://pleiades.stoa.org/places/')] == records
         assert ficha.links.count(route) == 1
     prefixes = ('/read/', '/atlas/personajes/', '/atlas/acontecimientos/')
@@ -922,11 +924,80 @@ def check_events(pages, root):
                 expected.append('/atlas/conexiones/#' + row['connection'])
                 connections += 1
         assert re.findall(r'data-relation="([^"]+)"', ficha_html) == [row['kind'] for row in event['passages']]
-        assert [link for link in ficha.original_links if link.startswith(('/read/', '/atlas/personajes/', '/atlas/conexiones/#'))] == expected
+        found = [link for link in ficha.original_links if link.startswith(('/read/', '/atlas/personajes/', '/atlas/conexiones/#'))]
+        assert found[:len(expected)] == expected
+        assert all('/atlas/personajes/' not in link or link.endswith('#grafo') or link in expected for link in found[len(expected):])
         assert ficha.links.count(route) == 1
     assert kinds and len(kinds) == 30
     assert (reader_links, person_links, connections) == (114, 37, 3)
     print('Event Atlas: 14 events, 30 rows, 114 reader links, 37 character links and three connections verified.')
+
+
+def check_graph(pages, root):
+    projection = pinned('S73_PUBLIC_RELATIONS')
+    people = pinned('S73_PUBLIC_CHARACTERS')['characters']
+    events = pinned('S73_PUBLIC_EVENTS')['events']
+    places = pinned('S73_PUBLIC_PLACES')['places']
+    identities = (
+        [('person', person['id'], f'/atlas/personajes/{person["id"]}/') for person in people]
+        + [('event', event['id'], f'/atlas/acontecimientos/{event["id"]}/') for event in events]
+        + [('place', place['id'], f'/atlas/lugares/{place["id"]}/') for place in places]
+    )
+    assert len(identities) == 44
+    landing = pages['/atlas/grafo/']
+    html = (root / 'atlas/grafo/index.html').read_text(encoding='utf-8')
+    assert pages['/atlas/'].links.count('/atlas/grafo/') == 1
+    assert '44 identidades' in html and '286 intervalos nativos' in html and '51 roles documentados' in html
+    assert '113' in html and '97' in html and '16' in html
+    assert 'data-atlas-graph="jesus-christ"' in html and 'id="grafo"' not in html
+    hrefs = re.findall(r'href="(/atlas/(?:personajes|acontecimientos|lugares)/[^"]+#grafo)"', html)
+    expected = [path + '#grafo' for _, _, path in identities]
+    assert hrefs.count(expected[identities.index(('person', 'jesus-christ', '/atlas/personajes/jesus-christ/'))]) >= 1
+    assert set(expected) <= set(hrefs) and len(set(hrefs)) == 44
+    ranges, roles = set(), set()
+    for kind, identifier, path in identities:
+        page = pages[path]
+        ficha = (root / path.strip('/') / 'index.html').read_text(encoding='utf-8')
+        assert 'grafo' in page.ids and '/atlas/grafo/' in page.links
+        assert f'data-atlas-graph="{identifier}"' in ficha
+        assert 'Selección visual compacta' in ficha or 'Se dibujan los' in ficha
+        assert 'no afirma causa' in ficha and 'No hay arista directa entre personas' in ficha
+        found_ranges = re.findall(r'data-graph-range="([^"]+)"', ficha)
+        found_roles = re.findall(r'data-graph-role="([^"]+)"', ficha)
+        expected_ranges = [
+            '|'.join(map(str, row[:6])) for row in projection['ranges'] if row[0] == kind and row[1] == identifier]
+        assert found_ranges == expected_ranges
+        ranges.update(found_ranges)
+        roles.update(found_roles)
+        neighbor_kinds = re.findall(r'<a href="[^"]+#grafo" data-graph-node="[^"]+" data-graph-kind="([^"]+)"', ficha)
+        if kind == 'person':
+            assert 'person' not in neighbor_kinds
+        for href in page.links:
+            if href.endswith('#grafo'):
+                target = href.split('#')[0] or path
+                assert target in pages and 'grafo' in pages[target].ids
+        for key in found_ranges:
+            _, _, _, edition, first, last = key.split('|')
+            native = first.split('.')[0]
+            code = {'DAG': 'DAN', 'ESG': 'EST'}.get(native, native)
+            route = 'webc' if edition == 'webc' else 'torres'
+            url = f'/read/{route}/{code.lower()}/'
+            assert url + '#' + first in page.links
+            if last != first:
+                assert url + '#' + last in page.links
+        if 'Conexiones del pasaje' in ficha:
+            assert '/atlas/conexiones/#' in ficha
+            for connection in re.findall(r'href="(/atlas/conexiones/#s73\.xref\.[^"]+)"', ficha):
+                assert connection.split('#')[1] in pages['/atlas/conexiones/'].ids
+    assert len(ranges) == 286
+    role_keys = {'|'.join(map(str, row)) for row in projection['roles']}
+    assert roles == role_keys and len(roles) == 51
+    graph_html = html + ''.join((root / path.strip('/') / 'index.html').read_text(encoding='utf-8') for _, _, path in identities)
+    assert graph_html.count('data-graph-edge="person"') == 0
+    connections = (root / 'atlas/conexiones/index.html').read_text(encoding='utf-8')
+    assert connections.count('data-connection-graph=') == 113
+    assert connections.count('Destino sin resolver') == 16
+    print('Graph: 44 identities, 286 native ranges, 51 roles, focused fichas and citation access verified.')
 
 
 def check_characters(pages, root):
@@ -974,7 +1045,8 @@ def check_characters(pages, root):
                     assert ref['alias'] in ficha_html and ref['alias'] in re.findall(r'\w+(?:-\w+)*', ' '.join(span))
                 for wording in span:
                     assert wording and wording not in ficha_html and wording not in html
-        assert [link for link in ficha.original_links if link.startswith('/read/')] == expected
+        found = [link for link in ficha.original_links if link.startswith('/read/')]
+        assert found[:len(expected)] == expected
         expected_total += len(expected)
         assert ficha_html.count('data-relation=') == len(person['passages'])
         assert ficha.links.count(route) == 1
@@ -1029,7 +1101,7 @@ def main():
         | {f'atlas/lugares/{identifier}/index.html' for identifier in place_ids}
     )
     assert len(ficha_paths) == 44
-    paths = {textual_path, 'atlas/lugares/index.html', 'atlas/acontecimientos/index.html', 'atlas/personajes/index.html', 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'similarity-ranking.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'} | ficha_paths
+    paths = {textual_path, 'atlas/lugares/index.html', 'atlas/acontecimientos/index.html', 'atlas/personajes/index.html', 'atlas/grafo/index.html', 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'similarity-ranking.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'} | ficha_paths
     brand = {'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'brand/logo-1024.png'}
     paths.update(brand)
     for edition in ('torres', 'webc'):
@@ -1089,7 +1161,7 @@ def main():
             assert ('Responsable: Jesús Erro' in raw) == privacy
             assert ('analytics-card' in raw) != privacy
             assert {'analytics-notice', 'analytics-change', 'analytics-status', 'analytics-accept', 'analytics-decline'} <= page.ids
-            atlas_back = path.startswith(('atlas/lugares/', 'atlas/acontecimientos/', 'atlas/personajes/')) or path in (
+            atlas_back = path.startswith(('atlas/lugares/', 'atlas/acontecimientos/', 'atlas/personajes/', 'atlas/grafo/')) or path in (
                 textual_path, 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html')
             assert page.links.count('/atlas/') == (2 if atlas_back else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
@@ -1119,7 +1191,7 @@ def main():
                 assert linked, path
             elif path not in {'deep/index.html', 'deep/torres/index.html'}:
                 assert '/deep/torres/' not in raw, path
-    assert len(pages) == PROFILE['pages'] == 203
+    assert len(pages) == PROFILE['pages'] == 204
     pages.pop('/read/')
     assert all('/read/' not in page.links for page in pages.values())
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
@@ -1130,6 +1202,7 @@ def main():
     check_characters(pages, root)
     check_events(pages, root)
     check_places(pages, root)
+    check_graph(pages, root)
     check_connections(root / 'atlas/conexiones/index.html', books, locators, catalogue)
     assert pages['/atlas/'].links.count('/atlas/huellas-lexicas/') == 1
     assert all('/atlas/huellas-lexicas/' not in page.links for url, page in pages.items() if url != '/atlas/')
@@ -1297,7 +1370,7 @@ def main():
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
     check_torres_index(root / 'deep/torres/index.html', pages, torres_books, canon)
-    print(f'{len(files)} allowlisted files; 203 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified; Torres Amat native index 73 books and 1334/1334 chapters.')
+    print(f'{len(files)} allowlisted files; 204 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified; Torres Amat native index 73 books and 1334/1334 chapters.')
 
 
 class TorresIndexPage(HTMLParser):

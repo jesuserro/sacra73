@@ -50,6 +50,9 @@ PUBLISHED = {
     "src/places.ts",
     "src/public-places.ts",
     "src/public-relations.ts",
+    "src/public-graph.ts",
+    "src/graph-page.astro",
+    "src/components/AtlasGraph.astro",
     "src/components/Related.astro",
     "src/events-page.astro",
     "src/events.ts",
@@ -135,6 +138,7 @@ PUBLISHED = {
     "test/events.mjs",
     "test/public-profile.mjs",
     "test/relations-browser.mjs",
+    "test/graph-browser.mjs",
     "test/verify_indexes.py",
 }
 # The exact private inputs of the validated study build. Never relax these.
@@ -522,7 +526,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_CHRONOLOGY",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 203
+    assert profile["pages"] == 204
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -1276,7 +1280,7 @@ def test_v0124_places_scope() -> None:
     places = site.pop("places")
     data = profiles()
     assert site["html_pages"] == 159
-    assert data["public"]["pages"] == 203
+    assert data["public"]["pages"] == 204
     site["html_pages"] = 158
     for key in (
         "software_version",
