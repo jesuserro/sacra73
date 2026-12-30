@@ -971,7 +971,33 @@ def test_v0121_character_candidate_scope() -> None:
     raw = (ROOT / "releases" / character["scope_record"]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == character["scope_sha256"]
     scope = json.loads(raw)
-    assert scope["status"] == character["status"] == "pending"
+    assert scope["status"] == "pending"
+    assert character["status"] == "approved-scoped"
+    approved = (ROOT / "releases" / character["approval"]).read_bytes()
+    assert hashlib.sha256(approved).hexdigest() == character["approval_sha256"]
+    approval = json.loads(approved)
+    assert approval["status"] == character["status"]
+    assert approval["decision"] == character["decision"]
+    assert approval["scope_record"] == character["scope_record"]
+    assert approval["scope_sha256"] == character["scope_sha256"]
+    assert approval["proposal_sha256"] == character["proposal_sha256"]
+    assert approval["editorial_review"]["status"] == "accepted"
+    assert approval["editorial_review"]["profiles"] == 4
+    assert approval["editorial_review"]["rows"] == sum(scope["passages"]) == 23
+    assert approval["editorial_review"]["native_ranges"] == 46
+    assert approval["editorial_review"]["reader_links"] == 76
+    rights = approval["rights_decision"]
+    assert rights["status"] == "approved"
+    assert rights["format"] == scope["web"]["format"] == "static HTML only"
+    assert rights["route"] == character["route"]
+    assert rights["terms"] == scope["proposed_terms"]
+    assert rights["dataset_export"] == scope["public_export"] == "denied"
+    assert {r["input_sha256"] for r in approval["source_rights"]} == {
+        record["sha256"] for record in scope["sources"].values()
+    }
+    for source in approval["source_rights"]:
+        record = (ROOT / "releases" / source["record"]).read_bytes()
+        assert hashlib.sha256(record).hexdigest() == source["record_sha256"]
     assert scope["editorial_review"] is scope["rights_decision"] is None
     assert scope["public_export"] == "denied"
     assert scope["web"]["route"] == character["route"] == "/atlas/personajes/"
