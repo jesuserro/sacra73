@@ -610,3 +610,217 @@ BEGIN
     RETURN NEW;
 END;
 $$;
+
+--changeset sacra73:005-atlas-assertions splitStatements:false
+CREATE SCHEMA atlas;
+
+CREATE TABLE atlas.place (
+    place_id text PRIMARY KEY CHECK (place_id ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    name text NOT NULL CHECK (btrim(name) <> ''),
+    kind text NOT NULL CHECK (kind ~ '^[a-z][a-z_]*$')
+);
+CREATE INDEX place_name ON atlas.place (name);
+
+CREATE TABLE atlas.alias (
+    place_id text REFERENCES atlas.place,
+    name text CHECK (btrim(name) <> ''),
+    language text CHECK (btrim(language) <> ''),
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    PRIMARY KEY (place_id, name, language, source_id, source_version),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision
+);
+CREATE INDEX alias_name ON atlas.alias (name);
+
+-- A position is two decimal degrees in longitude, latitude order.
+CREATE FUNCTION atlas.valid_position(pos jsonb) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE STRICT AS $$
+BEGIN
+    IF jsonb_typeof(pos) <> 'array' THEN RETURN false; END IF;
+    IF jsonb_array_length(pos) <> 2
+        OR jsonb_typeof(pos->0) <> 'number' OR jsonb_typeof(pos->1) <> 'number' THEN
+        RETURN false;
+    END IF;
+    RETURN (pos->>0)::numeric BETWEEN -180 AND 180
+        AND (pos->>1)::numeric BETWEEN -90 AND 90 AND pos <> '[0,0]'::jsonb;
+END;
+$$;
+
+-- Test the path before casting to polygon. Check signed area, winding
+-- and intersections between non-adjacent edges, including self-touching.
+CREATE FUNCTION atlas.valid_path(coords jsonb, ring boolean, exterior boolean)
+RETURNS boolean LANGUAGE plpgsql IMMUTABLE STRICT AS $$
+DECLARE
+    n integer;
+    vertices point[] := '{}';
+    p jsonb;
+    prev jsonb;
+    area numeric := 0;
+    i integer;
+    j integer;
+BEGIN
+    IF jsonb_typeof(coords) <> 'array' THEN RETURN false; END IF;
+    n := jsonb_array_length(coords);
+    IF n < 2 OR (ring AND (n < 4 OR coords->0 <> coords->-1)) THEN
+        RETURN false;
+    END IF;
+    FOR p IN SELECT value FROM jsonb_array_elements(coords) LOOP
+        IF NOT atlas.valid_position(p) OR p = prev THEN RETURN false; END IF;
+        IF prev IS NOT NULL THEN
+            IF abs((prev->>0)::numeric - (p->>0)::numeric) > 180 THEN RETURN false; END IF;
+            area := area + (prev->>0)::numeric * (p->>1)::numeric
+                         - (prev->>1)::numeric * (p->>0)::numeric;
+        END IF;
+        IF ring THEN
+            vertices := array_append(vertices, point((p->>0)::float8, (p->>1)::float8));
+        END IF;
+        prev := p;
+    END LOOP;
+    IF NOT ring THEN RETURN true; END IF;
+    IF area = 0 OR (area > 0) <> exterior THEN RETURN false; END IF;
+    FOR i IN 1..n-1 LOOP
+        IF vertices[i] ~= vertices[i+1] THEN RETURN false; END IF;
+        FOR j IN i+2..n-1 LOOP
+            IF i = 1 AND j = n-1 THEN CONTINUE; END IF;
+            IF lseg(vertices[i], vertices[i+1]) ?# lseg(vertices[j], vertices[j+1]) THEN
+                RETURN false;
+            END IF;
+        END LOOP;
+    END LOOP;
+    RETURN true;
+END;
+$$;
+
+-- A conservative subset: holes strictly inside the shell, disjoint
+-- holes and disjoint component shells. Reject ambiguous boundary contacts.
+CREATE FUNCTION atlas.valid_geometry(geom jsonb) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE STRICT AS $$
+DECLARE
+    shape text := geom->>'type';
+    items jsonb := geom->'coordinates';
+    item jsonb;
+    ring jsonb;
+    shell polygon;
+    hole polygon;
+    prior polygon;
+    shells polygon[] := '{}';
+    holes polygon[];
+    vertices point[];
+BEGIN
+    IF jsonb_typeof(geom) <> 'object' THEN RETURN false; END IF;
+    IF NOT (geom ?& ARRAY['type','coordinates'])
+        OR geom - 'type' - 'coordinates' <> '{}'::jsonb
+        OR jsonb_typeof(items) <> 'array' OR shape IS NULL THEN RETURN false; END IF;
+    IF jsonb_array_length(items) = 0 THEN RETURN false; END IF;
+    IF shape = 'Point' THEN RETURN atlas.valid_position(items); END IF;
+    IF shape IN ('LineString','Polygon') THEN items := jsonb_build_array(items); END IF;
+    FOR item IN SELECT value FROM jsonb_array_elements(items) LOOP
+        CASE shape
+        WHEN 'MultiPoint' THEN
+            IF NOT atlas.valid_position(item) THEN RETURN false; END IF;
+        WHEN 'LineString','MultiLineString' THEN
+            IF NOT atlas.valid_path(item, false, false) THEN RETURN false; END IF;
+        WHEN 'Polygon','MultiPolygon' THEN
+            IF jsonb_typeof(item) <> 'array' THEN RETURN false; END IF;
+            IF jsonb_array_length(item) = 0 THEN RETURN false; END IF;
+            shell := NULL;
+            holes := '{}';
+            FOR ring IN SELECT value FROM jsonb_array_elements(item) LOOP
+                IF NOT atlas.valid_path(ring, true, shell IS NULL) THEN RETURN false; END IF;
+                SELECT array_agg(point((v->>0)::float8, (v->>1)::float8) ORDER BY idx)
+                INTO vertices FROM jsonb_array_elements(ring) WITH ORDINALITY AS r(v, idx)
+                WHERE idx < jsonb_array_length(ring);
+                hole := polygon(path('(' || array_to_string(vertices, ',') || ')'));
+                IF shell IS NULL THEN
+                    FOREACH prior IN ARRAY shells LOOP
+                        IF prior && hole THEN RETURN false; END IF;
+                    END LOOP;
+                    shell := hole;
+                    shells := array_append(shells, shell);
+                ELSE
+                    IF NOT shell @> hole OR path(shell) ?# path(hole) THEN RETURN false; END IF;
+                    FOREACH prior IN ARRAY holes LOOP
+                        IF prior && hole THEN RETURN false; END IF;
+                    END LOOP;
+                    holes := array_append(holes, hole);
+                END IF;
+            END LOOP;
+        ELSE RETURN false;
+        END CASE;
+    END LOOP;
+    RETURN true;
+END;
+$$;
+
+-- A null range records an unknown period. A missing endpoint is open.
+CREATE DOMAIN atlas.year_interval AS numrange CHECK (
+    NOT isempty(VALUE) AND NOT (lower_inf(VALUE) AND upper_inf(VALUE))
+    AND (lower_inf(VALUE) OR (lower_inc(VALUE) AND abs(lower(VALUE)) < 'Infinity'::numeric))
+    AND (upper_inf(VALUE) OR (upper_inc(VALUE) AND abs(upper(VALUE)) < 'Infinity'::numeric))
+);
+
+CREATE TABLE atlas.location (
+    assertion_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    place_id text NOT NULL REFERENCES atlas.place,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    locator text NOT NULL CHECK (btrim(locator) <> ''),
+    attribution text NOT NULL CHECK (btrim(attribution) <> ''),
+    license text CHECK (btrim(license) <> ''),
+    role text NOT NULL CHECK (role IN ('modern_representative','ancient_site','extent','course')),
+    status text NOT NULL CHECK (status IN ('located','uncertain','unknown','unlocated')),
+    reason text,
+    period_label text CHECK (btrim(period_label) <> ''),
+    -- Inclusive astronomical calendar years, open ends allowed.
+    valid_years atlas.year_interval,
+    geometry jsonb CHECK (atlas.valid_geometry(geometry)),
+    accuracy_m numeric CHECK (accuracy_m > 0 AND accuracy_m < 'Infinity'::numeric),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision,
+    CHECK (geometry IS NOT NULL OR (reason IS NOT NULL AND btrim(reason) <> '')),
+    CHECK (status <> 'located' OR geometry IS NOT NULL),
+    CHECK (status NOT IN ('unknown','unlocated') OR geometry IS NULL),
+    CHECK (geometry IS NOT NULL OR accuracy_m IS NULL),
+    CHECK (role <> 'modern_representative' OR geometry->>'type' = 'Point'),
+    CHECK (lower(valid_years) = trunc(lower(valid_years))
+        AND upper(valid_years) = trunc(upper(valid_years)))
+);
+CREATE INDEX location_place ON atlas.location (place_id, status);
+CREATE INDEX location_source ON atlas.location (source_id, source_version);
+CREATE INDEX location_period ON atlas.location USING gist (valid_years) WHERE valid_years IS NOT NULL;
+
+-- The event slug belongs to the reviewed static Atlas. Multiple sources
+-- may disagree. Never compare or convert values across axes implicitly.
+CREATE TABLE atlas.event_time (
+    assertion_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    event_id text NOT NULL CHECK (event_id ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    locator text NOT NULL CHECK (btrim(locator) <> ''),
+    axis text CHECK (axis IN ('astronomical_gregorian','years_after_big_bang','years_before_1950')),
+    years atlas.year_interval,
+    month smallint,
+    day smallint,
+    precision text NOT NULL CHECK (precision IN ('unknown','year','month','day','fractional_year')),
+    certainty text NOT NULL CHECK (certainty IN ('unknown','uncertain','approximate','asserted')),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision,
+    CHECK ((years IS NULL) = (axis IS NULL)
+        AND (years IS NULL) = (precision = 'unknown')
+        AND (years IS NULL) = (certainty = 'unknown')),
+    CHECK (axis = 'astronomical_gregorian' OR (month IS NULL AND day IS NULL
+        AND lower(years) >= 0 AND upper(years) >= 0)),
+    CHECK (precision = 'fractional_year' OR (lower(years) = trunc(lower(years))
+        AND upper(years) = trunc(upper(years)))),
+    CHECK (precision <> 'fractional_year' OR axis <> 'astronomical_gregorian'),
+    CHECK ((month IS NOT NULL) = (precision IN ('month','day'))
+        AND (day IS NOT NULL) = (precision = 'day')),
+    CHECK (month IS NULL OR (month BETWEEN 1 AND 12 AND NOT lower_inf(years)
+        AND lower(years) = upper(years))),
+    CHECK (day BETWEEN 1 AND CASE
+        WHEN month IN (4,6,9,11) THEN 30
+        WHEN month = 2 THEN CASE WHEN mod(lower(years),400) = 0
+            OR (mod(lower(years),4) = 0 AND mod(lower(years),100) <> 0) THEN 29 ELSE 28 END
+        ELSE 31 END)
+);
+CREATE INDEX event_time_event ON atlas.event_time (event_id, axis);
+CREATE INDEX event_time_source ON atlas.event_time (source_id, source_version);
+CREATE INDEX event_time_years ON atlas.event_time USING gist (years) WHERE years IS NOT NULL;

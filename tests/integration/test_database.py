@@ -209,6 +209,162 @@ def check_passages(owner: psycopg.Connection[tuple[object, ...]]) -> None:
     owner.rollback()
 
 
+def test_atlas_assertions(database: Database) -> None:
+    database.run("run", "--rm", "--build", "migrate")
+    database.run("run", "--rm", "migrate")
+    with database.connect("owner") as db:
+        assert (
+            db.execute(
+                "SELECT name FROM pg_available_extensions WHERE name = 'postgis'"
+            ).fetchall()
+            == []
+        )
+        assert db.execute(
+            "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
+        ).fetchone() == ("005-atlas-assertions",)
+        db.execute("""
+            INSERT INTO source.revision
+            VALUES ('fixture','1',repeat('a',64),'synthetic');
+            INSERT INTO atlas.place VALUES ('a','A','region'), ('b','A','river');
+            INSERT INTO atlas.alias VALUES ('a','B','es','fixture','1');
+            INSERT INTO atlas.location
+                (place_id, source_id, source_version, locator, attribution,
+                 role, status, reason)
+            VALUES ('a','fixture','1','x','test','extent','unknown','missing'),
+                   ('b','fixture','1','x','test','course','unlocated','missing');
+        """)
+        point = [10, 20]
+        line = [point, [12, 20]]
+        ring = [point, [12, 20], [12, 22], [10, 22], point]
+        hole = [[11, 21], [11, 21.5], [11.5, 21.5], [11.5, 21], [11, 21]]
+        other = [[30, 40], [31, 40], [31, 41], [30, 40]]
+        valid = [
+            ("Point", point),
+            ("MultiPoint", [point, [180, -90]]),
+            ("LineString", line),
+            ("MultiLineString", [line, other]),
+            ("Polygon", [ring, hole]),
+            ("MultiPolygon", [[ring], [other]]),
+        ]
+        for shape, coords in valid:
+            db.execute(
+                """
+                INSERT INTO atlas.location
+                    (place_id,source_id,source_version,locator,attribution,
+                     role,status,geometry,valid_years)
+                VALUES ('a','fixture','1','x','test','extent','uncertain',%s,'[-50,0]')
+            """,
+                (json.dumps(dict(type=shape, coordinates=coords)),),
+            )
+        db.execute("""
+            INSERT INTO atlas.location
+                (place_id,source_id,source_version,locator,attribution,
+                     role,status,geometry,valid_years)
+            VALUES ('b','fixture','1','y','test','course','located',
+                '{"type":"LineString","coordinates":[[10,20],[11,21]]}','[0,)'),
+                ('b','fixture','1','z','test','ancient_site','uncertain',
+                '{"type":"Point","coordinates":[9,21]}','(,0]');
+        """)
+        assert db.execute(
+            "SELECT count(*) FROM atlas.location WHERE place_id='a'"
+        ).fetchone() == (7,)
+        invalid: list[tuple[str, object]] = [
+            ("Point", [0, 0]),
+            ("Point", [181, 0]),
+            ("Point", [0, -91]),
+            ("Point", [1, 2, 3]),
+            ("Point", ["1", 2]),
+            ("Point", [None, 2]),
+            ("Point", {"lon": 1, "lat": 2}),
+            ("LineString", [[170, 1], [-170, 1]]),
+            ("MultiPoint", []),
+            ("MultiPoint", [point, [0, 100]]),
+            ("LineString", [point]),
+            ("LineString", [point, point]),
+            ("MultiLineString", [line, [point]]),
+            ("Polygon", [ring[:-1]]),
+            ("Polygon", [ring[::-1]]),
+            ("Polygon", [ring, other[::-1]]),
+            ("Polygon", [ring, hole, hole]),
+            ("Polygon", [ring, [[10, 21], [11, 21.5], [11, 21], [10, 21]]]),
+            ("Polygon", [ring, []]),
+            ("Polygon", [[point, [12, 22], [10, 22], [12, 20], point]]),
+            ("Polygon", [[point, [13, 23], [10, 22], [12, 20], point]]),
+            ("MultiPolygon", [[ring], [ring]]),
+            ("GeometryCollection", [point]),
+        ]
+        for shape, coords in invalid:
+            with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
+                db.execute(
+                    "UPDATE atlas.location SET geometry=%s"
+                    " WHERE status='uncertain' AND place_id='a'",
+                    (json.dumps(dict(type=shape, coordinates=coords)),),
+                )
+        for change in (
+            "geometry = geometry || jsonb_build_object('crs', 1)",
+            "geometry = NULL",
+            "status = 'unknown'",
+            "accuracy_m = -1",
+            "role = 'modern_representative'",
+            "valid_years = '[1.5,2]'",
+        ):
+            with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
+                db.execute(
+                    f"UPDATE atlas.location SET {change}"
+                    " WHERE status='uncertain' AND place_id='a'"
+                )
+        with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
+            db.execute(
+                "UPDATE atlas.location SET status='located' WHERE geometry IS NULL"
+            )
+        with pytest.raises(psycopg.errors.ForeignKeyViolation), db.transaction():
+            db.execute("UPDATE atlas.location SET source_version='missing'")
+        db.execute("""
+            INSERT INTO atlas.event_time
+                (event_id,source_id,source_version,locator,axis,years,
+                 month,day,precision,certainty)
+            VALUES ('test','fixture','1','x',NULL,NULL,NULL,NULL,'unknown','unknown'),
+                   ('test','fixture','1','x','astronomical_gregorian',
+                    '[0,0]',2,29,'day','asserted'),
+                   ('test','fixture','1','x','astronomical_gregorian',
+                    '[-45,-45]',3,NULL,'month','uncertain'),
+                   ('test','fixture','1','x','astronomical_gregorian',
+                    '(,-6000000000]',NULL,NULL,'year','approximate'),
+                   ('test','fixture','1','x','years_before_1950',
+                    '[4500000000.125,)',NULL,NULL,'fractional_year','approximate'),
+                   ('test','fixture','1','x','years_after_big_bang',
+                    '[0.000000001,13800000000]',NULL,NULL,'fractional_year','uncertain');
+        """)
+        for change in (
+            "day=30",
+            "month=NULL",
+            "years='[1,1]'",
+            "years='[0,1]'",
+            "years='empty'",
+            "years='(,)'",
+            "axis=NULL",
+            "certainty='unknown'",
+            "axis='years_before_1950'",
+            "years='[NaN,NaN]'",
+            "years='[Infinity,Infinity]'",
+            "years='[0.5,0.5]'",
+            "years='(,0]'",
+            "years=NULL",
+        ):
+            with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
+                db.execute(
+                    f"UPDATE atlas.event_time SET {change} WHERE precision='day'"
+                )
+        with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
+            db.execute(
+                "UPDATE atlas.event_time SET years='[-1,1]'"
+                " WHERE axis='years_after_big_bang'"
+            )
+        with pytest.raises(psycopg.errors.ForeignKeyViolation), db.transaction():
+            db.execute("UPDATE atlas.event_time SET source_version='missing'")
+        db.rollback()
+
+
 def test_postgresql_foundation(
     database: Database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -225,6 +381,7 @@ def test_postgresql_foundation(
             ("002-native-scripture",),
             ("003-native-outlines",),
             ("004-connections",),
+            ("005-atlas-assertions",),
         ]
         for role in ("s73_owner", "s73_ingest", "s73_reader"):
             assert owner.execute(
@@ -406,6 +563,7 @@ def test_postgresql_foundation(
             ("002-native-scripture",),
             ("003-native-outlines",),
             ("004-connections",),
+            ("005-atlas-assertions",),
         ]
 
 

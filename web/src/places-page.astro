@@ -1,0 +1,45 @@
+---
+import Study from './layouts/Study.astro';
+import scope from '../../releases/v0.12.4-places-scope.json';
+import { places } from './public-places';
+
+const degrees = (value: number, positive: string, negative: string) =>
+  Math.abs(value).toString().replace('.', ',') + '° ' + (value < 0 ? negative : positive);
+---
+<Study title="Lugares bíblicos">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Lugares bíblicos</h1>
+  <p class="intro">Doce lugares en Torres Amat y WEBC. Las fichas distinguen las dos Betanias y muestran cómo cada pasaje sitúa a sus protagonistas.</p>
+  <p>Los puntos de referencia actuales sirven para orientarse. La precisión indicada corresponde al punto publicado por Pleiades. El lugar exacto de cada episodio y los límites antiguos quedan abiertos.</p>
+  <details class="atlas-jump">
+    <summary>Ir a un lugar</summary>
+    <nav aria-label="Lugares">
+      <ol>{places.map(place => <li><a href={'#' + place.id}>{place.name}</a></li>)}</ol>
+    </nav>
+  </details>
+  <div class="atlas-grid">
+    {places.map(place => <article class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
+      <h2 id={place.id + '-title'}><a href={'#' + place.id}>{place.name}</a></h2>
+      <p><strong>{place.kind}</strong> · {place.location ? 'Punto de referencia actual' : 'Localización sin determinar'}</p>
+      <p>{place.summary}</p>
+      {place.location ? <>
+        <p>Latitud {degrees(place.location.geometry.coordinates[1], 'N', 'S')} · Longitud {degrees(place.location.geometry.coordinates[0], 'E', 'O')}</p>
+        <p>Precisión aproximada de {place.location.accuracy_m} m · <a href={place.location.uri}>Pleiades {place.location.place_id}</a><br/>
+          {place.location.attribution} · <a href={scope.geography.license}>CC BY 3.0</a></p>
+      </> : <p>{place.reason}</p>}
+      <ol class="connections-list">
+        {place.passages.map(row => <li>
+          <p><strong>{row.role}</strong></p>
+          {row.references.map(ref => <div class="connection-passage">
+            <a href={ref.start}>{ref.edition} · {ref.label}{ref.end && ' · inicio'}</a>
+            {ref.end && <a href={ref.end} aria-label={ref.edition + ' · ' + ref.label + ' · fin'}>fin</a>}
+          </div>)}
+          {row.people.map(person => <p><a href={'/atlas/personajes/#' + person.id}>{person.name}</a> · {person.role}</p>)}
+          {row.event && <a href={'/atlas/acontecimientos/#' + row.event}>{row.episode}</a>}
+        </li>)}
+      </ol>
+    </article>)}
+  </div>
+  <p>Coordenadas WGS84 de <a href={scope.geography.rights}>Pleiades</a> y DARMC. Sacra73 presenta las coordenadas en grados decimales con indicación del hemisferio.</p>
+  <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Metadatos propios bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten.</p>
+</Study>

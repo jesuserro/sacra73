@@ -33,6 +33,9 @@ PUBLISHED = {
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
     "src/atlas-page.astro",
+    "src/places-page.astro",
+    "src/places.ts",
+    "src/public-places.ts",
     "src/events-page.astro",
     "src/events.ts",
     "src/public-events.ts",
@@ -112,6 +115,8 @@ PUBLISHED = {
     "test/analytics-browser.mjs",
     "test/atlas.mjs",
     "test/characters.mjs",
+    "test/atlas-reader.mjs",
+    "test/places.mjs",
     "test/events.mjs",
     "test/public-profile.mjs",
     "test/verify_indexes.py",
@@ -349,6 +354,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
         "S73_PUBLIC_OBSERVATORY",
         "S73_PUBLIC_CHARACTERS",
         "S73_PUBLIC_EVENTS",
+        "S73_PUBLIC_PLACES",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
@@ -491,9 +497,10 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         ],
         "S73_PUBLIC_CHARACTERS",
         "S73_PUBLIC_EVENTS",
+        "S73_PUBLIC_PLACES",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 158
+    assert profile["pages"] == 159
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -1121,7 +1128,7 @@ def test_v0123_events_scope() -> None:
     site = release["study_web"]["public_site"]
     events = site.pop("events")
     data = profiles()
-    assert site["html_pages"] == data["public"]["pages"] == 158
+    assert site["html_pages"] == 158
     site["html_pages"] = 157
     assert {
         k: v
@@ -1234,3 +1241,87 @@ def test_v0123_events_scope() -> None:
     assert {r["input_sha256"] for r in approval["source_rights"]} == {
         record["sha256"] for record in scope["sources"].values()
     }
+
+
+def test_v0124_places_scope() -> None:
+    releases = ROOT / "releases"
+    previous = json.loads((releases / "v0.12.3.json").read_bytes())
+    release = json.loads((releases / "v0.12.4.json").read_bytes())
+    assert release["software_version"] == "0.12.4"
+    assert release["database_schema_version"] == 5
+    assert (releases / "v0.12.4.md").is_file()
+    site = release["study_web"]["public_site"]
+    places = site.pop("places")
+    data = profiles()
+    assert site["html_pages"] == data["public"]["pages"] == 159
+    site["html_pages"] = 158
+    for key in (
+        "software_version",
+        "database_schema_version",
+        "release_kind",
+        "dataset_changes",
+    ):
+        release.pop(key)
+        previous.pop(key)
+    assert release == previous
+    assert places["scope_record"] == "v0.12.4-places-scope.json"
+    raw = (releases / places["scope_record"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == places["scope_sha256"]
+    scope = json.loads(raw)
+    assert scope["schema"] == "s73.places-scope/1"
+    assert scope["status"] == "pending" and scope["coverage"] == "partial"
+    assert scope["editorial_review"] is scope["rights_decision"] is None
+    assert scope["public_export"] == "denied"
+    assert scope["web"] == {
+        "route": "/atlas/lugares/",
+        "format": "static HTML only",
+        "input": "S73_PUBLIC_PLACES",
+        "event_display": "Sin fecha determinada",
+    }
+    assert scope["web"]["route"] == places["route"]
+    assert scope["counts"] == {
+        "places": 12,
+        "rows": 18,
+        "native_ranges": 36,
+        "reader_links": 50,
+        "character_links": 10,
+        "event_links": 4,
+        "representative_points": 3,
+        "undetermined_locations": 9,
+        "undetermined_dates": 14,
+    }
+    assert len(set(scope["places"])) == len(scope["places"]) == 12
+    event_scope = json.loads((releases / site["events"]["scope_record"]).read_bytes())
+    assert scope["sources"] == event_scope["sources"]
+    pins = data["public"]["sha256"]
+    for key in ("characters", "events"):
+        assert (
+            scope[key + "_sha256"]
+            == site[key]["proposal_sha256"]
+            == pins["S73_PUBLIC_" + key.upper()]
+        )
+    assert (
+        scope["proposal_sha256"]
+        == places["proposal_sha256"]
+        == pins["S73_PUBLIC_PLACES"]
+    )
+    for mode in ("synthetic", "private"):
+        assert "S73_PUBLIC_PLACES" not in data[mode]["sha256"]
+    geo = scope["geography"]
+    assert geo["license"] == "https://creativecommons.org/licenses/by/3.0/us/"
+    assert set(geo["records"]) == {"nazaret", "jerusalen", "cafarnaum"}
+    for record in geo["records"].values():
+        assert record["role"] == "modern_representative"
+        assert record["license"] == "CC-BY-3.0"
+        assert record["attribution"] and record["accuracy_m"] == 10
+        assert re.fullmatch(r"[a-f0-9]{64}", record["sha256"])
+    if places["status"] == "pending":
+        assert not {"approval", "approval_sha256", "decision"} & places.keys()
+        return
+    assert places["status"] == "approved-scoped"
+    approved = (releases / places["approval"]).read_bytes()
+    assert hashlib.sha256(approved).hexdigest() == places["approval_sha256"]
+    approval = json.loads(approved)
+    for field in ("decision", "scope_sha256", "proposal_sha256", "scope_record"):
+        assert approval[field] == places[field]
+    assert approval["status"] == "approved-scoped"

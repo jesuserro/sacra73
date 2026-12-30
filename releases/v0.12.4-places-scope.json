@@ -1,0 +1,116 @@
+{
+  "schema": "s73.places-scope/1",
+  "status": "pending",
+  "editorial_review": null,
+  "rights_decision": null,
+  "public_export": "denied",
+  "dataset": "s73.places",
+  "revision": 1,
+  "coverage": "partial",
+  "places": [
+    "belen",
+    "nazaret",
+    "jerusalen",
+    "cafarnaum",
+    "betania-cerca-de-jerusalen",
+    "betania-al-otro-lado-del-jordan",
+    "rio-jordan",
+    "mar-de-galilea",
+    "judea",
+    "samaria",
+    "cedron",
+    "hermon"
+  ],
+  "counts": {
+    "places": 12,
+    "rows": 18,
+    "native_ranges": 36,
+    "reader_links": 50,
+    "character_links": 10,
+    "event_links": 4,
+    "representative_points": 3,
+    "undetermined_locations": 9,
+    "undetermined_dates": 14
+  },
+  "proposal_sha256": "bc2e6dfb9af2d413ae2b07abf82ffad907cb27fd44bd31cedaed4690223a211f",
+  "web": {
+    "route": "/atlas/lugares/",
+    "format": "static HTML only",
+    "input": "S73_PUBLIC_PLACES",
+    "event_display": "Sin fecha determinada"
+  },
+  "sources": {
+    "es-torres-amat-1884": {
+      "version": "1.0.0",
+      "decision": "S73-20261223-TORRES-01",
+      "sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+      "source_sha256": "b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a"
+    },
+    "webc": {
+      "revision": "2026-12-07",
+      "decision": "S73-20261223-WEB-01",
+      "sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6",
+      "source_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b"
+    }
+  },
+  "characters_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2",
+  "events_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644",
+  "geography": {
+    "provider": "Pleiades",
+    "rights": "https://pleiades.stoa.org/home/copyright",
+    "license": "https://creativecommons.org/licenses/by/3.0/us/",
+    "scope": "DARMC representative points only. Decimal degrees displayed with hemisphere labels. Attribution per location.",
+    "records": {
+      "nazaret": {
+        "role": "modern_representative",
+        "place_id": "678299",
+        "location_id": "darmc-location-13888",
+        "uri": "https://pleiades.stoa.org/places/678299/darmc-location-13888",
+        "revision": "2020-04-07T18:19:52Z",
+        "retrieved": "2026-12-30",
+        "sha256": "7a75d7f7f29630f9d60472d05a4c63a6d1c1817d501228d9c8ee081c89387d47",
+        "accuracy_m": 10,
+        "attribution": "J.P. Brown, E.M. Meyers, DARMC, R. Talbert, T. Elliott, S. Gillies",
+        "license": "CC-BY-3.0"
+      },
+      "jerusalen": {
+        "role": "modern_representative",
+        "place_id": "687928",
+        "location_id": "darmc-location-18044",
+        "uri": "https://pleiades.stoa.org/places/687928/darmc-location-18044",
+        "revision": "2026-01-24T20:49:33Z",
+        "retrieved": "2026-12-30",
+        "sha256": "e816491b3e470d52fd50c9725e00e4917ce6a6359348b1658bdce3e2fd5dfa45",
+        "accuracy_m": 10,
+        "attribution": "B. Isaac, DARMC, R. Talbert, T. Elliott, S. Gillies",
+        "license": "CC-BY-3.0"
+      },
+      "cafarnaum": {
+        "role": "modern_representative",
+        "place_id": "678231",
+        "location_id": "darmc-location-13090",
+        "uri": "https://pleiades.stoa.org/places/678231/darmc-location-13090",
+        "revision": "2025-09-16T01:22:59Z",
+        "retrieved": "2026-12-30",
+        "sha256": "08e3bef92e1541adfe95b11b220798ea1d6315eddf208d904b8edfc5be263e5f",
+        "accuracy_m": 10,
+        "attribution": "J.P. Brown, E.M. Meyers, DARMC, R. Talbert, T. Elliott, S. Gillies",
+        "license": "CC-BY-3.0"
+      }
+    }
+  },
+  "proposed_terms": {
+    "Sacra73 Spanish summaries, descriptions and roles": "CC-BY-4.0",
+    "Sacra73 factual identifiers and native locators": "CC0-1.0 where permitted",
+    "Pleiades coordinates": "CC-BY-3.0, retained separately"
+  },
+  "excludes": [
+    "verse wording",
+    "raw proposals and evidence",
+    "dataset export",
+    "external maps and tiles",
+    "historical boundaries",
+    "historical dates",
+    "production migration or ingestion"
+  ]
+}

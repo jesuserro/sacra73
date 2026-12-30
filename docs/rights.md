@@ -550,3 +550,13 @@ private proposal to the two pinned public corpora. Sacra73 proposes CC BY 4.0
 for original Spanish descriptions and CC0 where permitted for factual data.
 Only static HTML display is proposed. The Director independently reviewed all 23 rows and approved the exact digest
 for static HTML only under [S73-20261230-CHARACTERS-01](../releases/v0.12.1-characters-approval.json). The raw proposal and evidence remain private; dataset export is denied.
+
+## v0.12.4 places Atlas candidate
+
+The [pending scope](../releases/v0.12.4-places-scope.json) binds the
+private proposal to both editions and the approved character and event
+inputs. The proposed static HTML uses CC BY 4.0 for original Spanish
+descriptions and CC0 where permitted for Sacra73 factual metadata.
+The three Pleiades points retain their separate CC BY 3.0 terms and
+credits. The [model](atlas-assertions.md) documents the source limits.
+Editorial review and rights approval remain pending. Dataset export is denied.
