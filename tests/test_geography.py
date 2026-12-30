@@ -62,9 +62,7 @@ def test_scope_matches_the_code_and_tracked_basemap() -> None:
     assert pins["S73_PUBLIC_GEOGRAPHY"] == SCOPE["projection_sha256"]
     release = json.loads((ROOT / "releases/v0.13.2.json").read_bytes())
     assert release["database_schema_version"] == 8
-    for name in ("package.json", "package-lock.json"):
-        package = json.loads((ROOT / "web" / name).read_bytes())
-        assert package["version"] == release["software_version"] == "0.13.2"
+    assert release["software_version"] == "0.13.2"
 
 
 def test_proposal_accepts_only_the_exact_records(tmp_path: Path) -> None:

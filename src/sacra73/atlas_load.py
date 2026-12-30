@@ -20,7 +20,7 @@ from typing import Any, LiteralString, cast
 import psycopg
 from psycopg import sql
 
-from sacra73 import geography
+from sacra73 import chronology, geography
 from sacra73.catalogue import json_bytes
 from sacra73.torres_load import KEY as TA_KEY
 from sacra73.webc_load import KEY as WEBC_KEY
@@ -879,14 +879,14 @@ def load(
             place_roles,
             times,
         )
-        actual = _without_geography(conn, _read_all(conn))
+        actual = _without_appends(conn, _read_all(conn))
         present = tuple(bool(rows) for rows in actual)
         if any(present) and not all(present):
             raise ValueError("partial Atlas layer revision is not accepted")
         inserted = not verify_only and not any(present)
         if inserted:
             _insert(conn, expected_groups)
-            actual = _without_geography(conn, _read_all(conn))
+            actual = _without_appends(conn, _read_all(conn))
         if not _same(actual, expected_groups):
             raise ValueError(
                 "stored Atlas layers conflict with the exact source records"
@@ -1047,6 +1047,30 @@ def _read_all(conn: Connection) -> tuple[list[Row], ...]:
                 ).fetchall()
             )
     return tuple(rows)
+
+
+def _without_appends(
+    conn: Connection, actual: tuple[list[Row], ...]
+) -> tuple[list[Row], ...]:
+    """Set aside the two reviewed appends, each only as its exact revision."""
+    return _without_chronology(conn, _without_geography(conn, actual))
+
+
+def _without_chronology(
+    conn: Connection, actual: tuple[list[Row], ...]
+) -> tuple[list[Row], ...]:
+    """Set aside the dated event assertions, only when they are exactly those rows.
+
+    A missing, changed, duplicated or additional dated row stays in the
+    comparison and makes it fail. The original unknown rows are always compared.
+    """
+    index = [table for table, _ in TABLES].index("event_time")
+    if not any(row[1] in chronology.SOURCE_IDS for row in actual[index]):
+        return actual
+    if chronology.stored_rows(conn) != chronology.expected_rows():
+        return actual
+    kept = [row for row in actual[index] if row[1] not in chronology.SOURCE_IDS]
+    return (*actual[:index], kept, *actual[index + 1 :])
 
 
 def _without_geography(

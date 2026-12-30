@@ -84,9 +84,18 @@ open bounds. This schema stores typed assertions rather than EDTF strings.
 [NASA's overview](https://science.nasa.gov/universe/overview/) illustrates
 the scale that motivates numeric years. The axes remain independent.
 Conversions need evidence and a separately attributed assertion. The
-cosmic axis makes no identification with biblical Creation. The only
-dated examples are synthetic tests. All fourteen pilot events have
-undetermined dates.
+cosmic axis makes no identification with biblical Creation. The fourteen
+original pilot assertions are undetermined and stay stored.
+
+## Event chronology append
+
+`sacra73.chronology` appends ten `astronomical_gregorian` year assertions from
+one pinned proposal after a scoped approval. Each cites its own source revision
+and locator, with `year` precision and `uncertain` certainty. Competing years
+stay in separate rows. Attribution and explanations have no column; the
+projection takes them from the pinned proposal. The layer loader sets the
+append aside only when its readback equals the exact rows. See the
+[release note](../releases/v0.13.3.md).
 
 ## Contemporary geography append
 

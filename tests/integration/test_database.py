@@ -24,6 +24,7 @@ from sacra73 import alternative_outline as alt
 from sacra73 import (
     atlas_load,
     catalogue,
+    chronology,
     geography,
     native_outlines,
     relations,
@@ -2531,6 +2532,7 @@ def test_atlas_layer_storage(database: Database) -> None:
     ):
         reader.execute("SELECT name FROM atlas.person")
     _check_geography_append(database)
+    _check_chronology_append(database)
 
 
 def _check_geography_append(database: Database) -> None:
@@ -2582,3 +2584,46 @@ def _check_geography_append(database: Database) -> None:
         pytest.raises(PermissionError),
     ):
         geography.run(ingest, proposal, approval, ({}, {}, {}))
+
+
+def _check_chronology_append(database: Database) -> None:
+    """Append, replay and conflict beside an untouched unknown assertion."""
+    approval = {"decision": "TEST", "reviewer": "test", "decided_on": "2026-12-30"}
+    unknown = "SELECT * FROM atlas.event_time WHERE precision = 'unknown'"
+    with database.connect("owner") as owner:
+        original = owner.execute(unknown).fetchall()
+        owner.commit()
+        with pytest.raises(ValueError, match="unknown event"), owner.transaction():
+            chronology.apply(owner, approval)
+        owner.execute(
+            """
+            INSERT INTO atlas.event
+            SELECT added.id, '[INVENTED]', '[INVENTED]', base.source_id,
+                   base.source_version, added.n::int + 100
+            FROM atlas.event AS base
+            CROSS JOIN unnest(%s::text[]) WITH ORDINALITY AS added(id, n)
+            WHERE base.event_id = 'creacion'
+            """,
+            (sorted({row[0] for row in chronology.ASSERTIONS}),),
+        )
+        owner.commit()
+        with owner.transaction():
+            assert chronology.apply(owner, approval)
+        with owner.transaction():
+            assert not chronology.apply(owner, approval)
+            assert not chronology.apply(owner, approval, verify_only=True)
+        assert chronology.stored_rows(owner) == chronology.expected_rows()
+        assert owner.execute(unknown).fetchall() == original
+        owner.commit()
+        with owner.transaction(force_rollback=True):
+            owner.execute(
+                "UPDATE atlas.event_time SET certainty = 'approximate'"
+                " WHERE source_id = 'tyndale-bulletin'"
+            )
+            with pytest.raises(ValueError, match="conflicts"):
+                chronology.apply(owner, approval)
+    with (
+        database.connect("ingest") as ingest,
+        pytest.raises(PermissionError),
+    ):
+        chronology.run(ingest, {}, approval, ({}, {}, {}))

@@ -561,6 +561,14 @@ The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
 
+## v0.13.3 chronology candidate
+
+The [candidate](../releases/v0.13.3.md) publishes attributed years, source
+links, locators and original Spanish explanations (CC BY 4.0). It copies no
+source text and claims no licence over the cited works. Retrieval copies stay
+private. The [scope](../releases/v0.13.3-chronology-scope.json) is a candidate,
+not an approval.
+
 ## v0.13.2 geography candidate
 
 The [candidate](../releases/v0.13.2.md) proposes

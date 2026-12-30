@@ -129,8 +129,47 @@ try {
 
     await visit('/atlas/acontecimientos/');
     assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 14);
-    assert.equal(await page.getByText('Sin fecha determinada').count(), 14);
-    assert.ok(await page.getByText('14 acontecimientos con fecha indeterminada').count());
+    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 8);
+    assert.ok(await page.getByText('8 acontecimientos con fecha indeterminada').count());
+    // Two independent scales, each row linked to its attributed ficha section.
+    assert.deepEqual(await page.locator('.atlas-chrono-scale').allInnerTexts().then(t => t.map(v => v.split(/\n|\t/).filter(Boolean))),
+      [['1300 a.C.', '1201 a.C.'], ['7 a.C.', '34 d.C.']]);
+    const chrono = page.locator('.atlas-chrono li');
+    assert.equal(await chrono.count(), 10);
+    for (const [years, label] of [['-6 -4', '7–5 a.C.'], ['-4 -4', '5 a.C.'], ['29 34', '29–34 d.C.'], ['33 33', '33 d.C.']]) {
+      assert.equal(await page.locator('.atlas-chrono li[data-years="' + years + '"] strong').first().innerText(), label);
+    }
+    const inside = await chrono.evaluateAll(rows => rows.every(row => {
+      const track = row.querySelector('.atlas-chrono-track').getBoundingClientRect();
+      const bar = row.querySelector('.atlas-chrono-track > span').getBoundingClientRect();
+      return bar.width >= 4 && bar.left >= track.left - 0.5 && bar.right <= track.right + 0.5;
+    }));
+    assert.ok(inside);
+    if (process.env.S73_SCREENSHOTS) {
+      await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/cronologia-' + width + '.png', fullPage: true });
+    }
+    for (let index = 0; index < 10; index++) {
+      await visit('/atlas/acontecimientos/');
+      const link = chrono.nth(index).locator('a');
+      const href = await link.getAttribute('href');
+      if (index % 2) { await link.focus(); await page.keyboard.press('Enter'); }
+      else await link.click();
+      await page.waitForURL(base + href);
+      await page.locator('#cronologia').waitFor({ state: 'visible' });
+      assert.ok(await page.getByText('Fecha no definitiva.').count());
+      assert.match(await page.locator('a[href="#relato"]').innerText(), /^Torres Amat [A-Z0-9]{3}\.\d+\.\d+.* · WEBC /);
+      assert.ok(await page.locator('.atlas-dates a[href^="https://"]').count());
+      await overflow(href);
+      await page.locator('a[href="#relato"]').click();
+      await page.locator('#relato').waitFor({ state: 'visible' });
+    }
+    await visit(event('crucifixion'));
+    assert.equal(await page.locator('.atlas-dates li').count(), 4);
+    if (process.env.S73_SCREENSHOTS) {
+      await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/crucifixion-' + width + '.png', fullPage: true });
+    }
+    await visit(event('creacion'));
+    assert.ok(await page.getByText('Sin fecha determinada', { exact: true }).count());
 
     for (const edition of ['torres', 'webc']) {
       await verse(edition, 'LUK.16.23', person('abraham'));

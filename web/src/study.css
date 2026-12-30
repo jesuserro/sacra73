@@ -279,3 +279,12 @@ circle.atlas-map-hit { stroke-width: 0; }
   overflow-wrap: anywhere;
 }
 .atlas-map ~ section h2 { margin-top: 1.75rem; }
+
+.atlas-chrono { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .6rem; }
+.atlas-chrono li { border: 1px solid var(--line); border-radius: .35rem; background: var(--white); padding: .6rem .8rem; min-width: 0; overflow-wrap: anywhere; }
+.atlas-chrono p { margin: 0 0 .3rem; }
+.atlas-chrono-scale { display: flex; justify-content: space-between; gap: 1rem; margin: 0 .85rem .4rem; font-size: .85rem; color: var(--muted); }
+.atlas-chrono-track { display: block; position: relative; height: .6rem; background: var(--paper); border-radius: .2rem; }
+.atlas-chrono-track > span { position: absolute; top: 0; bottom: 0; min-width: 4px; background: var(--accent); border-radius: .2rem; }
+.atlas-chrono-source { font-size: .85rem; color: var(--muted); }
+.atlas-dates { padding-left: 1.2rem; overflow-wrap: anywhere; }
