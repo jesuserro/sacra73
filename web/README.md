@@ -93,7 +93,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, five connection arrays, the pinned character candidate and the tracked Torres native index JSON | 157 HTML pages, including `/privacidad/`, `/deep/torres/` and the `/read/` compatibility page |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, five connection arrays, the exact Director-approved character proposal (operator-held, HTML-only scope) and the tracked Torres native index JSON | 157 HTML pages, including `/privacidad/`, `/deep/torres/` and the `/read/` compatibility page |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 

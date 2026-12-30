@@ -1,0 +1,52 @@
+{
+  "decision": "S73-20261230-CHARACTERS-01",
+  "status": "approved-scoped",
+  "date": "2026-12-30",
+  "authority": "Jesús Erro authorized v0.12.1 on 2026-12-30; Dot independently reviewed the exact proposal and rights scope.",
+  "candidate_commit": "a9a171dc229fd904e1f276406d8422d4df943924",
+  "candidate_tree": "b25a189342ea17278a52c41a6771861952d3aec0",
+  "scope_record": "v0.12.1-characters-scope.json",
+  "scope_sha256": "036aabc9b21ff7a415b6f8c57482b0025c92d606df97a8a70e2926b7ab8123d2",
+  "proposal_sha256": "0412ed78ec7c8d9c68b7e6cb9b3787eed8761d501c2f895d0b5b2cba6f11ba41",
+  "source_rights": [
+    {
+      "decision": "S73-20261223-TORRES-01",
+      "record": "v0.8.0-torres-public-approval.json",
+      "record_sha256": "4352611de7a41e8472d36968d4f1815c3174214d0f8a0d261558b773a66319b8",
+      "input_sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1"
+    },
+    {
+      "decision": "S73-20261223-WEB-01",
+      "record": "v0.7.2-web-format-approval.json",
+      "record_sha256": "647a8b576b7d1c22bbce908ab0bc84e6a15f794b1d9648c1f3b40760579631d6",
+      "input_sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+    }
+  ],
+  "editorial_review": {
+    "status": "accepted",
+    "reviewer": "Dot (AI Director)",
+    "review_sha256": "31f4f9f22fc34ea9406833c66bf4fa2ee758b1140d6fae3f5fb4788aad9c4b6f",
+    "profiles": 4,
+    "rows": 23,
+    "native_ranges": 46,
+    "reader_links": 76,
+    "coverage": "partial",
+    "findings": [
+      "Melchisedech and Melchizedek identify the same person in GEN 14 and HEB 7; Psalm 109:4 Torres Amat and 110:4 WEBC are verified specifically, not a general mapping. HEB 7:21 Torres Amat quotes the oath without the name, so it remains indirect.",
+      "Abram and Abraham are the same person explicitly in GEN 17:5; Moses/Moysés and David are confirmed in the exact selected ranges.",
+      "The shared GEN 14 passage is legitimately in two profiles; 23 character-passage rows, not a claim of 23 unique passages or exhaustive occurrences."
+    ]
+  },
+  "rights_decision": {
+    "status": "approved",
+    "format": "static HTML only",
+    "route": "/atlas/personajes/",
+    "terms": {
+      "Sacra73 Spanish descriptions": "CC-BY-4.0",
+      "factual identifiers, observed names and native locators": "CC0-1.0 where permitted"
+    },
+    "scope": "Only the original project-authored Spanish descriptions, factual identifiers, observed aliases, native coordinates and links rendered from exact proposal. Existing source attributions remain. No source verse wording copied into this page, notes, private evidence, third-party index, new corpus, or data download. Raw proposal remains private.",
+    "dataset_export": "denied",
+    "conditions": "Exact green PR/main checks, static verifier and production verification."
+  }
+}

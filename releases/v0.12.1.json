@@ -1,8 +1,8 @@
 {
   "software_version": "0.12.1",
   "database_schema_version": 4,
-  "release_kind": "Character Atlas candidate pending Director review",
-  "dataset_changes": "Partial character selection for static display only. No dataset export.",
+  "release_kind": "Character Atlas approved for scoped static display",
+  "dataset_changes": "Partial character selection: 4 profiles, 23 passage rows, 46 native ranges; static HTML only. No dataset export.",
   "datasets": [
     {
       "dataset_version": "0.1.0",
@@ -1303,10 +1303,13 @@
       },
       "characters": {
         "route": "/atlas/personajes/",
-        "status": "pending",
+        "status": "approved-scoped",
         "scope_record": "v0.12.1-characters-scope.json",
         "scope_sha256": "036aabc9b21ff7a415b6f8c57482b0025c92d606df97a8a70e2926b7ab8123d2",
-        "proposal_sha256": "0412ed78ec7c8d9c68b7e6cb9b3787eed8761d501c2f895d0b5b2cba6f11ba41"
+        "proposal_sha256": "0412ed78ec7c8d9c68b7e6cb9b3787eed8761d501c2f895d0b5b2cba6f11ba41",
+        "decision": "S73-20261230-CHARACTERS-01",
+        "approval": "v0.12.1-characters-approval.json",
+        "approval_sha256": "77e1fd0f572b1245a573da213038dbee92be26edeeca85f3c9e153ae5321501f"
       }
     }
   }

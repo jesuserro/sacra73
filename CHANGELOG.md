@@ -2,7 +2,7 @@
 
 ## v0.12.1
 
-- The [character Atlas candidate](releases/v0.12.1.md) adds four Spanish profiles with native links in both public editions. Editorial review and rights decisions are pending.
+- The [character Atlas](releases/v0.12.1.md) adds four Spanish profiles, 23 selected passage rows and native links in both public editions. Independent review and scoped HTML approval completed; no dataset export.
 
 ## v0.12.0
 

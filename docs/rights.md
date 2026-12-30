@@ -548,5 +548,5 @@ and locators. The web display is limited to the existing connections page. Dot i
 The [pending scope](../releases/v0.12.1-characters-scope.json) binds the
 private proposal to the two pinned public corpora. Sacra73 proposes CC BY 4.0
 for original Spanish descriptions and CC0 where permitted for factual data.
-Only static HTML display is proposed. The Director must independently review
-the exact proposal and decide its rights scope before publication.
+Only static HTML display is proposed. The Director independently reviewed all 23 rows and approved the exact digest
+for static HTML only under [S73-20261230-CHARACTERS-01](../releases/v0.12.1-characters-approval.json). The raw proposal and evidence remain private; dataset export is denied.
