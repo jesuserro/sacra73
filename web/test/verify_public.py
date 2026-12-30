@@ -637,6 +637,40 @@ def check_text_similarity(path, canon, catalogue, torres_books, numbered):
         print(f'Textual {edition}: 5329 raw-corpus scores (absolute tolerance 2e-14), 73 diagonals, 2701 explanations (rankings, counts, contributions and remainder), sources and canonical links verified')
 
 
+def check_characters(pages, root):
+    route = '/atlas/personajes/'
+    assert [url for url, page in pages.items() if route in page.links] == ['/atlas/']
+    assert pages['/atlas/'].links.count(route) == 1
+    page = pages[route]
+    html = (root / 'atlas/personajes/index.html').read_text()
+    proposal = pinned('S73_PUBLIC_CHARACTERS')
+    assert proposal['sources'] == {'webc': PROFILE['sha256']['S73_PUBLIC_WEBC'],
+                                   'es-torres-amat-1884': PROFILE['sha256']['S73_PUBLIC_TORRES']}
+    assert [len(person['passages']) for person in proposal['characters']] == [8, 5, 5, 5]
+    expected = []
+    for person in proposal['characters']:
+        assert person['id'] in page.ids and person['name'] in html
+        for row in person['passages']:
+            assert row['description'] in html
+            if row['uncertainty']:
+                assert row['uncertainty'] in html
+            for ref in row['references']:
+                edition = {'es-torres-amat-1884': 'torres', 'webc': 'webc'}[ref['edition']]
+                first, last = ref['first'], ref['last']
+                url = f"/read/{edition}/{first.split('.')[0].lower()}/"
+                expected.append(url + '#' + first)
+                if first != last:
+                    expected.append(url + '#' + last)
+                units = {u['locator']: u['wording'] for u in pages[url].units if u['class'] == 'verse'}
+                prefix, start = first.rsplit('.', 1)
+                span = [units[f'{prefix}.{n}'] for n in range(int(start), int(last.split('.')[-1]) + 1)]
+                if ref['alias']:
+                    assert ref['alias'] in html and ref['alias'] in re.findall(r'\w+', ' '.join(span))
+    assert [link for link in page.links if link.startswith('/read/')] == expected
+    assert html.count('data-relation=') == 23
+    print('Character Atlas: 4 profiles, 23 passages, 46 native ranges and', len(expected), 'reader links verified.')
+
+
 def main():
     root = Path(os.environ['S73_TEST_SITE'])
     source = pinned('S73_PUBLIC_WEBC')
@@ -675,7 +709,7 @@ def main():
     assert all(wording for _, wording in torres_verses)
     assert PROFILE['witness_counts'] == {'torres': [1334, 35807, 0], 'webc': [1328, 35408, 139]}
     textual_path = 'atlas/similitud-textual/index.html'
-    paths = {textual_path, 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'similarity-ranking.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'}
+    paths = {textual_path, 'atlas/personajes/index.html', 'privacidad/index.html', 'text-similarity.js', 'index.html', 'read/index.html', 'deep/index.html', 'deep/torres/index.html', 'atlas/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html', 'similarity.js', 'similarity-ranking.js', 'home-search.js', 'analytics.js', 'continuity.js', 'torres-index.js', 'version.json'}
     brand = {'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'brand/logo-1024.png'}
     paths.update(brand)
     for edition in ('torres', 'webc'):
@@ -729,7 +763,7 @@ def main():
             assert ('Responsable: Jesús Erro' in raw) == privacy
             assert ('analytics-card' in raw) != privacy
             assert {'analytics-notice', 'analytics-change', 'analytics-status', 'analytics-accept', 'analytics-decline'} <= page.ids
-            assert page.links.count('/atlas/') == (2 if path in (textual_path, 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
+            assert page.links.count('/atlas/') == (2 if path in (textual_path, 'atlas/personajes/index.html', 'atlas/similitud/index.html', 'atlas/conexiones/index.html', 'atlas/huellas-lexicas/index.html') else 1), path  # one shared top-navigation link
             assert 'Sin afiliación ni respaldo oficial de la Iglesia.' in raw
             assert 'Sacra73 no presenta una traducción nueva.' in raw
             if path == 'deep/index.html' or path.startswith('read/webc/'):
@@ -757,13 +791,14 @@ def main():
                 assert linked, path
             elif path not in {'deep/index.html', 'deep/torres/index.html'}:
                 assert '/deep/torres/' not in raw, path
-    assert len(pages) == PROFILE['pages'] == 156
+    assert len(pages) == PROFILE['pages'] == 157
     pages.pop('/read/')
     assert all('/read/' not in page.links for page in pages.values())
     assert all(not page.atlas and not page.totals for url, page in pages.items() if url != '/atlas/')
     check_atlas(pages['/atlas/'], observatory, canon, catalogue, books, reference)
     assert pages['/atlas/'].links.count('/atlas/conexiones/') == 1
     assert all('/atlas/conexiones/' not in page.links for url, page in pages.items() if url != '/atlas/')
+    check_characters(pages, root)
     check_connections(root / 'atlas/conexiones/index.html', books, locators, catalogue)
     assert pages['/atlas/'].links.count('/atlas/huellas-lexicas/') == 1
     assert all('/atlas/huellas-lexicas/' not in page.links for url, page in pages.items() if url != '/atlas/')
@@ -929,7 +964,7 @@ def main():
     assert preview == {'schema': 's73-preview-identity/1', 'preview': expected_preview}
     assert pages['/'].meta.get('s73-preview') == (' '.join(expected_preview.values()) if expected_preview else None)
     check_torres_index(root / 'deep/torres/index.html', pages, torres_books, canon)
-    print(f'{len(files)} allowlisted files; 156 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified; Torres Amat native index 73 books and 1334/1334 chapters.')
+    print(f'{len(files)} allowlisted files; 157 pages; 5329 structural similarity cells independently verified; structural atlas: 73 reference books (3 alternatives excluded), 35547 WEBC native positions, 2768 terminal leaves, every card metric equal to the pinned observatory CSV and the published reference outline; {len(DOWNLOADS)} pinned release download links on the home page only; Torres Amat 73 books, 1334 chapters, 35807 numbered units and WEBC 73 books, 1328 chapters, 35408 numbered + 139 structural units in exact source order; 3401 canonical nodes with WEBC links, 73x2 root-only whole-book edition links, /read/ compatibility alias, exact search assets, all links and preview identity verified; Torres Amat native index 73 books and 1334/1334 chapters.')
 
 
 class TorresIndexPage(HTMLParser):

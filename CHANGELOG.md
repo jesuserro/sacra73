@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.1
+
+- The [character Atlas candidate](releases/v0.12.1.md) adds four Spanish profiles with native links in both public editions. Editorial review and rights decisions are pending.
+
 ## v0.12.0
 
 - The [Acts pilot](releases/v0.12.0.md) adds eleven explicit quotations to the public Atlas, bringing the partial selection to 113 connections. Independent review and scoped approval completed.

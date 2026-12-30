@@ -66,6 +66,7 @@ its artifacts are separate gates.
 | v0.11.1 | [Complete Torres Amat native index](../releases/v0.11.1.md). All 73 books and 1,334 chapters at `/deep/torres/`. Exact scoped Director approval recorded. |
 | v0.11.2 | [Similarity exploration](../releases/v0.11.2.md). Ten nearest books per book on the structural and textual maps, using the published scores. Candidate pending Director review. |
 | v0.11.3 | [Torres Amat omitted paratexts](../releases/v0.11.3.md). Four printed book Advertencias and three printed titles. Director-approved scope. |
+| v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
 | Later | Themes and evidence. Record reviewed thematic assertions with passage-level evidence. |

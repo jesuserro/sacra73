@@ -1,0 +1,35 @@
+---
+import Study from './layouts/Study.astro';
+import { characters } from './public-characters';
+const labels: Record<string, string> = {
+  narrative: 'Relato', mention: 'Mención', retelling: 'Relectura', quotation: 'Cita',
+};
+---
+<Study title="Personajes bíblicos">
+  <p><a href="/atlas/">← Atlas estructural</a></p>
+  <h1>Personajes bíblicos</h1>
+  <p class="intro">Esta selección piloto sigue a Melquisedec, Abraham, Moisés y David en algunos pasajes del Antiguo y del Nuevo Testamento.</p>
+  <p>Sacra73 cotejó los nombres y los versículos por separado en Torres Amat (español) y WEBC (inglés). Cada enlace abre el pasaje en la numeración de su edición. En los intervalos puedes ir al primer o al último versículo.</p>
+  <div class="atlas-grid">
+    {characters.map(person => <article class="atlas-card" id={person.id} aria-labelledby={person.id + '-name'}>
+      <h2 id={person.id + '-name'}>{person.name}</h2>
+      <p>Torres Amat · {[...person.aliases.get('es-torres-amat-1884')!].join(', ')}<br/>
+        WEBC · <span lang="en">{[...person.aliases.get('webc')!].join(', ')}</span></p>
+      <details>
+        <summary>Pasajes de {person.name}</summary>
+        <ol class="connections-list">
+          {person.passages.map(row => <li data-relation={row.type}>
+            <p><strong>{labels[row.type]}</strong> · {row.description}</p>
+            {row.uncertainty && <p>{row.uncertainty}</p>}
+            {row.references.map(ref => <div class="connection-passage">
+              <a href={ref.start}>{ref.edition} · {ref.label}{ref.end && ' · inicio'}</a>
+              {ref.end && <a href={ref.end} aria-label={ref.edition + ' · ' + ref.label + ' · fin'}>fin</a>}
+            </div>)}
+          </li>)}
+        </ol>
+      </details>
+    </article>)}
+  </div>
+  <p>Las fichas distinguen el relato de un episodio, la mención directa, la relectura de un episodio anterior y la cita de otro texto. La selección es parcial.</p>
+  <p>Descripciones originales de Sacra73. Fuentes y atribuciones al pie de página.</p>
+</Study>
