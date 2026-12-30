@@ -173,6 +173,27 @@ footer:has(.analytics-card:not([hidden])) { padding-bottom: 12rem; }
 .atlas-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .6rem 0 0; }
 .atlas-links a { display: inline-block; padding: .25rem 0; }
 .atlas-source { font-size: .9rem; color: var(--muted); }
+.atlas-crumb { margin: 0 0 1.25rem; font-size: .9rem; }
+.atlas-crumb ol { display: flex; flex-wrap: wrap; gap: .15rem .35rem; list-style: none; margin: 0; padding: 0; }
+.atlas-crumb a { display: inline-block; padding: .15rem 0; }
+.atlas-index { list-style: none; margin: 0; padding: 0; }
+.atlas-index .atlas-card h2, .atlas-index .atlas-card h3 { margin: 0; }
+.atlas-index .atlas-card h2 a, .atlas-index .atlas-card h3 a, .atlas-timeline .atlas-card h3 a { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+.atlas-ficha { max-width: 45rem; }
+.atlas-timeline { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 2px solid var(--line); display: grid; gap: .75rem; }
+.atlas-timeline .atlas-card { position: relative; }
+.atlas-timeline .atlas-card::before { content: ""; position: absolute; left: -1.48rem; top: 1.15rem; width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); }
+.atlas-map { margin: 1.5rem 0; }
+.atlas-map svg { display: block; width: 100%; max-width: 28rem; height: auto; background: var(--white); border: 1px solid var(--line); border-radius: .35rem; }
+.atlas-map-sea { fill: #1e2422; }
+.atlas-map-grid { stroke: #45443d; stroke-width: 1; }
+.atlas-map-tick, .atlas-map svg text { fill: var(--muted); font: 11px system-ui, sans-serif; }
+.atlas-map a { color: var(--ink); }
+.atlas-map a circle { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.atlas-map a text { fill: var(--ink); font: 12px Georgia, serif; }
+.atlas-map a:focus-visible circle, .atlas-map a:hover circle { stroke: #eae5da; stroke-width: 3; }
+.atlas-map-north polygon { fill: var(--accent); }
+.atlas-map figcaption { margin-top: .75rem; font-size: .85rem; color: var(--muted); max-width: 40rem; }
 
 /* Structural similarity matrix */
 .similarity-selectors, .similarity-components { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }

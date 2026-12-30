@@ -4,6 +4,7 @@ import { characters, readVerses, readerLinks } from './public-characters';
 import { groups } from './public-events';
 import { places } from './public-places';
 import { connections } from './public-connections';
+import { atlasFicha } from './atlas-href';
 import type { Edition } from './study';
 
 type Kind = 'person' | 'event' | 'place';
@@ -15,7 +16,6 @@ type Link = { href: string; label: string };
 type Evidence = Link & { role: string; references: ReturnType<typeof readerLinks>[] };
 
 const projection: Projection = pinnedJson('S73_PUBLIC_RELATIONS');
-const routes = { person: 'personajes', event: 'acontecimientos', place: 'lugares' };
 const events = groups.flatMap(group => group.events);
 const citations = connections.flatMap(group => group.rows);
 const entities = new Map<string, Link>();
@@ -48,7 +48,7 @@ function attach(edition: Edition, locators: string[], link: Link) {
 }
 
 function register(kind: Kind, entity: { id: string; passages: { references: ReturnType<typeof readerLinks>[] }[] }, label: string) {
-  const link = { href: '/atlas/' + routes[kind] + '/#' + entity.id, label };
+  const link = { href: atlasFicha(kind, entity.id), label };
   if (entities.has(entity.id)) throw new Error('Duplicate Atlas identity.');
   entities.set(entity.id, link);
   for (const [position, row] of entity.passages.entries()) {

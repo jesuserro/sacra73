@@ -93,7 +93,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, five connection arrays, the exact Director-approved character proposal (operator-held, HTML-only scope), the private event and place proposals and the tracked Torres native index JSON | 159 HTML pages, including `/privacidad/`, `/deep/torres/` and the `/read/` compatibility page |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, five connection arrays, the exact Director-approved character proposal (operator-held, HTML-only scope), the private event and place proposals and the tracked Torres native index JSON | 203 HTML pages, including `/privacidad/`, `/deep/torres/`, the `/read/` compatibility page and 44 Atlas fichas |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -182,7 +182,7 @@ python3 test/verify_public.py
 node test/public-profile.mjs
 ```
 
-Generate the private relations input using the [schema 8 procedure](../releases/v0.13.0.md). The public build checks its SHA-256 and matches native ranges, roles and directed citations against the approved inputs. Keep the file outside the site. Run `node test/relations-browser.mjs` with the same local server and Playwright variables as the public browser check.
+Generate the private relations input using the [schema 8 procedure](../releases/v0.13.0.md). The public build checks its SHA-256 and matches native ranges, roles and directed citations against the approved inputs. Keep the file outside the site. v0.13.1 adds individual fichas under the three Atlas landings; see [the candidate notes](../releases/v0.13.1.md). Run `node test/relations-browser.mjs` with the same local server and Playwright variables as the public browser check.
 
 For candidate identity, set both preview variables before the build and test.
 Generate the output checksum manifest beside the site directory, so it covers
@@ -392,7 +392,7 @@ The public-only /atlas/lugares/ candidate reads the private places.json pinned i
 
 The public-only /atlas/acontecimientos/ candidate requires the operator-held events.json pinned in profiles.json. The [pending scope](../releases/v0.12.3-events-scope.json) covers static HTML only. Keep the proposal and evidence private. Run `node --experimental-strip-types test/events.mjs` with the public environment to validate the proposal and rejection cases.
 
-Public-only /atlas/conexiones/ requires the four Gospel arrays documented in [the approval](../releases/v0.9.2-atlas-web-approval.json) plus the pinned Acts array. Use the exact approved exported payload from the [release](../releases/v0.12.0.md) as acts-connections.json. The public profile emits 159 pages and excludes raw connection assets.
+Public-only /atlas/conexiones/ requires the four Gospel arrays documented in [the approval](../releases/v0.9.2-atlas-web-approval.json) plus the pinned Acts array. Use the exact approved exported payload from the [release](../releases/v0.12.0.md) as acts-connections.json. The public profile emits 203 pages and excludes raw connection assets.
 
 Public-only `/deep/torres/` loads the tracked `web/data/torres-native-index.json` after an independent SHA-256 pin in `src/public-torres-index.ts`. The candidate scope is [S73-20261229-TORRES-FULL-01](../releases/v0.11.1-torres-full-approval.json), approved by the [separate Director acceptance](../releases/v0.11.1-torres-full-director-acceptance.json). The v0.11.3 candidate adds the omitted book paratexts under [S73-20261229-TORRES-PARATEXT-01](../releases/v0.11.3-torres-paratext-approval.json), accepted in the [Director record](../releases/v0.11.3-torres-paratext-director-acceptance.json).
 

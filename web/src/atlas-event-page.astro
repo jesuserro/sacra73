@@ -1,0 +1,42 @@
+---
+import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasRefs from './components/AtlasRefs.astro';
+import Related from './components/Related.astro';
+import Study from './layouts/Study.astro';
+import { atlasFicha, atlasLandings } from './atlas-href';
+import { groups } from './public-events';
+
+const labels: Record<string, string> = {
+  narrative: 'Relato', parallel: 'Relato paralelo', theology: 'Afirmación teológica',
+  retelling: 'Relectura', comparison: 'Comparación explícita', quotation: 'Cita explícita',
+};
+export function getStaticPaths() {
+  return groups.flatMap(group => group.events).map(event => ({ params: { id: event.id }, props: { event } }));
+}
+
+const { event } = Astro.props;
+---
+<Study title={event.title}>
+  <AtlasCrumb items={[
+    { href: '/deep/', label: 'Biblia' },
+    { href: '/atlas/', label: 'Atlas' },
+    { href: atlasLandings.event, label: 'Acontecimientos' },
+    { label: event.title },
+  ]} />
+  <article class="atlas-ficha" data-atlas-ficha={event.id} data-atlas-kind="event">
+    <p class="eyebrow">Acontecimiento</p>
+    <h1>{event.title}</h1>
+    <p>Sin fecha determinada</p>
+    <p>{event.summary}</p>
+    <Related id={event.id} />
+    <ol class="connections-list">
+      {event.passages.map(row => <li data-relation={row.kind}>
+        <p><strong>{labels[row.kind]}</strong> · {row.description}</p>
+        <AtlasRefs references={row.references} />
+        {row.people.map(person => <p><a href={atlasFicha('person', person.id)}>{person.name}</a> · {person.role}</p>)}
+        {row.connection && <a href={'/atlas/conexiones/#' + row.connection}>Ver conexión en WEBC</a>}
+      </li>)}
+    </ol>
+  </article>
+  <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Datos factuales bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten. Fuentes y atribuciones al pie de página.</p>
+</Study>

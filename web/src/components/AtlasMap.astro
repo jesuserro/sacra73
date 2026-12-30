@@ -1,0 +1,50 @@
+---
+import { atlasFicha } from '../atlas-href';
+import { atlasMap, atlasMapGrid, atlasMapLabels, atlasMapSize, projectPoint } from '../atlas-map';
+
+const { places } = Astro.props;
+const located = places.filter((place: { location: unknown }) => place.location);
+const size = atlasMapSize();
+const grid = atlasMapGrid();
+const format = (value: number) => value.toString().replace('.', ',');
+---
+<figure class="atlas-map">
+  <svg viewBox={`0 0 ${size.width} ${size.height}`} role="img" aria-labelledby="atlas-map-title atlas-map-desc">
+    <title id="atlas-map-title">Puntos de referencia actuales</title>
+    <desc id="atlas-map-desc">Proyección equirectangular de Nazaret, Jerusalén y Cafarnaúm con los grados de longitud y latitud a la misma escala. No incluye costa, fronteras ni geometría inferida.</desc>
+    <rect x="0" y="0" width={size.width} height={size.height} class="atlas-map-sea" />
+    {grid.lons.map(lon => {
+      const x = projectPoint(lon, atlasMap.latMax).x;
+      return <>
+        <line x1={x} y1={atlasMap.pad} x2={x} y2={size.height - atlasMap.pad} class="atlas-map-grid" />
+        <text x={x} y={size.height - 12} class="atlas-map-tick" text-anchor="middle">{format(lon)}° E</text>
+      </>;
+    })}
+    {grid.lats.map(lat => {
+      const y = projectPoint(atlasMap.lonMin, lat).y;
+      return <>
+        <line x1={atlasMap.pad} y1={y} x2={size.width - atlasMap.pad} y2={y} class="atlas-map-grid" />
+        <text x="8" y={y + 4} class="atlas-map-tick">{format(lat)}° N</text>
+      </>;
+    })}
+    <g class="atlas-map-north" transform={`translate(${size.width - 28} 22)`}>
+      <polygon points="0,-12 5,8 -5,8" />
+      <text y="22" text-anchor="middle">N</text>
+    </g>
+    {located.map((place: { id: string; name: string; location: { geometry: { coordinates: [number, number] } } }) => {
+      const [lon, lat] = place.location.geometry.coordinates;
+      const { x, y } = projectPoint(lon, lat);
+      const label = atlasMapLabels[place.id];
+      return <a href={atlasFicha('place', place.id)} aria-label={place.name} data-marker={place.id} data-lon={lon} data-lat={lat}>
+        <circle cx={x} cy={y} r="6" />
+        <text x={x + label.dx} y={y + label.dy} text-anchor={label.anchor}>{place.name}</text>
+      </a>;
+    })}
+  </svg>
+  <figcaption>
+    Proyección equirectangular (grados iguales) · WGS84 ·
+    límites {format(atlasMap.lonMin)}–{format(atlasMap.lonMax)}° E, {format(atlasMap.latMin)}–{format(atlasMap.latMax)}° N ·
+    escala: 1° de latitud y 1° de longitud ocupan la misma longitud en el dibujo.
+    El mapa no muestra costa, fronteras ni el relieve antiguo.
+  </figcaption>
+</figure>

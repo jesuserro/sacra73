@@ -1,0 +1,8 @@
+---
+const { references } = Astro.props;
+---
+{references.map((ref: { start: string; end: string | null; edition: string; label: string }) =>
+  <div class="connection-passage">
+    <a href={ref.start}>{ref.edition} · {ref.label}{ref.end && ' · inicio'}</a>
+    {ref.end && <a href={ref.end} aria-label={ref.edition + ' · ' + ref.label + ' · fin'}>fin</a>}
+  </div>)}
