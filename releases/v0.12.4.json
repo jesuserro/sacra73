@@ -1323,10 +1323,13 @@
       },
       "places": {
         "route": "/atlas/lugares/",
-        "status": "pending",
+        "status": "approved-scoped",
         "scope_record": "v0.12.4-places-scope.json",
         "scope_sha256": "a44d016a23049de8555d72bd9e3219cd3514be5fa7f01f6ed9c7de300d0386b8",
-        "proposal_sha256": "bc2e6dfb9af2d413ae2b07abf82ffad907cb27fd44bd31cedaed4690223a211f"
+        "proposal_sha256": "bc2e6dfb9af2d413ae2b07abf82ffad907cb27fd44bd31cedaed4690223a211f",
+        "approval": "v0.12.4-places-approval.json",
+        "approval_sha256": "0865ad049c8162e35adc2348f84ad5eeadd09ee50ef05a1395cd11573cefb6df",
+        "decision": "S73-20261230-PLACES-01"
       }
     }
   }
