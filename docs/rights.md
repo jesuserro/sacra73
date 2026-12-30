@@ -542,3 +542,11 @@ the exact proposal digest and proposed payload hashes for `s73.xref.act`
 revision 1. The source is numbered WEBC wording only. Sacra73 proposes
 CC-BY-4.0 for original English evidence and CC0-1.0 for factual identifiers
 and locators. The web display is limited to the existing connections page. Dot independently reviewed all eleven rows and accepted the exact digest and payload under [S73-20261229-CONNECTIONS-05](../releases/v0.12.0-acts-connections-approval.json). The export is limited to the approved original evidence and native coordinates.
+
+## v0.12.1 character Atlas candidate
+
+The [pending scope](../releases/v0.12.1-characters-scope.json) binds the
+private proposal to the two pinned public corpora. Sacra73 proposes CC BY 4.0
+for original Spanish descriptions and CC0 where permitted for factual data.
+Only static HTML display is proposed. The Director independently reviewed all 23 rows and approved the exact digest
+for static HTML only under [S73-20261230-CHARACTERS-01](../releases/v0.12.1-characters-approval.json). The raw proposal and evidence remain private; dataset export is denied.

@@ -33,6 +33,9 @@ PUBLISHED = {
     "src/components/IndexTree.astro",
     "src/components/PartList.astro",
     "src/atlas-page.astro",
+    "src/characters-page.astro",
+    "src/characters.ts",
+    "src/public-characters.ts",
     "src/connections-page.astro",
     "src/public-connections.ts",
     "src/atlas.ts",
@@ -105,6 +108,7 @@ PUBLISHED = {
     "test/continuity.mjs",
     "test/analytics-browser.mjs",
     "test/atlas.mjs",
+    "test/characters.mjs",
     "test/public-profile.mjs",
     "test/verify_indexes.py",
 }
@@ -339,6 +343,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
     v080_pins = {key: profile["sha256"][key] for key in V080_PUBLIC_INPUTS}
     assert set(profile["sha256"]) == set(V080_PUBLIC_INPUTS) | {
         "S73_PUBLIC_OBSERVATORY",
+        "S73_PUBLIC_CHARACTERS",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
@@ -468,7 +473,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
     assert source["audit_decision"] == audit["decision"]
     assert decision["coverage"]["native_positions"] == 35547
     assert decision["coverage"]["structural_units"] == 139
-    # Public profile: the five prior pins plus only the observatory; private and
+    # Public profile: the original pins and subsequent Atlas inputs. Private and
     # synthetic profiles never name it, so their builds reject it as a conflict.
     data = profiles()
     profile = data["public"]
@@ -479,9 +484,10 @@ def test_v090_public_atlas_scope_and_pin() -> None:
             "S73_PUBLIC_CONNECTIONS_" + code
             for code in ("MAT", "MRK", "LUK", "JHN", "ACT")
         ],
+        "S73_PUBLIC_CHARACTERS",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 156
+    assert profile["pages"] == 157
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -777,7 +783,7 @@ def test_v0111_public_torres_full_index_candidate_scope() -> None:
     previous_public = previous["study_web"]["public_site"]
     previous_public.pop("torres_nt_index")
     assert public == previous_public
-    assert public["html_pages"] == profiles()["public"]["pages"] == 156
+    assert public["html_pages"] == 156
     approval = (ROOT / "releases/v0.11.1-torres-full-approval.json").read_bytes()
     assert index["sha256"] == FULL_INDEX_SHA256
     assert hashlib.sha256(approval).hexdigest() == index["approval_sha256"]
@@ -949,3 +955,61 @@ def test_v0120_acts_candidate_scope_and_pins() -> None:
     assert coverage == {
         key: count + added[key] for key, count in gospel["coverage"].items()
     }
+
+
+def test_v0121_character_candidate_scope() -> None:
+    release = json.loads((ROOT / "releases/v0.12.1.json").read_bytes())
+    previous = json.loads((ROOT / "releases/v0.12.0.json").read_bytes())
+    assert release["software_version"] == "0.12.1"
+    assert release["datasets"] == previous["datasets"]
+    site = release["study_web"]["public_site"]
+    character = site.pop("characters")
+    data = profiles()
+    pins = data["public"]["sha256"]
+    assert site["html_pages"] == data["public"]["pages"] == 157
+    assert {**site, "html_pages": 156} == previous["study_web"]["public_site"]
+    raw = (ROOT / "releases" / character["scope_record"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == character["scope_sha256"]
+    scope = json.loads(raw)
+    assert scope["status"] == "pending"
+    assert character["status"] == "approved-scoped"
+    approved = (ROOT / "releases" / character["approval"]).read_bytes()
+    assert hashlib.sha256(approved).hexdigest() == character["approval_sha256"]
+    approval = json.loads(approved)
+    assert approval["status"] == character["status"]
+    assert approval["decision"] == character["decision"]
+    assert approval["scope_record"] == character["scope_record"]
+    assert approval["scope_sha256"] == character["scope_sha256"]
+    assert approval["proposal_sha256"] == character["proposal_sha256"]
+    assert approval["editorial_review"]["status"] == "accepted"
+    assert approval["editorial_review"]["profiles"] == 4
+    assert approval["editorial_review"]["rows"] == sum(scope["passages"]) == 23
+    assert approval["editorial_review"]["native_ranges"] == 46
+    assert approval["editorial_review"]["reader_links"] == 76
+    rights = approval["rights_decision"]
+    assert rights["status"] == "approved"
+    assert rights["format"] == scope["web"]["format"] == "static HTML only"
+    assert rights["route"] == character["route"]
+    assert rights["terms"] == scope["proposed_terms"]
+    assert rights["dataset_export"] == scope["public_export"] == "denied"
+    assert {r["input_sha256"] for r in approval["source_rights"]} == {
+        record["sha256"] for record in scope["sources"].values()
+    }
+    for source in approval["source_rights"]:
+        record = (ROOT / "releases" / source["record"]).read_bytes()
+        assert hashlib.sha256(record).hexdigest() == source["record_sha256"]
+    assert scope["editorial_review"] is scope["rights_decision"] is None
+    assert scope["public_export"] == "denied"
+    assert scope["web"]["route"] == character["route"] == "/atlas/personajes/"
+    assert scope["web"]["input"] == "S73_PUBLIC_CHARACTERS"
+    assert (
+        scope["proposal_sha256"]
+        == character["proposal_sha256"]
+        == pins["S73_PUBLIC_CHARACTERS"]
+    )
+    assert scope["sources"]["webc"]["sha256"] == pins["S73_PUBLIC_WEBC"]
+    assert (
+        scope["sources"]["es-torres-amat-1884"]["sha256"] == pins["S73_PUBLIC_TORRES"]
+    )
+    for mode in ("private", "synthetic"):
+        assert "S73_PUBLIC_CHARACTERS" not in data[mode]["sha256"]
