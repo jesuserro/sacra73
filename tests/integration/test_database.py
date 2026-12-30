@@ -22,6 +22,7 @@ import pytest
 
 from sacra73 import alternative_outline as alt
 from sacra73 import (
+    atlas_load,
     catalogue,
     native_outlines,
     structure_bundle,
@@ -242,6 +243,7 @@ CHANGELOG = [
     ("005-atlas-assertions",),
     ("006-native-geometry",),
     ("007-torres-native-storage",),
+    ("008-atlas-layers",),
 ]
 
 
@@ -254,7 +256,7 @@ def test_atlas_assertions(database: Database) -> None:
         ).fetchone() == ("postgis",)
         assert db.execute(
             "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
-        ).fetchone() == ("007-torres-native-storage",)
+        ).fetchone() == ("008-atlas-layers",)
         db.execute("""
             INSERT INTO source.revision
             VALUES ('fixture','1',repeat('a',64),'synthetic');
@@ -2328,7 +2330,7 @@ def test_torres_native_storage(database: Database) -> None:
     with database.connect("owner") as owner:
         assert owner.execute(
             "SELECT id FROM databasechangelog ORDER BY orderexecuted DESC LIMIT 1"
-        ).fetchone() == ("007-torres-native-storage",)
+        ).fetchone() == ("008-atlas-layers",)
     with database.connect("ingest") as ingest:
         load_catalogue(ingest)
         with pytest.raises(PermissionError):
@@ -2401,3 +2403,109 @@ def test_torres_native_storage(database: Database) -> None:
         reader.transaction(),
     ):
         reader.execute("SELECT wording FROM scripture.native_unit")
+
+
+def _atlas_native_fixture(owner: psycopg.Connection[tuple[object, ...]]) -> None:
+    owner.execute(
+        """
+        INSERT INTO source.revision VALUES
+            ('eng-web-c','2026-12-07',repeat('1',64),'webc-fixture'),
+            ('es-torres-amat-1884','1.0.0',repeat('2',64),'torres-fixture');
+        INSERT INTO scripture.versification VALUES
+            ('webc-usfm','2026-12-07','eng-web-c','2026-12-07'),
+            ('torres-amat-vulgate','1.0.0','es-torres-amat-1884','1.0.0');
+        INSERT INTO scripture.edition VALUES
+            ('webc','eng-web-c','2026-12-07','webc-usfm','2026-12-07'),
+            ('es-torres-amat-1884','es-torres-amat-1884','1.0.0',
+             'torres-amat-vulgate','1.0.0');
+        INSERT INTO source.ingestion_authorization VALUES
+            ('webc','eng-web-c','2026-12-07',repeat('3',64),'WEBC','en','fixture'),
+            ('es-torres-amat-1884','es-torres-amat-1884','1.0.0',
+             repeat('4',64),'Torres','es','1.0.0');
+        INSERT INTO scripture.native_book VALUES
+            ('webc','eng-web-c','2026-12-07','GEN','GEN',1,'fixture',repeat('5',64)),
+            ('es-torres-amat-1884','es-torres-amat-1884','1.0.0',
+             'GEN','GEN',1,'fixture',repeat('6',64));
+        INSERT INTO scripture.native_chapter VALUES
+            ('webc','eng-web-c','2026-12-07','GEN','1',1),
+            ('es-torres-amat-1884','es-torres-amat-1884','1.0.0','GEN','1',1);
+        INSERT INTO scripture.native_unit (
+            edition_id, source_id, source_version, native_book, chapter_label,
+            locator, verse_label, first_verse, first_segment, last_verse,
+            last_segment, position, start_byte, end_byte, wording
+        ) VALUES
+            ('webc','eng-web-c','2026-12-07','GEN','1','GEN.1.1','1',1,'',1,'',
+             1,0,1,'[INVENTED]'),
+            ('es-torres-amat-1884','es-torres-amat-1884','1.0.0','GEN','1',
+             'GEN.1.1','1',1,'',1,'',1,NULL,NULL,'[INVENTED]');
+        """
+    )
+    owner.commit()
+
+
+def test_atlas_layer_storage(database: Database) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "test_atlas_load", ROOT / "tests/test_atlas_load.py"
+    )
+    assert spec is not None and spec.loader is not None
+    fixtures = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fixtures)
+
+    database.run("run", "--rm", "--build", "migrate")
+    characters = fixtures.characters_fixture()
+    events = fixtures.events_fixture()
+    places = fixtures.places_fixture()
+    expected = fixtures.EXPECTED
+    with database.connect("owner") as owner:
+        load_catalogue(owner)
+        _atlas_native_fixture(owner)
+        atlas_load.authorize(owner)
+    with database.connect("ingest") as ingest:
+        first = atlas_load.load(ingest, characters, events, places, expected=expected)
+        second = atlas_load.load(ingest, characters, events, places, expected=expected)
+        assert first.inserted and not second.inserted
+        assert first.database_sha256 == second.database_sha256
+        assert ingest.execute(
+            """
+            SELECT axis, years, month, day, precision, certainty
+            FROM atlas.event_time
+            """
+        ).fetchone() == (None, None, None, None, "unknown", "unknown")
+        assert ingest.execute(
+            """
+            SELECT ST_X(geometry), ST_Y(geometry)
+            FROM atlas.location WHERE place_id = 'nazaret'
+            """
+        ).fetchone() == (35.300148, 32.701029)
+        assert ingest.execute(
+            "SELECT geometry IS NULL, status FROM atlas.location"
+            " WHERE place_id = 'belen'"
+        ).fetchone() == (True, "unlocated")
+        assert ingest.execute(
+            "SELECT status FROM atlas.event_connection"
+        ).fetchone() == ("deferred",)
+        with pytest.raises(psycopg.errors.InsufficientPrivilege), ingest.transaction():
+            ingest.execute("DELETE FROM atlas.person")
+    changed = fixtures.characters_fixture()
+    changed["characters"][0]["name"] = "Changed"
+    with (
+        database.connect("ingest") as ingest,
+        pytest.raises(ValueError, match="conflict"),
+    ):
+        atlas_load.load(ingest, changed, events, places, expected=expected)
+    with database.connect("owner") as owner:
+        owner.execute("DELETE FROM atlas.place_role")
+        owner.commit()
+    with (
+        database.connect("ingest") as ingest,
+        pytest.raises(ValueError, match="partial"),
+    ):
+        atlas_load.load(ingest, characters, events, places, expected=expected)
+    with (
+        database.connect("reader") as reader,
+        pytest.raises(psycopg.errors.InsufficientPrivilege),
+        reader.transaction(),
+    ):
+        reader.execute("SELECT name FROM atlas.person")

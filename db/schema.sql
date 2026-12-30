@@ -1094,3 +1094,205 @@ GRANT SELECT, INSERT ON scripture.native_printed_book,
     scripture.native_chapter_heading, scripture.native_chapter_part,
     scripture.native_book_paratext, scripture.native_general_paratext
     TO s73_ingest;
+
+--changeset sacra73:008-atlas-layers splitStatements:false
+-- Persist the already approved character, event and place Atlas layers.
+-- Historical changesets 001-007 stay unchanged. Reader grants stay unchanged.
+ALTER TABLE atlas.place DROP CONSTRAINT place_kind_check;
+ALTER TABLE atlas.place
+    ADD CONSTRAINT place_kind_check CHECK (
+        kind ~ '^[a-z][a-z_]*$'
+        OR kind IN (
+            'Ciudad', 'Aldea', 'Lugar de bautismo', 'Río', 'Lago',
+            'Territorio', 'Región', 'Torrente', 'Monte'
+        )
+    );
+
+ALTER TABLE atlas.location
+    ADD COLUMN source_revision text
+        CHECK (source_revision IS NULL OR btrim(source_revision) <> ''),
+    ADD COLUMN retrieved_on date;
+
+CREATE TABLE atlas.layer_authorization (
+    layer text PRIMARY KEY CHECK (layer IN ('characters', 'events', 'places')),
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    artifact_sha256 text NOT NULL CHECK (artifact_sha256 ~ '^[0-9a-f]{64}$'),
+    approval_sha256 text NOT NULL CHECK (approval_sha256 ~ '^[0-9a-f]{64}$'),
+    decision text NOT NULL CHECK (decision <> ''),
+    schema_id text NOT NULL CHECK (schema_id <> ''),
+    coverage text NOT NULL CHECK (coverage = 'partial'),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision
+);
+
+CREATE TABLE atlas.person (
+    person_id text PRIMARY KEY CHECK (person_id ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    name text NOT NULL CHECK (btrim(name) <> ''),
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    position integer NOT NULL UNIQUE CHECK (position > 0),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision
+);
+
+CREATE TABLE atlas.person_alias (
+    person_id text NOT NULL REFERENCES atlas.person,
+    edition_id text NOT NULL CHECK (edition_id <> ''),
+    alias text NOT NULL CHECK (btrim(alias) <> ''),
+    PRIMARY KEY (person_id, edition_id, alias)
+);
+
+CREATE TABLE atlas.character_passage (
+    person_id text NOT NULL REFERENCES atlas.person,
+    position integer NOT NULL CHECK (position > 0),
+    kind text NOT NULL CHECK (kind IN ('narrative', 'mention', 'retelling', 'quotation')),
+    description text NOT NULL CHECK (btrim(description) <> ''),
+    uncertainty text CHECK (uncertainty IS NULL OR btrim(uncertainty) <> ''),
+    PRIMARY KEY (person_id, position)
+);
+
+CREATE TABLE atlas.character_range (
+    person_id text NOT NULL,
+    passage_position integer NOT NULL,
+    edition_position smallint NOT NULL CHECK (edition_position IN (1, 2)),
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    first_locator text NOT NULL CHECK (first_locator <> ''),
+    last_locator text NOT NULL CHECK (last_locator <> ''),
+    alias text CHECK (alias IS NULL OR btrim(alias) <> ''),
+    PRIMARY KEY (person_id, passage_position, edition_position),
+    FOREIGN KEY (person_id, passage_position)
+        REFERENCES atlas.character_passage,
+    FOREIGN KEY (edition_id, source_id, source_version, first_locator)
+        REFERENCES scripture.native_unit,
+    FOREIGN KEY (edition_id, source_id, source_version, last_locator)
+        REFERENCES scripture.native_unit
+);
+
+CREATE TABLE atlas.event (
+    event_id text PRIMARY KEY CHECK (event_id ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    title text NOT NULL CHECK (btrim(title) <> ''),
+    summary text NOT NULL CHECK (btrim(summary) <> ''),
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    position integer NOT NULL UNIQUE CHECK (position > 0),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision
+);
+
+CREATE TABLE atlas.event_passage (
+    event_id text NOT NULL REFERENCES atlas.event,
+    position integer NOT NULL CHECK (position > 0),
+    kind text NOT NULL CHECK (
+        kind IN (
+            'narrative', 'theology', 'comparison', 'retelling',
+            'parallel', 'quotation'
+        )
+    ),
+    description text NOT NULL CHECK (btrim(description) <> ''),
+    PRIMARY KEY (event_id, position)
+);
+
+CREATE TABLE atlas.event_range (
+    event_id text NOT NULL,
+    passage_position integer NOT NULL,
+    edition_position smallint NOT NULL CHECK (edition_position IN (1, 2)),
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    first_locator text NOT NULL CHECK (first_locator <> ''),
+    last_locator text NOT NULL CHECK (last_locator <> ''),
+    PRIMARY KEY (event_id, passage_position, edition_position),
+    FOREIGN KEY (event_id, passage_position) REFERENCES atlas.event_passage,
+    FOREIGN KEY (edition_id, source_id, source_version, first_locator)
+        REFERENCES scripture.native_unit,
+    FOREIGN KEY (edition_id, source_id, source_version, last_locator)
+        REFERENCES scripture.native_unit
+);
+
+CREATE TABLE atlas.event_role (
+    event_id text NOT NULL,
+    passage_position integer NOT NULL,
+    position integer NOT NULL CHECK (position > 0),
+    person_id text NOT NULL REFERENCES atlas.person,
+    role text NOT NULL CHECK (btrim(role) <> ''),
+    PRIMARY KEY (event_id, passage_position, position),
+    FOREIGN KEY (event_id, passage_position) REFERENCES atlas.event_passage
+);
+
+-- Gospel links already stored can point at connection.link. A published Acts
+-- link that is not yet loaded stays explicit deferred evidence, without a
+-- fabricated connection row.
+CREATE TABLE atlas.event_connection (
+    event_id text NOT NULL,
+    passage_position integer NOT NULL,
+    link_id text NOT NULL CHECK (link_id <> ''),
+    status text NOT NULL CHECK (status IN ('stored', 'deferred')),
+    dataset_id text,
+    revision integer,
+    PRIMARY KEY (event_id, passage_position),
+    FOREIGN KEY (event_id, passage_position) REFERENCES atlas.event_passage,
+    FOREIGN KEY (dataset_id, revision, link_id) REFERENCES connection.link,
+    CHECK (
+        (status = 'stored' AND dataset_id IS NOT NULL AND revision IS NOT NULL)
+        OR (status = 'deferred' AND dataset_id IS NULL AND revision IS NULL)
+    )
+);
+
+CREATE TABLE atlas.place_profile (
+    place_id text PRIMARY KEY REFERENCES atlas.place,
+    summary text NOT NULL CHECK (btrim(summary) <> ''),
+    status text NOT NULL CHECK (status IN ('located', 'uncertain', 'unknown', 'unlocated')),
+    reason text CHECK (reason IS NULL OR btrim(reason) <> ''),
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    position integer NOT NULL UNIQUE CHECK (position > 0),
+    FOREIGN KEY (source_id, source_version) REFERENCES source.revision,
+    CHECK (status = 'located' OR (reason IS NOT NULL AND btrim(reason) <> '')),
+    CHECK (status <> 'located' OR reason IS NULL)
+);
+
+CREATE TABLE atlas.place_passage (
+    place_id text NOT NULL REFERENCES atlas.place,
+    position integer NOT NULL CHECK (position > 0),
+    role text NOT NULL CHECK (btrim(role) <> ''),
+    event_id text REFERENCES atlas.event,
+    PRIMARY KEY (place_id, position)
+);
+
+CREATE TABLE atlas.place_range (
+    place_id text NOT NULL,
+    passage_position integer NOT NULL,
+    edition_position smallint NOT NULL CHECK (edition_position IN (1, 2)),
+    edition_id text NOT NULL,
+    source_id text NOT NULL,
+    source_version text NOT NULL,
+    first_locator text NOT NULL CHECK (first_locator <> ''),
+    last_locator text NOT NULL CHECK (last_locator <> ''),
+    PRIMARY KEY (place_id, passage_position, edition_position),
+    FOREIGN KEY (place_id, passage_position) REFERENCES atlas.place_passage,
+    FOREIGN KEY (edition_id, source_id, source_version, first_locator)
+        REFERENCES scripture.native_unit,
+    FOREIGN KEY (edition_id, source_id, source_version, last_locator)
+        REFERENCES scripture.native_unit
+);
+
+CREATE TABLE atlas.place_role (
+    place_id text NOT NULL,
+    passage_position integer NOT NULL,
+    position integer NOT NULL CHECK (position > 0),
+    person_id text NOT NULL REFERENCES atlas.person,
+    role text NOT NULL CHECK (btrim(role) <> ''),
+    PRIMARY KEY (place_id, passage_position, position),
+    FOREIGN KEY (place_id, passage_position) REFERENCES atlas.place_passage
+);
+
+GRANT USAGE ON SCHEMA atlas TO s73_ingest;
+GRANT USAGE ON SCHEMA public TO s73_ingest;
+GRANT USAGE ON SCHEMA connection TO s73_ingest;
+GRANT SELECT ON atlas.layer_authorization, connection.link TO s73_ingest;
+GRANT SELECT, INSERT ON atlas.place, atlas.location, atlas.event_time,
+    atlas.person, atlas.person_alias, atlas.character_passage, atlas.character_range,
+    atlas.event, atlas.event_passage, atlas.event_range, atlas.event_role,
+    atlas.event_connection, atlas.place_profile, atlas.place_passage,
+    atlas.place_range, atlas.place_role
+    TO s73_ingest;
