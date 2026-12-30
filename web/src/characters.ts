@@ -5,7 +5,33 @@ const identities = [
   { id: 'abraham', name: 'Abraham', aliases: [['Abram', 'Abraham'], ['Abram', 'Abraham']] },
   { id: 'moses', name: 'Moisés', aliases: [['Moysés'], ['Moses']] },
   { id: 'david', name: 'David', aliases: [['David'], ['David']] },
+  { id: 'adam', name: 'Adán', aliases: [['Adam'], ['Adam']] },
+  { id: 'noah', name: 'Noé', aliases: [['Noé'], ['Noah']] },
+  { id: 'isaac', name: 'Isaac', aliases: [['Isaac'], ['Isaac']] },
+  { id: 'jacob', name: 'Jacob', aliases: [['Jacob', 'Israél'], ['Jacob', 'Israel']] },
+  { id: 'joseph-egypt', name: 'José de Egipto', aliases: [['Joseph'], ['Joseph']] },
+  { id: 'elijah', name: 'Elías', aliases: [['Elías'], ['Elijah']] },
+  { id: 'isaiah', name: 'Isaías', aliases: [['Isaías'], ['Isaiah']] },
+  { id: 'jonah', name: 'Jonás', aliases: [['Jonás'], ['Jonah']] },
+  { id: 'daniel', name: 'Daniel', aliases: [['Daniel', 'Baltassar'], ['Daniel', 'Belteshazzar']] },
+  { id: 'mary-mother', name: 'María, madre de Jesús', aliases: [['María'], ['Mary']] },
+  { id: 'john-baptist', name: 'Juan Bautista', aliases: [['Juan'], ['John']] },
+  { id: 'peter', name: 'Pedro', aliases: [['Simon', 'Pedro'], ['Simon', 'Peter']] },
+  { id: 'paul', name: 'Pablo', aliases: [['Saulo', 'Pablo'], ['Saul', 'Paul']] },
+  { id: 'jesus-christ', name: 'Jesucristo', aliases: [['Jesu-Christo', 'Jesus', 'Christo'], ['Jesus', 'Christ']] },
 ];
+// A shared name alone cannot identify the person in another episode.
+const contexts: Record<string, string[]> = {
+  'joseph-egypt': ['GEN.37', 'GEN.41', 'GEN.45', 'ACT.7'],
+  'mary-mother': ['LUK.1', 'LUK.2', 'MAT.1', 'ACT.1'],
+  'john-baptist': ['LUK.1', 'LUK.3', 'MAT.3', 'MAT.14'],
+  daniel: ['DAG.1', 'DAG.2', 'DAG.6', 'DAG.7', 'MAT.24'],
+  paul: ['ACT.9', 'ACT.13', 'ACT.16', 'ROM.1'],
+};
+// Each pair of names must occur together in the verse that establishes the identity.
+const nameLinks: Record<string, string> = {
+  jacob: 'GEN.35.10', daniel: 'DAG.2.26', peter: 'MAT.4.18', paul: 'ACT.13.9',
+};
 const types = ['narrative', 'mention', 'retelling', 'quotation'];
 type Edition = typeof editions[number];
 type Verse = { locator: string; wording: string };
@@ -43,7 +69,9 @@ export function validateCharacters(raw: string, pins: Record<Edition, string>, r
     const identity = identities[index];
     check(person.id === identity.id && person.name === identity.name);
     check(Array.isArray(person.passages) && person.passages.length >= 4 && person.passages.length <= 8);
+    if (person.id === 'jesus-christ') check(person.passages.length >= 5 && person.passages.length <= 7);
     const used = new Set<string>();
+    const linked = new Set<Edition>();
     const aliases = new Map<Edition, Set<string>>(editions.map(edition => [edition, new Set()]));
     for (const row of person.passages) {
       fields(row, 'description references type uncertainty');
@@ -59,6 +87,8 @@ export function validateCharacters(raw: string, pins: Record<Edition, string>, r
         const match = /^([A-Z0-9]{3})\.([1-9]\d*)\.([1-9]\d*)$/.exec(ref.first);
         check(match);
         const [, book, chapter, first] = match;
+        const context = contexts[person.id];
+        if (context) check(context.includes(book + '.' + chapter));
         const verses = read(ref.edition, book, chapter);
         check(verses);
         const start = verses.findIndex(v => v.locator === ref.first);
@@ -77,11 +107,18 @@ export function validateCharacters(raw: string, pins: Record<Edition, string>, r
         }
         text(ref.alias);
         check(identity.aliases[i].includes(ref.alias) &&
-          span.some(v => v.wording.split(/[^\p{L}]+/u).includes(ref.alias!)));
+          span.some(v => v.wording.match(/\p{L}+(?:-\p{L}+)*/gu)?.includes(ref.alias!)));
+        const link = nameLinks[person.id];
+        if (link) {
+          const names = span.find(v => v.locator === link)?.wording.match(/\p{L}+/gu);
+          if (names && identity.aliases[i].every(alias => names.includes(alias))) linked.add(ref.edition);
+          if (person.id === 'daniel' && ref.alias !== 'Daniel') check(names);
+        }
         aliases.get(ref.edition)!.add(ref.alias);
       }
     }
     check(editions.every((edition, i) => identity.aliases[i].every(alias => aliases.get(edition)!.has(alias))));
+    if (nameLinks[person.id]) check(linked.size === editions.length);
     return { ...person, aliases };
   });
 }

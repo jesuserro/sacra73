@@ -1,0 +1,88 @@
+{
+  "schema": "s73.characters-scope/1",
+  "status": "pending",
+  "editorial_review": null,
+  "rights_decision": null,
+  "public_export": "denied",
+  "dataset": "s73.characters",
+  "revision": 2,
+  "coverage": "partial",
+  "characters": [
+    "melchizedek",
+    "abraham",
+    "moses",
+    "david",
+    "adam",
+    "noah",
+    "isaac",
+    "jacob",
+    "joseph-egypt",
+    "elijah",
+    "isaiah",
+    "jonah",
+    "daniel",
+    "mary-mother",
+    "john-baptist",
+    "peter",
+    "paul",
+    "jesus-christ"
+  ],
+  "passages": [
+    8,
+    6,
+    7,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    7
+  ],
+  "proposal_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2",
+  "web": {
+    "route": "/atlas/personajes/",
+    "format": "static HTML only",
+    "input": "S73_PUBLIC_CHARACTERS"
+  },
+  "sources": {
+    "es-torres-amat-1884": {
+      "version": "1.0.0",
+      "decision": "S73-20261223-TORRES-01",
+      "sha256": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+      "source_sha256": "b4ec5390bdb35378ca79c343876f22b81022942ee98bcca56e59bd9e74d8f78a"
+    },
+    "webc": {
+      "revision": "2026-12-07",
+      "decision": "S73-20261223-WEB-01",
+      "sha256": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6",
+      "source_sha256": "69d34bc4ecbc086aa966abc71ee1513ffe95dbfd5a3a410eddd7896b1b7c019b"
+    }
+  },
+  "proposed_terms": {
+    "Sacra73 Spanish descriptions": "CC-BY-4.0",
+    "factual identifiers, observed names and native locators": "CC0-1.0 where permitted"
+  },
+  "excludes": [
+    "verse wording",
+    "notes",
+    "private evidence and paths",
+    "third-party indices",
+    "Navarra",
+    "data downloads"
+  ],
+  "previous_proposal_sha256": "0412ed78ec7c8d9c68b7e6cb9b3787eed8761d501c2f895d0b5b2cba6f11ba41",
+  "editorial_limits": [
+    "The 23 approved rows remain in their original profile order.",
+    "John 1:51 is a possible allusion in the Genesis 28 entry only. Neither edition names Jacob there.",
+    "Hebrews 7:21 in Torres Amat retains its indirect reference to Melchizedek."
+  ]
+}

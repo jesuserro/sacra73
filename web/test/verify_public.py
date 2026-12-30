@@ -646,9 +646,13 @@ def check_characters(pages, root):
     proposal = pinned('S73_PUBLIC_CHARACTERS')
     assert proposal['sources'] == {'webc': PROFILE['sha256']['S73_PUBLIC_WEBC'],
                                    'es-torres-amat-1884': PROFILE['sha256']['S73_PUBLIC_TORRES']}
-    assert [len(person['passages']) for person in proposal['characters']] == [8, 5, 5, 5]
+    people = proposal['characters']
+    assert len(people) == 18 and people[-1]['id'] == 'jesus-christ'
+    assert sum(len(person['passages']) for person in people) == 95
+    assert re.findall(r'<article class="atlas-card" id="([^"]+)"', html) == [
+        person['id'] for person in [people[-1], *people[:-1]]]
     expected = []
-    for person in proposal['characters']:
+    for person in [people[-1], *people[:-1]]:
         assert person['id'] in page.ids and person['name'] in html
         for row in person['passages']:
             assert row['description'] in html
@@ -657,7 +661,9 @@ def check_characters(pages, root):
             for ref in row['references']:
                 edition = {'es-torres-amat-1884': 'torres', 'webc': 'webc'}[ref['edition']]
                 first, last = ref['first'], ref['last']
-                url = f"/read/{edition}/{first.split('.')[0].lower()}/"
+                book = first.split('.')[0]
+                code = {'DAG': 'DAN', 'ESG': 'EST'}.get(book, book)
+                url = f"/read/{edition}/{code.lower()}/"
                 expected.append(url + '#' + first)
                 if first != last:
                     expected.append(url + '#' + last)
@@ -665,10 +671,10 @@ def check_characters(pages, root):
                 prefix, start = first.rsplit('.', 1)
                 span = [units[f'{prefix}.{n}'] for n in range(int(start), int(last.split('.')[-1]) + 1)]
                 if ref['alias']:
-                    assert ref['alias'] in html and ref['alias'] in re.findall(r'\w+', ' '.join(span))
+                    assert ref['alias'] in html and ref['alias'] in re.findall(r'\w+(?:-\w+)*', ' '.join(span))
     assert [link for link in page.links if link.startswith('/read/')] == expected
-    assert html.count('data-relation=') == 23
-    print('Character Atlas: 4 profiles, 23 passages, 46 native ranges and', len(expected), 'reader links verified.')
+    assert html.count('data-relation=') == 95 and len(expected) == 342
+    print('Character Atlas: 18 profiles, 95 passages, 190 native ranges and 342 reader links verified.')
 
 
 def main():
