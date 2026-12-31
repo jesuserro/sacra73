@@ -27,7 +27,9 @@ export type GraphView = {
   entity: GraphEntity;
   neighbors: GraphNeighbor[];
   passages: GraphPassage[];
-  visualNeighbors: GraphNeighbor[];
+  /** Distinct neighbor identities; `neighbors` keeps every documented role. */
+  identities: GraphEntity[];
+  visualNeighbors: GraphEntity[];
   visualPassages: GraphPassage[];
   compact: boolean;
 };
@@ -50,7 +52,7 @@ export const graphGroups: { kind: GraphKind; title: string; entities: GraphEntit
 ];
 export const graphEntities = graphGroups.flatMap(group => group.entities);
 const byId = new Map(graphEntities.map(row => [row.id, row]));
-if (byId.size !== 71 || graphEntities.length !== 71) throw new Error('Unexpected Atlas identity count.');
+if (byId.size !== 85 || graphEntities.length !== 85) throw new Error('Unexpected Atlas identity count.');
 
 const rangesBy = new Map<string, Range[]>();
 for (const row of projection.ranges) {
@@ -59,7 +61,7 @@ for (const row of projection.ranges) {
   list.push(row);
   rangesBy.set(key, list);
 }
-if (projection.ranges.length !== 428 || projection.roles.length !== 119 || projection.links.length !== 113) {
+if (projection.ranges.length !== 512 || projection.roles.length !== 159 || projection.links.length !== 113) {
   throw new Error('Unexpected graph source counts.');
 }
 
@@ -130,10 +132,12 @@ export function graphOf(kind: GraphKind, id: string): GraphView {
   if (passages.reduce((sum, row) => sum + row.ranges.length, 0) !== ranges.length) {
     throw new Error('Native ranges omitted from the graph.');
   }
-  const compact = neighbors.length > visualLimit || passages.length > visualLimit;
+  // Several roles with one identity share a drawn node; the evidence list keeps them all.
+  const identities = [...new Set(neighbors.map(row => row.id))].map(other => byId.get(other)!);
+  const compact = identities.length > visualLimit || passages.length > visualLimit;
   return {
-    entity: current, neighbors, passages, compact,
-    visualNeighbors: compact ? neighbors.slice(0, visualLimit) : neighbors,
+    entity: current, neighbors, passages, compact, identities,
+    visualNeighbors: compact ? identities.slice(0, visualLimit) : identities,
     visualPassages: compact ? passages.slice(0, visualLimit) : passages,
   };
 }
@@ -158,7 +162,7 @@ export function graphViews() {
 
 const coveredRanges = new Set(graphViews().flatMap(view => view.passages.flatMap(row => row.ranges.map(item => JSON.stringify(item.slice(0, 6))))));
 const coveredRoles = new Set(graphViews().flatMap(view => view.neighbors.map(row => JSON.stringify([row.roleKind, row.origin, row.position, row.target, row.role]))));
-if (coveredRanges.size !== 428 || coveredRoles.size !== 119) throw new Error('Graph coverage differs from the approved projection.');
+if (coveredRanges.size !== 512 || coveredRoles.size !== 159) throw new Error('Graph coverage differs from the approved projection.');
 for (const view of graphViews()) {
   if (view.neighbors.some(row => row.kind === 'person' && view.entity.kind === 'person')) {
     throw new Error('Unsupported person-person edge.');

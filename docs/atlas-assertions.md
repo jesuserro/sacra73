@@ -122,6 +122,14 @@ revision, its approval and a digest of all its stored rows are exact. The digest
 covers natural keys and values, not generated assertion identifiers. See the
 [release note](../releases/v0.14.2.md).
 
+## Galilee ministry Atlas append
+
+`sacra73.galilea` appends fourteen pinned identities after the exact childhood
+and early-ministry batches: five people, six events and three unlocated places.
+It uses the same loader and checks. The graph drawing shows one node per
+neighbor identity; the evidence list keeps every documented role. See the
+[release note](../releases/v0.14.3.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

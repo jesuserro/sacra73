@@ -7,10 +7,10 @@ from typing import Any
 
 import pytest
 
-from sacra73 import atlas_append, atlas_load, infancia, ministerio
+from sacra73 import atlas_append, atlas_load, galilea, infancia, ministerio
 
 ROOT = atlas_load.ROOT
-BATCHES = (infancia.BATCH, ministerio.BATCH)
+BATCHES = (infancia.BATCH, ministerio.BATCH, galilea.BATCH)
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
 
@@ -33,7 +33,7 @@ def test_scope_is_a_pending_candidate(batch: atlas_append.Batch) -> None:
 
 def test_batches_form_one_chain_up_to_the_public_inputs() -> None:
     assert atlas_append.batches() == BATCHES
-    assert [batch.after for batch in BATCHES] == [(), BATCHES[:1]]
+    assert [batch.after for batch in BATCHES] == [(), BATCHES[:1], BATCHES[:2]]
     expected = {
         "characters_sha256": atlas_load.CHARACTERS_SHA256,
         "events_sha256": atlas_load.EVENTS_SHA256,
@@ -47,11 +47,16 @@ def test_batches_form_one_chain_up_to_the_public_inputs() -> None:
         f"{layer}_sha256": pins[f"S73_PUBLIC_{layer.upper()}"]
         for layer in ("characters", "events", "places")
     }
-    people = atlas_load.PERSON_IDS + BATCHES[0].person_ids + BATCHES[1].person_ids
-    events = atlas_load.EVENT_IDS + BATCHES[0].event_ids + BATCHES[1].event_ids
-    places = atlas_load.PLACE_IDS + BATCHES[0].place_ids + BATCHES[1].place_ids
-    assert (len(people), len(events), len(places)) == (30, 24, 17)
-    assert len({*people, *events, *places}) == 71
+    people, events, places = (
+        [*base, *(identity for ids in added for identity in ids)]
+        for base, added in (
+            (atlas_load.PERSON_IDS, [batch.person_ids for batch in BATCHES]),
+            (atlas_load.EVENT_IDS, [batch.event_ids for batch in BATCHES]),
+            (atlas_load.PLACE_IDS, [batch.place_ids for batch in BATCHES]),
+        )
+    )
+    assert (len(people), len(events), len(places)) == (35, 30, 20)
+    assert len({*people, *events, *places}) == 85
 
 
 @pytest.mark.parametrize("batch", BATCHES, ids=lambda batch: batch.name)
@@ -120,6 +125,10 @@ def test_records_follow_the_earlier_batch_and_reject_unknown_roles() -> None:
     assert rows["times"][0][3:] == ("TST.1.1", *[None] * 4, "unknown", "unknown")
     with pytest.raises(ValueError, match="unknown role person"):
         atlas_append.records(infancia.BATCH, invented("nicodemus"))
+    later = atlas_append.records(galilea.BATCH, invented("nicodemus"))
+    assert later["events"][0][-1] == 25
+    with pytest.raises(ValueError, match="unknown role person"):
+        atlas_append.records(ministerio.BATCH, invented("jairus"))
     changed = atlas_append.records(ministerio.BATCH, invented("simeon"))
     assert atlas_append.rows_digest(rows) != atlas_append.rows_digest(changed)
 

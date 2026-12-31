@@ -58,6 +58,39 @@ const selection: Record<string, Context[]> = {
   ],
   'bodas-de-cana': [['narrative', 'JHN.2', 'mary-mother', 'jesus-christ'], ['narrative', 'JHN.2', 'jesus-christ']],
   'dialogo-con-nicodemo': [['narrative', 'JHN.3', 'nicodemus', 'jesus-christ']],
+  'hijo-de-un-funcionario-real': [
+    ['narrative', 'JHN.4', 'jesus-christ'],
+    ['narrative', 'JHN.4', 'jesus-christ'],
+  ],
+  'hijo-de-la-viuda-de-nain': [
+    ['narrative', 'LUK.7', 'jesus-christ'],
+    ['narrative', 'LUK.7', 'jesus-christ'],
+  ],
+  'tempestad-calmada': [
+    ['narrative', 'MAT.8', 'jesus-christ'],
+    ['parallel', 'MRK.4', 'jesus-christ'],
+    ['parallel', 'LUK.8', 'jesus-christ'],
+  ],
+  'hija-de-jairo': [
+    ['narrative', 'MRK.5', 'jairus', 'jesus-christ'],
+    ['narrative', 'MRK.5', 'jairus', 'jesus-christ', 'peter', 'james-zebedee', 'john-zebedee'],
+    ['parallel', 'LUK.8', 'jairus', 'jesus-christ'],
+    ['parallel', 'LUK.8', 'jairus', 'jesus-christ', 'peter', 'james-zebedee', 'john-zebedee'],
+    ['parallel', 'MAT.9', 'jesus-christ'],
+    ['parallel', 'MAT.9', 'jesus-christ'],
+  ],
+  'multiplicacion-para-cinco-mil': [
+    ['narrative', 'MAT.14', 'jesus-christ'],
+    ['parallel', 'MRK.6', 'jesus-christ'],
+    ['parallel', 'LUK.9', 'jesus-christ'],
+    ['parallel', 'JHN.6', 'philip', 'andrew', 'jesus-christ'],
+  ],
+  'jesus-camina-sobre-el-mar': [
+    ['narrative', 'MAT.14', 'jesus-christ'],
+    ['narrative', 'MAT.14', 'peter', 'jesus-christ'],
+    ['parallel', 'MRK.6', 'jesus-christ'],
+    ['parallel', 'JHN.6', 'jesus-christ'],
+  ],
 };
 
 function check(valid: unknown): asserts valid {

@@ -77,6 +77,7 @@ its artifacts are separate gates.
 | v0.14.0 | [Four-layer Atlas graph](../releases/v0.14.0.md). Static explorer of people, events, places and native passages. Pending Director review. |
 | v0.14.1 | [Childhood Atlas](../releases/v0.14.1.md). Thirteen partial identities from Matthew 1–2 and Luke 1–2. Pending Director review. |
 | v0.14.2 | [Early ministry Atlas](../releases/v0.14.2.md). Fourteen partial identities from the start of the public ministry. Pending Director review. |
+| v0.14.3 | [Galilee ministry Atlas](../releases/v0.14.3.md). Fourteen partial identities from the ministry in Galilee. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |

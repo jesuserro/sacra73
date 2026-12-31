@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.3
+
+- [Acontecimientos de Galilea](releases/v0.14.3.md): catorce fichas nuevas (cinco personas, seis acontecimientos y tres lugares) con pasajes de los Evangelios y Hechos. Las 71 identidades anteriores se conservan. El dibujo del grafo muestra cada identidad vecina una sola vez. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.2
 
 - [Primeros pasos del ministerio](releases/v0.14.2.md): catorce fichas nuevas (seis personas, cinco acontecimientos y tres lugares) con pasajes de los Evangelios y Hechos. Las 57 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.

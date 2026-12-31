@@ -62,6 +62,17 @@ const selection: Record<string, Selection> = {
     ['JHN.1.44', 'primeros-discipulos-segun-juan', 'philip', 'andrew', 'peter'], ['JHN.12.21', null, 'philip'],
   ] },
   sicar: { kind: 'Ciudad', rows: [['JHN.4.5-7', null, 'jesus-christ'], ['JHN.4.39-40', null, 'jesus-christ']] },
+  nain: { kind: 'Ciudad', rows: [
+    ['LUK.7.11-12', 'hijo-de-la-viuda-de-nain', 'jesus-christ'],
+  ] },
+  genesaret: { kind: 'Territorio', rows: [
+    ['MAT.14.34-36', null, 'jesus-christ'],
+    ['MRK.6.53-56', null, 'jesus-christ'],
+  ] },
+  corozain: { kind: 'Ciudad', rows: [
+    ['MAT.11.20-21', null, 'jesus-christ'],
+    ['LUK.10.13', null, 'jesus-christ'],
+  ] },
 };
 
 function check(valid: unknown): asserts valid {
