@@ -15,7 +15,7 @@ const links = Object.keys(sha).filter(k => k.startsWith('S73_PUBLIC_CONNECTIONS_
   .flatMap(k => pinnedJson(k).map(row => ({ id: row.id, source: range(row.source), target: range(row.target) })));
 const raw = pinnedBytes('S73_PUBLIC_EVENTS').toString('utf8');
 const validate = (value, input = pins) => validateEvents(value, input, read, people, links);
-assert.equal(validate(raw).length, 19);
+assert.equal(validate(raw).length, 24);
 assert.throws(() => validate(raw, { ...pins, characters_sha256: '' }));
 assert.throws(() => validate(raw, { ...pins, sources: { webc: sha.S73_PUBLIC_WEBC } }));
 for (const mutate of [

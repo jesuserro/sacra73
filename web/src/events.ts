@@ -43,6 +43,21 @@ const selection: Record<string, Context[]> = {
   ],
   'huida-a-egipto': [['narrative', 'MAT.2', 'joseph-husband', 'jesus-christ', 'mary-mother', 'herod-great']],
   'hallazgo-en-el-templo': [['narrative', 'LUK.2', 'jesus-christ', 'joseph-husband', 'mary-mother']],
+  'tentaciones-de-jesus': [
+    ['narrative', 'MAT.4', 'jesus-christ'], ['narrative', 'MAT.4', 'jesus-christ'], ['parallel', 'MRK.1', 'jesus-christ'],
+    ['parallel', 'LUK.4', 'jesus-christ'], ['parallel', 'LUK.4', 'jesus-christ'],
+  ],
+  'llamada-junto-al-mar': [
+    ['narrative', 'MAT.4', 'jesus-christ', 'peter', 'andrew', 'james-zebedee', 'john-zebedee'],
+    ['parallel', 'MRK.1', 'jesus-christ', 'peter', 'andrew', 'james-zebedee', 'john-zebedee'],
+  ],
+  // John's meeting with the first disciples stays separate from the call by the sea.
+  'primeros-discipulos-segun-juan': [
+    ['narrative', 'JHN.1', 'john-baptist', 'jesus-christ', 'andrew', 'peter'],
+    ['narrative', 'JHN.1', 'jesus-christ', 'philip', 'nathanael'],
+  ],
+  'bodas-de-cana': [['narrative', 'JHN.2', 'mary-mother', 'jesus-christ'], ['narrative', 'JHN.2', 'jesus-christ']],
+  'dialogo-con-nicodemo': [['narrative', 'JHN.3', 'nicodemus', 'jesus-christ']],
 };
 
 function check(valid: unknown): asserts valid {

@@ -128,9 +128,9 @@ try {
     }
 
     await visit('/atlas/acontecimientos/');
-    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 19);
-    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 13);
-    assert.ok(await page.getByText('13 acontecimientos con fecha indeterminada').count());
+    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 24);
+    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 18);
+    assert.ok(await page.getByText('18 acontecimientos con fecha indeterminada').count());
     // Two independent scales, each row linked to its attributed ficha section.
     assert.deepEqual(await page.locator('.atlas-chrono-scale').allInnerTexts().then(t => t.map(v => v.split(/\n|\t/).filter(Boolean))),
       [['1300 a.C.', '1201 a.C.'], ['7 a.C.', '34 d.C.']]);
@@ -188,7 +188,39 @@ try {
     await visit('/atlas/lugares/#templo-de-jerusalen');
     await follow(page.locator('#templo-de-jerusalen'), place('templo-de-jerusalen'));
 
+    for (const [landing, id, href] of [
+      ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus'].map(id => ['personajes', id, person(id)]),
+      ...['tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo'].map(id => ['acontecimientos', id, event(id)]),
+      ...['cana', 'betsaida', 'sicar'].map(id => ['lugares', id, place(id)]),
+    ]) {
+      await visit('/atlas/' + landing + '/#' + id);
+      await follow(page.locator('#' + id), href);
+      const unknown = { acontecimientos: 'Sin fecha determinada', lugares: 'Localización sin determinar' }[landing];
+      if (unknown) assert.ok(await page.getByText(unknown).count(), id);
+      if (process.env.S73_SCREENSHOTS && ['andrew', 'llamada-junto-al-mar', 'betsaida'].includes(id)) {
+        await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
+      }
+    }
+
     for (const edition of ['torres', 'webc']) {
+      await verse(edition, 'MAT.4.18', event('llamada-junto-al-mar'));
+      await follow(page.locator('[data-atlas-ficha]'), person('andrew'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.6.8'));
+      await verse(edition, 'MRK.3.17', person('james-zebedee'));
+      await verse(edition, 'MRK.3.17', person('john-zebedee'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'MAT.17.1'));
+      await verse(edition, 'JHN.1.44', place('betsaida'));
+      await follow(page.locator('[data-atlas-ficha]'), event('primeros-discipulos-segun-juan'));
+      await follow(page.locator('[data-atlas-ficha]'), person('nathanael'));
+      await verse(edition, 'JHN.2.1', event('bodas-de-cana'));
+      if (await page.locator('[data-related] summary').count()) await page.locator('[data-related] summary').click();
+      await follow(page.locator('[data-related]'), place('cana'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.4.46'));
+      await verse(edition, 'JHN.3.9', event('dialogo-con-nicodemo'));
+      await follow(page.locator('[data-atlas-ficha]'), person('nicodemus'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.19.39'));
+      await verse(edition, 'JHN.4.5', place('sicar'));
+      await verse(edition, 'LUK.4.9', event('tentaciones-de-jesus'));
       await verse(edition, 'LUK.1.39', event('visitacion'));
       await follow(page.locator('[data-atlas-ficha]'), person('elizabeth'));
       await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'LUK.1.41'));

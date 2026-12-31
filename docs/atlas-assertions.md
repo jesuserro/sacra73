@@ -110,9 +110,17 @@ replay. The [release note](../releases/v0.13.2.md) describes the sources.
 
 `sacra73.infancia` appends thirteen pinned identities after the approved layers:
 six people, five events and two unlocated places, with native ranges, documented
-roles and unknown time or geometry. Original rows stay unchanged. The layer
-loader sets the append aside only when the stored revision and identity set are
-exact. See the [release note](../releases/v0.14.1.md).
+roles and unknown time or geometry. Original rows stay unchanged. See the
+[release note](../releases/v0.14.1.md).
+
+## Early ministry Atlas append
+
+`sacra73.ministerio` appends fourteen pinned identities after the childhood
+batch: six people, five events and three unlocated places. Both batches share
+`sacra73.atlas_append`. The layer loader sets a batch aside only when its
+revision, its approval and a digest of all its stored rows are exact. The digest
+covers natural keys and values, not generated assertion identifiers. See the
+[release note](../releases/v0.14.2.md).
 
 ## Approved layer storage
 
