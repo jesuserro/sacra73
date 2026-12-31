@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.4
+
+- [Betania, Jericó y el camino hacia Jerusalén](releases/v0.14.4.md): catorce fichas nuevas (seis personas, cinco acontecimientos y tres lugares) con pasajes de los Evangelios y Hechos. Las 85 identidades anteriores se conservan. La ficha de un lugar solo cita las coordenadas de Pleiades si usa un punto suyo. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.3
 
 - [Acontecimientos de Galilea](releases/v0.14.3.md): catorce fichas nuevas (cinco personas, seis acontecimientos y tres lugares) con pasajes de los Evangelios y Hechos. Las 71 identidades anteriores se conservan. El dibujo del grafo muestra cada identidad vecina una sola vez. Candidato pendiente de revisión y de decisión de derechos.

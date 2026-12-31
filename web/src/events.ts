@@ -91,6 +91,32 @@ const selection: Record<string, Context[]> = {
     ['parallel', 'MRK.6', 'jesus-christ'],
     ['parallel', 'JHN.6', 'jesus-christ'],
   ],
+  'resurreccion-de-lazaro': [
+    ['narrative', 'JHN.11', 'lazarus-bethany', 'martha', 'mary-bethany', 'jesus-christ'],
+    ['narrative', 'JHN.11', 'jesus-christ', 'lazarus-bethany', 'thomas'],
+    ['narrative', 'JHN.11', 'martha', 'jesus-christ'],
+    ['narrative', 'JHN.11', 'martha', 'mary-bethany', 'jesus-christ'],
+    ['narrative', 'JHN.11', 'jesus-christ', 'martha', 'lazarus-bethany'],
+  ],
+  'uncion-en-betania': [
+    ['narrative', 'JHN.12', 'jesus-christ', 'lazarus-bethany', 'martha', 'mary-bethany'],
+    ['narrative', 'JHN.12', 'mary-bethany', 'jesus-christ'],
+  ],
+  'encuentro-con-zaqueo': [
+    ['narrative', 'LUK.19', 'jesus-christ', 'zacchaeus'],
+    ['narrative', 'LUK.19', 'zacchaeus', 'jesus-christ'],
+  ],
+  'curacion-de-bartimeo': [
+    ['narrative', 'MRK.10', 'bartimaeus', 'jesus-christ'],
+  ],
+  'entrada-en-jerusalen': [
+    ['narrative', 'MAT.21', 'jesus-christ'],
+    ['narrative', 'MAT.21', 'jesus-christ'],
+    ['parallel', 'MRK.11', 'jesus-christ'],
+    ['parallel', 'LUK.19', 'jesus-christ'],
+    ['parallel', 'LUK.19', 'jesus-christ'],
+    ['parallel', 'JHN.12', 'jesus-christ', 'lazarus-bethany'],
+  ],
 };
 
 function check(valid: unknown): asserts valid {

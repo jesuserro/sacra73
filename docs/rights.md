@@ -561,6 +561,17 @@ The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
 
+## v0.14.4 Bethany and Jericho Atlas candidate
+
+The [candidate](../releases/v0.14.4.md) adds fourteen partial Atlas identities.
+Original Spanish descriptions use CC BY 4.0; factual identifiers and native
+locators use CC0 where permitted. It adds no source, copies no verse wording
+and keeps earlier rows unchanged. Dataset export remains denied. A place ficha
+shows the Pleiades coordinates credit only when it uses a Pleiades point; the
+places map keeps the general credit. The
+[scope](../releases/v0.14.4-betania-scope.json) is a candidate, not an
+approval.
+
 ## v0.14.3 Galilee ministry Atlas candidate
 
 The [candidate](../releases/v0.14.3.md) adds fourteen partial Atlas identities.

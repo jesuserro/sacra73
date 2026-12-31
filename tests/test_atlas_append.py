@@ -7,10 +7,10 @@ from typing import Any
 
 import pytest
 
-from sacra73 import atlas_append, atlas_load, galilea, infancia, ministerio
+from sacra73 import atlas_append, atlas_load, betania, galilea, infancia, ministerio
 
 ROOT = atlas_load.ROOT
-BATCHES = (infancia.BATCH, ministerio.BATCH, galilea.BATCH)
+BATCHES = (infancia.BATCH, ministerio.BATCH, galilea.BATCH, betania.BATCH)
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
 
@@ -33,7 +33,9 @@ def test_scope_is_a_pending_candidate(batch: atlas_append.Batch) -> None:
 
 def test_batches_form_one_chain_up_to_the_public_inputs() -> None:
     assert atlas_append.batches() == BATCHES
-    assert [batch.after for batch in BATCHES] == [(), BATCHES[:1], BATCHES[:2]]
+    assert [batch.after for batch in BATCHES] == [
+        BATCHES[:index] for index in range(len(BATCHES))
+    ]
     expected = {
         "characters_sha256": atlas_load.CHARACTERS_SHA256,
         "events_sha256": atlas_load.EVENTS_SHA256,
@@ -55,8 +57,8 @@ def test_batches_form_one_chain_up_to_the_public_inputs() -> None:
             (atlas_load.PLACE_IDS, [batch.place_ids for batch in BATCHES]),
         )
     )
-    assert (len(people), len(events), len(places)) == (35, 30, 20)
-    assert len({*people, *events, *places}) == 85
+    assert (len(people), len(events), len(places)) == (41, 35, 23)
+    assert len({*people, *events, *places}) == 99
 
 
 @pytest.mark.parametrize("batch", BATCHES, ids=lambda batch: batch.name)
@@ -127,6 +129,8 @@ def test_records_follow_the_earlier_batch_and_reject_unknown_roles() -> None:
         atlas_append.records(infancia.BATCH, invented("nicodemus"))
     later = atlas_append.records(galilea.BATCH, invented("nicodemus"))
     assert later["events"][0][-1] == 25
+    latest = atlas_append.records(betania.BATCH, invented("jairus"))
+    assert latest["events"][0][-1] == 31
     with pytest.raises(ValueError, match="unknown role person"):
         atlas_append.records(ministerio.BATCH, invented("jairus"))
     changed = atlas_append.records(ministerio.BATCH, invented("simeon"))

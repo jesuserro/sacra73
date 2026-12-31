@@ -73,6 +73,19 @@ const selection: Record<string, Selection> = {
     ['MAT.11.20-21', null, 'jesus-christ'],
     ['LUK.10.13', null, 'jesus-christ'],
   ] },
+  jerico: { kind: 'Ciudad', rows: [
+    ['LUK.19.1-2', 'encuentro-con-zaqueo', 'jesus-christ', 'zacchaeus'],
+    ['MRK.10.46', 'curacion-de-bartimeo', 'jesus-christ', 'bartimaeus'],
+    ['LUK.18.35-43', null, 'jesus-christ'],
+    ['MAT.20.29-34', null, 'jesus-christ'],
+  ] },
+  efrain: { kind: 'Ciudad', rows: [
+    ['JHN.11.54', null, 'jesus-christ'],
+  ] },
+  betfage: { kind: 'Aldea', rows: [
+    ['MAT.21.1', 'entrada-en-jerusalen', 'jesus-christ'],
+    ['LUK.19.29', 'entrada-en-jerusalen', 'jesus-christ'],
+  ] },
 };
 
 function check(valid: unknown): asserts valid {

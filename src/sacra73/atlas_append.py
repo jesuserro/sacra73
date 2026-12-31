@@ -50,9 +50,9 @@ class Batch:
 
 def batches() -> tuple[Batch, ...]:
     """Every reviewed batch in append order."""
-    from sacra73 import galilea, infancia, ministerio
+    from sacra73 import betania, galilea, infancia, ministerio
 
-    return (infancia.BATCH, ministerio.BATCH, galilea.BATCH)
+    return (infancia.BATCH, ministerio.BATCH, galilea.BATCH, betania.BATCH)
 
 
 def _text(value: object, field: str) -> str:

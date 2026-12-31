@@ -36,6 +36,12 @@ const identities = [
   { id: 'joanna', name: 'Juana, esposa de Cusa', aliases: [['Juana'], ['Joanna']] },
   { id: 'susanna', name: 'Susana', aliases: [['Susanna'], ['Susanna']] },
   { id: 'matthew', name: 'Mateo', aliases: [['Matheo'], ['Matthew']] },
+  { id: 'lazarus-bethany', name: 'Lázaro de Betania', aliases: [['Lázaro'], ['Lazarus']] },
+  { id: 'martha', name: 'Marta', aliases: [['Martha'], ['Martha']] },
+  { id: 'mary-bethany', name: 'María de Betania', aliases: [['María'], ['Mary']] },
+  { id: 'thomas', name: 'Tomás', aliases: [['Thomás'], ['Thomas']] },
+  { id: 'zacchaeus', name: 'Zaqueo', aliases: [['Zacheo'], ['Zacchaeus']] },
+  { id: 'bartimaeus', name: 'Bartimeo', aliases: [['Bartiméo'], ['Bartimaeus']] },
 ];
 const originalPeople = 18;
 // A shared name alone cannot identify the person in another episode.
@@ -62,6 +68,12 @@ const contexts: Record<string, string[]> = {
   joanna: ['LUK.8', 'LUK.24'],
   susanna: ['LUK.8'],
   matthew: ['MAT.9', 'MAT.10', 'MRK.3', 'LUK.6', 'ACT.1'],
+  'lazarus-bethany': ['JHN.11', 'JHN.12'],
+  martha: ['JHN.11', 'JHN.12', 'LUK.10'],
+  'mary-bethany': ['JHN.11', 'JHN.12', 'LUK.10'],
+  thomas: ['JHN.11', 'JHN.14', 'JHN.20', 'JHN.21', 'MAT.10', 'MRK.3', 'LUK.6', 'ACT.1'],
+  zacchaeus: ['LUK.19'],
+  bartimaeus: ['MRK.10'],
 };
 // Each pair of names must occur together in the verse that establishes the identity.
 const nameLinks: Record<string, string> = {
