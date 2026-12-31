@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from sacra73.betania import BATCH as BETANIA
 from sacra73.galilea import BATCH as GALILEA
 from sacra73.ministerio import BATCH as MINISTERIO
 
@@ -114,11 +115,41 @@ def test_v0143_galilea_extends_the_atlas_without_schema_change() -> None:
         "web_version",
     }
     assert (graph["entities"], graph["ranges"], graph["roles"]) == (85, 512, 159)
-    public = json.loads((ROOT / "web/profiles.json").read_bytes())["public"]
-    assert public["pages"] == 245
-    assert graph["projection_sha256"] == public["sha256"]["S73_PUBLIC_RELATIONS"]
+    assert graph["projection_sha256"] == (
+        "8ee5114d1730aed30ea22f0fb8c4821ce0b0a768c7a953e03cc40da8ecbd47bc"
+    )
     assert galilea["entities"] == 14 and galilea["status"] == "candidate"
     assert galilea["proposal_sha256"] == GALILEA.proposal_sha256
+
+
+def test_v0144_betania_extends_the_atlas_without_schema_change() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.3.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.4.json").read_bytes())
+    assert release["software_version"] == "0.14.4"
+    assert release["database_schema_version"] == 8
+    assert (ROOT / "releases/v0.14.4.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    betania = site.pop("atlas_betania")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    assert (site.pop("html_pages"), prior_site.pop("html_pages")) == (259, 245)
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    assert graph.keys() == prior_graph.keys()
+    assert {key for key in graph if graph[key] != prior_graph[key]} == {
+        "entities",
+        "ranges",
+        "roles",
+        "projection_sha256",
+        "web_version",
+    }
+    assert (graph["entities"], graph["ranges"], graph["roles"]) == (99, 608, 206)
+    public = json.loads((ROOT / "web/profiles.json").read_bytes())["public"]
+    assert public["pages"] == 259
+    assert graph["projection_sha256"] == public["sha256"]["S73_PUBLIC_RELATIONS"]
+    assert betania["entities"] == 14 and betania["status"] == "candidate"
+    assert betania["proposal_sha256"] == BETANIA.proposal_sha256
     for name in ("package.json", "package-lock.json"):
         package = json.loads((ROOT / "web" / name).read_bytes())
-        assert package["version"] == "0.14.3"
+        assert package["version"] == "0.14.4"

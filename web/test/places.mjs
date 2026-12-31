@@ -13,7 +13,7 @@ const people = new Set(pinnedJson('S73_PUBLIC_CHARACTERS').characters.map(p => p
 const events = new Set(pinnedJson('S73_PUBLIC_EVENTS').events.map(e => e.id));
 const raw = pinnedBytes('S73_PUBLIC_PLACES').toString('utf8');
 const validate = (value, input = pins) => validatePlaces(value, input, read, people, events);
-assert.equal(validate(raw).length, 20);
+assert.equal(validate(raw).length, 23);
 assert.throws(() => validate(raw, { ...pins, events_sha256: '' }));
 assert.throws(() => validate(raw.trim()));
 for (const mutate of [

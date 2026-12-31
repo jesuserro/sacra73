@@ -112,7 +112,7 @@ def project(conn: psycopg.Connection[atlas.Row]) -> bytes:
         LEFT JOIN spans t ON t.passage_id = l.target_passage
         ORDER BY l.link_id COLLATE "C"
     """).fetchall()
-    if (len(ranges), len(roles), len(links)) != (512, 159, 113):
+    if (len(ranges), len(roles), len(links)) != (608, 206, 113):
         raise ValueError("incomplete navigation projection")
     data = atlas.compact_json({"ranges": ranges, "roles": roles, "links": links})
     profiles = json.loads((atlas.ROOT / "web/profiles.json").read_bytes())

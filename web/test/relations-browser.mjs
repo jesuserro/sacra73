@@ -128,9 +128,9 @@ try {
     }
 
     await visit('/atlas/acontecimientos/');
-    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 30);
-    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 24);
-    assert.ok(await page.getByText('24 acontecimientos con fecha indeterminada').count());
+    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 35);
+    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 29);
+    assert.ok(await page.getByText('29 acontecimientos con fecha indeterminada').count());
     // Two independent scales, each row linked to its attributed ficha section.
     assert.deepEqual(await page.locator('.atlas-chrono-scale').allInnerTexts().then(t => t.map(v => v.split(/\n|\t/).filter(Boolean))),
       [['1300 a.C.', '1201 a.C.'], ['7 a.C.', '34 d.C.']]);
@@ -189,16 +189,18 @@ try {
     await follow(page.locator('#templo-de-jerusalen'), place('templo-de-jerusalen'));
 
     for (const [landing, id, href] of [
-      ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus', 'jairus', 'mary-magdalene', 'joanna', 'susanna', 'matthew'].map(id => ['personajes', id, person(id)]),
+      ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus', 'jairus', 'mary-magdalene', 'joanna', 'susanna', 'matthew',
+        'lazarus-bethany', 'martha', 'mary-bethany', 'thomas', 'zacchaeus', 'bartimaeus'].map(id => ['personajes', id, person(id)]),
       ...['tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo',
-        'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar'].map(id => ['acontecimientos', id, event(id)]),
-      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain'].map(id => ['lugares', id, place(id)]),
+        'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar',
+        'resurreccion-de-lazaro', 'uncion-en-betania', 'encuentro-con-zaqueo', 'curacion-de-bartimeo', 'entrada-en-jerusalen'].map(id => ['acontecimientos', id, event(id)]),
+      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain', 'jerico', 'efrain', 'betfage'].map(id => ['lugares', id, place(id)]),
     ]) {
       await visit('/atlas/' + landing + '/#' + id);
       await follow(page.locator('#' + id), href);
       const unknown = { acontecimientos: 'Sin fecha determinada', lugares: 'Localización sin determinar' }[landing];
       if (unknown) assert.ok(await page.getByText(unknown).count(), id);
-      if (process.env.S73_SCREENSHOTS && ['mary-magdalene', 'hija-de-jairo', 'genesaret'].includes(id)) {
+      if (process.env.S73_SCREENSHOTS && ['mary-bethany', 'resurreccion-de-lazaro', 'betfage'].includes(id)) {
         await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
       }
     }
@@ -210,7 +212,40 @@ try {
     assert.equal(await page.locator('#grafo [data-graph-role*="|jairus|"]').count(), 4);
     assert.equal(await page.locator('#grafo [data-graph-role]').count(), 16);
 
+    // Only fichas with a Pleiades point credit its coordinates; the map keeps the general credit.
+    const credit = page.getByText('Coordenadas WGS84 de Pleiades');
+    for (const [path, count] of [['/atlas/lugares/', 1], [place('jerusalen'), 1], [place('hermon'), 0], [place('jerico'), 0]]) {
+      await visit(path);
+      assert.equal(await credit.count(), count, path);
+    }
+
     for (const edition of ['torres', 'webc']) {
+      await verse(edition, 'JHN.11.16', event('resurreccion-de-lazaro'));
+      await follow(page.locator('[data-atlas-ficha]'), person('lazarus-bethany'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.12.9'));
+      await verse(edition, 'JHN.11.16', person('thomas'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.20.24'));
+      await verse(edition, 'JHN.12.3', event('uncion-en-betania'));
+      await follow(page.locator('[data-atlas-ficha]'), person('mary-bethany'));
+      await verse(edition, 'LUK.10.40', person('martha'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.11.20'));
+      await verse(edition, 'LUK.19.2', event('encuentro-con-zaqueo'));
+      await follow(page.locator('[data-atlas-ficha]'), person('zacchaeus'));
+      await verse(edition, 'LUK.19.2', place('jerico'));
+      await follow(page.locator('[data-atlas-ficha]'), event('curacion-de-bartimeo'));
+      await follow(page.locator('[data-atlas-ficha]'), person('bartimaeus'));
+      await follow(page.locator('[data-relation]'), reader(edition, 'MRK.10.46'));
+      await verse(edition, 'MAT.20.30', place('jerico'));
+      await verse(edition, 'JHN.11.54', place('efrain'));
+      await verse(edition, 'LUK.19.29', place('betfage'));
+      await follow(page.locator('[data-atlas-ficha]'), event('entrada-en-jerusalen'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.12.12'));
+      // Homonyms and unnamed people stay without a link to the new fichas.
+      for (const [locator, path] of [['LUK.16.20', person('lazarus-bethany')], ['LUK.18.35', person('bartimaeus')],
+        ['MRK.11.1', place('betfage')], ['JHN.20.11', person('mary-bethany')], ['LUK.10.38', place('betania-cerca-de-jerusalen')]]) {
+        await visit(reader(edition, locator));
+        assert.equal(await page.locator('[data-passage="' + locator + '"] a[href="' + path + '"]').count(), 0, locator);
+      }
       await verse(edition, 'MRK.5.22', event('hija-de-jairo'));
       await follow(page.locator('[data-atlas-ficha]'), person('jairus'));
       await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'LUK.8.41'));

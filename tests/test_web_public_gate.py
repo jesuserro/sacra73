@@ -526,7 +526,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_CHRONOLOGY",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 245
+    assert profile["pages"] == 259
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -1271,7 +1271,7 @@ def test_v0124_places_scope() -> None:
     places = site.pop("places")
     data = profiles()
     assert site["html_pages"] == 159
-    assert data["public"]["pages"] == 245
+    assert data["public"]["pages"] == 259
     site["html_pages"] = 158
     for key in (
         "software_version",

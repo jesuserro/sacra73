@@ -55,6 +55,6 @@ const headline = place.location ? 'Punto de referencia actual'
     </ol>
     <AtlasGraph kind="place" id={place.id} />
   </article>
-  <p>Coordenadas WGS84 de <a href={scope.geography.rights}>Pleiades</a> y DARMC. Sacra73 presenta las coordenadas en grados decimales con indicación del hemisferio.</p>
+  {place.location && <p>Coordenadas WGS84 de <a href={scope.geography.rights}>Pleiades</a> y DARMC. Sacra73 presenta las coordenadas en grados decimales con indicación del hemisferio.</p>}
   <p>Descripciones originales de Sacra73 bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Metadatos propios bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> donde se permiten.</p>
 </Study>

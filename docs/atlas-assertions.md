@@ -130,6 +130,13 @@ It uses the same loader and checks. The graph drawing shows one node per
 neighbor identity; the evidence list keeps every documented role. See the
 [release note](../releases/v0.14.3.md).
 
+## Bethany and Jericho Atlas append
+
+`sacra73.betania` appends fourteen pinned identities after the exact childhood,
+early-ministry and Galilee batches: six people, five events and three unlocated
+places. It uses the same loader and checks. See the
+[release note](../releases/v0.14.4.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event
