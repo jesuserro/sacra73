@@ -128,9 +128,9 @@ try {
     }
 
     await visit('/atlas/acontecimientos/');
-    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 14);
-    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 8);
-    assert.ok(await page.getByText('8 acontecimientos con fecha indeterminada').count());
+    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 19);
+    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 13);
+    assert.ok(await page.getByText('13 acontecimientos con fecha indeterminada').count());
     // Two independent scales, each row linked to its attributed ficha section.
     assert.deepEqual(await page.locator('.atlas-chrono-scale').allInnerTexts().then(t => t.map(v => v.split(/\n|\t/).filter(Boolean))),
       [['1300 a.C.', '1201 a.C.'], ['7 a.C.', '34 d.C.']]);
@@ -170,8 +170,38 @@ try {
     }
     await visit(event('creacion'));
     assert.ok(await page.getByText('Sin fecha determinada', { exact: true }).count());
+    await visit(event('huida-a-egipto'));
+    assert.ok(await page.getByText('Sin fecha determinada', { exact: true }).count());
+    await visit(place('egipto'));
+    assert.ok(await page.getByText('Localización sin determinar').count());
+    await visit(place('templo-de-jerusalen'));
+    assert.ok(await page.getByText('Localización sin determinar').count());
+    await visit(person('joseph-husband'));
+    await visit(person('herod-great'));
+    await visit(event('visitacion'));
+    await visit('/atlas/personajes/#joseph-husband');
+    await follow(page.locator('#joseph-husband'), person('joseph-husband'));
+    await visit('/atlas/acontecimientos/#visitacion');
+    await follow(page.locator('#visitacion'), event('visitacion'));
+    await visit('/atlas/lugares/#egipto');
+    await follow(page.locator('#egipto'), place('egipto'));
+    await visit('/atlas/lugares/#templo-de-jerusalen');
+    await follow(page.locator('#templo-de-jerusalen'), place('templo-de-jerusalen'));
 
     for (const edition of ['torres', 'webc']) {
+      await verse(edition, 'LUK.1.39', event('visitacion'));
+      await follow(page.locator('[data-atlas-ficha]'), person('elizabeth'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'LUK.1.41'));
+      await verse(edition, 'MAT.1.16', person('joseph-husband'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'MAT.1.16'));
+      await verse(edition, 'MAT.2.13', place('egipto'));
+      await follow(page.locator('[data-atlas-ficha]'), event('huida-a-egipto'));
+      const flightRelated = page.locator('[data-related] summary');
+      if (await flightRelated.count()) await flightRelated.click();
+      await follow(page.locator('[data-related]'), place('egipto'));
+      await verse(edition, 'LUK.2.27', place('templo-de-jerusalen'));
+      await follow(page.locator('[data-atlas-ficha]'), event('presentacion-en-el-templo'));
+      await follow(page.locator('[data-atlas-ficha]'), person('simeon'));
       await verse(edition, 'LUK.16.23', person('abraham'));
       await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'LUK.16.23').replace(/#.*/,'') + '#LUK.16.23');
       await verse(edition, 'LUK.3.2', person('john-baptist'));

@@ -1052,8 +1052,21 @@ def _read_all(conn: Connection) -> tuple[list[Row], ...]:
 def _without_appends(
     conn: Connection, actual: tuple[list[Row], ...]
 ) -> tuple[list[Row], ...]:
-    """Set aside the two reviewed appends, each only as its exact revision."""
-    return _without_chronology(conn, _without_geography(conn, actual))
+    """Set aside the reviewed appends, each only as its exact revision."""
+    return _without_infancia(
+        conn, _without_chronology(conn, _without_geography(conn, actual))
+    )
+
+
+def _without_infancia(
+    conn: Connection, actual: tuple[list[Row], ...]
+) -> tuple[list[Row], ...]:
+    """Set aside the childhood Atlas append, only when it is exactly that revision."""
+    from sacra73 import infancia
+
+    if not infancia.identity_exact(conn):
+        return actual
+    return infancia.strip_tables(actual)
 
 
 def _without_chronology(

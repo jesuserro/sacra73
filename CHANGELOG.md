@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.1
+
+- [Atlas de la infancia](releases/v0.14.1.md): trece fichas nuevas de Mateo 1–2 y Lucas 1–2 (seis personas, cinco acontecimientos y dos lugares). Las 44 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.0
 
 - [Grafo del Atlas](releases/v0.14.0.md): explorador estático de cuatro capas (personas, acontecimientos, lugares y pasajes nativos) en `/atlas/grafo/` y en el ancla `#grafo` de las 44 fichas. Candidato pendiente de revisión y de decisión de derechos.

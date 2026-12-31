@@ -5,6 +5,7 @@ import { atlasFicha } from './atlas-href';
 import { era, place, yearsLabel } from './chronology';
 import { dated, of, timeline, titles, undated } from './public-chronology';
 import { groups } from './public-events';
+const total = groups.reduce((sum, group) => sum + group.events.length, 0);
 ---
 <Study title="Acontecimientos bíblicos">
   <AtlasCrumb items={[
@@ -13,7 +14,7 @@ import { groups } from './public-events';
     { label: 'Acontecimientos' },
   ]} />
   <h1>Acontecimientos bíblicos</h1>
-  <p class="intro">Catorce acontecimientos, con las fechas que se han propuesto y en el orden de presentación bíblica. Los relatos paralelos cuentan el mismo episodio desde otro Evangelio. Las relecturas, comparaciones y citas muestran cómo otro pasaje lo recuerda o interpreta.</p>
+  <p class="intro">{total} acontecimientos, con las fechas que se han propuesto y en el orden de presentación bíblica. Los relatos paralelos cuentan el mismo episodio desde otro Evangelio. Las relecturas, comparaciones y citas muestran cómo otro pasaje lo recuerda o interpreta.</p>
   <p>{dated} acontecimientos con alguna fecha propuesta · {undated.length} acontecimientos con fecha indeterminada</p>
   <section class="section" aria-labelledby="cronologia">
     <h2 id="cronologia">Cronología fechada</h2>
