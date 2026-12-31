@@ -18,14 +18,10 @@ const events = validateEvents(
   })),
 }));
 
-const infancia = new Set([
-  'visitacion', 'visita-de-los-magos', 'presentacion-en-el-templo',
-  'huida-a-egipto', 'hallazgo-en-el-templo',
-]);
-const original = events.filter(event => !infancia.has(event.id));
-const childhood = events.filter(event => infancia.has(event.id));
+// Later reviewed batches follow the original events in the approved input.
+const later = events.slice(14);
 export const groups = [
-  { id: 'fundamentos', title: 'Fundamentos del Antiguo Testamento', events: original.slice(0, 7) },
-  { id: 'vida-de-cristo', title: 'Vida de Cristo', events: [...original.slice(7, 13), ...childhood] },
-  { id: 'iglesia-apostolica', title: 'Iglesia apostólica', events: original.slice(13) },
+  { id: 'fundamentos', title: 'Fundamentos del Antiguo Testamento', events: events.slice(0, 7) },
+  { id: 'vida-de-cristo', title: 'Vida de Cristo', events: [...events.slice(7, 13), ...later] },
+  { id: 'iglesia-apostolica', title: 'Iglesia apostólica', events: events.slice(13, 14) },
 ];

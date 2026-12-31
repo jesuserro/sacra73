@@ -54,6 +54,14 @@ const selection: Record<string, Selection> = {
     ['LUK.2.27-28', 'presentacion-en-el-templo', 'simeon', 'jesus-christ'],
     ['LUK.2.46', 'hallazgo-en-el-templo', 'jesus-christ'],
   ] },
+  cana: { kind: 'Aldea', rows: [
+    ['JHN.2.1-2', 'bodas-de-cana', 'mary-mother', 'jesus-christ'],
+    ['JHN.4.46', null, 'jesus-christ'], ['JHN.21.2', null, 'nathanael'],
+  ] },
+  betsaida: { kind: 'Ciudad', rows: [
+    ['JHN.1.44', 'primeros-discipulos-segun-juan', 'philip', 'andrew', 'peter'], ['JHN.12.21', null, 'philip'],
+  ] },
+  sicar: { kind: 'Ciudad', rows: [['JHN.4.5-7', null, 'jesus-christ'], ['JHN.4.39-40', null, 'jesus-christ']] },
 };
 
 function check(valid: unknown): asserts valid {

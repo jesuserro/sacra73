@@ -25,6 +25,12 @@ const identities = [
   { id: 'simeon', name: 'Simeón', aliases: [['Simeon'], ['Simeon']] },
   { id: 'anna', name: 'Ana', aliases: [['Anna'], ['Anna']] },
   { id: 'herod-great', name: 'Herodes el Grande', aliases: [['Herodes'], ['Herod']] },
+  { id: 'andrew', name: 'Andrés', aliases: [['Andrés'], ['Andrew']] },
+  { id: 'james-zebedee', name: 'Santiago, hijo de Zebedeo', aliases: [['Santiago'], ['James']] },
+  { id: 'john-zebedee', name: 'Juan, hijo de Zebedeo', aliases: [['Juan'], ['John']] },
+  { id: 'philip', name: 'Felipe', aliases: [['Phelipe'], ['Philip']] },
+  { id: 'nathanael', name: 'Natanael', aliases: [['Nathanael'], ['Nathanael']] },
+  { id: 'nicodemus', name: 'Nicodemo', aliases: [['Nicodemo'], ['Nicodemus']] },
 ];
 const originalPeople = 18;
 // A shared name alone cannot identify the person in another episode.
@@ -40,6 +46,12 @@ const contexts: Record<string, string[]> = {
   simeon: ['LUK.2'],
   anna: ['LUK.2'],
   'herod-great': ['MAT.2'],
+  andrew: ['MAT.4', 'JHN.1', 'JHN.6', 'JHN.12'],
+  'james-zebedee': ['MAT.4', 'MRK.3', 'MRK.10', 'ACT.12'],
+  'john-zebedee': ['MAT.4', 'MRK.3', 'MRK.10', 'MAT.17'],
+  philip: ['JHN.1', 'JHN.6', 'JHN.12', 'JHN.14'],
+  nathanael: ['JHN.1', 'JHN.21'],
+  nicodemus: ['JHN.3', 'JHN.7', 'JHN.19'],
 };
 // Each pair of names must occur together in the verse that establishes the identity.
 const nameLinks: Record<string, string> = {

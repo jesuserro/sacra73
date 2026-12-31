@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.2
+
+- [Primeros pasos del ministerio](releases/v0.14.2.md): catorce fichas nuevas (seis personas, cinco acontecimientos y tres lugares) con pasajes de los Evangelios y Hechos. Las 57 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.1
 
 - [Atlas de la infancia](releases/v0.14.1.md): trece fichas nuevas de Mateo 1–2 y Lucas 1–2 (seis personas, cinco acontecimientos y dos lugares). Las 44 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.

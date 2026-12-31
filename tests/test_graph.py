@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from sacra73.ministerio import BATCH as MINISTERIO
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -49,14 +51,43 @@ def test_v0141_infancia_extends_the_atlas_without_schema_change() -> None:
         release.pop(field)
         previous.pop(field)
     assert release == previous
-    profiles = json.loads((ROOT / "web/profiles.json").read_bytes())
-    assert profiles["public"]["pages"] == 217
     assert infancia["entities"] == 13 and infancia["people"] == 6
     assert infancia["events"] == 5 and infancia["places"] == 2
     assert infancia["proposal_sha256"] == (
         "3531caf31fcd185aad157fc42e80e45917c893c923df17c346ef0618e80c89f1"
     )
     assert infancia["status"] == "candidate"
+
+
+def test_v0142_ministerio_extends_the_atlas_without_schema_change() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.1.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.2.json").read_bytes())
+    assert release["software_version"] == "0.14.2"
+    assert release["database_schema_version"] == 8
+    assert (ROOT / "releases/v0.14.2.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    ministerio = site.pop("atlas_ministerio")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    assert (site.pop("html_pages"), prior_site.pop("html_pages")) == (231, 217)
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    changed = {key for key in graph if graph[key] != prior_graph[key]}
+    assert graph.keys() == prior_graph.keys()
+    assert changed == {
+        "entities",
+        "ranges",
+        "roles",
+        "projection_sha256",
+        "web_version",
+    }
+    assert (graph["entities"], graph["ranges"], graph["roles"]) == (71, 428, 119)
+    public = json.loads((ROOT / "web/profiles.json").read_bytes())["public"]
+    assert public["pages"] == 231
+    assert graph["projection_sha256"] == public["sha256"]["S73_PUBLIC_RELATIONS"]
+    assert ministerio["entities"] == 14 and ministerio["status"] == "candidate"
+    assert ministerio["proposal_sha256"] == MINISTERIO.proposal_sha256
     for name in ("package.json", "package-lock.json"):
         package = json.loads((ROOT / "web" / name).read_bytes())
-        assert package["version"] == "0.14.1"
+        assert package["version"] == "0.14.2"
