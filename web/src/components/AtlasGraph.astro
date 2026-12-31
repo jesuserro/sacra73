@@ -35,7 +35,7 @@ const clip = (value: string) => value.length > 16 ? value.slice(0, 15) + '…' :
   <p>Cuatro capas: personas, acontecimientos, lugares y pasajes nativos. Las aristas son roles documentados o intervalos de una ficha. Un rol se recorre en ambos sentidos y no afirma causa. No hay arista directa entre personas.</p>
   <figure>
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={titleId + '-desc'}>
-      <desc id={titleId + '-desc'}>Red visual de {view.entity.name}: {view.neighbors.length} roles documentados y {view.passages.length} grupos de pasaje. La lista siguiente recoge la evidencia completa.</desc>
+      <desc id={titleId + '-desc'}>Red visual de {view.entity.name}: vecinos: {view.identities.length}; roles documentados: {view.neighbors.length}; grupos de pasaje: {view.passages.length}. La lista siguiente recoge la evidencia completa.</desc>
       {neighborPos.map(point => <line class="atlas-graph-edge" data-graph-edge="role" x1={width / 2} y1={centerY} x2={point.x} y2={point.y} />)}
       {passagePos.map(point => <line class="atlas-graph-edge" data-graph-edge="range" x1={width / 2} y1={centerY} x2={point.x} y2={point.y} />)}
       {view.visualNeighbors.map((node, index) => {
@@ -63,9 +63,9 @@ const clip = (value: string) => value.length > 16 ? value.slice(0, 15) + '…' :
     </svg>
     <figcaption>
       {view.compact
-        ? `Selección visual compacta: ${view.visualNeighbors.length} de ${view.neighbors.length} vecinos y ${view.visualPassages.length} de ${view.passages.length} grupos de pasaje. La lista de evidencia está completa.`
-        : `Se dibujan los ${view.neighbors.length} roles y los ${view.passages.length} grupos de pasaje de esta ficha.`}
-      {' '}Leyenda: el recuadro central es la entidad elegida; alrededor, vecinos con rol documentado; debajo, pasajes nativos. Cada recuadro es un enlace.
+        ? `Selección visual compacta: ${view.visualNeighbors.length} de ${view.identities.length} vecinos y ${view.visualPassages.length} de ${view.passages.length} grupos de pasaje. La lista de evidencia recoge los ${view.neighbors.length} roles.`
+        : `Se dibujan los vecinos (${view.identities.length}) y los grupos de pasaje (${view.passages.length}) de esta ficha. Roles documentados: ${view.neighbors.length}.`}
+      {' '}Leyenda: el recuadro central es la entidad elegida; arriba, cada vecino una sola vez aunque tenga varios roles; debajo, pasajes nativos. Cada recuadro es un enlace.
     </figcaption>
   </figure>
   <ul class="atlas-key atlas-graph-legend">

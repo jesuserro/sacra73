@@ -38,7 +38,7 @@ try {
     await page.waitForURL(base + '/atlas/grafo/');
     await page.locator('[data-atlas-graph="jesus-christ"]').waitFor();
     await overflow('/atlas/grafo/');
-    assert.equal(await page.locator('.atlas-graph-index a[href$="#grafo"]').count(), 71);
+    assert.equal(await page.locator('.atlas-graph-index a[href$="#grafo"]').count(), 85);
     assert.ok(await page.getByText('Selección visual compacta').count() || await page.getByText('Se dibujan los').count());
 
     await page.locator('.atlas-graph-index a[href="' + person('abraham') + '#grafo"]').click();
@@ -75,11 +75,11 @@ try {
     await overflow(readerHref);
 
     const ids = [
-      ...['melchizedek', 'abraham', 'moses', 'david', 'adam', 'noah', 'isaac', 'jacob', 'joseph-egypt', 'elijah', 'isaiah', 'jonah', 'daniel', 'mary-mother', 'john-baptist', 'peter', 'paul', 'jesus-christ', 'joseph-husband', 'elizabeth', 'zacharias', 'simeon', 'anna', 'herod-great', 'andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus'].map(person),
-      ...['creacion', 'diluvio', 'sacrificio-de-isaac', 'pascua-de-egipto', 'cruce-del-mar', 'serpiente-de-bronce', 'jonas-y-el-pez', 'anunciacion', 'nacimiento', 'bautismo', 'transfiguracion', 'crucifixion', 'resurreccion', 'pentecostes', 'visitacion', 'visita-de-los-magos', 'presentacion-en-el-templo', 'huida-a-egipto', 'hallazgo-en-el-templo', 'tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo'].map(event),
-      ...['belen', 'nazaret', 'jerusalen', 'cafarnaum', 'betania-cerca-de-jerusalen', 'betania-al-otro-lado-del-jordan', 'rio-jordan', 'mar-de-galilea', 'judea', 'samaria', 'cedron', 'hermon', 'egipto', 'templo-de-jerusalen', 'cana', 'betsaida', 'sicar'].map(place),
+      ...['melchizedek', 'abraham', 'moses', 'david', 'adam', 'noah', 'isaac', 'jacob', 'joseph-egypt', 'elijah', 'isaiah', 'jonah', 'daniel', 'mary-mother', 'john-baptist', 'peter', 'paul', 'jesus-christ', 'joseph-husband', 'elizabeth', 'zacharias', 'simeon', 'anna', 'herod-great', 'andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus', 'jairus', 'mary-magdalene', 'joanna', 'susanna', 'matthew'].map(person),
+      ...['creacion', 'diluvio', 'sacrificio-de-isaac', 'pascua-de-egipto', 'cruce-del-mar', 'serpiente-de-bronce', 'jonas-y-el-pez', 'anunciacion', 'nacimiento', 'bautismo', 'transfiguracion', 'crucifixion', 'resurreccion', 'pentecostes', 'visitacion', 'visita-de-los-magos', 'presentacion-en-el-templo', 'huida-a-egipto', 'hallazgo-en-el-templo', 'tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo', 'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar'].map(event),
+      ...['belen', 'nazaret', 'jerusalen', 'cafarnaum', 'betania-cerca-de-jerusalen', 'betania-al-otro-lado-del-jordan', 'rio-jordan', 'mar-de-galilea', 'judea', 'samaria', 'cedron', 'hermon', 'egipto', 'templo-de-jerusalen', 'cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain'].map(place),
     ];
-    assert.equal(ids.length, 71);
+    assert.equal(ids.length, 85);
     for (const path of ids) {
       await visit(path + '#grafo');
       assert.equal(await page.locator('#grafo[data-atlas-graph]').count(), 1);
@@ -93,7 +93,7 @@ try {
     }
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
-    console.log(width, 'graph landing, 71 fichas, citation access and no external requests passed');
+    console.log(width, 'graph landing, 85 fichas, citation access and no external requests passed');
     await page.close();
   }
 } finally {

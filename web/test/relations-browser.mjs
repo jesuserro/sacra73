@@ -128,9 +128,9 @@ try {
     }
 
     await visit('/atlas/acontecimientos/');
-    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 24);
-    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 18);
-    assert.ok(await page.getByText('18 acontecimientos con fecha indeterminada').count());
+    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 30);
+    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 24);
+    assert.ok(await page.getByText('24 acontecimientos con fecha indeterminada').count());
     // Two independent scales, each row linked to its attributed ficha section.
     assert.deepEqual(await page.locator('.atlas-chrono-scale').allInnerTexts().then(t => t.map(v => v.split(/\n|\t/).filter(Boolean))),
       [['1300 a.C.', '1201 a.C.'], ['7 a.C.', '34 d.C.']]);
@@ -189,20 +189,49 @@ try {
     await follow(page.locator('#templo-de-jerusalen'), place('templo-de-jerusalen'));
 
     for (const [landing, id, href] of [
-      ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus'].map(id => ['personajes', id, person(id)]),
-      ...['tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo'].map(id => ['acontecimientos', id, event(id)]),
-      ...['cana', 'betsaida', 'sicar'].map(id => ['lugares', id, place(id)]),
+      ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus', 'jairus', 'mary-magdalene', 'joanna', 'susanna', 'matthew'].map(id => ['personajes', id, person(id)]),
+      ...['tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo',
+        'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar'].map(id => ['acontecimientos', id, event(id)]),
+      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain'].map(id => ['lugares', id, place(id)]),
     ]) {
       await visit('/atlas/' + landing + '/#' + id);
       await follow(page.locator('#' + id), href);
       const unknown = { acontecimientos: 'Sin fecha determinada', lugares: 'Localización sin determinar' }[landing];
       if (unknown) assert.ok(await page.getByText(unknown).count(), id);
-      if (process.env.S73_SCREENSHOTS && ['andrew', 'llamada-junto-al-mar', 'betsaida'].includes(id)) {
+      if (process.env.S73_SCREENSHOTS && ['mary-magdalene', 'hija-de-jairo', 'genesaret'].includes(id)) {
         await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
       }
     }
 
+    // Roles repeated across passages share one drawn node; the list keeps each role.
+    await visit(event('hija-de-jairo') + '#grafo');
+    assert.equal(await page.locator('#grafo svg a[data-graph-node="jairus"]').count(), 1);
+    assert.equal(await page.locator('#grafo svg [data-graph-edge="role"]').count(), 5);
+    assert.equal(await page.locator('#grafo [data-graph-role*="|jairus|"]').count(), 4);
+    assert.equal(await page.locator('#grafo [data-graph-role]').count(), 16);
+
     for (const edition of ['torres', 'webc']) {
+      await verse(edition, 'MRK.5.22', event('hija-de-jairo'));
+      await follow(page.locator('[data-atlas-ficha]'), person('jairus'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'LUK.8.41'));
+      await verse(edition, 'LUK.8.2', person('mary-magdalene'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.20.11'));
+      await verse(edition, 'LUK.8.3', person('joanna'));
+      await verse(edition, 'LUK.8.3', person('susanna'));
+      await verse(edition, 'MAT.9.9', person('matthew'));
+      await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'ACT.1.13'));
+      await verse(edition, 'LUK.7.11', place('nain'));
+      await follow(page.locator('[data-atlas-ficha]'), event('hijo-de-la-viuda-de-nain'));
+      if (await page.locator('[data-related] summary').count()) await page.locator('[data-related] summary').click();
+      await follow(page.locator('[data-related]'), place('nain'));
+      await verse(edition, 'JHN.4.50', event('hijo-de-un-funcionario-real'));
+      await verse(edition, 'MRK.4.39', event('tempestad-calmada'));
+      await verse(edition, 'JHN.6.8', event('multiplicacion-para-cinco-mil'));
+      await follow(page.locator('[data-atlas-ficha]'), person('philip'));
+      await verse(edition, 'MAT.14.30', event('jesus-camina-sobre-el-mar'));
+      await follow(page.locator('[data-atlas-ficha]'), person('peter'));
+      await verse(edition, 'MRK.6.53', place('genesaret'));
+      await verse(edition, 'LUK.10.13', place('corozain'));
       await verse(edition, 'MAT.4.18', event('llamada-junto-al-mar'));
       await follow(page.locator('[data-atlas-ficha]'), person('andrew'));
       await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.6.8'));
