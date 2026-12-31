@@ -34,6 +34,15 @@ const selection: Record<string, Context[]> = {
   crucifixion: [['narrative', 'JHN.19', 'jesus-christ'], ['parallel', 'MAT.27', 'jesus-christ']],
   resurreccion: [['narrative', 'LUK.24', 'jesus-christ'], ['parallel', 'MAT.28', 'jesus-christ'], ['retelling', '1CO.15', 'jesus-christ']],
   pentecostes: [['narrative', 'ACT.2'], ['quotation', 'ACT.2', 'peter'], ['retelling', 'ACT.2', 'jesus-christ']],
+  visitacion: [['narrative', 'LUK.1', 'mary-mother', 'elizabeth', 'zacharias']],
+  'visita-de-los-magos': [['narrative', 'MAT.2', 'jesus-christ', 'mary-mother'], ['parallel', 'MAT.2', 'herod-great']],
+  'presentacion-en-el-templo': [
+    ['narrative', 'LUK.2', 'jesus-christ', 'mary-mother', 'joseph-husband'],
+    ['narrative', 'LUK.2', 'simeon', 'jesus-christ'],
+    ['narrative', 'LUK.2', 'anna'],
+  ],
+  'huida-a-egipto': [['narrative', 'MAT.2', 'joseph-husband', 'jesus-christ', 'mary-mother', 'herod-great']],
+  'hallazgo-en-el-templo': [['narrative', 'LUK.2', 'jesus-christ', 'joseph-husband', 'mary-mother']],
 };
 
 function check(valid: unknown): asserts valid {

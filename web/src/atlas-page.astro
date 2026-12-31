@@ -7,7 +7,11 @@ import { formatInteger as int, formatDecimal as dec, type AtlasBook } from './at
 
 import { publicAtlas } from './public-atlas';
 import { connectionTotals } from './public-connections';
+import { characters } from './public-characters';
+import { groups as eventGroups } from './public-events';
+import { places } from './public-places';
 const { books, totals } = publicAtlas;
+const eventCount = eventGroups.reduce((sum, group) => sum + group.events.length, 0);
 // Bar widths are presentation only; every displayed value comes from the CSV or WEBC counts.
 const maxPositions = Math.max(...books.map(book => book.positions));
 const maxDensity = Math.max(...books.map(book => Number(book.reference.leavesPer100)));
@@ -31,11 +35,11 @@ const groups: [string, AtlasBook[]][] = [
     <p><a class="button" href="/atlas/similitud-textual/">Explorar similitud textual entre libros</a><br/>Afinidad léxica: palabras compartidas en Torres Amat o en WEBC.</p>
   </section>
 
-  <p><a class="button" href="/atlas/lugares/">Explorar lugares bíblicos</a><br/>12 lugares con sus pasajes y referencias geográficas.</p>
+  <p><a class="button" href="/atlas/lugares/">Explorar lugares bíblicos</a><br/>{places.length} lugares con sus pasajes y referencias geográficas.</p>
 
-  <p><a class="button" href="/atlas/acontecimientos/">Explorar acontecimientos bíblicos</a><br/>14 episodios con sus pasajes y personajes.</p>
+  <p><a class="button" href="/atlas/acontecimientos/">Explorar acontecimientos bíblicos</a><br/>{eventCount} episodios con sus pasajes y personajes.</p>
 
-  <p><a class="button" href="/atlas/personajes/">Explorar personajes bíblicos</a></p>
+  <p><a class="button" href="/atlas/personajes/">Explorar personajes bíblicos</a><br/>{characters.length} fichas parciales en ambos Testamentos.</p>
 
   <p><a class="button" href="/atlas/grafo/">Explorar el grafo del Atlas</a><br/>Una entidad cada vez: personas, acontecimientos, lugares y pasajes nativos.</p>
 

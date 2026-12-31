@@ -46,6 +46,14 @@ const selection: Record<string, Selection> = {
   samaria: { kind: 'Región', rows: [['JHN.4.3-4', null]] },
   cedron: { kind: 'Torrente', rows: [['JHN.18.1', null, 'jesus-christ']] },
   hermon: { kind: 'Monte', rows: [['DEU.3.8-9', null]] },
+  egipto: { kind: 'Territorio', rows: [
+    ['MAT.2.13-15', 'huida-a-egipto', 'joseph-husband', 'jesus-christ', 'mary-mother'],
+  ] },
+  'templo-de-jerusalen': { kind: 'templo', rows: [
+    ['LUK.1.9', null, 'zacharias'],
+    ['LUK.2.27-28', 'presentacion-en-el-templo', 'simeon', 'jesus-christ'],
+    ['LUK.2.46', 'hallazgo-en-el-templo', 'jesus-christ'],
+  ] },
 };
 
 function check(valid: unknown): asserts valid {

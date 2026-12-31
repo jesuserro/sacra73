@@ -22,7 +22,7 @@ const sections = [
     { label: 'Lugares' },
   ]} />
   <h1>Lugares bíblicos</h1>
-  <p class="intro">Doce lugares en Torres Amat y WEBC. Las fichas distinguen las dos Betanias y muestran cómo cada pasaje sitúa a sus protagonistas.</p>
+  <p class="intro">{places.length} lugares en Torres Amat y WEBC. Las fichas distinguen las dos Betanias y muestran cómo cada pasaje sitúa a sus protagonistas.</p>
   <p>Los puntos de referencia actuales sirven para orientarse. La precisión indicada corresponde al punto publicado por Pleiades. El lugar exacto de cada episodio y los límites antiguos quedan abiertos. El curso del río y la extensión del lago son contexto geográfico actual, no reconstrucciones antiguas.</p>
   <AtlasMap />
   <ul class="atlas-legend atlas-key">
@@ -42,7 +42,7 @@ const sections = [
     <ul class="atlas-index atlas-grid">
       {section.rows.map(place => <li class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
         <h3 id={place.id + '-title'}><a href={atlasFicha('place', place.id)}>{place.name}</a></h3>
-        <p><strong>{place.kind}</strong> · {place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
+        <p><strong>{place.kind === 'templo' ? 'Templo' : place.kind}</strong> · {place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
       </li>)}
     </ul>
   </section>)}

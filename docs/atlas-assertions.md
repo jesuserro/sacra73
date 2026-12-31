@@ -106,6 +106,14 @@ no `valid_years`. The layer loader recognises the append only when its readback
 matches the pinned digest. Any other added or changed location row fails the
 replay. The [release note](../releases/v0.13.2.md) describes the sources.
 
+## Childhood Atlas append
+
+`sacra73.infancia` appends thirteen pinned identities after the approved layers:
+six people, five events and two unlocated places, with native ranges, documented
+roles and unknown time or geometry. Original rows stay unchanged. The layer
+loader sets the append aside only when the stored revision and identity set are
+exact. See the [release note](../releases/v0.14.1.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

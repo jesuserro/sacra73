@@ -50,7 +50,7 @@ export const graphGroups: { kind: GraphKind; title: string; entities: GraphEntit
 ];
 export const graphEntities = graphGroups.flatMap(group => group.entities);
 const byId = new Map(graphEntities.map(row => [row.id, row]));
-if (byId.size !== 44 || graphEntities.length !== 44) throw new Error('Unexpected Atlas identity count.');
+if (byId.size !== 57 || graphEntities.length !== 57) throw new Error('Unexpected Atlas identity count.');
 
 const rangesBy = new Map<string, Range[]>();
 for (const row of projection.ranges) {
@@ -59,7 +59,7 @@ for (const row of projection.ranges) {
   list.push(row);
   rangesBy.set(key, list);
 }
-if (projection.ranges.length !== 286 || projection.roles.length !== 51 || projection.links.length !== 113) {
+if (projection.ranges.length !== 348 || projection.roles.length !== 80 || projection.links.length !== 113) {
   throw new Error('Unexpected graph source counts.');
 }
 
@@ -158,7 +158,7 @@ export function graphViews() {
 
 const coveredRanges = new Set(graphViews().flatMap(view => view.passages.flatMap(row => row.ranges.map(item => JSON.stringify(item.slice(0, 6))))));
 const coveredRoles = new Set(graphViews().flatMap(view => view.neighbors.map(row => JSON.stringify([row.roleKind, row.origin, row.position, row.target, row.role]))));
-if (coveredRanges.size !== 286 || coveredRoles.size !== 51) throw new Error('Graph coverage differs from the approved projection.');
+if (coveredRanges.size !== 348 || coveredRoles.size !== 80) throw new Error('Graph coverage differs from the approved projection.');
 for (const view of graphViews()) {
   if (view.neighbors.some(row => row.kind === 'person' && view.entity.kind === 'person')) {
     throw new Error('Unsupported person-person edge.');

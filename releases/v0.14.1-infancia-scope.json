@@ -1,0 +1,58 @@
+{
+  "schema": "s73.infancia-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "3531caf31fcd185aad157fc42e80e45917c893c923df17c346ef0618e80c89f1",
+  "prior": {
+    "characters_sha256": "b333bdb7ca50667868d984fb7443a445832e9a438e2195c2c0ee232e4e038ec2",
+    "events_sha256": "b94ec5bae9c5f92942de5b6e2f35813821aecf891e705ba58fd688859f127644",
+    "places_sha256": "bc2e6dfb9af2d413ae2b07abf82ffad907cb27fd44bd31cedaed4690223a211f"
+  },
+  "merged": {
+    "characters_sha256": "df6d3132833099b86dcfa3aee350ce242e9bf589357945e53dd6827e9896b8b7",
+    "events_sha256": "d15b437e768c3cbad0c3d3a78baa8130a363706afde03dc1044651815ba0420c",
+    "places_sha256": "88d3e6cdc1bfc37b8fed12b408d69c0704722db89045d32ea5e9725ea175a2f2"
+  },
+  "people": [
+    "joseph-husband",
+    "elizabeth",
+    "zacharias",
+    "simeon",
+    "anna",
+    "herod-great"
+  ],
+  "events": [
+    "visitacion",
+    "visita-de-los-magos",
+    "presentacion-en-el-templo",
+    "huida-a-egipto",
+    "hallazgo-en-el-templo"
+  ],
+  "places": [
+    "egipto",
+    "templo-de-jerusalen"
+  ],
+  "counts": {
+    "entities": 13,
+    "people": 6,
+    "events": 5,
+    "places": 2,
+    "merged_people": 24,
+    "merged_events": 19,
+    "merged_places": 14,
+    "native_ranges": 348,
+    "roles": 80,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}

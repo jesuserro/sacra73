@@ -19,7 +19,14 @@ const identities = [
   { id: 'peter', name: 'Pedro', aliases: [['Simon', 'Pedro'], ['Simon', 'Peter']] },
   { id: 'paul', name: 'Pablo', aliases: [['Saulo', 'Pablo'], ['Saul', 'Paul']] },
   { id: 'jesus-christ', name: 'Jesucristo', aliases: [['Jesu-Christo', 'Jesus', 'Christo'], ['Jesus', 'Christ']] },
+  { id: 'joseph-husband', name: 'José, esposo de María', aliases: [['Joseph'], ['Joseph']] },
+  { id: 'elizabeth', name: 'Isabel', aliases: [['Elisabeth'], ['Elizabeth']] },
+  { id: 'zacharias', name: 'Zacarías', aliases: [['Zacharías'], ['Zacharias']] },
+  { id: 'simeon', name: 'Simeón', aliases: [['Simeon'], ['Simeon']] },
+  { id: 'anna', name: 'Ana', aliases: [['Anna'], ['Anna']] },
+  { id: 'herod-great', name: 'Herodes el Grande', aliases: [['Herodes'], ['Herod']] },
 ];
+const originalPeople = 18;
 // A shared name alone cannot identify the person in another episode.
 const contexts: Record<string, string[]> = {
   'joseph-egypt': ['GEN.37', 'GEN.41', 'GEN.45', 'ACT.7'],
@@ -27,6 +34,12 @@ const contexts: Record<string, string[]> = {
   'john-baptist': ['LUK.1', 'LUK.3', 'MAT.3', 'MAT.14'],
   daniel: ['DAG.1', 'DAG.2', 'DAG.6', 'DAG.7', 'MAT.24'],
   paul: ['ACT.9', 'ACT.13', 'ACT.16', 'ROM.1'],
+  'joseph-husband': ['MAT.1', 'MAT.2', 'LUK.2'],
+  elizabeth: ['LUK.1'],
+  zacharias: ['LUK.1'],
+  simeon: ['LUK.2'],
+  anna: ['LUK.2'],
+  'herod-great': ['MAT.2'],
 };
 // Each pair of names must occur together in the verse that establishes the identity.
 const nameLinks: Record<string, string> = {
@@ -68,7 +81,8 @@ export function validateCharacters(raw: string, pins: Record<Edition, string>, r
     fields(person, 'id name passages');
     const identity = identities[index];
     check(person.id === identity.id && person.name === identity.name);
-    check(Array.isArray(person.passages) && person.passages.length >= 4 && person.passages.length <= 8);
+    const minimum = index < originalPeople ? 4 : 1;
+    check(Array.isArray(person.passages) && person.passages.length >= minimum && person.passages.length <= 8);
     if (person.id === 'jesus-christ') check(person.passages.length >= 5 && person.passages.length <= 7);
     const used = new Set<string>();
     const linked = new Set<Edition>();

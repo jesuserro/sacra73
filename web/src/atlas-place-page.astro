@@ -29,7 +29,7 @@ const headline = place.location ? 'Punto de referencia actual'
   <article class="atlas-ficha" data-atlas-ficha={place.id} data-atlas-kind="place">
     <p class="eyebrow">Lugar</p>
     <h1>{place.name}</h1>
-    <p><strong>{place.kind}</strong> · {headline}</p>
+    <p><strong>{place.kind === 'templo' ? 'Templo' : place.kind}</strong> · {headline}</p>
     <p>{place.summary}</p>
     <p><a href="#grafo">Grafo de esta ficha</a> · <a href="/atlas/grafo/">Índice del grafo</a></p>
     {place.location ? <>

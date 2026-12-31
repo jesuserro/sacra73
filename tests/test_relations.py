@@ -32,7 +32,10 @@ def test_release_binds_approved_inputs_and_private_projection() -> None:
     profiles = json.loads((root / "web/profiles.json").read_bytes())
     projection = navigation["projection"]
     assert projection["input"] == "S73_PUBLIC_RELATIONS"
-    assert profiles["public"]["sha256"][projection["input"]] == projection["sha256"]
+    assert projection["sha256"] == (
+        "eedc6fb6ede14ad419cf5fc9cbea5b4f44521844b5e10004922cd0ea4daec5e7"
+    )
+    assert profiles["public"]["sha256"][projection["input"]] != projection["sha256"]
     for mode in ("private", "synthetic"):
         assert projection["input"] not in profiles[mode]["sha256"]
     assert navigation["web_version"] == "0.13.0"
@@ -66,7 +69,7 @@ def test_v0131_atlas_cards_keep_pins_and_add_static_pages() -> None:
         previous.pop(field)
     assert release == previous
     profiles = json.loads((root / "web/profiles.json").read_bytes())
-    assert profiles["public"]["pages"] == 204
+    assert profiles["public"]["pages"] == 217
     assert profiles["synthetic"]["pages"] == 160
     assert cards["pages"] == 44
     assert cards["projection_sha256"] == (

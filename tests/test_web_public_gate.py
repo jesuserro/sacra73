@@ -526,7 +526,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_CHRONOLOGY",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256
-    assert profile["pages"] == 204
+    assert profile["pages"] == 217
     for mode in ("private", "synthetic"):
         assert "S73_PUBLIC_OBSERVATORY" not in data[mode]["sha256"]
     # Only the public build injects the page; no observatory data is stored in Git.
@@ -1096,11 +1096,8 @@ def test_v0122_character_expansion_scope() -> None:
         assert scope[field] == old_scope[field]
     data = profiles()
     pins = data["public"]["sha256"]
-    assert (
-        scope["proposal_sha256"]
-        == character["proposal_sha256"]
-        == pins["S73_PUBLIC_CHARACTERS"]
-    )
+    assert scope["proposal_sha256"] == character["proposal_sha256"]
+    assert pins["S73_PUBLIC_CHARACTERS"] != character["proposal_sha256"]
     assert scope["sources"]["webc"]["sha256"] == pins["S73_PUBLIC_WEBC"]
     assert (
         scope["sources"]["es-torres-amat-1884"]["sha256"] == pins["S73_PUBLIC_TORRES"]
@@ -1212,16 +1209,10 @@ def test_v0123_events_scope() -> None:
         "factual identifiers and native locators": "CC0-1.0 where permitted",
     }
     pins = data["public"]["sha256"]
-    assert (
-        scope["proposal_sha256"]
-        == events["proposal_sha256"]
-        == pins["S73_PUBLIC_EVENTS"]
-    )
-    assert (
-        scope["characters_sha256"]
-        == site["characters"]["proposal_sha256"]
-        == pins["S73_PUBLIC_CHARACTERS"]
-    )
+    assert scope["proposal_sha256"] == events["proposal_sha256"]
+    assert pins["S73_PUBLIC_EVENTS"] != events["proposal_sha256"]
+    assert scope["characters_sha256"] == site["characters"]["proposal_sha256"]
+    assert pins["S73_PUBLIC_CHARACTERS"] != site["characters"]["proposal_sha256"]
     prior_scope = json.loads(
         (releases / site["characters"]["scope_record"]).read_bytes()
     )
@@ -1280,7 +1271,7 @@ def test_v0124_places_scope() -> None:
     places = site.pop("places")
     data = profiles()
     assert site["html_pages"] == 159
-    assert data["public"]["pages"] == 204
+    assert data["public"]["pages"] == 217
     site["html_pages"] = 158
     for key in (
         "software_version",
@@ -1322,16 +1313,10 @@ def test_v0124_places_scope() -> None:
     assert scope["sources"] == event_scope["sources"]
     pins = data["public"]["sha256"]
     for key in ("characters", "events"):
-        assert (
-            scope[key + "_sha256"]
-            == site[key]["proposal_sha256"]
-            == pins["S73_PUBLIC_" + key.upper()]
-        )
-    assert (
-        scope["proposal_sha256"]
-        == places["proposal_sha256"]
-        == pins["S73_PUBLIC_PLACES"]
-    )
+        assert scope[key + "_sha256"] == site[key]["proposal_sha256"]
+        assert pins["S73_PUBLIC_" + key.upper()] != site[key]["proposal_sha256"]
+    assert scope["proposal_sha256"] == places["proposal_sha256"]
+    assert pins["S73_PUBLIC_PLACES"] != places["proposal_sha256"]
     for mode in ("synthetic", "private"):
         assert "S73_PUBLIC_PLACES" not in data[mode]["sha256"]
     geo = scope["geography"]
