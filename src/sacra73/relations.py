@@ -3,6 +3,7 @@
 
 import argparse
 import json
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -80,6 +81,23 @@ def native_ranges(conn: psycopg.Connection[atlas.Row]) -> list[atlas.Row]:
     """).fetchall()
 
 
+def checked(
+    ranges: Sequence[atlas.Row],
+    roles: Sequence[atlas.Row],
+    links: Sequence[atlas.Row],
+    public: dict[str, Any],
+) -> bytes:
+    """Serialize the projection only when counts and digest match the approved pins."""
+    counts = public.get("atlas_counts", {})
+    expected = tuple(counts.get(key) for key in ("ranges", "roles", "citations"))
+    if (len(ranges), len(roles), len(links)) != expected:
+        raise ValueError("incomplete navigation projection")
+    data = atlas.compact_json({"ranges": ranges, "roles": roles, "links": links})
+    if webc.digest(data) != public["sha256"]["S73_PUBLIC_RELATIONS"]:
+        raise ValueError("navigation projection checksum mismatch")
+    return data
+
+
 def project(conn: psycopg.Connection[atlas.Row]) -> bytes:
     """One row per approved range, role or citation. Keep each direction only once."""
     ranges = native_ranges(conn)
@@ -112,13 +130,8 @@ def project(conn: psycopg.Connection[atlas.Row]) -> bytes:
         LEFT JOIN spans t ON t.passage_id = l.target_passage
         ORDER BY l.link_id COLLATE "C"
     """).fetchall()
-    if (len(ranges), len(roles), len(links)) != (608, 206, 113):
-        raise ValueError("incomplete navigation projection")
-    data = atlas.compact_json({"ranges": ranges, "roles": roles, "links": links})
     profiles = json.loads((atlas.ROOT / "web/profiles.json").read_bytes())
-    if webc.digest(data) != profiles["public"]["sha256"]["S73_PUBLIC_RELATIONS"]:
-        raise ValueError("navigation projection checksum mismatch")
-    return data
+    return checked(ranges, roles, links, profiles["public"])
 
 
 def check_state(conn: psycopg.Connection[atlas.Row], *, loaded: bool) -> None:

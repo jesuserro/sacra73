@@ -1,0 +1,84 @@
+{
+  "schema": "s73.relaciones-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "3036294bbbfd37b2c516976cdb55ee9f2be694d9d66fd0641257003ccf5aedd9",
+  "prior": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "21ef883047a83218aa71afa848e3b11ca7a164e8486582d0bcc2260e2240b53b",
+    "places_sha256": "fbe060f5c15d55869c8a8d06d6c236b47aed8b223338d689f304adf36ac51dc2"
+  },
+  "merged": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "21ef883047a83218aa71afa848e3b11ca7a164e8486582d0bcc2260e2240b53b",
+    "places_sha256": "47f8e71b5f09287409acd287d6a315d532cfbe5afb3bc20c84431b7303d56956"
+  },
+  "people": [],
+  "events": [],
+  "places": [],
+  "passages": [
+    [
+      "betania-cerca-de-jerusalen",
+      3
+    ],
+    [
+      "betania-cerca-de-jerusalen",
+      4
+    ],
+    [
+      "betania-cerca-de-jerusalen",
+      5
+    ],
+    [
+      "betania-cerca-de-jerusalen",
+      6
+    ],
+    [
+      "betania-cerca-de-jerusalen",
+      7
+    ],
+    [
+      "jerusalen",
+      3
+    ],
+    [
+      "jerusalen",
+      4
+    ],
+    [
+      "jerusalen",
+      5
+    ],
+    [
+      "cana",
+      4
+    ],
+    [
+      "cafarnaum",
+      2
+    ]
+  ],
+  "counts": {
+    "entities": 0,
+    "passages": 10,
+    "added_ranges": 20,
+    "added_roles": 25,
+    "merged_people": 41,
+    "merged_events": 35,
+    "merged_places": 23,
+    "native_ranges": 628,
+    "roles": 231,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}

@@ -145,11 +145,8 @@ def test_v0144_betania_extends_the_atlas_without_schema_change() -> None:
         "web_version",
     }
     assert (graph["entities"], graph["ranges"], graph["roles"]) == (99, 608, 206)
-    public = json.loads((ROOT / "web/profiles.json").read_bytes())["public"]
-    assert public["pages"] == 259
-    assert graph["projection_sha256"] == public["sha256"]["S73_PUBLIC_RELATIONS"]
+    assert graph["projection_sha256"] == (
+        "cc2bcef0fba12c542d62319756e416d9b5dd754ecf496d58a37aa84b6b9aa21c"
+    )
     assert betania["entities"] == 14 and betania["status"] == "candidate"
     assert betania["proposal_sha256"] == BETANIA.proposal_sha256
-    for name in ("package.json", "package-lock.json"):
-        package = json.loads((ROOT / "web" / name).read_bytes())
-        assert package["version"] == "0.14.4"

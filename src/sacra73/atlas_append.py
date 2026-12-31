@@ -2,9 +2,10 @@
 """Append one pinned batch of Atlas identities after the approved layers.
 
 A batch accepts one exact proposal and one exact approval record. It adds new
-people, events and places with their native ranges and documented roles. It
-never updates or deletes earlier rows. An exact replay is a no-op; a partial,
-tampered or unexpected revision fails closed. The default run rolls back.
+people, events and places with their native ranges and documented roles, or
+new passages after the last one of an existing place. It never updates or
+deletes earlier rows. An exact replay is a no-op; a partial, tampered or
+unexpected revision fails closed. The default run rolls back.
 """
 
 from __future__ import annotations
@@ -46,13 +47,21 @@ class Batch:
     event_ids: tuple[str, ...]
     place_ids: tuple[str, ...]
     after: tuple[Batch, ...] = ()
+    # Exact (place, position) keys added to places of earlier revisions.
+    passages: tuple[tuple[str, int], ...] = ()
 
 
 def batches() -> tuple[Batch, ...]:
     """Every reviewed batch in append order."""
-    from sacra73 import betania, galilea, infancia, ministerio
+    from sacra73 import betania, galilea, infancia, ministerio, relaciones
 
-    return (infancia.BATCH, ministerio.BATCH, galilea.BATCH, betania.BATCH)
+    return (
+        infancia.BATCH,
+        ministerio.BATCH,
+        galilea.BATCH,
+        betania.BATCH,
+        relaciones.BATCH,
+    )
 
 
 def _text(value: object, field: str) -> str:
@@ -102,6 +111,9 @@ def check_proposal(batch: Batch, value: dict[str, Any]) -> None:
         raise ValueError(f"unexpected {batch.name} event identities")
     if tuple(row["id"] for row in value["places"]) != batch.place_ids:
         raise ValueError(f"unexpected {batch.name} place identities")
+    keys = tuple((row["place"], row["position"]) for row in value.get("passages", ()))
+    if keys != batch.passages:
+        raise ValueError(f"unexpected {batch.name} place passages")
 
 
 def read_approval(batch: Batch, path: Path) -> dict[str, str]:
@@ -132,12 +144,14 @@ def records(batch: Batch, proposal: dict[str, Any]) -> dict[str, list[Row]]:
 
     known_people = {*atlas.PERSON_IDS, *batch.person_ids}
     known_events = {*atlas.EVENT_IDS, *batch.event_ids}
+    known_places: set[str] = {*atlas.PLACE_IDS}
     first_person = len(atlas.PERSON_IDS) + 1
     first_event = len(atlas.EVENT_IDS) + 1
     first_place = len(atlas.PLACE_IDS) + 1
     for earlier in batch.after:
         known_people.update(earlier.person_ids)
         known_events.update(earlier.event_ids)
+        known_places.update(earlier.place_ids)
         first_person += len(earlier.person_ids)
         first_event += len(earlier.event_ids)
         first_place += len(earlier.place_ids)
@@ -266,6 +280,49 @@ def records(batch: Batch, proposal: dict[str, Any]) -> dict[str, list[Row]]:
     place_passages: list[Row] = []
     place_ranges: list[Row] = []
     place_roles: list[Row] = []
+
+    def add_place_passage(place_id: str, passage_position: int, row: Any) -> None:
+        event_id = row["event"]
+        if event_id is not None:
+            event_id = _text(event_id, "place event")
+            if event_id not in known_events:
+                raise ValueError(f"unknown place event: {event_id}")
+        place_passages.append(
+            (
+                place_id,
+                passage_position,
+                _text(row["role"], "place role"),
+                event_id,
+            )
+        )
+        references = row["references"]
+        if [ref["edition"] for ref in references] != list(atlas.EDITIONS):
+            raise ValueError("place ranges must keep Torres then WEBC order")
+        for edition_position, ref in enumerate(references, 1):
+            place_ranges.append(
+                (
+                    place_id,
+                    passage_position,
+                    edition_position,
+                    *_edition_key(str(ref["edition"])),
+                    _text(ref["first"], "first locator"),
+                    _text(ref["last"], "last locator"),
+                )
+            )
+        for role_position, person in enumerate(row["people"], 1):
+            person_id = _text(person["id"], "place person")
+            if person_id not in known_people:
+                raise ValueError(f"unknown place person: {person_id}")
+            place_roles.append(
+                (
+                    place_id,
+                    passage_position,
+                    role_position,
+                    person_id,
+                    _text(person["role"], "place person role"),
+                )
+            )
+
     for offset, place in enumerate(proposal["places"], first_place):
         place_id = _text(place["id"], "place id")
         status = _text(place["status"], "place status")
@@ -309,46 +366,12 @@ def records(batch: Batch, proposal: dict[str, Any]) -> dict[str, list[Row]]:
             )
         )
         for passage_position, row in enumerate(place["passages"], 1):
-            event_id = row["event"]
-            if event_id is not None:
-                event_id = _text(event_id, "place event")
-                if event_id not in known_events:
-                    raise ValueError(f"unknown place event: {event_id}")
-            place_passages.append(
-                (
-                    place_id,
-                    passage_position,
-                    _text(row["role"], "place role"),
-                    event_id,
-                )
-            )
-            references = row["references"]
-            if [ref["edition"] for ref in references] != list(atlas.EDITIONS):
-                raise ValueError("place ranges must keep Torres then WEBC order")
-            for edition_position, ref in enumerate(references, 1):
-                place_ranges.append(
-                    (
-                        place_id,
-                        passage_position,
-                        edition_position,
-                        *_edition_key(str(ref["edition"])),
-                        _text(ref["first"], "first locator"),
-                        _text(ref["last"], "last locator"),
-                    )
-                )
-            for role_position, person in enumerate(row["people"], 1):
-                person_id = _text(person["id"], "place person")
-                if person_id not in known_people:
-                    raise ValueError(f"unknown place person: {person_id}")
-                place_roles.append(
-                    (
-                        place_id,
-                        passage_position,
-                        role_position,
-                        person_id,
-                        _text(person["role"], "place person role"),
-                    )
-                )
+            add_place_passage(place_id, passage_position, row)
+    for row in proposal.get("passages", ()):
+        place_id = _text(row["place"], "place id")
+        if place_id not in known_places:
+            raise ValueError(f"unknown passage place: {place_id}")
+        add_place_passage(place_id, row["position"], row)
     return {
         "people": people,
         "aliases": aliases,
@@ -393,6 +416,18 @@ def stored_groups(conn: Connection, batch: Batch) -> dict[str, list[Row]]:
         (batch.source[0],),
     ).fetchall()
     ids = list(batch.person_ids)
+    later = _later_passages(conn, batch)
+
+    def place_rows(query: str) -> list[Row]:
+        extended = {place_id for place_id, _ in batch.passages}
+        rows = _by_ids(conn, query, [*batch.place_ids, *sorted(extended)])
+        return [
+            row
+            for row in rows
+            if (row[0] in batch.place_ids and row[:2] not in later)
+            or row[:2] in batch.passages
+        ]
+
     aliases = (
         conn.execute(
             """
@@ -484,24 +519,28 @@ def stored_groups(conn: Connection, batch: Batch) -> dict[str, list[Row]]:
             """,
             (batch.source[0],),
         ).fetchall(),
-        "place_passages": _by_ids(
-            conn,
+        "place_passages": place_rows(
             "SELECT * FROM atlas.place_passage WHERE place_id = ANY(%s) "
-            'ORDER BY place_id COLLATE "C", position',
-            list(batch.place_ids),
+            'ORDER BY place_id COLLATE "C", position'
         ),
-        "place_ranges": _by_ids(
-            conn,
+        "place_ranges": place_rows(
             "SELECT * FROM atlas.place_range WHERE place_id = ANY(%s) "
-            'ORDER BY place_id COLLATE "C", passage_position, edition_position',
-            list(batch.place_ids),
+            'ORDER BY place_id COLLATE "C", passage_position, edition_position'
         ),
-        "place_roles": _by_ids(
-            conn,
+        "place_roles": place_rows(
             "SELECT * FROM atlas.place_role WHERE place_id = ANY(%s) "
-            'ORDER BY place_id COLLATE "C", passage_position, position',
-            list(batch.place_ids),
+            'ORDER BY place_id COLLATE "C", passage_position, position'
         ),
+    }
+
+
+def _later_passages(conn: Connection, batch: Batch) -> set[Row]:
+    """Passages a later batch added, only while that whole batch is exact."""
+    return {
+        key
+        for later in batches()
+        if later.passages and batch in later.after and stored_exact(conn, later)
+        for key in later.passages
     }
 
 
@@ -572,6 +611,14 @@ def strip_tables(actual: tuple[list[Row], ...], batch: Batch) -> tuple[list[Row]
         elif table in {"location", "event_time"}:
             kept.append(
                 [row for row in rows if row[0] not in ids or row[1] != batch.source[0]]
+            )
+        elif table in {"place_passage", "place_range", "place_role"}:
+            kept.append(
+                [
+                    row
+                    for row in rows
+                    if row[0] not in ids and row[:2] not in batch.passages
+                ]
             )
         else:
             kept.append([row for row in rows if row[0] not in ids])

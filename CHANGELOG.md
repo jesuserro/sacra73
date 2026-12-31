@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.5
+
+- [Relaciones entre fichas existentes](releases/v0.14.5.md): diez pasajes nuevos en las fichas de Betania, Jerusalén, Caná y Cafarnaúm, enlazados con acontecimientos y personas que ya estaban en el Atlas. Las 99 identidades no cambian. Los totales del Atlas se fijan en un solo lugar. Nueva comprobación de despliegues por lotes. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.4
 
 - [Betania, Jericó y el camino hacia Jerusalén](releases/v0.14.4.md): catorce fichas nuevas (seis personas, cinco acontecimientos y tres lugares) con pasajes de los Evangelios y Hechos. Las 85 identidades anteriores se conservan. La ficha de un lugar solo cita las coordenadas de Pleiades si usa un punto suyo. Candidato pendiente de revisión y de decisión de derechos.

@@ -93,7 +93,7 @@ canonical reference digest is shared with the private profile.
 
 | Profile | `S73_MODE` | Inputs | Output |
 | --- | --- | --- | --- |
-| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, five connection arrays, the merged private character, event and place proposals (original rows unchanged) and the tracked Torres native index JSON | 259 HTML pages, including `/privacidad/`, `/deep/torres/`, the `/read/` compatibility page, 99 Atlas fichas and `/atlas/grafo/` |
+| Public site | `public` | Exact published WEBC JSON, manifest and reference JSON, the Torres Amat public corpus and manifest, the structural observatory v1 CSV, five connection arrays, the merged private character, event and place proposals (original rows unchanged) and the tracked Torres native index JSON | HTML pages (total pinned in `profiles.json`), including `/privacidad/`, `/deep/torres/`, the `/read/` compatibility page, one ficha per Atlas identity and `/atlas/grafo/` |
 | Public synthetic sample | `synthetic` | Invented fixtures written by `scripts/synthetic_fixtures.py` | 160 pages, every page marked |
 | Private study build | `private` (default) | Operator-held pinned inputs (below) | 178 pages, or 190 with the optional extension |
 
@@ -372,6 +372,32 @@ node test/cantar-extension-browser.mjs    # with the extension
 npm exec --offline -- astro build --root test/recursive-fixture --outDir "$S73_PRIVATE_OUT/fixture-site"
 S73_FIXTURE_SITE="$S73_PRIVATE_OUT/fixture-site" node test/deep-browser.mjs
 ```
+
+## Atlas totals
+
+The active Atlas totals live only in `public.atlas_counts` of `profiles.json`,
+beside the input digests. The relations projection, the build and
+`test/verify_public.py` recount the data and refuse any difference. The page
+text shows the recounted totals. Run `node --experimental-strip-types
+test/atlas-counts.mjs` for the refusal cases.
+
+## Deployment check
+
+`scripts/verify_deployment.py` compares every HTML page, stylesheet and
+`version.json` of a deployment with the local build by SHA-256, and checks the
+`/read/` redirect. It only reads. A protected deployment needs `--scope`, which
+uses the native `vercel curl` with the operator's own session; run it from the
+linked project directory. Requests travel in batches with four simultaneous
+transfers (at most eight).
+
+```sh
+python3 scripts/verify_deployment.py "$SITE" "https://DEPLOYMENT.vercel.app" \
+  --commit "$MERGED_SHA" --scope "$VERCEL_SCOPE" --output "$PRIVATE/staged.json"
+python3 scripts/verify_deployment.py "$SITE" https://sacra73.com \
+  --commit "$MERGED_SHA" --output "$PRIVATE/production.json"
+```
+
+`--sample N` times a repeatable subset and records `SAMPLE`, never `PASS`.
 
 ## Limits
 
