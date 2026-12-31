@@ -30,11 +30,22 @@ const selection: Record<string, Selection> = {
   ] },
   jerusalen: { kind: 'Ciudad', record: '687928/darmc-location-18044', rows: [
     ['ACT.2.5-6', 'pentecostes'], ['MAT.2.1', null],
+    ['MAT.21.10-11', 'entrada-en-jerusalen', 'jesus-christ'],
+    ['MRK.11.11', 'entrada-en-jerusalen', 'jesus-christ'],
+    ['JHN.12.12-13', 'entrada-en-jerusalen', 'jesus-christ'],
   ] },
   cafarnaum: { kind: 'Ciudad', record: '678231/darmc-location-13090', rows: [
     ['MRK.1.21-22', null, 'jesus-christ'],
+    ['JHN.4.46-47', 'hijo-de-un-funcionario-real'],
   ] },
-  'betania-cerca-de-jerusalen': { kind: 'Aldea', rows: [['JHN.11.1', null], ['JHN.11.18', null]] },
+  'betania-cerca-de-jerusalen': { kind: 'Aldea', rows: [
+    ['JHN.11.1', null], ['JHN.11.18', null],
+    ['JHN.11.1-3', 'resurreccion-de-lazaro', 'lazarus-bethany', 'martha', 'mary-bethany'],
+    ['JHN.11.18-20', 'resurreccion-de-lazaro', 'martha', 'mary-bethany'],
+    ['JHN.12.1-3', 'uncion-en-betania', 'jesus-christ', 'lazarus-bethany', 'martha', 'mary-bethany'],
+    ['LUK.19.29', 'entrada-en-jerusalen', 'jesus-christ'],
+    ['MRK.11.11', 'entrada-en-jerusalen', 'jesus-christ'],
+  ] },
   'betania-al-otro-lado-del-jordan': { kind: 'Lugar de bautismo', disputed: true, rows: [
     ['JHN.1.28', null, 'john-baptist'],
   ] },
@@ -57,6 +68,7 @@ const selection: Record<string, Selection> = {
   cana: { kind: 'Aldea', rows: [
     ['JHN.2.1-2', 'bodas-de-cana', 'mary-mother', 'jesus-christ'],
     ['JHN.4.46', null, 'jesus-christ'], ['JHN.21.2', null, 'nathanael'],
+    ['JHN.4.46-50', 'hijo-de-un-funcionario-real', 'jesus-christ'],
   ] },
   betsaida: { kind: 'Ciudad', rows: [
     ['JHN.1.44', 'primeros-discipulos-segun-juan', 'philip', 'andrew', 'peter'], ['JHN.12.21', null, 'philip'],

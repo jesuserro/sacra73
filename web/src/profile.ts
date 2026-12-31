@@ -8,6 +8,7 @@ export type Profile = {
   label: string;
   sha256: Record<string, string>;
   pages: number;
+  atlas_counts?: Record<string, number>;
   witness_counts: Record<string, [number, number, number]>;
   canonical: { nodes: number; depth: number };
   native: { sections: number; links: number; markers: number; headings: number; heading_sha256: [string, string] };

@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The active Atlas totals have one approved home: `atlas_counts` in profiles.json."""
+
+import json
+import tomllib
+from typing import Any
+
+import pytest
+
+from sacra73 import atlas_append, relations, webc
+
+ROOT = relations.atlas.ROOT
+PUBLIC = json.loads((ROOT / "web/profiles.json").read_bytes())["public"]
+COUNTS = PUBLIC["atlas_counts"]
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+
+
+def test_active_release_and_scope_agree_with_the_approved_counts() -> None:
+    for name in ("package.json", "package-lock.json"):
+        package = json.loads((ROOT / "web" / name).read_bytes())
+        assert package["version"] == VERSION
+    release = json.loads((ROOT / f"releases/v{VERSION}.json").read_bytes())
+    assert release["software_version"] == VERSION
+    site = release["study_web"]["public_site"]
+    graph = site["atlas_graph"]
+    identities = COUNTS["people"] + COUNTS["events"] + COUNTS["places"]
+    assert graph["entities"] == identities
+    assert {key: graph[key] for key in ("ranges", "roles", "citations")} == {
+        key: COUNTS[key] for key in ("ranges", "roles", "citations")
+    }
+    assert graph["projection_sha256"] == PUBLIC["sha256"]["S73_PUBLIC_RELATIONS"]
+    # 160 pages exist without fichas.
+    assert site["html_pages"] == PUBLIC["pages"] == 160 + identities
+    scope = json.loads((ROOT / atlas_append.batches()[-1].scope_path).read_bytes())
+    recorded = scope["counts"]
+    assert {
+        "people": recorded["merged_people"],
+        "events": recorded["merged_events"],
+        "places": recorded["merged_places"],
+        "ranges": recorded["native_ranges"],
+        "roles": recorded["roles"],
+        "citations": recorded["citations"],
+    }.items() <= COUNTS.items()
+
+
+def test_v0145_relaciones_adds_passages_without_identities() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.4.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.5.json").read_bytes())
+    assert (ROOT / "releases/v0.14.5.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    relaciones = site.pop("atlas_relaciones")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    assert {key for key in graph if graph[key] != prior_graph[key]} == {
+        "ranges",
+        "roles",
+        "projection_sha256",
+        "web_version",
+    }
+    assert (graph["entities"], graph["ranges"], graph["roles"]) == (99, 628, 231)
+    batch = atlas_append.batches()[4]
+    assert (relaciones["entities"], relaciones["passages"]) == (0, len(batch.passages))
+    assert relaciones["proposal_sha256"] == batch.proposal_sha256
+
+
+RANGES: list[Any] = [
+    ("place", "invented", 1, "webc", "TST.1.1", "TST.1.1", ["TST.1.1"])
+]
+ROLES: list[Any] = [("place", "invented", 1, "nobody", "[INVENTED]")]
+
+
+def pins(**counts: int) -> dict[str, Any]:
+    data = relations.atlas.compact_json({"ranges": RANGES, "roles": ROLES, "links": []})
+    return {
+        "atlas_counts": {"ranges": 1, "roles": 1, "citations": 0} | counts,
+        "sha256": {"S73_PUBLIC_RELATIONS": webc.digest(data)},
+    }
+
+
+def test_projection_accepts_only_the_pinned_rows() -> None:
+    assert json.loads(relations.checked(RANGES, ROLES, [], pins()))["links"] == []
+    for ranges, roles, public in (
+        (RANGES, ROLES, pins(ranges=2)),
+        (RANGES, ROLES, pins(roles=0)),
+        (RANGES, ROLES, pins(citations=1)),
+        (RANGES * 2, ROLES, pins()),
+        (RANGES, [], pins()),
+        (RANGES, ROLES, {"sha256": pins()["sha256"]}),
+        (RANGES, ROLES, pins() | {"atlas_counts": {"ranges": 1, "roles": 1}}),
+    ):
+        with pytest.raises(ValueError, match="incomplete"):
+            relations.checked(ranges, roles, [], public)
+    # Same totals, other content: a duplicate or a changed row fails on the digest.
+    doubled = pins(ranges=2)
+    changed = [("place", "other", *RANGES[0][2:])]
+    for ranges, public in ((RANGES * 2, doubled), (changed, pins())):
+        with pytest.raises(ValueError, match="checksum mismatch"):
+            relations.checked(ranges, ROLES, [], public)

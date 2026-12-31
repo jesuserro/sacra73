@@ -7,10 +7,24 @@ from typing import Any
 
 import pytest
 
-from sacra73 import atlas_append, atlas_load, betania, galilea, infancia, ministerio
+from sacra73 import (
+    atlas_append,
+    atlas_load,
+    betania,
+    galilea,
+    infancia,
+    ministerio,
+    relaciones,
+)
 
 ROOT = atlas_load.ROOT
-BATCHES = (infancia.BATCH, ministerio.BATCH, galilea.BATCH, betania.BATCH)
+BATCHES = (
+    infancia.BATCH,
+    ministerio.BATCH,
+    galilea.BATCH,
+    betania.BATCH,
+    relaciones.BATCH,
+)
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
 
@@ -24,6 +38,7 @@ def test_scope_is_a_pending_candidate(batch: atlas_append.Batch) -> None:
     assert scope["people"] == list(batch.person_ids)
     assert scope["events"] == list(batch.event_ids)
     assert scope["places"] == list(batch.place_ids)
+    assert scope.get("passages", []) == [list(key) for key in batch.passages]
     assert scope["counts"]["entities"] == sum(
         len(ids) for ids in (batch.person_ids, batch.event_ids, batch.place_ids)
     )
@@ -57,8 +72,12 @@ def test_batches_form_one_chain_up_to_the_public_inputs() -> None:
             (atlas_load.PLACE_IDS, [batch.place_ids for batch in BATCHES]),
         )
     )
-    assert (len(people), len(events), len(places)) == (41, 35, 23)
-    assert len({*people, *events, *places}) == 99
+    counts = PROFILES["public"]["atlas_counts"]
+    assert (len(people), len(events), len(places)) == tuple(
+        counts[key] for key in ("people", "events", "places")
+    )
+    identities = {*people, *events, *places}
+    assert len(identities) == len(people) + len(events) + len(places)
 
 
 @pytest.mark.parametrize("batch", BATCHES, ids=lambda batch: batch.name)
@@ -156,4 +175,112 @@ def test_strip_keeps_rows_the_batch_did_not_add() -> None:
     kept = atlas_append.strip_tables(actual, batch)
     assert dict(zip(tables, kept, strict=True)) == {
         table: [other[table]] if table in other else [] for table in tables
+    }
+
+
+def overlay(place: str = "cana", **changes: Any) -> dict[str, Any]:
+    row = {
+        "place": place,
+        "position": 4,
+        "role": "[INVENTED]",
+        "references": [
+            {"edition": edition, "first": "TST.1.1", "last": "TST.1.2"}
+            for edition in atlas_load.EDITIONS
+        ],
+        "people": [{"id": "peter", "role": "[INVENTED]"}],
+        "event": "bodas-de-cana",
+    }
+    return {"characters": [], "events": [], "places": [], "passages": [row | changes]}
+
+
+def test_overlay_adds_only_passages_of_existing_places() -> None:
+    batch = relaciones.BATCH
+    rows = atlas_append.records(batch, overlay())
+    assert {name for name, group in rows.items() if group} == {
+        "place_passages",
+        "place_ranges",
+        "place_roles",
+    }
+    assert rows["place_passages"] == [("cana", 4, "[INVENTED]", "bodas-de-cana")]
+    assert [row[:3] for row in rows["place_ranges"]] == [("cana", 4, 1), ("cana", 4, 2)]
+    for value, message in (
+        (overlay("roma"), "unknown passage place"),
+        (overlay(event="invented"), "unknown place event"),
+        (overlay(people=[{"id": "x", "role": "y"}]), "unknown place person"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            atlas_append.records(batch, value)
+    # An earlier batch cannot reach a place that did not exist yet.
+    with pytest.raises(ValueError, match="unknown passage place"):
+        atlas_append.records(infancia.BATCH, overlay())
+
+
+def proposal_of(batch: atlas_append.Batch) -> dict[str, Any]:
+    return {
+        "schema": batch.schema,
+        "coverage": "partial",
+        "sources": atlas_load.SOURCE_PINS,
+        "prior": batch.prior,
+        "characters": [],
+        "events": [],
+        "places": [],
+        "passages": [{"place": p, "position": n} for p, n in batch.passages],
+    }
+
+
+def test_overlay_requires_its_exact_keys() -> None:
+    batch = relaciones.BATCH
+    value = proposal_of(batch)
+    atlas_append.check_proposal(batch, value)
+    keys = value["passages"]
+    shifted = [*keys[:-1], {"place": "cafarnaum", "position": 3}]
+    extra = [*keys, {"place": "nazaret", "position": 3}]
+    for changed in (keys[1:], shifted, extra, []):
+        with pytest.raises(ValueError, match="place passages"):
+            atlas_append.check_proposal(batch, value | {"passages": changed})
+
+
+class StoredPlaces:
+    """Answer the place queries of `stored_groups` from invented rows."""
+
+    def __init__(self, tables: dict[str, list[atlas_load.Row]]) -> None:
+        self.tables = tables
+        self.found: list[atlas_load.Row] = []
+
+    def execute(self, query: str, params: tuple[Any, ...]) -> "StoredPlaces":
+        table = query.split("FROM ")[1].split()[0]
+        ids = params[0] if "ANY" in query else ()
+        self.found = [row for row in self.tables.get(table, []) if row[0] in ids]
+        return self
+
+    def fetchall(self) -> list[atlas_load.Row]:
+        return self.found
+
+
+@pytest.mark.parametrize("exact", [True, False])
+def test_earlier_batch_ignores_an_overlay_only_while_it_is_exact(
+    monkeypatch: pytest.MonkeyPatch, exact: bool
+) -> None:
+    own, added, extra = ("cana", 3, "x"), ("cana", 4, "x"), ("cana", 5, "x")
+    conn: Any = StoredPlaces({"atlas.place_passage": [own, added, extra]})
+
+    def stored(_conn: object, _batch: atlas_append.Batch) -> bool:
+        return exact
+
+    monkeypatch.setattr(atlas_append, "stored_exact", stored)
+    rows = atlas_append.stored_groups(conn, ministerio.BATCH)["place_passages"]
+    # A row outside the pinned keys always stays in the comparison.
+    assert rows == ([own, extra] if exact else [own, added, extra])
+    overlay_rows = atlas_append.stored_groups(conn, relaciones.BATCH)
+    assert overlay_rows["place_passages"] == [added]
+
+
+def test_strip_removes_only_the_overlay_keys() -> None:
+    tables = [table for table, _ in atlas_load.TABLES]
+    place = {"place_passage", "place_range", "place_role"}
+    rows: list[atlas_load.Row] = [("jerusalen", 2), ("jerusalen", 3), ("jerusalen", 9)]
+    actual = tuple(list(rows) if table in place else [] for table in tables)
+    kept = atlas_append.strip_tables(actual, relaciones.BATCH)
+    assert dict(zip(tables, kept, strict=True)) == {
+        table: [rows[0], rows[2]] if table in place else [] for table in tables
     }

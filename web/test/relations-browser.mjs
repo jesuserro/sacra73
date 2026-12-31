@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const imported = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
 const chromium = imported.chromium ?? imported.default?.chromium;
+const approved = JSON.parse(readFileSync(new URL('../profiles.json', import.meta.url), 'utf8')).public.atlas_counts;
+// Six events carry attributed dates; the rest stay undated.
+const undated = approved.events - 6;
 const base = process.env.S73_TEST_URL;
 const browser = await chromium.launch();
 const citation = '/atlas/conexiones/#s73.xref.act.fcf29ec3c82986df';
@@ -47,7 +51,7 @@ try {
       }
     }
     async function follow(scope, href, prefix) {
-      const link = scope.locator('a[href="' + href + '"]').first();
+      const link = scope.locator('a[href="' + href + '"]:visible').first();
       if (prefix) assert.ok((await link.innerText()).startsWith(prefix));
       await link.click();
       if (href.includes('#')) await checkHash(href);
@@ -128,9 +132,9 @@ try {
     }
 
     await visit('/atlas/acontecimientos/');
-    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), 35);
-    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), 29);
-    assert.ok(await page.getByText('29 acontecimientos con fecha indeterminada').count());
+    assert.equal(await page.locator('.atlas-timeline .atlas-card').count(), approved.events);
+    assert.equal(await page.getByText('Sin fecha determinada', { exact: true }).count(), undated);
+    assert.ok(await page.getByText(undated + ' acontecimientos con fecha indeterminada').count());
     // Two independent scales, each row linked to its attributed ficha section.
     assert.deepEqual(await page.locator('.atlas-chrono-scale').allInnerTexts().then(t => t.map(v => v.split(/\n|\t/).filter(Boolean))),
       [['1300 a.C.', '1201 a.C.'], ['7 a.C.', '34 d.C.']]);
@@ -200,7 +204,7 @@ try {
       await follow(page.locator('#' + id), href);
       const unknown = { acontecimientos: 'Sin fecha determinada', lugares: 'Localización sin determinar' }[landing];
       if (unknown) assert.ok(await page.getByText(unknown).count(), id);
-      if (process.env.S73_SCREENSHOTS && ['mary-bethany', 'resurreccion-de-lazaro', 'betfage'].includes(id)) {
+      if (process.env.S73_SCREENSHOTS && ['mary-bethany', 'cana', 'entrada-en-jerusalen'].includes(id)) {
         await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
       }
     }
@@ -219,7 +223,51 @@ try {
       assert.equal(await credit.count(), count, path);
     }
 
+    // Older places gained passages: evidence, people and the linked event in both directions.
+    for (const [id, added, first] of [['betania-cerca-de-jerusalen', 5, 3], ['jerusalen', 3, 3], ['cana', 1, 4], ['cafarnaum', 1, 2]]) {
+      await visit(place(id));
+      assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|"]').count(), 2 * (first + added - 1), id);
+      for (let n = first; n < first + added; n++) {
+        assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|' + n + '|"]').count(), 2, id + n);
+        assert.equal(await page.locator('#grafo [data-graph-role^="place-event|' + id + '|' + n + '|"]').count(), 1, id + n);
+      }
+      await overflow(place(id));
+      if (process.env.S73_SCREENSHOTS) {
+        await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
+      }
+    }
+    // A ficha lists the relations that other fichas document in a disclosure.
+    async function reverse(href) {
+      await page.locator('[data-related] > summary').click();
+      await follow(page.locator('[data-related]'), href);
+    }
+    for (const [from, to] of [
+      ['betania-cerca-de-jerusalen', 'resurreccion-de-lazaro'], ['betania-cerca-de-jerusalen', 'uncion-en-betania'],
+      ['betania-cerca-de-jerusalen', 'entrada-en-jerusalen'], ['jerusalen', 'entrada-en-jerusalen'],
+      ['cana', 'hijo-de-un-funcionario-real'], ['cafarnaum', 'hijo-de-un-funcionario-real']]) {
+      await visit(place(from));
+      await follow(page.locator('[data-atlas-ficha]'), event(to));
+      await reverse(place(from));
+    }
+    for (const id of ['lazarus-bethany', 'martha', 'mary-bethany']) {
+      await visit(person(id));
+      await reverse(place('betania-cerca-de-jerusalen'));
+      await follow(page.locator('[data-atlas-ficha]'), person(id));
+    }
+
     for (const edition of ['torres', 'webc']) {
+      for (const [locator, id] of [['JHN.11.3', 'betania-cerca-de-jerusalen'], ['JHN.11.20', 'betania-cerca-de-jerusalen'],
+        ['JHN.12.2', 'betania-cerca-de-jerusalen'], ['LUK.19.29', 'betania-cerca-de-jerusalen'], ['MRK.11.11', 'betania-cerca-de-jerusalen'],
+        ['MRK.11.11', 'jerusalen'], ['MAT.21.10', 'jerusalen'], ['JHN.12.13', 'jerusalen'], ['JHN.4.50', 'cana'], ['JHN.4.47', 'cafarnaum']]) {
+        await verse(edition, locator, place(id));
+        await follow(page.locator('[data-atlas-ficha]'), reader(edition, { 'JHN.11.3': 'JHN.11.1', 'JHN.11.20': 'JHN.11.18', 'JHN.12.2': 'JHN.12.1',
+          'JHN.12.13': 'JHN.12.12', 'JHN.4.50': 'JHN.4.46', 'JHN.4.47': 'JHN.4.46' }[locator] ?? locator));
+      }
+      // Verses that do not support the place stay without its link.
+      for (const [locator, id] of [['LUK.9.10', 'betsaida'], ['JHN.4.50', 'cafarnaum'], ['JHN.11.38', 'betania-cerca-de-jerusalen'], ['MRK.11.11', 'templo-de-jerusalen']]) {
+        await visit(reader(edition, locator));
+        assert.equal(await page.locator('[data-passage="' + locator + '"] a[href="' + place(id) + '"]').count(), 0, locator);
+      }
       await verse(edition, 'JHN.11.16', event('resurreccion-de-lazaro'));
       await follow(page.locator('[data-atlas-ficha]'), person('lazarus-bethany'));
       await follow(page.locator('[data-atlas-ficha]'), reader(edition, 'JHN.12.9'));

@@ -137,6 +137,17 @@ early-ministry and Galilee batches: six people, five events and three unlocated
 places. It uses the same loader and checks. See the
 [release note](../releases/v0.14.4.md).
 
+## Added passages of existing places
+
+`sacra73.relaciones` appends ten passages, with their ranges and roles, to four
+places of earlier revisions. It adds no identity. The batch pins the exact
+`(place, position)` keys after the last approved passage of each place.
+
+Earlier batches and the original layers ignore those keys only while the whole
+overlay is exact: its revision, its approval and the digest of its stored rows.
+With a missing, changed or additional row nothing is set aside, so the earlier
+checks fail. See the [release note](../releases/v0.14.5.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

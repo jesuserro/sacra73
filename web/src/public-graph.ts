@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { atlasFicha, type AtlasKind } from './atlas-href';
-import { pinnedJson } from './profile';
+import { requireCounts } from './atlas-counts';
+import { pinnedJson, profile } from './profile';
 import { characters, readerLinks } from './public-characters';
 import { connections, connectionTotals } from './public-connections';
 import { groups } from './public-events';
@@ -52,7 +53,7 @@ export const graphGroups: { kind: GraphKind; title: string; entities: GraphEntit
 ];
 export const graphEntities = graphGroups.flatMap(group => group.entities);
 const byId = new Map(graphEntities.map(row => [row.id, row]));
-if (byId.size !== 99 || graphEntities.length !== 99) throw new Error('Unexpected Atlas identity count.');
+if (byId.size !== graphEntities.length) throw new Error('Duplicate Atlas identity.');
 
 const rangesBy = new Map<string, Range[]>();
 for (const row of projection.ranges) {
@@ -61,12 +62,13 @@ for (const row of projection.ranges) {
   list.push(row);
   rangesBy.set(key, list);
 }
-if (projection.ranges.length !== 608 || projection.roles.length !== 206 || projection.links.length !== 113) {
-  throw new Error('Unexpected graph source counts.');
-}
+requireCounts(profile.atlas_counts, {
+  people: characters.length, events: events.length, places: places.length,
+  ranges: projection.ranges.length, roles: projection.roles.length, citations: projection.links.length,
+});
 
 const citationsById = new Map(citations.map(row => [row.id, row]));
-if (citationsById.size !== 113) throw new Error('Duplicate citation identity.');
+if (citationsById.size !== projection.links.length || citations.length !== projection.links.length) throw new Error('Duplicate citation identity.');
 
 function passagesOf(kind: GraphKind, id: string): { position: number; references: GraphRef[]; locators: string[] }[] {
   const source = kind === 'person' ? characters.find(row => row.id === id)
@@ -162,7 +164,7 @@ export function graphViews() {
 
 const coveredRanges = new Set(graphViews().flatMap(view => view.passages.flatMap(row => row.ranges.map(item => JSON.stringify(item.slice(0, 6))))));
 const coveredRoles = new Set(graphViews().flatMap(view => view.neighbors.map(row => JSON.stringify([row.roleKind, row.origin, row.position, row.target, row.role]))));
-if (coveredRanges.size !== 608 || coveredRoles.size !== 206) throw new Error('Graph coverage differs from the approved projection.');
+requireCounts(profile.atlas_counts, { ranges: coveredRanges.size, roles: coveredRoles.size });
 for (const view of graphViews()) {
   if (view.neighbors.some(row => row.kind === 'person' && view.entity.kind === 'person')) {
     throw new Error('Unsupported person-person edge.');

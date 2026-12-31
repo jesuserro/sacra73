@@ -79,6 +79,7 @@ its artifacts are separate gates.
 | v0.14.2 | [Early ministry Atlas](../releases/v0.14.2.md). Fourteen partial identities from the start of the public ministry. Pending Director review. |
 | v0.14.3 | [Galilee ministry Atlas](../releases/v0.14.3.md). Fourteen partial identities from the ministry in Galilee. Pending Director review. |
 | v0.14.4 | [Bethany and Jericho Atlas](../releases/v0.14.4.md). Fourteen partial identities on the way to Jerusalem. Pending Director review. |
+| v0.14.5 | [Existing relations](../releases/v0.14.5.md). Ten added passages in four existing places, one home for the Atlas totals and a batched deployment check. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const imported = await import(pathToFileURL(process.env.S73_PLAYWRIGHT).href);
 const chromium = imported.chromium ?? imported.default?.chromium;
+const approved = JSON.parse(readFileSync(new URL('../profiles.json', import.meta.url), 'utf8')).public.atlas_counts;
+const identities = approved.people + approved.events + approved.places;
 const base = process.env.S73_TEST_URL;
 const browser = await chromium.launch({ args: ['--disable-background-networking'] });
 const person = id => '/atlas/personajes/' + id + '/';
@@ -38,7 +41,7 @@ try {
     await page.waitForURL(base + '/atlas/grafo/');
     await page.locator('[data-atlas-graph="jesus-christ"]').waitFor();
     await overflow('/atlas/grafo/');
-    assert.equal(await page.locator('.atlas-graph-index a[href$="#grafo"]').count(), 99);
+    assert.equal(await page.locator('.atlas-graph-index a[href$="#grafo"]').count(), identities);
     assert.ok(await page.getByText('Selección visual compacta').count() || await page.getByText('Se dibujan los').count());
 
     await page.locator('.atlas-graph-index a[href="' + person('abraham') + '#grafo"]').click();
@@ -79,7 +82,8 @@ try {
       ...['creacion', 'diluvio', 'sacrificio-de-isaac', 'pascua-de-egipto', 'cruce-del-mar', 'serpiente-de-bronce', 'jonas-y-el-pez', 'anunciacion', 'nacimiento', 'bautismo', 'transfiguracion', 'crucifixion', 'resurreccion', 'pentecostes', 'visitacion', 'visita-de-los-magos', 'presentacion-en-el-templo', 'huida-a-egipto', 'hallazgo-en-el-templo', 'tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo', 'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar', 'resurreccion-de-lazaro', 'uncion-en-betania', 'encuentro-con-zaqueo', 'curacion-de-bartimeo', 'entrada-en-jerusalen'].map(event),
       ...['belen', 'nazaret', 'jerusalen', 'cafarnaum', 'betania-cerca-de-jerusalen', 'betania-al-otro-lado-del-jordan', 'rio-jordan', 'mar-de-galilea', 'judea', 'samaria', 'cedron', 'hermon', 'egipto', 'templo-de-jerusalen', 'cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain', 'jerico', 'efrain', 'betfage'].map(place),
     ];
-    assert.equal(ids.length, 99);
+    assert.equal(new Set(ids).size, identities);
+    assert.equal(ids.length, identities);
     for (const path of ids) {
       await visit(path + '#grafo');
       assert.equal(await page.locator('#grafo[data-atlas-graph]').count(), 1);
@@ -93,7 +97,7 @@ try {
     }
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
-    console.log(width, 'graph landing, 99 fichas, citation access and no external requests passed');
+    console.log(width, `graph landing, ${identities} fichas, citation access and no external requests passed`);
     await page.close();
   }
 } finally {

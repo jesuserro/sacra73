@@ -96,12 +96,26 @@
       "S73_PUBLIC_CONNECTIONS_ACT": "eac393d66589a1850f81c20929224bb0c2d565cb3af79145d9bfcbac81240c17",
       "S73_PUBLIC_CHARACTERS": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
       "S73_PUBLIC_EVENTS": "21ef883047a83218aa71afa848e3b11ca7a164e8486582d0bcc2260e2240b53b",
-      "S73_PUBLIC_PLACES": "fbe060f5c15d55869c8a8d06d6c236b47aed8b223338d689f304adf36ac51dc2",
-      "S73_PUBLIC_RELATIONS": "cc2bcef0fba12c542d62319756e416d9b5dd754ecf496d58a37aa84b6b9aa21c",
+      "S73_PUBLIC_PLACES": "47f8e71b5f09287409acd287d6a315d532cfbe5afb3bc20c84431b7303d56956",
+      "S73_PUBLIC_RELATIONS": "68b6e243ac0a38421f2af6cb6e8a01b380d344f6bbd94ade18e22e0b23bf359c",
       "S73_PUBLIC_GEOGRAPHY": "8601ccddda48c44f253d209e73a87bd580348114c125a959cd19ebfe3a1f8a06",
       "S73_PUBLIC_CHRONOLOGY": "9edf5e8e27b37b87eeb24f9fe8ba46cc179a18bcaf96163536640f0cf008791b"
     },
     "pages": 259,
+    "atlas_counts": {
+      "people": 41,
+      "events": 35,
+      "places": 23,
+      "ranges": 628,
+      "roles": 231,
+      "citations": 113,
+      "character_passages": 176,
+      "character_links": 596,
+      "event_passages": 87,
+      "event_links": 342,
+      "event_people": 151,
+      "places_without_geometry": 17
+    },
     "witness_counts": {
       "torres": [
         1334,
