@@ -89,6 +89,32 @@ def test_v0146_sicar_adds_passages_without_identities() -> None:
     assert sicar["proposal_sha256"] == batch.proposal_sha256
 
 
+def test_v0147_encuentros_adds_events_and_linked_passages() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.6.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.7.json").read_bytes())
+    assert (ROOT / "releases/v0.14.7.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    encuentros = site.pop("atlas_encuentros")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    assert (site.pop("html_pages"), prior_site.pop("html_pages")) == (264, 259)
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    assert {key for key in graph if graph[key] != prior_graph[key]} == {
+        "entities",
+        "ranges",
+        "roles",
+        "projection_sha256",
+        "web_version",
+    }
+    assert (graph["entities"], graph["ranges"], graph["roles"]) == (104, 698, 284)
+    batch = atlas_append.batches()[6]
+    assert (encuentros["entities"], encuentros["passages"]) == (5, len(batch.passages))
+    assert encuentros["events"] == len(batch.event_ids)
+    assert encuentros["proposal_sha256"] == batch.proposal_sha256
+
+
 RANGES: list[Any] = [
     ("place", "invented", 1, "webc", "TST.1.1", "TST.1.1", ["TST.1.1"])
 ]

@@ -152,6 +152,11 @@ checks fail. See the [release note](../releases/v0.14.5.md).
 after the exact `sacra73.relaciones` revision. Both overlays extend Cafarnaúm
 with separate positions. See the [release note](../releases/v0.14.6.md).
 
+`sacra73.encuentros` appends five undated events and, in the same batch, four
+passages of existing places that link to them. Each link uses a new passage
+position; earlier place rows stay as they were. See the
+[release note](../releases/v0.14.7.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

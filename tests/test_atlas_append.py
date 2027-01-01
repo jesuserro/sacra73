@@ -11,6 +11,7 @@ from sacra73 import (
     atlas_append,
     atlas_load,
     betania,
+    encuentros,
     galilea,
     infancia,
     ministerio,
@@ -26,6 +27,7 @@ BATCHES = (
     betania.BATCH,
     relaciones.BATCH,
     sicar.BATCH,
+    encuentros.BATCH,
 )
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
@@ -215,6 +217,28 @@ def test_overlay_adds_only_passages_of_existing_places() -> None:
     # An earlier batch cannot reach a place that did not exist yet.
     with pytest.raises(ValueError, match="unknown passage place"):
         atlas_append.records(infancia.BATCH, overlay())
+
+
+def test_one_batch_links_its_own_event_to_an_existing_place() -> None:
+    batch = encuentros.BATCH
+    linked = overlay("sicar", position=5, event=batch.event_ids[0])
+    value = invented("peter") | {"passages": linked["passages"]}
+    value["events"][0]["id"] = batch.event_ids[0]
+    rows = atlas_append.records(batch, value)
+    assert rows["events"][0][-1] == 36
+    assert rows["place_passages"] == [("sicar", 5, "[INVENTED]", batch.event_ids[0])]
+    # No earlier batch may link an event that did not exist yet.
+    with pytest.raises(ValueError, match="unknown place event"):
+        atlas_append.records(sicar.BATCH, linked)
+    tables = [table for table, _ in atlas_load.TABLES]
+    stored: dict[str, list[atlas_load.Row]] = {
+        "event": [(batch.event_ids[0],), ("bautismo",)],
+        "place_passage": [("sicar", 4), ("sicar", 5), ("sicar", 6)],
+    }
+    actual = tuple(stored.get(table, []) for table in tables)
+    kept = dict(zip(tables, atlas_append.strip_tables(actual, batch), strict=True))
+    assert kept["event"] == [("bautismo",)]
+    assert kept["place_passage"] == [("sicar", 4), ("sicar", 6)]
 
 
 def proposal_of(batch: atlas_append.Batch) -> dict[str, Any]:

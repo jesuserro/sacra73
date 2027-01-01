@@ -117,6 +117,37 @@ const selection: Record<string, Context[]> = {
     ['parallel', 'LUK.19', 'jesus-christ'],
     ['parallel', 'JHN.12', 'jesus-christ', 'lazarus-bethany'],
   ],
+  // The woman, the sick, the blind man and the lepers have no name, so no ficha.
+  'encuentro-con-la-samaritana': [
+    ['narrative', 'JHN.4', 'jesus-christ'],
+    ['narrative', 'JHN.4', 'jesus-christ'],
+    ['narrative', 'JHN.4', 'jesus-christ'],
+    ['narrative', 'JHN.4', 'jesus-christ'],
+    ['narrative', 'JHN.4', 'jesus-christ'],
+    ['narrative', 'JHN.4', 'jesus-christ'],
+  ],
+  'curacion-en-la-piscina-de-jerusalen': [
+    ['narrative', 'JHN.5', 'jesus-christ'],
+    ['narrative', 'JHN.5', 'jesus-christ'],
+  ],
+  'curacion-del-ciego-de-nacimiento': [
+    ['narrative', 'JHN.9', 'jesus-christ'],
+    ['narrative', 'JHN.9', 'jesus-christ'],
+    ['narrative', 'JHN.9', 'jesus-christ'],
+    ['narrative', 'JHN.9'],
+    ['narrative', 'JHN.9'],
+    ['narrative', 'JHN.9'],
+    ['narrative', 'JHN.9', 'jesus-christ'],
+  ],
+  'confesion-de-pedro': [
+    ['narrative', 'MAT.16', 'jesus-christ', 'peter'],
+    ['parallel', 'MRK.8', 'jesus-christ', 'peter'],
+    ['parallel', 'LUK.9', 'jesus-christ', 'peter'],
+  ],
+  'curacion-de-diez-leprosos': [
+    ['narrative', 'LUK.17', 'jesus-christ'],
+    ['narrative', 'LUK.17', 'jesus-christ'],
+  ],
 };
 
 function check(valid: unknown): asserts valid {
