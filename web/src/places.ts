@@ -117,6 +117,12 @@ const selection: Record<string, Selection> = {
     ['MAT.21.1', 'entrada-en-jerusalen', 'jesus-christ'],
     ['LUK.19.29', 'entrada-en-jerusalen', 'jesus-christ'],
   ] },
+  // Two fichas: the passages do not say that Horeb and Sinai are the same mountain.
+  horeb: { kind: 'Monte', rows: [['EXO.3.1-6', 'zarza-ardiente', 'moses']] },
+  'monte-sinai': { kind: 'Monte', rows: [
+    ['EXO.19.16-24', 'alianza-y-ley-en-el-sinai', 'moses', 'aaron'],
+    ['EXO.24.15-18', 'alianza-y-ley-en-el-sinai', 'moses'],
+  ] },
 };
 
 function check(valid: unknown): asserts valid {

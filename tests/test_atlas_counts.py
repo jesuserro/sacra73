@@ -115,6 +115,34 @@ def test_v0147_encuentros_adds_events_and_linked_passages() -> None:
     assert encuentros["proposal_sha256"] == batch.proposal_sha256
 
 
+def test_v0148_exodo_adds_one_person_two_places_and_two_events() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.7.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.8.json").read_bytes())
+    assert (ROOT / "releases/v0.14.8.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    exodo = site.pop("atlas_exodo")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    assert (site.pop("html_pages"), prior_site.pop("html_pages")) == (269, 264)
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    assert {key for key in graph if graph[key] != prior_graph[key]} == {
+        "entities",
+        "ranges",
+        "roles",
+        "projection_sha256",
+        "web_version",
+    }
+    assert (graph["entities"], graph["ranges"], graph["roles"]) == (109, 724, 300)
+    batch = atlas_append.batches()[7]
+    assert (exodo["people"], exodo["events"], exodo["places"]) == tuple(
+        len(ids) for ids in (batch.person_ids, batch.event_ids, batch.place_ids)
+    )
+    assert exodo["entities"] == 5
+    assert exodo["proposal_sha256"] == batch.proposal_sha256
+
+
 RANGES: list[Any] = [
     ("place", "invented", 1, "webc", "TST.1.1", "TST.1.1", ["TST.1.1"])
 ]

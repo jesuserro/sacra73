@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.8
+
+- [Éxodo, Horeb y Sinaí](releases/v0.14.8.md): cinco fichas nuevas (Aarón, Horeb, Monte Sinaí, la zarza ardiente y la alianza y la Ley en el Sinaí), enlazadas con Moisés y, donde Éxodo los nombra, con Abraham, Isaac y Jacob. La página de acontecimientos las coloca entre los del Antiguo Testamento. Las 104 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.7
 
 - [Encuentros del ministerio público](releases/v0.14.7.md): cinco acontecimientos nuevos (la samaritana en Sicar, la piscina de Jerusalén, el ciego de nacimiento, la confesión de Pedro y los diez leprosos) y cuatro pasajes que los enlazan con Sicar, Jerusalén, el Templo y Samaría. Las 99 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.

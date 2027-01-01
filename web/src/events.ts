@@ -148,6 +148,15 @@ const selection: Record<string, Context[]> = {
     ['narrative', 'LUK.17', 'jesus-christ'],
     ['narrative', 'LUK.17', 'jesus-christ'],
   ],
+  // The patriarchs appear only because Exodus 3:6 names them.
+  'zarza-ardiente': [['narrative', 'EXO.3', 'moses', 'abraham', 'isaac', 'jacob']],
+  'alianza-y-ley-en-el-sinai': [
+    ['narrative', 'EXO.19', 'moses', 'aaron'],
+    ['narrative', 'EXO.20'],
+    ['narrative', 'EXO.20'],
+    ['narrative', 'EXO.24', 'moses'],
+    ['narrative', 'EXO.24', 'moses', 'aaron'],
+  ],
 };
 
 function check(valid: unknown): asserts valid {

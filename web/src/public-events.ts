@@ -18,10 +18,13 @@ const events = validateEvents(
   })),
 }));
 
-// Later reviewed batches follow the original events in the approved input.
-const later = events.slice(14);
+// Later batches follow the original events in the approved input. The page keeps the biblical order.
+const foundations = ['creacion', 'diluvio', 'sacrificio-de-isaac', 'zarza-ardiente', 'pascua-de-egipto', 'cruce-del-mar',
+  'alianza-y-ley-en-el-sinai', 'serpiente-de-bronce', 'jonas-y-el-pez'];
+const apostolic = ['pentecostes'];
+const pick = (ids: string[]) => ids.map(id => events.find(event => event.id === id)!);
 export const groups = [
-  { id: 'fundamentos', title: 'Fundamentos del Antiguo Testamento', events: events.slice(0, 7) },
-  { id: 'vida-de-cristo', title: 'Vida de Cristo', events: [...events.slice(7, 13), ...later] },
-  { id: 'iglesia-apostolica', title: 'Iglesia apostólica', events: events.slice(13, 14) },
+  { id: 'fundamentos', title: 'Fundamentos del Antiguo Testamento', events: pick(foundations) },
+  { id: 'vida-de-cristo', title: 'Vida de Cristo', events: events.filter(event => ![...foundations, ...apostolic].includes(event.id)) },
+  { id: 'iglesia-apostolica', title: 'Iglesia apostólica', events: pick(apostolic) },
 ];

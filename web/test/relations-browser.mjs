@@ -194,18 +194,19 @@ try {
 
     for (const [landing, id, href] of [
       ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus', 'jairus', 'mary-magdalene', 'joanna', 'susanna', 'matthew',
-        'lazarus-bethany', 'martha', 'mary-bethany', 'thomas', 'zacchaeus', 'bartimaeus'].map(id => ['personajes', id, person(id)]),
+        'lazarus-bethany', 'martha', 'mary-bethany', 'thomas', 'zacchaeus', 'bartimaeus', 'aaron'].map(id => ['personajes', id, person(id)]),
       ...['tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo',
         'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar',
         'resurreccion-de-lazaro', 'uncion-en-betania', 'encuentro-con-zaqueo', 'curacion-de-bartimeo', 'entrada-en-jerusalen',
-        'encuentro-con-la-samaritana', 'curacion-en-la-piscina-de-jerusalen', 'curacion-del-ciego-de-nacimiento', 'confesion-de-pedro', 'curacion-de-diez-leprosos'].map(id => ['acontecimientos', id, event(id)]),
-      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain', 'jerico', 'efrain', 'betfage'].map(id => ['lugares', id, place(id)]),
+        'encuentro-con-la-samaritana', 'curacion-en-la-piscina-de-jerusalen', 'curacion-del-ciego-de-nacimiento', 'confesion-de-pedro', 'curacion-de-diez-leprosos',
+        'zarza-ardiente', 'alianza-y-ley-en-el-sinai'].map(id => ['acontecimientos', id, event(id)]),
+      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain', 'jerico', 'efrain', 'betfage', 'horeb', 'monte-sinai'].map(id => ['lugares', id, place(id)]),
     ]) {
       await visit('/atlas/' + landing + '/#' + id);
       await follow(page.locator('#' + id), href);
       const unknown = { acontecimientos: 'Sin fecha determinada', lugares: 'Localización sin determinar' }[landing];
       if (unknown) assert.ok(await page.getByText(unknown).count(), id);
-      if (process.env.S73_SCREENSHOTS && ['encuentro-con-la-samaritana', 'curacion-del-ciego-de-nacimiento', 'confesion-de-pedro'].includes(id)) {
+      if (process.env.S73_SCREENSHOTS && ['aaron', 'zarza-ardiente', 'alianza-y-ley-en-el-sinai', 'horeb', 'monte-sinai'].includes(id)) {
         await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
       }
     }
@@ -252,7 +253,8 @@ try {
       ['mar-de-galilea', 'llamada-junto-al-mar'], ['cafarnaum', 'jesus-camina-sobre-el-mar'],
       ['nazaret', 'hallazgo-en-el-templo'], ['nazaret', 'primeros-discipulos-segun-juan'],
       ['sicar', 'encuentro-con-la-samaritana'], ['jerusalen', 'curacion-en-la-piscina-de-jerusalen'],
-      ['templo-de-jerusalen', 'curacion-en-la-piscina-de-jerusalen'], ['samaria', 'curacion-de-diez-leprosos']]) {
+      ['templo-de-jerusalen', 'curacion-en-la-piscina-de-jerusalen'], ['samaria', 'curacion-de-diez-leprosos'],
+      ['horeb', 'zarza-ardiente'], ['monte-sinai', 'alianza-y-ley-en-el-sinai']]) {
       await visit(place(from));
       await follow(page.locator('[data-atlas-ficha]'), event(to));
       await reverse(place(from));
@@ -260,20 +262,46 @@ try {
     for (const [id, from] of [...['lazarus-bethany', 'martha', 'mary-bethany'].map(id => [id, 'betania-cerca-de-jerusalen']),
       ...['jesus-christ', 'jacob', 'joseph-egypt'].map(id => [id, 'sicar']), ['jesus-christ', 'samaria'],
       ...['jesus-christ', 'peter', 'andrew', 'thomas', 'nathanael'].map(id => [id, 'mar-de-galilea']),
-      ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret'])]) {
+      ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret']),
+      ['moses', 'horeb'], ['moses', 'monte-sinai'], ['aaron', 'monte-sinai']]) {
       await visit(person(id));
       await reverse(place(from));
       await follow(page.locator('[data-atlas-ficha]'), person(id));
     }
 
     for (const [id, from] of [...['encuentro-con-la-samaritana', 'curacion-en-la-piscina-de-jerusalen', 'curacion-del-ciego-de-nacimiento',
-      'confesion-de-pedro', 'curacion-de-diez-leprosos'].map(from => ['jesus-christ', from]), ['peter', 'confesion-de-pedro']]) {
+      'confesion-de-pedro', 'curacion-de-diez-leprosos'].map(from => ['jesus-christ', from]), ['peter', 'confesion-de-pedro'],
+      ...['moses', 'abraham', 'isaac', 'jacob'].map(id => [id, 'zarza-ardiente']), ...['moses', 'aaron'].map(id => [id, 'alianza-y-ley-en-el-sinai'])]) {
       await visit(event(from));
       await follow(page.locator('[data-relation]'), person(id));
       await reverse(event(from));
     }
 
+    // The two mountains stay apart, and a passage that only names the patriarchs does not place them on Horeb.
+    for (const [path, other] of [[place('horeb'), place('monte-sinai')], [place('monte-sinai'), place('horeb')], [person('abraham'), place('horeb')],
+      [person('aaron'), place('horeb')], [person('aaron'), event('zarza-ardiente')], [place('egipto'), event('alianza-y-ley-en-el-sinai')]]) {
+      for (const from of [[path, other], [other, path]]) {
+        await visit(from[0]);
+        assert.equal(await page.locator('[data-atlas-ficha] a[href^="' + from[1] + '"]').count(), 0, from.join(' '));
+      }
+    }
+
     for (const edition of ['torres', 'webc']) {
+      for (const [locator, path, first] of [['EXO.3.6', event('zarza-ardiente'), 'EXO.3.1'], ['EXO.3.1', place('horeb'), 'EXO.3.1'],
+        ['EXO.19.18', event('alianza-y-ley-en-el-sinai'), 'EXO.19.16'], ['EXO.20.3', event('alianza-y-ley-en-el-sinai'), 'EXO.20.1'],
+        ['EXO.20.17', event('alianza-y-ley-en-el-sinai'), 'EXO.20.8'], ['EXO.24.7', event('alianza-y-ley-en-el-sinai'), 'EXO.24.3'],
+        ['EXO.24.12', event('alianza-y-ley-en-el-sinai'), 'EXO.24.12'], ['EXO.19.20', place('monte-sinai'), 'EXO.19.16'],
+        ['EXO.24.16', place('monte-sinai'), 'EXO.24.15'], ['EXO.4.16', person('aaron'), 'EXO.4.14'], ['EXO.4.30', person('aaron'), 'EXO.4.27'],
+        ['EXO.19.24', person('aaron'), 'EXO.19.24'], ['EXO.24.14', person('aaron'), 'EXO.24.14']]) {
+        await verse(edition, locator, path);
+        await follow(page.locator('[data-atlas-ficha]'), reader(edition, first));
+      }
+      // The desert, the verses left out and Torres Amat's Horeb in Exodus 4:27 have no place or event link.
+      for (const [locator, path] of [['EXO.19.1', place('monte-sinai')], ['EXO.19.1', place('egipto')], ['EXO.3.7', event('zarza-ardiente')], ['EXO.4.27', place('horeb')],
+        ['EXO.20.18', event('alianza-y-ley-en-el-sinai')], ['EXO.24.9', event('alianza-y-ley-en-el-sinai')], ['EXO.24.13', place('monte-sinai')], ['EXO.3.6', person('aaron')]]) {
+        await visit(reader(edition, locator));
+        assert.equal(await page.locator('[data-passage="' + locator + '"] a[href="' + path + '"]').count(), 0, locator);
+      }
       // Each new range, from the reader to its ficha and back to the reader.
       for (const [locator, id, first] of [['JHN.4.7', 'encuentro-con-la-samaritana', 'JHN.4.5'], ['JHN.4.14', 'encuentro-con-la-samaritana', 'JHN.4.10'],
         ['JHN.4.18', 'encuentro-con-la-samaritana', 'JHN.4.16'], ['JHN.4.26', 'encuentro-con-la-samaritana', 'JHN.4.20'],

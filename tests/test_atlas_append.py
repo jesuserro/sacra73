@@ -12,6 +12,7 @@ from sacra73 import (
     atlas_load,
     betania,
     encuentros,
+    exodo,
     galilea,
     infancia,
     ministerio,
@@ -28,6 +29,7 @@ BATCHES = (
     relaciones.BATCH,
     sicar.BATCH,
     encuentros.BATCH,
+    exodo.BATCH,
 )
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
@@ -239,6 +241,30 @@ def test_one_batch_links_its_own_event_to_an_existing_place() -> None:
     kept = dict(zip(tables, atlas_append.strip_tables(actual, batch), strict=True))
     assert kept["event"] == [("bautismo",)]
     assert kept["place_passage"] == [("sicar", 4), ("sicar", 6)]
+
+
+def test_exodo_keeps_two_unlocated_mountains_and_its_order() -> None:
+    batch = exodo.BATCH
+    assert batch.place_ids == ("horeb", "monte-sinai") and not batch.passages
+    place = {
+        "id": "horeb",
+        "name": "[INVENTED]",
+        "kind": "Monte",
+        "summary": "[INVENTED]",
+        "status": "unlocated",
+        "reason": "[INVENTED]",
+        "location": None,
+        "passages": overlay(event="zarza-ardiente")["passages"],
+    }
+    value = invented("moses") | {"places": [place]}
+    value["events"][0]["id"] = "zarza-ardiente"
+    rows = atlas_append.records(batch, value)
+    assert rows["events"][0][-1] == 41 and rows["profiles"][0][-1] == 24
+    assert rows["times"][0][-6:] == (None, None, None, None, "unknown", "unknown")
+    assert rows["locations"][0][-7:] == (None,) * 7
+    place["status"] = "located"
+    with pytest.raises(ValueError, match="must stay unlocated"):
+        atlas_append.records(batch, value)
 
 
 def proposal_of(batch: atlas_append.Batch) -> dict[str, Any]:

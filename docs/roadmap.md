@@ -82,6 +82,7 @@ its artifacts are separate gates.
 | v0.14.5 | [Existing relations](../releases/v0.14.5.md). Ten added passages in four existing places, one home for the Atlas totals and a batched deployment check. Pending Director review. |
 | v0.14.6 | [Sicar and Galilee relations](../releases/v0.14.6.md). Eleven added passages in five existing places. Pending Director review. |
 | v0.14.7 | [Public ministry encounters](../releases/v0.14.7.md). Five undated events and four linked passages in existing places. Pending Director review. |
+| v0.14.8 | [Exodus, Horeb and Sinai](../releases/v0.14.8.md). Aaron, two unlocated mountains and two undated events. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |
