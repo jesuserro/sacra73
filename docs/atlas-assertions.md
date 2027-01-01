@@ -148,6 +148,10 @@ overlay is exact: its revision, its approval and the digest of its stored rows.
 With a missing, changed or additional row nothing is set aside, so the earlier
 checks fail. See the [release note](../releases/v0.14.5.md).
 
+`sacra73.sicar` appends eleven more passages to five places in the same way,
+after the exact `sacra73.relaciones` revision. Both overlays extend Cafarnaúm
+with separate positions. See the [release note](../releases/v0.14.6.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

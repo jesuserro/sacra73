@@ -27,6 +27,9 @@ const selection: Record<string, Selection> = {
   ] },
   nazaret: { kind: 'Ciudad', record: '678299/darmc-location-13888', rows: [
     ['LUK.1.26-31', 'anunciacion', 'mary-mother'], ['MRK.1.9', null, 'jesus-christ'],
+    ['MAT.4.13', null, 'jesus-christ'],
+    ['LUK.2.51', 'hallazgo-en-el-templo', 'jesus-christ', 'mary-mother'],
+    ['JHN.1.45-46', 'primeros-discipulos-segun-juan', 'philip', 'nathanael'],
   ] },
   jerusalen: { kind: 'Ciudad', record: '687928/darmc-location-18044', rows: [
     ['ACT.2.5-6', 'pentecostes'], ['MAT.2.1', null],
@@ -37,6 +40,8 @@ const selection: Record<string, Selection> = {
   cafarnaum: { kind: 'Ciudad', record: '678231/darmc-location-13090', rows: [
     ['MRK.1.21-22', null, 'jesus-christ'],
     ['JHN.4.46-47', 'hijo-de-un-funcionario-real'],
+    ['MAT.4.13', null, 'jesus-christ'],
+    ['JHN.6.16-17', 'jesus-camina-sobre-el-mar'],
   ] },
   'betania-cerca-de-jerusalen': { kind: 'Aldea', rows: [
     ['JHN.11.1', null], ['JHN.11.18', null],
@@ -52,9 +57,14 @@ const selection: Record<string, Selection> = {
   'rio-jordan': { kind: 'Río', rows: [
     ['MRK.1.9-10', 'bautismo', 'john-baptist', 'jesus-christ'], ['JHN.1.28', null],
   ] },
-  'mar-de-galilea': { kind: 'Lago', rows: [['JHN.6.1', null, 'jesus-christ']] },
+  'mar-de-galilea': { kind: 'Lago', rows: [
+    ['JHN.6.1', null, 'jesus-christ'],
+    ['MAT.4.18-20', 'llamada-junto-al-mar', 'jesus-christ', 'peter', 'andrew'],
+    ['MRK.1.16-18', 'llamada-junto-al-mar', 'jesus-christ', 'peter', 'andrew'],
+    ['JHN.21.1-2', null, 'jesus-christ', 'peter', 'thomas', 'nathanael'],
+  ] },
   judea: { kind: 'Territorio', rows: [['LUK.1.5', null], ['LUK.2.4', null]] },
-  samaria: { kind: 'Región', rows: [['JHN.4.3-4', null]] },
+  samaria: { kind: 'Región', rows: [['JHN.4.3-4', null], ['JHN.4.5-7', null, 'jesus-christ']] },
   cedron: { kind: 'Torrente', rows: [['JHN.18.1', null, 'jesus-christ']] },
   hermon: { kind: 'Monte', rows: [['DEU.3.8-9', null]] },
   egipto: { kind: 'Territorio', rows: [
@@ -73,7 +83,10 @@ const selection: Record<string, Selection> = {
   betsaida: { kind: 'Ciudad', rows: [
     ['JHN.1.44', 'primeros-discipulos-segun-juan', 'philip', 'andrew', 'peter'], ['JHN.12.21', null, 'philip'],
   ] },
-  sicar: { kind: 'Ciudad', rows: [['JHN.4.5-7', null, 'jesus-christ'], ['JHN.4.39-40', null, 'jesus-christ']] },
+  sicar: { kind: 'Ciudad', rows: [
+    ['JHN.4.5-7', null, 'jesus-christ'], ['JHN.4.39-40', null, 'jesus-christ'],
+    ['JHN.4.5-6', null, 'jacob', 'joseph-egypt'], ['JHN.4.39-42', null, 'jesus-christ'],
+  ] },
   nain: { kind: 'Ciudad', rows: [
     ['LUK.7.11-12', 'hijo-de-la-viuda-de-nain', 'jesus-christ'],
   ] },

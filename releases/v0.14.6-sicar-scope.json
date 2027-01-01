@@ -1,0 +1,88 @@
+{
+  "schema": "s73.sicar-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "c3c21820ac0b985198b0f406aba3ea702b85f07d81709d6ac95a2594da57f492",
+  "prior": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "21ef883047a83218aa71afa848e3b11ca7a164e8486582d0bcc2260e2240b53b",
+    "places_sha256": "47f8e71b5f09287409acd287d6a315d532cfbe5afb3bc20c84431b7303d56956"
+  },
+  "merged": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "21ef883047a83218aa71afa848e3b11ca7a164e8486582d0bcc2260e2240b53b",
+    "places_sha256": "8a50a36aae41be8fe33aaf32469e4f9d8f0508bac13b8518c7e2fa70969824d3"
+  },
+  "people": [],
+  "events": [],
+  "places": [],
+  "passages": [
+    [
+      "sicar",
+      3
+    ],
+    [
+      "sicar",
+      4
+    ],
+    [
+      "samaria",
+      2
+    ],
+    [
+      "mar-de-galilea",
+      2
+    ],
+    [
+      "mar-de-galilea",
+      3
+    ],
+    [
+      "mar-de-galilea",
+      4
+    ],
+    [
+      "cafarnaum",
+      3
+    ],
+    [
+      "cafarnaum",
+      4
+    ],
+    [
+      "nazaret",
+      3
+    ],
+    [
+      "nazaret",
+      4
+    ],
+    [
+      "nazaret",
+      5
+    ]
+  ],
+  "counts": {
+    "entities": 0,
+    "passages": 11,
+    "added_ranges": 22,
+    "added_roles": 25,
+    "merged_people": 41,
+    "merged_events": 35,
+    "merged_places": 23,
+    "native_ranges": 650,
+    "roles": 256,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}

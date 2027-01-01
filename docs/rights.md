@@ -561,6 +561,15 @@ The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
 
+## v0.14.6 Sicar and Galilee relations candidate
+
+The [candidate](../releases/v0.14.6.md) adds eleven passages to five existing
+places. Original Spanish descriptions use CC BY 4.0; factual identifiers and
+native locators use CC0 where permitted. It adds no identity or source, copies
+no verse wording and keeps earlier rows unchanged. Dataset export remains
+denied. The [scope](../releases/v0.14.6-sicar-scope.json) is a candidate,
+not an approval.
+
 ## v0.14.5 existing Atlas relations candidate
 
 The [candidate](../releases/v0.14.5.md) adds ten passages to four existing

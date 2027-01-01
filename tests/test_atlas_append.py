@@ -15,6 +15,7 @@ from sacra73 import (
     infancia,
     ministerio,
     relaciones,
+    sicar,
 )
 
 ROOT = atlas_load.ROOT
@@ -24,6 +25,7 @@ BATCHES = (
     galilea.BATCH,
     betania.BATCH,
     relaciones.BATCH,
+    sicar.BATCH,
 )
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
@@ -273,6 +275,36 @@ def test_earlier_batch_ignores_an_overlay_only_while_it_is_exact(
     assert rows == ([own, extra] if exact else [own, added, extra])
     overlay_rows = atlas_append.stored_groups(conn, relaciones.BATCH)
     assert overlay_rows["place_passages"] == [added]
+
+
+def test_two_overlays_share_a_place_without_hiding_each_other(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    rows: list[atlas_load.Row] = [("cafarnaum", n, "x") for n in (1, 2, 3, 4, 5)]
+    first, second = ("relaciones", [rows[1]]), ("sicar", rows[2:4])
+    conn: Any = StoredPlaces({"atlas.place_passage": rows})
+    exact: set[str] = set()
+
+    def stored(_conn: object, batch: atlas_append.Batch) -> bool:
+        return batch.name in exact
+
+    monkeypatch.setattr(atlas_append, "stored_exact", stored)
+    for batch, (_, own) in ((relaciones.BATCH, first), (sicar.BATCH, second)):
+        assert atlas_append.stored_groups(conn, batch)["place_passages"] == own
+    # An original place keeps every row until each overlay is exact in turn.
+    tables = [table for table, _ in atlas_load.TABLES]
+    actual = tuple(list(rows) if table == "place_passage" else [] for table in tables)
+    position = tables.index("place_passage")
+    earlier = {batch.name for batch in BATCHES[:4]}
+    for names, kept in (
+        (set[str](), rows),
+        ({"sicar"}, rows),
+        ({"relaciones"}, [rows[0], *rows[2:]]),
+        ({"relaciones", "sicar"}, [rows[0], rows[4]]),
+    ):
+        exact.clear()
+        exact.update(earlier | names)
+        assert atlas_append.without_batches(conn, actual)[position] == kept
 
 
 def test_strip_removes_only_the_overlay_keys() -> None:

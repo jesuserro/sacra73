@@ -53,7 +53,7 @@ class Batch:
 
 def batches() -> tuple[Batch, ...]:
     """Every reviewed batch in append order."""
-    from sacra73 import betania, galilea, infancia, ministerio, relaciones
+    from sacra73 import betania, galilea, infancia, ministerio, relaciones, sicar
 
     return (
         infancia.BATCH,
@@ -61,6 +61,7 @@ def batches() -> tuple[Batch, ...]:
         galilea.BATCH,
         betania.BATCH,
         relaciones.BATCH,
+        sicar.BATCH,
     )
 
 
