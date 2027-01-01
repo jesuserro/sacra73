@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.6
+
+- [Sicar y Galilea](releases/v0.14.6.md): once pasajes nuevos en las fichas de Sicar, Samaría, Mar de Galilea, Cafarnaúm y Nazaret, enlazados con personas y acontecimientos que ya estaban en el Atlas. Las 99 identidades no cambian. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.5
 
 - [Relaciones entre fichas existentes](releases/v0.14.5.md): diez pasajes nuevos en las fichas de Betania, Jerusalén, Caná y Cafarnaúm, enlazados con acontecimientos y personas que ya estaban en el Atlas. Las 99 identidades no cambian. Los totales del Atlas se fijan en un solo lugar. Nueva comprobación de despliegues por lotes. Candidato pendiente de revisión y de decisión de derechos.

@@ -224,12 +224,15 @@ try {
     }
 
     // Older places gained passages: evidence, people and the linked event in both directions.
-    for (const [id, added, first] of [['betania-cerca-de-jerusalen', 5, 3], ['jerusalen', 3, 3], ['cana', 1, 4], ['cafarnaum', 1, 2]]) {
+    // Each list holds the linked events per added passage, from position `first`.
+    for (const [id, first, events] of [['betania-cerca-de-jerusalen', 3, [1, 1, 1, 1, 1]], ['jerusalen', 3, [1, 1, 1]], ['cana', 4, [1]],
+      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0]], ['samaria', 2, [0]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]]]) {
+      const added = events.length;
       await visit(place(id));
       assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|"]').count(), 2 * (first + added - 1), id);
       for (let n = first; n < first + added; n++) {
         assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|' + n + '|"]').count(), 2, id + n);
-        assert.equal(await page.locator('#grafo [data-graph-role^="place-event|' + id + '|' + n + '|"]').count(), 1, id + n);
+        assert.equal(await page.locator('#grafo [data-graph-role^="place-event|' + id + '|' + n + '|"]').count(), events[n - first], id + n);
       }
       await overflow(place(id));
       if (process.env.S73_SCREENSHOTS) {
@@ -244,14 +247,19 @@ try {
     for (const [from, to] of [
       ['betania-cerca-de-jerusalen', 'resurreccion-de-lazaro'], ['betania-cerca-de-jerusalen', 'uncion-en-betania'],
       ['betania-cerca-de-jerusalen', 'entrada-en-jerusalen'], ['jerusalen', 'entrada-en-jerusalen'],
-      ['cana', 'hijo-de-un-funcionario-real'], ['cafarnaum', 'hijo-de-un-funcionario-real']]) {
+      ['cana', 'hijo-de-un-funcionario-real'], ['cafarnaum', 'hijo-de-un-funcionario-real'],
+      ['mar-de-galilea', 'llamada-junto-al-mar'], ['cafarnaum', 'jesus-camina-sobre-el-mar'],
+      ['nazaret', 'hallazgo-en-el-templo'], ['nazaret', 'primeros-discipulos-segun-juan']]) {
       await visit(place(from));
       await follow(page.locator('[data-atlas-ficha]'), event(to));
       await reverse(place(from));
     }
-    for (const id of ['lazarus-bethany', 'martha', 'mary-bethany']) {
+    for (const [id, from] of [...['lazarus-bethany', 'martha', 'mary-bethany'].map(id => [id, 'betania-cerca-de-jerusalen']),
+      ...['jesus-christ', 'jacob', 'joseph-egypt'].map(id => [id, 'sicar']), ['jesus-christ', 'samaria'],
+      ...['jesus-christ', 'peter', 'andrew', 'thomas', 'nathanael'].map(id => [id, 'mar-de-galilea']),
+      ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret'])]) {
       await visit(person(id));
-      await reverse(place('betania-cerca-de-jerusalen'));
+      await reverse(place(from));
       await follow(page.locator('[data-atlas-ficha]'), person(id));
     }
 
@@ -263,8 +271,16 @@ try {
         await follow(page.locator('[data-atlas-ficha]'), reader(edition, { 'JHN.11.3': 'JHN.11.1', 'JHN.11.20': 'JHN.11.18', 'JHN.12.2': 'JHN.12.1',
           'JHN.12.13': 'JHN.12.12', 'JHN.4.50': 'JHN.4.46', 'JHN.4.47': 'JHN.4.46' }[locator] ?? locator));
       }
+      for (const [locator, id, first] of [['JHN.4.6', 'sicar', 'JHN.4.5'], ['JHN.4.42', 'sicar', 'JHN.4.39'], ['JHN.4.7', 'samaria', 'JHN.4.5'],
+        ['MAT.4.20', 'mar-de-galilea', 'MAT.4.18'], ['MRK.1.18', 'mar-de-galilea', 'MRK.1.16'], ['JHN.21.2', 'mar-de-galilea', 'JHN.21.1'],
+        ['MAT.4.13', 'cafarnaum', 'MAT.4.13'], ['JHN.6.17', 'cafarnaum', 'JHN.6.16'], ['MAT.4.13', 'nazaret', 'MAT.4.13'],
+        ['LUK.2.51', 'nazaret', 'LUK.2.51'], ['JHN.1.46', 'nazaret', 'JHN.1.45']]) {
+        await verse(edition, locator, place(id));
+        await follow(page.locator('[data-atlas-ficha]'), reader(edition, first));
+      }
       // Verses that do not support the place stay without its link.
-      for (const [locator, id] of [['LUK.9.10', 'betsaida'], ['JHN.4.50', 'cafarnaum'], ['JHN.11.38', 'betania-cerca-de-jerusalen'], ['MRK.11.11', 'templo-de-jerusalen']]) {
+      for (const [locator, id] of [['LUK.9.10', 'betsaida'], ['JHN.4.50', 'cafarnaum'], ['JHN.11.38', 'betania-cerca-de-jerusalen'], ['MRK.11.11', 'templo-de-jerusalen'],
+        ['JHN.4.8', 'sicar'], ['JHN.4.43', 'sicar'], ['JHN.6.17', 'mar-de-galilea'], ['MAT.4.21', 'mar-de-galilea'], ['JHN.6.19', 'cafarnaum']]) {
         await visit(reader(edition, locator));
         assert.equal(await page.locator('[data-passage="' + locator + '"] a[href="' + place(id) + '"]').count(), 0, locator);
       }
