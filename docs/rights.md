@@ -561,6 +561,15 @@ The three Pleiades points retain their separate CC BY 3.0 terms and
 credits. The [model](atlas-assertions.md) documents the source limits.
 Editorial review and rights approval remain pending. Dataset export is denied.
 
+## v0.14.8 Exodus, Horeb and Sinai candidate
+
+The [candidate](../releases/v0.14.8.md) adds one person, two places and two
+events. Original Spanish descriptions use CC BY 4.0; factual identifiers and
+native locators use CC0 where permitted. It adds no source or geometry, copies
+no verse wording and keeps earlier rows unchanged. Dataset export remains
+denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
+an approval.
+
 ## v0.14.7 public ministry encounters candidate
 
 The [candidate](../releases/v0.14.7.md) adds five events and four passages in

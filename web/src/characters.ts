@@ -42,6 +42,7 @@ const identities = [
   { id: 'thomas', name: 'Tomás', aliases: [['Thomás'], ['Thomas']] },
   { id: 'zacchaeus', name: 'Zaqueo', aliases: [['Zacheo'], ['Zacchaeus']] },
   { id: 'bartimaeus', name: 'Bartimeo', aliases: [['Bartiméo'], ['Bartimaeus']] },
+  { id: 'aaron', name: 'Aarón', aliases: [['Aaron'], ['Aaron']] },
 ];
 const originalPeople = 18;
 // A shared name alone cannot identify the person in another episode.
@@ -74,6 +75,7 @@ const contexts: Record<string, string[]> = {
   thomas: ['JHN.11', 'JHN.14', 'JHN.20', 'JHN.21', 'MAT.10', 'MRK.3', 'LUK.6', 'ACT.1'],
   zacchaeus: ['LUK.19'],
   bartimaeus: ['MRK.10'],
+  aaron: ['EXO.4', 'EXO.19', 'EXO.24'],
 };
 // Each pair of names must occur together in the verse that establishes the identity.
 const nameLinks: Record<string, string> = {

@@ -880,7 +880,12 @@ def check_events(pages, root):
     assert not re.search(r'\b0 (a|d)\.C\.', html)
     assert 'Secuencia de acontecimientos según los relatos bíblicos' in html
     assert 'calendario' not in html.lower()
-    landing_events = events[:13] + events[14:] + events[13:14]
+    # Three Old Testament runs keep the biblical order around the two Exodus events.
+    by_id = {event['id']: event for event in events}
+    inserted = ['zarza-ardiente', 'alianza-y-ley-en-el-sinai']
+    gospel = [event for event in events[7:13] + events[14:] if event['id'] not in inserted]
+    landing_events = [*events[:3], by_id[inserted[0]], *events[3:5], by_id[inserted[1]], *events[5:7], *gospel, events[13]]
+    assert len(landing_events) == len(events)
     assert re.findall(r'<(?:li|article) class="atlas-card" id="([^"]+)"', html) == [e['id'] for e in landing_events]
     assert re.findall(r'<h2 id="([^"]+)"', html) == ['cronologia', 'sin-fecha', 'fundamentos', 'vida-de-cristo', 'iglesia-apostolica']
     kinds = []
@@ -1045,7 +1050,10 @@ def check_characters(pages, root):
     assert len(people) == COUNTS['people'] and people[17]['id'] == 'jesus-christ'
     assert sum(len(person['passages']) for person in people) == COUNTS['character_passages']
     landing_people = [person for person in people if person['id'] == 'jesus-christ'] + [
-        person for person in people if person['id'] != 'jesus-christ']
+        person for person in people if person['id'] not in ('jesus-christ', 'aaron')]
+    # Aaron joined later; the page lists him at the end of the patriarchs, before the prophets.
+    landing_people.insert(1 + [person['id'] for person in landing_people].index('joseph-egypt'),
+                          next(person for person in people if person['id'] == 'aaron'))
     assert re.findall(r'<(?:li|article) class="atlas-card" id="([^"]+)"', html) == [
         person['id'] for person in landing_people]
     expected_total = 0

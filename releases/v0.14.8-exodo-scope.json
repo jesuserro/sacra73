@@ -1,0 +1,52 @@
+{
+  "schema": "s73.exodo-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "bdc1dcf6b2fb7c6aba968d37f81ebc77bac837ba326f0e27c4433cb83a064f27",
+  "prior": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "ed470c4afcce41f403c84bc9893adfe98be1e2a66d480523821ea0589dd4f60b",
+    "places_sha256": "2654a10edc3bcdcb490010791a01c40c9a67613294e5a3e0c4177d05cc30eecf"
+  },
+  "merged": {
+    "characters_sha256": "1597e42fa8eaeb9853010dde2c9b1af6cad1c791141ce381a002a99f63a88434",
+    "events_sha256": "1c6ac95c4be6ef4354d27640308e235238976b5576523643b63cd6e8634640f1",
+    "places_sha256": "c74f67f9504379a0411fbb490e26c8db06c3f7672faca8da995257180a46c424"
+  },
+  "people": [
+    "aaron"
+  ],
+  "events": [
+    "zarza-ardiente",
+    "alianza-y-ley-en-el-sinai"
+  ],
+  "places": [
+    "horeb",
+    "monte-sinai"
+  ],
+  "counts": {
+    "entities": 5,
+    "people": 1,
+    "events": 2,
+    "places": 2,
+    "added_ranges": 26,
+    "added_roles": 16,
+    "merged_people": 42,
+    "merged_events": 42,
+    "merged_places": 25,
+    "native_ranges": 724,
+    "roles": 300,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}

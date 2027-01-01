@@ -157,6 +157,10 @@ passages of existing places that link to them. Each link uses a new passage
 position; earlier place rows stay as they were. See the
 [release note](../releases/v0.14.7.md).
 
+`sacra73.exodo` appends Aaron, Horeb, Mount Sinai and two undated Exodus
+events. Horeb and Mount Sinai are separate unlocated places: no row states that
+they are the same mountain. See the [release note](../releases/v0.14.8.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

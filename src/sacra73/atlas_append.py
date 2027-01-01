@@ -56,6 +56,7 @@ def batches() -> tuple[Batch, ...]:
     from sacra73 import (
         betania,
         encuentros,
+        exodo,
         galilea,
         infancia,
         ministerio,
@@ -71,6 +72,7 @@ def batches() -> tuple[Batch, ...]:
         relaciones.BATCH,
         sicar.BATCH,
         encuentros.BATCH,
+        exodo.BATCH,
     )
 
 
