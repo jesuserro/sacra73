@@ -94,6 +94,14 @@ holds its lock through transaction commit.
 
 ## Back up and restore
 
+Before a release-gate backup, inspect the existing canonical `db` container
+with `s73 ps -a db` and confirm its Compose project/service, expected named
+volume and loopback port. If it is stopped after a reboot, start only that
+verified existing container (`docker start <container-id>`), then wait for
+readiness and verify owner connectivity. Do not recreate it or change its
+restart policy as part of a gate. Stop on missing/mismatched identity or
+failed readiness; never accept an empty or unverified dump as a backup.
+
 Set `S73_BACKUP_DIR` to an existing private local directory. NAS writes
 require separate operator activation. Write a custom-format dump to a
 temporary file in that directory, verify its table of contents, then rename
