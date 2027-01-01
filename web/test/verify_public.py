@@ -758,7 +758,7 @@ def check_places(pages, root):
         assert place['id'] in page.ids
         ficha_html = (root / f'atlas/lugares/{place["id"]}/index.html').read_text()
         ficha = pages[route + place['id'] + '/']
-        kind = 'Templo' if place['kind'] == 'templo' else place['kind']
+        kind = place['kind'][0].upper() + place['kind'][1:]
         assert place['name'] in ficha_html and kind in ficha_html and place['summary'] in ficha_html
         expected, records = [], []
         location = place['location']
@@ -880,11 +880,12 @@ def check_events(pages, root):
     assert not re.search(r'\b0 (a|d)\.C\.', html)
     assert 'Secuencia de acontecimientos según los relatos bíblicos' in html
     assert 'calendario' not in html.lower()
-    # Three Old Testament runs keep the biblical order around the two Exodus events.
+    # The later Old Testament events sit in biblical order among the original ones.
     by_id = {event['id']: event for event in events}
-    inserted = ['zarza-ardiente', 'alianza-y-ley-en-el-sinai']
+    inserted = ['zarza-ardiente', 'alianza-y-ley-en-el-sinai', 'uncion-de-david', 'combate-de-david-y-goliat']
     gospel = [event for event in events[7:13] + events[14:] if event['id'] not in inserted]
-    landing_events = [*events[:3], by_id[inserted[0]], *events[3:5], by_id[inserted[1]], *events[5:7], *gospel, events[13]]
+    landing_events = [*events[:3], by_id[inserted[0]], *events[3:5], by_id[inserted[1]], events[5],
+                      by_id[inserted[2]], by_id[inserted[3]], events[6], *gospel, events[13]]
     assert len(landing_events) == len(events)
     assert re.findall(r'<(?:li|article) class="atlas-card" id="([^"]+)"', html) == [e['id'] for e in landing_events]
     assert re.findall(r'<h2 id="([^"]+)"', html) == ['cronologia', 'sin-fecha', 'fundamentos', 'vida-de-cristo', 'iglesia-apostolica']
@@ -1049,11 +1050,12 @@ def check_characters(pages, root):
                                    'es-torres-amat-1884': PROFILE['sha256']['S73_PUBLIC_TORRES']}
     assert len(people) == COUNTS['people'] and people[17]['id'] == 'jesus-christ'
     assert sum(len(person['passages']) for person in people) == COUNTS['character_passages']
+    # These joined later; the page lists them at the end of the Old Testament figures, before the prophets.
+    later = ('aaron', 'samuel', 'saul', 'goliath')
     landing_people = [person for person in people if person['id'] == 'jesus-christ'] + [
-        person for person in people if person['id'] not in ('jesus-christ', 'aaron')]
-    # Aaron joined later; the page lists him at the end of the patriarchs, before the prophets.
-    landing_people.insert(1 + [person['id'] for person in landing_people].index('joseph-egypt'),
-                          next(person for person in people if person['id'] == 'aaron'))
+        person for person in people if person['id'] not in ('jesus-christ', *later)]
+    at = 1 + [person['id'] for person in landing_people].index('joseph-egypt')
+    landing_people[at:at] = [person for person in people if person['id'] in later]
     assert re.findall(r'<(?:li|article) class="atlas-card" id="([^"]+)"', html) == [
         person['id'] for person in landing_people]
     expected_total = 0

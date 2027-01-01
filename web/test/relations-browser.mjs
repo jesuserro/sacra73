@@ -194,19 +194,19 @@ try {
 
     for (const [landing, id, href] of [
       ...['andrew', 'james-zebedee', 'john-zebedee', 'philip', 'nathanael', 'nicodemus', 'jairus', 'mary-magdalene', 'joanna', 'susanna', 'matthew',
-        'lazarus-bethany', 'martha', 'mary-bethany', 'thomas', 'zacchaeus', 'bartimaeus', 'aaron'].map(id => ['personajes', id, person(id)]),
+        'lazarus-bethany', 'martha', 'mary-bethany', 'thomas', 'zacchaeus', 'bartimaeus', 'aaron', 'samuel', 'saul', 'goliath'].map(id => ['personajes', id, person(id)]),
       ...['tentaciones-de-jesus', 'llamada-junto-al-mar', 'primeros-discipulos-segun-juan', 'bodas-de-cana', 'dialogo-con-nicodemo',
         'hijo-de-un-funcionario-real', 'hijo-de-la-viuda-de-nain', 'tempestad-calmada', 'hija-de-jairo', 'multiplicacion-para-cinco-mil', 'jesus-camina-sobre-el-mar',
         'resurreccion-de-lazaro', 'uncion-en-betania', 'encuentro-con-zaqueo', 'curacion-de-bartimeo', 'entrada-en-jerusalen',
         'encuentro-con-la-samaritana', 'curacion-en-la-piscina-de-jerusalen', 'curacion-del-ciego-de-nacimiento', 'confesion-de-pedro', 'curacion-de-diez-leprosos',
-        'zarza-ardiente', 'alianza-y-ley-en-el-sinai'].map(id => ['acontecimientos', id, event(id)]),
-      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain', 'jerico', 'efrain', 'betfage', 'horeb', 'monte-sinai'].map(id => ['lugares', id, place(id)]),
+        'zarza-ardiente', 'alianza-y-ley-en-el-sinai', 'uncion-de-david', 'combate-de-david-y-goliat'].map(id => ['acontecimientos', id, event(id)]),
+      ...['cana', 'betsaida', 'sicar', 'nain', 'genesaret', 'corozain', 'jerico', 'efrain', 'betfage', 'horeb', 'monte-sinai', 'valle-de-ela'].map(id => ['lugares', id, place(id)]),
     ]) {
       await visit('/atlas/' + landing + '/#' + id);
       await follow(page.locator('#' + id), href);
       const unknown = { acontecimientos: 'Sin fecha determinada', lugares: 'Localización sin determinar' }[landing];
       if (unknown) assert.ok(await page.getByText(unknown).count(), id);
-      if (process.env.S73_SCREENSHOTS && ['aaron', 'zarza-ardiente', 'alianza-y-ley-en-el-sinai', 'horeb', 'monte-sinai'].includes(id)) {
+      if (process.env.S73_SCREENSHOTS && ['samuel', 'saul', 'goliath', 'uncion-de-david', 'combate-de-david-y-goliat', 'valle-de-ela'].includes(id)) {
         await page.screenshot({ path: process.env.S73_SCREENSHOTS + '/' + id + '-' + width + '.png', fullPage: true });
       }
     }
@@ -228,7 +228,7 @@ try {
     // Older places gained passages: evidence, people and the linked event in both directions.
     // Each list holds the linked events per added passage, from position `first`.
     for (const [id, first, events] of [['betania-cerca-de-jerusalen', 3, [1, 1, 1, 1, 1]], ['jerusalen', 3, [1, 1, 1, 1]], ['cana', 4, [1]],
-      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0, 1]], ['samaria', 2, [0, 1]], ['templo-de-jerusalen', 4, [1]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]]]) {
+      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0, 1]], ['samaria', 2, [0, 1]], ['templo-de-jerusalen', 4, [1]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]], ['belen', 3, [1]]]) {
       const added = events.length;
       await visit(place(id));
       assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|"]').count(), 2 * (first + added - 1), id);
@@ -254,7 +254,8 @@ try {
       ['nazaret', 'hallazgo-en-el-templo'], ['nazaret', 'primeros-discipulos-segun-juan'],
       ['sicar', 'encuentro-con-la-samaritana'], ['jerusalen', 'curacion-en-la-piscina-de-jerusalen'],
       ['templo-de-jerusalen', 'curacion-en-la-piscina-de-jerusalen'], ['samaria', 'curacion-de-diez-leprosos'],
-      ['horeb', 'zarza-ardiente'], ['monte-sinai', 'alianza-y-ley-en-el-sinai']]) {
+      ['horeb', 'zarza-ardiente'], ['monte-sinai', 'alianza-y-ley-en-el-sinai'],
+      ['belen', 'uncion-de-david'], ['valle-de-ela', 'combate-de-david-y-goliat']]) {
       await visit(place(from));
       await follow(page.locator('[data-atlas-ficha]'), event(to));
       await reverse(place(from));
@@ -263,7 +264,8 @@ try {
       ...['jesus-christ', 'jacob', 'joseph-egypt'].map(id => [id, 'sicar']), ['jesus-christ', 'samaria'],
       ...['jesus-christ', 'peter', 'andrew', 'thomas', 'nathanael'].map(id => [id, 'mar-de-galilea']),
       ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret']),
-      ['moses', 'horeb'], ['moses', 'monte-sinai'], ['aaron', 'monte-sinai']]) {
+      ['moses', 'horeb'], ['moses', 'monte-sinai'], ['aaron', 'monte-sinai'],
+      ['samuel', 'belen'], ...['saul', 'david', 'goliath'].map(id => [id, 'valle-de-ela'])]) {
       await visit(person(id));
       await reverse(place(from));
       await follow(page.locator('[data-atlas-ficha]'), person(id));
@@ -271,7 +273,8 @@ try {
 
     for (const [id, from] of [...['encuentro-con-la-samaritana', 'curacion-en-la-piscina-de-jerusalen', 'curacion-del-ciego-de-nacimiento',
       'confesion-de-pedro', 'curacion-de-diez-leprosos'].map(from => ['jesus-christ', from]), ['peter', 'confesion-de-pedro'],
-      ...['moses', 'abraham', 'isaac', 'jacob'].map(id => [id, 'zarza-ardiente']), ...['moses', 'aaron'].map(id => [id, 'alianza-y-ley-en-el-sinai'])]) {
+      ...['moses', 'abraham', 'isaac', 'jacob'].map(id => [id, 'zarza-ardiente']), ...['moses', 'aaron'].map(id => [id, 'alianza-y-ley-en-el-sinai']),
+      ...['samuel', 'saul', 'david'].map(id => [id, 'uncion-de-david']), ...['goliath', 'saul', 'david'].map(id => [id, 'combate-de-david-y-goliat'])]) {
       await visit(event(from));
       await follow(page.locator('[data-relation]'), person(id));
       await reverse(event(from));
@@ -279,7 +282,9 @@ try {
 
     // The two mountains stay apart, and a passage that only names the patriarchs does not place them on Horeb.
     for (const [path, other] of [[place('horeb'), place('monte-sinai')], [place('monte-sinai'), place('horeb')], [person('abraham'), place('horeb')],
-      [person('aaron'), place('horeb')], [person('aaron'), event('zarza-ardiente')], [place('egipto'), event('alianza-y-ley-en-el-sinai')]]) {
+      [person('aaron'), place('horeb')], [person('aaron'), event('zarza-ardiente')], [place('egipto'), event('alianza-y-ley-en-el-sinai')],
+      // Nobody gains a link the passages do not give.
+      [person('samuel'), event('combate-de-david-y-goliat')], [person('goliath'), event('uncion-de-david')], [person('david'), place('belen')], [person('saul'), place('belen')], [person('saul'), person('paul')]]) {
       for (const from of [[path, other], [other, path]]) {
         await visit(from[0]);
         assert.equal(await page.locator('[data-atlas-ficha] a[href^="' + from[1] + '"]').count(), 0, from.join(' '));
@@ -287,6 +292,24 @@ try {
     }
 
     for (const edition of ['torres', 'webc']) {
+      for (const [locator, path, first] of [['1SA.16.3', event('uncion-de-david'), '1SA.16.1'], ['1SA.16.13', event('uncion-de-david'), '1SA.16.12'],
+        ['1SA.17.6', event('combate-de-david-y-goliat'), '1SA.17.4'], ['1SA.17.35', event('combate-de-david-y-goliat'), '1SA.17.32'],
+        ['1SA.17.50', event('combate-de-david-y-goliat'), '1SA.17.48'], ['1SA.16.4', place('belen'), '1SA.16.4'],
+        ['1SA.17.3', place('valle-de-ela'), '1SA.17.2'], ['1SA.21.9', place('valle-de-ela'), '1SA.21.9'],
+        ['1SA.16.5', person('samuel'), '1SA.16.1'], ['1SA.16.12', person('samuel'), '1SA.16.12'], ['1SA.16.2', person('saul'), '1SA.16.1'],
+        ['1SA.17.2', person('saul'), '1SA.17.2'], ['1SA.17.11', person('saul'), '1SA.17.8'], ['1SA.17.33', person('saul'), '1SA.17.32'],
+        ['1SA.17.10', person('goliath'), '1SA.17.4'], ['1SA.21.9', person('goliath'), '1SA.21.9']]) {
+        await verse(edition, locator, path);
+        await follow(page.locator('[data-atlas-ficha]'), reader(edition, first));
+      }
+      // Verses outside the ranges, the other Goliath verse and the Saul of Acts stay without a link.
+      for (const [locator, path] of [['1SA.16.6', event('uncion-de-david')], ['1SA.16.11', event('uncion-de-david')], ['1SA.17.1', place('valle-de-ela')],
+        ['1SA.17.12', place('belen')], ['1SA.16.12', place('belen')], ['1SA.17.23', person('goliath')],
+        ['1SA.17.40', event('combate-de-david-y-goliat')], ['1SA.17.52', event('combate-de-david-y-goliat')],
+        ['2SA.21.19', person('goliath')], ['ACT.13.9', person('saul')]]) {
+        await visit(reader(edition, locator));
+        assert.equal(await page.locator('[data-passage="' + locator + '"] a[href="' + path + '"]').count(), 0, locator);
+      }
       for (const [locator, path, first] of [['EXO.3.6', event('zarza-ardiente'), 'EXO.3.1'], ['EXO.3.1', place('horeb'), 'EXO.3.1'],
         ['EXO.19.18', event('alianza-y-ley-en-el-sinai'), 'EXO.19.16'], ['EXO.20.3', event('alianza-y-ley-en-el-sinai'), 'EXO.20.1'],
         ['EXO.20.17', event('alianza-y-ley-en-el-sinai'), 'EXO.20.8'], ['EXO.24.7', event('alianza-y-ley-en-el-sinai'), 'EXO.24.3'],

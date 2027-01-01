@@ -157,6 +157,13 @@ const selection: Record<string, Context[]> = {
     ['narrative', 'EXO.24', 'moses'],
     ['narrative', 'EXO.24', 'moses', 'aaron'],
   ],
+  'uncion-de-david': [['narrative', '1SA.16', 'samuel', 'saul'], ['narrative', '1SA.16', 'samuel', 'david']],
+  // Saul watches the fight; only David and Goliath take part.
+  'combate-de-david-y-goliat': [
+    ['narrative', '1SA.17', 'goliath', 'saul'],
+    ['narrative', '1SA.17', 'david', 'saul'],
+    ['narrative', '1SA.17', 'david', 'goliath'],
+  ],
 };
 
 function check(valid: unknown): asserts valid {

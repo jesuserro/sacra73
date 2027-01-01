@@ -17,6 +17,7 @@ from sacra73 import (
     infancia,
     ministerio,
     relaciones,
+    samuel,
     sicar,
 )
 
@@ -30,6 +31,7 @@ BATCHES = (
     sicar.BATCH,
     encuentros.BATCH,
     exodo.BATCH,
+    samuel.BATCH,
 )
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 
@@ -265,6 +267,23 @@ def test_exodo_keeps_two_unlocated_mountains_and_its_order() -> None:
     place["status"] = "located"
     with pytest.raises(ValueError, match="must stay unlocated"):
         atlas_append.records(batch, value)
+
+
+def test_samuel_adds_identities_and_one_passage_of_an_original_place() -> None:
+    batch = samuel.BATCH
+    assert batch.passages == (("belen", 3),)
+    assert batch.after == (*exodo.BATCH.after, exodo.BATCH)
+    linked = overlay("belen", position=3, event="uncion-de-david")
+    value = invented("david") | {"passages": linked["passages"]}
+    value["events"][0]["id"] = "uncion-de-david"
+    rows = atlas_append.records(batch, value)
+    assert rows["events"][0][-1] == 43
+    assert rows["place_passages"] == [("belen", 3, "[INVENTED]", "uncion-de-david")]
+    # An earlier batch cannot link the event, and Goliath is unknown to it.
+    with pytest.raises(ValueError, match="unknown place event"):
+        atlas_append.records(exodo.BATCH, linked)
+    with pytest.raises(ValueError, match="unknown role person"):
+        atlas_append.records(exodo.BATCH, invented("goliath"))
 
 
 def proposal_of(batch: atlas_append.Batch) -> dict[str, Any]:

@@ -42,7 +42,7 @@ const sections = [
     <ul class="atlas-index atlas-grid">
       {section.rows.map(place => <li class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
         <h3 id={place.id + '-title'}><a href={atlasFicha('place', place.id)}>{place.name}</a></h3>
-        <p><strong>{place.kind === 'templo' ? 'Templo' : place.kind}</strong> · {place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
+        <p><strong>{place.kind[0].toUpperCase() + place.kind.slice(1)}</strong> · {place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
       </li>)}
     </ul>
   </section>)}

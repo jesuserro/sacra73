@@ -20,7 +20,7 @@ const events = validateEvents(
 
 // Later batches follow the original events in the approved input. The page keeps the biblical order.
 const foundations = ['creacion', 'diluvio', 'sacrificio-de-isaac', 'zarza-ardiente', 'pascua-de-egipto', 'cruce-del-mar',
-  'alianza-y-ley-en-el-sinai', 'serpiente-de-bronce', 'jonas-y-el-pez'];
+  'alianza-y-ley-en-el-sinai', 'serpiente-de-bronce', 'uncion-de-david', 'combate-de-david-y-goliat', 'jonas-y-el-pez'];
 const apostolic = ['pentecostes'];
 const pick = (ids: string[]) => ids.map(id => events.find(event => event.id === id)!);
 export const groups = [
