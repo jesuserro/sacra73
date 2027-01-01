@@ -43,6 +43,9 @@ const identities = [
   { id: 'zacchaeus', name: 'Zaqueo', aliases: [['Zacheo'], ['Zacchaeus']] },
   { id: 'bartimaeus', name: 'Bartimeo', aliases: [['Bartiméo'], ['Bartimaeus']] },
   { id: 'aaron', name: 'Aarón', aliases: [['Aaron'], ['Aaron']] },
+  { id: 'samuel', name: 'Samuel', aliases: [['Samuel'], ['Samuel']] },
+  { id: 'saul', name: 'Saúl', aliases: [['Saul'], ['Saul']] },
+  { id: 'goliath', name: 'Goliat', aliases: [['Goliath'], ['Goliath']] },
 ];
 const originalPeople = 18;
 // A shared name alone cannot identify the person in another episode.
@@ -76,6 +79,11 @@ const contexts: Record<string, string[]> = {
   zacchaeus: ['LUK.19'],
   bartimaeus: ['MRK.10'],
   aaron: ['EXO.4', 'EXO.19', 'EXO.24'],
+  samuel: ['1SA.16'],
+  // King Saul, not the Saul of Acts whom WEBC also calls Paul.
+  saul: ['1SA.16', '1SA.17'],
+  // Torres Amat gives the name to another fight in 2 Samuel 21:19.
+  goliath: ['1SA.17', '1SA.21'],
 };
 // Each pair of names must occur together in the verse that establishes the identity.
 const nameLinks: Record<string, string> = {

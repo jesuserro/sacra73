@@ -24,6 +24,7 @@ type Selection = { kind: string; rows: Context[]; record?: string; disputed?: bo
 const selection: Record<string, Selection> = {
   belen: { kind: 'Ciudad', rows: [
     ['LUK.2.4-7', 'nacimiento', 'mary-mother'], ['MAT.2.1', null, 'jesus-christ'],
+    ['1SA.16.4-5', 'uncion-de-david', 'samuel'],
   ] },
   nazaret: { kind: 'Ciudad', record: '678299/darmc-location-13888', rows: [
     ['LUK.1.26-31', 'anunciacion', 'mary-mother'], ['MRK.1.9', null, 'jesus-christ'],
@@ -122,6 +123,11 @@ const selection: Record<string, Selection> = {
   'monte-sinai': { kind: 'Monte', rows: [
     ['EXO.19.16-24', 'alianza-y-ley-en-el-sinai', 'moses', 'aaron'],
     ['EXO.24.15-18', 'alianza-y-ley-en-el-sinai', 'moses'],
+  ] },
+  // Torres Amat names the valley of the terebinth where WEBC names Elah. 1 Samuel 21:9 puts the fight there.
+  'valle-de-ela': { kind: 'valle', rows: [
+    ['1SA.17.2-3', 'combate-de-david-y-goliat', 'saul'],
+    ['1SA.21.9', 'combate-de-david-y-goliat', 'david', 'goliath'],
   ] },
 };
 

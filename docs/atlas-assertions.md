@@ -161,6 +161,11 @@ position; earlier place rows stay as they were. See the
 events. Horeb and Mount Sinai are separate unlocated places: no row states that
 they are the same mountain. See the [release note](../releases/v0.14.8.md).
 
+`sacra73.samuel` appends Samuel, Saul, Goliath, the unlocated valley of Elah, two
+undated events and one passage of the existing Bethlehem profile. The place kind
+`valle` is stored in lower case, as `templo` is; the site capitalizes it. See the
+[release note](../releases/v0.14.9.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

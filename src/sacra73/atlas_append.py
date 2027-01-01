@@ -61,6 +61,7 @@ def batches() -> tuple[Batch, ...]:
         infancia,
         ministerio,
         relaciones,
+        samuel,
         sicar,
     )
 
@@ -73,6 +74,7 @@ def batches() -> tuple[Batch, ...]:
         sicar.BATCH,
         encuentros.BATCH,
         exodo.BATCH,
+        samuel.BATCH,
     )
 
 

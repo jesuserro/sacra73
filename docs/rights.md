@@ -570,6 +570,15 @@ no verse wording and keeps earlier rows unchanged. Dataset export remains
 denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
 an approval.
 
+## v0.14.9 Samuel, Saul and Goliath candidate
+
+The [candidate](../releases/v0.14.9.md) adds three people, one place, two events
+and one passage in an existing place. Original Spanish descriptions use CC BY
+4.0; factual identifiers and native locators use CC0 where permitted. It adds no
+source or geometry, copies no verse wording and keeps earlier rows unchanged.
+Dataset export remains denied. The
+[scope](../releases/v0.14.9-samuel-scope.json) is a candidate, not an approval.
+
 ## v0.14.7 public ministry encounters candidate
 
 The [candidate](../releases/v0.14.7.md) adds five events and four passages in

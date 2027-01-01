@@ -1,0 +1,60 @@
+{
+  "schema": "s73.samuel-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "9889cacb3fe1a51f72f424d2596fab60060470bcec810dbee0a1832967fe709f",
+  "prior": {
+    "characters_sha256": "1597e42fa8eaeb9853010dde2c9b1af6cad1c791141ce381a002a99f63a88434",
+    "events_sha256": "1c6ac95c4be6ef4354d27640308e235238976b5576523643b63cd6e8634640f1",
+    "places_sha256": "c74f67f9504379a0411fbb490e26c8db06c3f7672faca8da995257180a46c424"
+  },
+  "merged": {
+    "characters_sha256": "e9c4a34ce3f626972b0aeaf7d75538edc2d3646141ec78d41afdc1a9db67efab",
+    "events_sha256": "aec61f2bbd21f649bd885db149879e903b9d635bcbd1f7630abad217dbb4db41",
+    "places_sha256": "1df6880f4a1d47af263dc2c0c4d8509747119995aa3b719dc3e391d0b2bfa3f1"
+  },
+  "people": [
+    "samuel",
+    "saul",
+    "goliath"
+  ],
+  "events": [
+    "uncion-de-david",
+    "combate-de-david-y-goliat"
+  ],
+  "places": [
+    "valle-de-ela"
+  ],
+  "passages": [
+    [
+      "belen",
+      3
+    ]
+  ],
+  "counts": {
+    "entities": 6,
+    "people": 3,
+    "events": 2,
+    "places": 1,
+    "passages": 1,
+    "added_ranges": 32,
+    "added_roles": 17,
+    "merged_people": 45,
+    "merged_events": 44,
+    "merged_places": 26,
+    "native_ranges": 756,
+    "roles": 317,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}

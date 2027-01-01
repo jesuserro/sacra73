@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.9
+
+- [Samuel, Saúl y el combate de David y Goliat](releases/v0.14.9.md): seis fichas nuevas (Samuel, Saúl, Goliat, la unción de David, el combate de David y Goliat y el Valle de Elá) y un pasaje que enlaza Belén con la unción. El valle recoge los dos nombres que le dan las ediciones. Las 109 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.8
 
 - [Éxodo, Horeb y Sinaí](releases/v0.14.8.md): cinco fichas nuevas (Aarón, Horeb, Monte Sinaí, la zarza ardiente y la alianza y la Ley en el Sinaí), enlazadas con Moisés y, donde Éxodo los nombra, con Abraham, Isaac y Jacob. La página de acontecimientos las coloca entre los del Antiguo Testamento. Las 104 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.
