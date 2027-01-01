@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.7
+
+- [Encuentros del ministerio público](releases/v0.14.7.md): cinco acontecimientos nuevos (la samaritana en Sicar, la piscina de Jerusalén, el ciego de nacimiento, la confesión de Pedro y los diez leprosos) y cuatro pasajes que los enlazan con Sicar, Jerusalén, el Templo y Samaría. Las 99 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.6
 
 - [Sicar y Galilea](releases/v0.14.6.md): once pasajes nuevos en las fichas de Sicar, Samaría, Mar de Galilea, Cafarnaúm y Nazaret, enlazados con personas y acontecimientos que ya estaban en el Atlas. Las 99 identidades no cambian. Candidato pendiente de revisión y de decisión de derechos.

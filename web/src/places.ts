@@ -36,6 +36,7 @@ const selection: Record<string, Selection> = {
     ['MAT.21.10-11', 'entrada-en-jerusalen', 'jesus-christ'],
     ['MRK.11.11', 'entrada-en-jerusalen', 'jesus-christ'],
     ['JHN.12.12-13', 'entrada-en-jerusalen', 'jesus-christ'],
+    ['JHN.5.1-2', 'curacion-en-la-piscina-de-jerusalen', 'jesus-christ'],
   ] },
   cafarnaum: { kind: 'Ciudad', record: '678231/darmc-location-13090', rows: [
     ['MRK.1.21-22', null, 'jesus-christ'],
@@ -64,7 +65,10 @@ const selection: Record<string, Selection> = {
     ['JHN.21.1-2', null, 'jesus-christ', 'peter', 'thomas', 'nathanael'],
   ] },
   judea: { kind: 'Territorio', rows: [['LUK.1.5', null], ['LUK.2.4', null]] },
-  samaria: { kind: 'Región', rows: [['JHN.4.3-4', null], ['JHN.4.5-7', null, 'jesus-christ']] },
+  samaria: { kind: 'Región', rows: [
+    ['JHN.4.3-4', null], ['JHN.4.5-7', null, 'jesus-christ'],
+    ['LUK.17.11', 'curacion-de-diez-leprosos', 'jesus-christ'],
+  ] },
   cedron: { kind: 'Torrente', rows: [['JHN.18.1', null, 'jesus-christ']] },
   hermon: { kind: 'Monte', rows: [['DEU.3.8-9', null]] },
   egipto: { kind: 'Territorio', rows: [
@@ -74,6 +78,7 @@ const selection: Record<string, Selection> = {
     ['LUK.1.9', null, 'zacharias'],
     ['LUK.2.27-28', 'presentacion-en-el-templo', 'simeon', 'jesus-christ'],
     ['LUK.2.46', 'hallazgo-en-el-templo', 'jesus-christ'],
+    ['JHN.5.14', 'curacion-en-la-piscina-de-jerusalen', 'jesus-christ'],
   ] },
   cana: { kind: 'Aldea', rows: [
     ['JHN.2.1-2', 'bodas-de-cana', 'mary-mother', 'jesus-christ'],
@@ -86,6 +91,7 @@ const selection: Record<string, Selection> = {
   sicar: { kind: 'Ciudad', rows: [
     ['JHN.4.5-7', null, 'jesus-christ'], ['JHN.4.39-40', null, 'jesus-christ'],
     ['JHN.4.5-6', null, 'jacob', 'joseph-egypt'], ['JHN.4.39-42', null, 'jesus-christ'],
+    ['JHN.4.28-30', 'encuentro-con-la-samaritana', 'jesus-christ'],
   ] },
   nain: { kind: 'Ciudad', rows: [
     ['LUK.7.11-12', 'hijo-de-la-viuda-de-nain', 'jesus-christ'],

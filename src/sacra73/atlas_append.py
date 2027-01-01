@@ -2,8 +2,8 @@
 """Append one pinned batch of Atlas identities after the approved layers.
 
 A batch accepts one exact proposal and one exact approval record. It adds new
-people, events and places with their native ranges and documented roles, or
-new passages after the last one of an existing place. It never updates or
+people, events and places with their native ranges and documented roles, new
+passages after the last one of an existing place, or both. It never updates or
 deletes earlier rows. An exact replay is a no-op; a partial, tampered or
 unexpected revision fails closed. The default run rolls back.
 """
@@ -53,7 +53,15 @@ class Batch:
 
 def batches() -> tuple[Batch, ...]:
     """Every reviewed batch in append order."""
-    from sacra73 import betania, galilea, infancia, ministerio, relaciones, sicar
+    from sacra73 import (
+        betania,
+        encuentros,
+        galilea,
+        infancia,
+        ministerio,
+        relaciones,
+        sicar,
+    )
 
     return (
         infancia.BATCH,
@@ -62,6 +70,7 @@ def batches() -> tuple[Batch, ...]:
         betania.BATCH,
         relaciones.BATCH,
         sicar.BATCH,
+        encuentros.BATCH,
     )
 
 

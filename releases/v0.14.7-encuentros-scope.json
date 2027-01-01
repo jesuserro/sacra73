@@ -1,0 +1,69 @@
+{
+  "schema": "s73.encuentros-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "33ae22fac03a651da370f33dfdb85c861e0d6ad2ff255c79b13d5262d18e17d3",
+  "prior": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "21ef883047a83218aa71afa848e3b11ca7a164e8486582d0bcc2260e2240b53b",
+    "places_sha256": "8a50a36aae41be8fe33aaf32469e4f9d8f0508bac13b8518c7e2fa70969824d3"
+  },
+  "merged": {
+    "characters_sha256": "f480bdc3121f7dc59b10104a3085b82c409fb697dd63b00a9336ee5f1f3ecb2f",
+    "events_sha256": "ed470c4afcce41f403c84bc9893adfe98be1e2a66d480523821ea0589dd4f60b",
+    "places_sha256": "2654a10edc3bcdcb490010791a01c40c9a67613294e5a3e0c4177d05cc30eecf"
+  },
+  "people": [],
+  "events": [
+    "encuentro-con-la-samaritana",
+    "curacion-en-la-piscina-de-jerusalen",
+    "curacion-del-ciego-de-nacimiento",
+    "confesion-de-pedro",
+    "curacion-de-diez-leprosos"
+  ],
+  "places": [],
+  "passages": [
+    [
+      "sicar",
+      5
+    ],
+    [
+      "jerusalen",
+      6
+    ],
+    [
+      "templo-de-jerusalen",
+      4
+    ],
+    [
+      "samaria",
+      3
+    ]
+  ],
+  "counts": {
+    "entities": 5,
+    "people": 0,
+    "events": 5,
+    "places": 0,
+    "passages": 4,
+    "added_ranges": 48,
+    "added_roles": 28,
+    "merged_people": 41,
+    "merged_events": 40,
+    "merged_places": 23,
+    "native_ranges": 698,
+    "roles": 284,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}
