@@ -84,6 +84,7 @@ its artifacts are separate gates.
 | v0.14.7 | [Public ministry encounters](../releases/v0.14.7.md). Five undated events and four linked passages in existing places. Pending Director review. |
 | v0.14.8 | [Exodus, Horeb and Sinai](../releases/v0.14.8.md). Aaron, two unlocated mountains and two undated events. Pending Director review. |
 | v0.14.9 | [Samuel, Saul and Goliath](../releases/v0.14.9.md). Three people, the unlocated valley of Elah, two undated events and one Bethlehem passage. Pending Director review. |
+| v0.14.10 | [Egypt and Horeb](../releases/v0.14.10.md). Eleven passages in two existing places. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |

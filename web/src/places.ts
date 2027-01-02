@@ -74,6 +74,16 @@ const selection: Record<string, Selection> = {
   hermon: { kind: 'Monte', rows: [['DEU.3.8-9', null]] },
   egipto: { kind: 'Territorio', rows: [
     ['MAT.2.13-15', 'huida-a-egipto', 'joseph-husband', 'jesus-christ', 'mary-mother'],
+    ['GEN.12.10-13', null, 'abraham'],
+    ['GEN.41.39-43', null, 'joseph-egypt'],
+    ['GEN.46.5-7', null, 'jacob'],
+    ['EXO.12.1-3', 'pascua-de-egipto', 'moses', 'aaron'],
+    ['EXO.12.21-23', 'pascua-de-egipto', 'moses'],
+    ['EXO.13.3', null, 'moses'],
+    ['HOS.11.1', null],
+    ['MAT.2.19-21', null, 'joseph-husband', 'jesus-christ', 'mary-mother'],
+    ['ACT.7.9-10', null, 'joseph-egypt'],
+    ['ACT.7.12-15', null, 'jacob', 'joseph-egypt'],
   ] },
   'templo-de-jerusalen': { kind: 'templo', rows: [
     ['LUK.1.9', null, 'zacharias'],
@@ -119,7 +129,7 @@ const selection: Record<string, Selection> = {
     ['LUK.19.29', 'entrada-en-jerusalen', 'jesus-christ'],
   ] },
   // Two fichas: the passages do not say that Horeb and Sinai are the same mountain.
-  horeb: { kind: 'Monte', rows: [['EXO.3.1-6', 'zarza-ardiente', 'moses']] },
+  horeb: { kind: 'Monte', rows: [['EXO.3.1-6', 'zarza-ardiente', 'moses'], ['1KI.19.8-9', null, 'elijah']] },
   'monte-sinai': { kind: 'Monte', rows: [
     ['EXO.19.16-24', 'alianza-y-ley-en-el-sinai', 'moses', 'aaron'],
     ['EXO.24.15-18', 'alianza-y-ley-en-el-sinai', 'moses'],

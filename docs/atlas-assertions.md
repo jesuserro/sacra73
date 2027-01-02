@@ -166,6 +166,11 @@ undated events and one passage of the existing Bethlehem profile. The place kind
 `valle` is stored in lower case, as `templo` is; the site capitalizes it. See the
 [release note](../releases/v0.14.9.md).
 
+`sacra73.egipto` appends positions 2–11 of Egypt and position 2 of Horeb
+after the exact Samuel revision. The shared loader verifies both witnesses,
+the pinned rows and the navigation projection in one transaction. The default
+run rolls back. See the [release note](../releases/v0.14.10.md).
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

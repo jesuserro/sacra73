@@ -570,6 +570,15 @@ no verse wording and keeps earlier rows unchanged. Dataset export remains
 denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
 an approval.
 
+## v0.14.10 Egypt and Horeb candidate
+
+The [candidate](../releases/v0.14.10.md) adds eleven passages to existing
+places. The proposed terms cover original Spanish descriptions under CC BY 4.0
+and factual identifiers and locators under CC0 where permitted. The existing
+Torres Amat and WEBC inputs retain their terms. The [scope](../releases/v0.14.10-egipto-scope.json)
+limits distribution to static HTML and denies dataset export. Editorial review
+and a separate Director rights decision are pending.
+
 ## v0.14.9 Samuel, Saul and Goliath candidate
 
 The [candidate](../releases/v0.14.9.md) adds three people, one place, two events
