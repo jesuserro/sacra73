@@ -178,6 +178,19 @@ the projection. The [release note](../releases/v0.14.11.md) explains the
 distinction between a place mentioned in speech and the setting of an event.
 
 
+## OpenBible.info geography append
+
+The [pilot](../releases/v0.14.12.md) uses `sacra73.openbible` after the
+eleven exact Atlas batches through Jerusalem. It adds 24 uncertain rows,
+three geometry revisions, a proposal revision and a separate scoped grant.
+The earlier loader checks the complete EWKB and metadata digest, the revision
+digest and the grant scope before setting aside these locations. Replay also
+compares the supplied grant in full. Earlier null geometries retain their
+reasons. The Roman province label has no inferred year bounds. The Samaria
+confidence levels and conditional Horeb scores live in the source locators.
+The 14 modern points have source accuracy in metres. The Jordan and Sea of
+Galilee retain their Natural Earth observations.
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

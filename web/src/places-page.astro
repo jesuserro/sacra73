@@ -8,10 +8,17 @@ import { mapped as places, observationLabels } from './public-geography';
 
 const points = places.filter(place => place.shapes.some(shape => shape.role === 'modern_representative'));
 const contemporary = places.filter(place => !points.includes(place) && place.shapes.length);
-const unknown = places.filter(place => !place.shapes.length);
+const historical = places.filter(place => place.hypotheses.length);
+const unknown = places.filter(place => !place.shapes.length && !place.hypotheses.length);
+const descriptions = {
+  judea: 'Límite aproximado de la provincia romana',
+  samaria: '9 contornos de confianza de la fuente',
+  horeb: '14 candidatos si se identifica con el Sinaí',
+};
 const sections = [
   { id: 'lugares-localizados', title: 'Puntos de referencia actuales', rows: points },
   { id: 'lugares-contemporaneos', title: 'Curso y extensión contemporáneos', rows: contemporary },
+  { id: 'lugares-hipotesis', title: 'Hipótesis geográficas de OpenBible.info', rows: historical },
   { id: 'lugares-sin-determinar', title: 'Localización sin determinar', rows: unknown },
 ];
 ---
@@ -29,6 +36,7 @@ const sections = [
     <li><span class="atlas-key-point" aria-hidden="true"></span> Punto de referencia actual</li>
     <li><span class="atlas-key-course" aria-hidden="true"></span> Curso contemporáneo de un río</li>
     <li><span class="atlas-key-extent" aria-hidden="true"></span> Extensión contemporánea de un lago</li>
+    <li>Las fichas de Judea, Samaría y Horeb muestran hipótesis en mapas separados.</li>
     <li>{unknown.length} lugares de esta selección no tienen geometría y no aparecen en el mapa: {unknown.map((place, index) => <>{index ? ', ' : ''}<a href={atlasFicha('place', place.id)}>{place.name}</a></>)}.</li>
   </ul>
   <details class="atlas-jump">
@@ -42,7 +50,7 @@ const sections = [
     <ul class="atlas-index atlas-grid">
       {section.rows.map(place => <li class="atlas-card" id={place.id} aria-labelledby={place.id + '-title'}>
         <h3 id={place.id + '-title'}><a href={atlasFicha('place', place.id)}>{place.name}</a></h3>
-        <p><strong>{place.kind[0].toUpperCase() + place.kind.slice(1)}</strong> · {place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
+        <p><strong>{place.kind[0].toUpperCase() + place.kind.slice(1)}</strong> · {place.hypotheses.length ? descriptions[place.id as keyof typeof descriptions] : place.shapes.length ? place.shapes.map(shape => observationLabels[shape.role]).join(' · ') : 'Localización sin determinar'}</p>
       </li>)}
     </ul>
   </section>)}

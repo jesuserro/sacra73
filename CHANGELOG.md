@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.12
+
+- [Judea, Samaría y Horeb](releases/v0.14.12.md) incorpora 24 hipótesis de OpenBible.info. La ficha de Samaría muestra nueve contornos por separado y la de Horeb explica la identificación condicional con el Sinaí. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.11
 
 - [Jerusalén y el Templo](releases/v0.14.11.md) añade seis pasajes a cada ficha. La subida a Jerusalén, el discurso de Pedro y la oración de Ana enlazan las dos ediciones con sus respectivos lugares. Candidato pendiente de revisión y de decisión de derechos.

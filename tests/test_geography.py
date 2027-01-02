@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from sacra73 import atlas_load, geography
+from sacra73 import atlas_load, geography, openbible
 
 ROOT = atlas_load.ROOT
 SCOPE = json.loads((ROOT / "releases/v0.13.2-geography-scope.json").read_bytes())
@@ -105,3 +105,41 @@ def test_approval_must_be_exact(tmp_path: Path) -> None:
         path.write_text(json.dumps({**approval, key: value}))
         with pytest.raises(PermissionError):
             geography.read_approval(path)
+
+
+def test_openbible_scope_and_separate_grant(tmp_path: Path) -> None:
+    scope = openbible.SCOPE
+    raw = (ROOT / scope.path).read_bytes()
+    record = json.loads(raw)
+    assert record["proposal_sha256"] == scope.checksum
+    assert record["rows_sha256"] == openbible.ROWS_SHA256
+    assert record["revisions_sha256"] == openbible.REVISIONS_SHA256
+    assert record["counts"] == {"judea": 1, "samaria": 9, "horeb": 14}
+    assert record["rights"]["license"] == scope.license
+    pins = json.loads((ROOT / "web/profiles.json").read_bytes())["public"]["sha256"]
+    assert record["projection_sha256"] == pins["S73_PUBLIC_OPENBIBLE"]
+    release = json.loads((ROOT / "releases/v0.14.12.json").read_bytes())
+    entry = release["study_web"]["public_site"]["atlas_openbible"]
+    assert entry["scope_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert entry["projection"]["sha256"] == record["projection_sha256"]
+    assert entry["locations"] == sum(record["counts"].values())
+    path = tmp_path / "approval.json"
+    grant = {
+        "schema": scope.approval_schema,
+        "status": "approved-scoped",
+        "decision": "[INVENTED]",
+        "reviewer": "[INVENTED]",
+        "decided_on": "2027-01-02",
+        "proposal_sha256": scope.checksum,
+    }
+    path.write_text(json.dumps(grant))
+    assert geography.read_approval(path, scope) == grant
+    with pytest.raises(PermissionError):
+        geography.read_approval(path)
+    for field in ("reviewer", "decision", "proposal_sha256", "schema"):
+        path.write_text(json.dumps(grant | {field: ""}))
+        with pytest.raises(PermissionError):
+            geography.read_approval(path, scope)
+    path.write_bytes(geography.compact_json(proposal()))
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        geography.read_proposal(path, scope)

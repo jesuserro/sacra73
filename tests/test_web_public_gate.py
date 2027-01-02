@@ -47,6 +47,7 @@ PUBLISHED = {
     "src/components/AtlasCrumb.astro",
     "src/components/AtlasRefs.astro",
     "src/components/AtlasMap.astro",
+    "src/components/AtlasHypotheses.astro",
     "src/places-page.astro",
     "src/places.ts",
     "src/public-places.ts",
@@ -379,6 +380,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
         "S73_PUBLIC_PLACES",
         "S73_PUBLIC_RELATIONS",
         "S73_PUBLIC_GEOGRAPHY",
+        "S73_PUBLIC_OPENBIBLE",
         "S73_PUBLIC_CHRONOLOGY",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
@@ -525,6 +527,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_PLACES",
         "S73_PUBLIC_RELATIONS",
         "S73_PUBLIC_GEOGRAPHY",
+        "S73_PUBLIC_OPENBIBLE",
         "S73_PUBLIC_CHRONOLOGY",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256

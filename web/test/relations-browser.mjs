@@ -76,6 +76,23 @@ try {
     await follow(page.locator('#nazaret'), place('nazaret'));
 
     await visit('/atlas/lugares/');
+    for (const [id, count] of [['judea', 1], ['samaria', 9], ['horeb', 14]]) {
+      await follow(page.locator('#' + id), place(id));
+      const hypotheses = page.locator('.atlas-hypotheses');
+      assert.equal(await hypotheses.locator('[data-hypothesis]').count(), count);
+      assert.equal(await hypotheses.getByRole('link', { name: 'CC BY 4.0' }).count(), 1);
+      if (id === 'horeb') {
+        assert.match(await hypotheses.innerText(), /solo si se identifica/);
+        assert.equal(await hypotheses.locator('svg circle').count(), count);
+      } else {
+        assert.equal(await hypotheses.locator('svg .atlas-uncertain').count(), count);
+        if (id === 'samaria') {
+          const captions = await hypotheses.locator('figcaption').allInnerTexts();
+          for (const [i, caption] of captions.entries()) assert.ok(caption.endsWith((i + 1) * 10 + ' %'));
+        }
+      }
+      await visit('/atlas/lugares/');
+    }
     const markers = await page.locator('[data-marker]').evaluateAll(nodes => nodes.map(node => node.dataset.marker));
     assert.deepEqual([...markers].sort(), ['cafarnaum', 'hermon', 'jerusalen', 'mar-de-galilea', 'nazaret', 'rio-jordan']);
     // Rendered names are legible, inside the map and clear of one another.

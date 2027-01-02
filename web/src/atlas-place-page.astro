@@ -1,5 +1,6 @@
 ---
 import AtlasCrumb from './components/AtlasCrumb.astro';
+import AtlasHypotheses from './components/AtlasHypotheses.astro';
 import AtlasGraph from './components/AtlasGraph.astro';
 import AtlasRefs from './components/AtlasRefs.astro';
 import Study from './layouts/Study.astro';
@@ -15,7 +16,8 @@ export function getStaticPaths() {
 }
 
 const { place } = Astro.props;
-const headline = place.location ? 'Punto de referencia actual'
+const headline = place.hypotheses.length ? 'Localización sin determinar · Hipótesis geográficas'
+  : place.location ? 'Punto de referencia actual'
   : place.observations.length ? 'Localización antigua sin determinar · ' + place.observations.map(row => observationLabels[row.role]).join(' · ')
   : 'Localización sin determinar';
 ---
@@ -36,7 +38,8 @@ const headline = place.location ? 'Punto de referencia actual'
       <p>Latitud {degrees(place.location.geometry.coordinates[1], 'N', 'S')} · Longitud {degrees(place.location.geometry.coordinates[0], 'E', 'O')}</p>
       <p>Precisión aproximada de {place.location.accuracy_m} m · <a href={place.location.uri}>Pleiades {place.location.place_id}</a><br/>
         {place.location.attribution} · <a href={scope.geography.license}>CC BY 3.0</a></p>
-    </> : <p>{place.reason}</p>}
+    </> : place.hypotheses.length ? <p>En la ficha original se indicaba: «{place.reason}»</p> : <p>{place.reason}</p>}
+    {place.hypotheses.length > 0 && <AtlasHypotheses rows={place.hypotheses} />}
     {place.observations.map(row => <section class="atlas-observation" data-observation={row.role}>
       <h2>{observationLabels[row.role]}</h2>
       <p>{row.period_label}</p>
