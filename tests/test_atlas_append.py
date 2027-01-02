@@ -11,6 +11,7 @@ from sacra73 import (
     atlas_append,
     atlas_load,
     betania,
+    egipto,
     encuentros,
     exodo,
     galilea,
@@ -32,6 +33,7 @@ BATCHES = (
     encuentros.BATCH,
     exodo.BATCH,
     samuel.BATCH,
+    egipto.BATCH,
 )
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 

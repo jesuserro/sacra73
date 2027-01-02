@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.10
+
+- [Egipto y Horeb](releases/v0.14.10.md) incorpora diez pasajes de Egipto y uno de Horeb. Las 115 fichas y las 113 citas se conservan. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.9
 
 - [Samuel, Saúl y el combate de David y Goliat](releases/v0.14.9.md): seis fichas nuevas (Samuel, Saúl, Goliat, la unción de David, el combate de David y Goliat y el Valle de Elá) y un pasaje que enlaza Belén con la unción. El valle recoge los dos nombres que le dan las ediciones. Las 109 identidades anteriores se conservan. Candidato pendiente de revisión y de decisión de derechos.

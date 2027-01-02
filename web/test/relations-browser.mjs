@@ -254,7 +254,7 @@ try {
       ['nazaret', 'hallazgo-en-el-templo'], ['nazaret', 'primeros-discipulos-segun-juan'],
       ['sicar', 'encuentro-con-la-samaritana'], ['jerusalen', 'curacion-en-la-piscina-de-jerusalen'],
       ['templo-de-jerusalen', 'curacion-en-la-piscina-de-jerusalen'], ['samaria', 'curacion-de-diez-leprosos'],
-      ['horeb', 'zarza-ardiente'], ['monte-sinai', 'alianza-y-ley-en-el-sinai'],
+      ['egipto', 'pascua-de-egipto'], ['horeb', 'zarza-ardiente'], ['monte-sinai', 'alianza-y-ley-en-el-sinai'],
       ['belen', 'uncion-de-david'], ['valle-de-ela', 'combate-de-david-y-goliat']]) {
       await visit(place(from));
       await follow(page.locator('[data-atlas-ficha]'), event(to));
@@ -264,7 +264,8 @@ try {
       ...['jesus-christ', 'jacob', 'joseph-egypt'].map(id => [id, 'sicar']), ['jesus-christ', 'samaria'],
       ...['jesus-christ', 'peter', 'andrew', 'thomas', 'nathanael'].map(id => [id, 'mar-de-galilea']),
       ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret']),
-      ['moses', 'horeb'], ['moses', 'monte-sinai'], ['aaron', 'monte-sinai'],
+      ...['abraham', 'jacob', 'joseph-egypt', 'moses', 'aaron', 'joseph-husband', 'mary-mother', 'jesus-christ'].map(id => [id, 'egipto']),
+      ['elijah', 'horeb'], ['moses', 'horeb'], ['moses', 'monte-sinai'], ['aaron', 'monte-sinai'],
       ['samuel', 'belen'], ...['saul', 'david', 'goliath'].map(id => [id, 'valle-de-ela'])]) {
       await visit(person(id));
       await reverse(place(from));
@@ -292,6 +293,15 @@ try {
     }
 
     for (const edition of ['torres', 'webc']) {
+      for (const [first, last] of [
+        ['GEN.12.10', 'GEN.12.13'], ['GEN.41.39', 'GEN.41.43'], ['GEN.46.5', 'GEN.46.7'],
+        ['EXO.12.1', 'EXO.12.3'], ['EXO.12.21', 'EXO.12.23'], ['EXO.13.3', 'EXO.13.3'],
+        ['HOS.11.1', 'HOS.11.1'], ['MAT.2.19', 'MAT.2.21'], ['ACT.7.9', 'ACT.7.10'],
+        ['ACT.7.12', 'ACT.7.15'], ['1KI.19.8', '1KI.19.9'],
+      ]) {
+        await verse(edition, last, place(first.startsWith('1KI') ? 'horeb' : 'egipto'));
+        await follow(page.locator('[data-atlas-ficha]'), reader(edition, first));
+      }
       for (const [locator, path, first] of [['1SA.16.3', event('uncion-de-david'), '1SA.16.1'], ['1SA.16.13', event('uncion-de-david'), '1SA.16.12'],
         ['1SA.17.6', event('combate-de-david-y-goliat'), '1SA.17.4'], ['1SA.17.35', event('combate-de-david-y-goliat'), '1SA.17.32'],
         ['1SA.17.50', event('combate-de-david-y-goliat'), '1SA.17.48'], ['1SA.16.4', place('belen'), '1SA.16.4'],

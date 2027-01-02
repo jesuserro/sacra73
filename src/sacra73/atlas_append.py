@@ -55,6 +55,7 @@ def batches() -> tuple[Batch, ...]:
     """Every reviewed batch in append order."""
     from sacra73 import (
         betania,
+        egipto,
         encuentros,
         exodo,
         galilea,
@@ -75,6 +76,7 @@ def batches() -> tuple[Batch, ...]:
         encuentros.BATCH,
         exodo.BATCH,
         samuel.BATCH,
+        egipto.BATCH,
     )
 
 
