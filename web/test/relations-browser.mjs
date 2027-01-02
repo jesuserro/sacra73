@@ -227,8 +227,8 @@ try {
 
     // Older places gained passages: evidence, people and the linked event in both directions.
     // Each list holds the linked events per added passage, from position `first`.
-    for (const [id, first, events] of [['betania-cerca-de-jerusalen', 3, [1, 1, 1, 1, 1]], ['jerusalen', 3, [1, 1, 1, 1]], ['cana', 4, [1]],
-      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0, 1]], ['samaria', 2, [0, 1]], ['templo-de-jerusalen', 4, [1]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]], ['belen', 3, [1]]]) {
+    for (const [id, first, events] of [['betania-cerca-de-jerusalen', 3, [1, 1, 1, 1, 1]], ['jerusalen', 3, [1, 1, 1, 1, 0, 1, 1, 0, 1, 0]], ['cana', 4, [1]],
+      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0, 1]], ['samaria', 2, [0, 1]], ['templo-de-jerusalen', 4, [1, 1, 0, 0, 0, 0, 0]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]], ['belen', 3, [1]]]) {
       const added = events.length;
       await visit(place(id));
       assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|"]').count(), 2 * (first + added - 1), id);
@@ -254,6 +254,8 @@ try {
       ['nazaret', 'hallazgo-en-el-templo'], ['nazaret', 'primeros-discipulos-segun-juan'],
       ['sicar', 'encuentro-con-la-samaritana'], ['jerusalen', 'curacion-en-la-piscina-de-jerusalen'],
       ['templo-de-jerusalen', 'curacion-en-la-piscina-de-jerusalen'], ['samaria', 'curacion-de-diez-leprosos'],
+      ['jerusalen', 'crucifixion'], ['jerusalen', 'resurreccion'], ['jerusalen', 'pentecostes'],
+      ['templo-de-jerusalen', 'presentacion-en-el-templo'],
       ['egipto', 'pascua-de-egipto'], ['horeb', 'zarza-ardiente'], ['monte-sinai', 'alianza-y-ley-en-el-sinai'],
       ['belen', 'uncion-de-david'], ['valle-de-ela', 'combate-de-david-y-goliat']]) {
       await visit(place(from));
@@ -265,6 +267,8 @@ try {
       ...['jesus-christ', 'peter', 'andrew', 'thomas', 'nathanael'].map(id => [id, 'mar-de-galilea']),
       ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret']),
       ...['abraham', 'jacob', 'joseph-egypt', 'moses', 'aaron', 'joseph-husband', 'mary-mother', 'jesus-christ'].map(id => [id, 'egipto']),
+      ...['peter', 'paul'].map(id => [id, 'jerusalen']),
+      ...['anna', 'peter', 'paul'].map(id => [id, 'templo-de-jerusalen']),
       ['elijah', 'horeb'], ['moses', 'horeb'], ['moses', 'monte-sinai'], ['aaron', 'monte-sinai'],
       ['samuel', 'belen'], ...['saul', 'david', 'goliath'].map(id => [id, 'valle-de-ela'])]) {
       await visit(person(id));
@@ -293,6 +297,17 @@ try {
     }
 
     for (const edition of ['torres', 'webc']) {
+      for (const [id, first, last] of [
+        ['jerusalen', 'LUK.18.31', 'LUK.18.33'], ['jerusalen', 'LUK.23.27', 'LUK.23.28'],
+        ['jerusalen', 'LUK.24.33', 'LUK.24.35'], ['jerusalen', 'LUK.24.46', 'LUK.24.49'],
+        ['jerusalen', 'ACT.2.14', 'ACT.2.15'], ['jerusalen', 'ACT.9.26', 'ACT.9.27'],
+        ['templo-de-jerusalen', 'LUK.2.36', 'LUK.2.38'], ['templo-de-jerusalen', 'LUK.19.45', 'LUK.19.48'],
+        ['templo-de-jerusalen', 'LUK.24.52', 'LUK.24.53'], ['templo-de-jerusalen', 'JHN.2.13', 'JHN.2.17'],
+        ['templo-de-jerusalen', 'ACT.3.1', 'ACT.3.3'], ['templo-de-jerusalen', 'ACT.21.26', 'ACT.21.27'],
+      ]) {
+        await verse(edition, last, place(id));
+        await follow(page.locator('[data-atlas-ficha]'), reader(edition, first));
+      }
       for (const [first, last] of [
         ['GEN.12.10', 'GEN.12.13'], ['GEN.41.39', 'GEN.41.43'], ['GEN.46.5', 'GEN.46.7'],
         ['EXO.12.1', 'EXO.12.3'], ['EXO.12.21', 'EXO.12.23'], ['EXO.13.3', 'EXO.13.3'],

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.11
+
+- [Jerusalén y el Templo](releases/v0.14.11.md) añade seis pasajes a cada ficha. La subida a Jerusalén, el discurso de Pedro y la oración de Ana enlazan las dos ediciones con sus respectivos lugares. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.10
 
 - [Egipto y Horeb](releases/v0.14.10.md) incorpora diez pasajes de Egipto y uno de Horeb. Las 115 fichas y las 113 citas se conservan. Candidato pendiente de revisión y de decisión de derechos.
