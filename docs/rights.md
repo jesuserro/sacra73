@@ -570,6 +570,15 @@ no verse wording and keeps earlier rows unchanged. Dataset export remains
 denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
 an approval.
 
+## v0.14.11 Jerusalem and Temple candidate
+
+The [candidate](../releases/v0.14.11.md) adds twelve passages to two existing
+places. The [scope](../releases/v0.14.11-jerusalen-scope.json) proposes CC BY 4.0
+for original Spanish descriptions and CC0 where permitted for factual IDs
+and native locators. The existing Torres Amat and WEBC terms apply. Distribution
+is limited to static HTML. Dataset export is denied. Editorial review and a
+separate Director rights decision are pending.
+
 ## v0.14.10 Egypt and Horeb candidate
 
 The [candidate](../releases/v0.14.10.md) adds eleven passages to existing

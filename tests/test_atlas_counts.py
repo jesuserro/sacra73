@@ -197,6 +197,29 @@ def test_v01410_egipto_adds_passages_without_identities() -> None:
     assert egipto["proposal_sha256"] == batch.proposal_sha256
 
 
+def test_v01411_jerusalen_adds_passages_without_identities() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.10.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.11.json").read_bytes())
+    assert (ROOT / "releases/v0.14.11.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    jerusalen = site.pop("atlas_jerusalen")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    assert {key for key in graph if graph[key] != prior_graph[key]} == {
+        "ranges",
+        "roles",
+        "projection_sha256",
+        "web_version",
+    }
+    assert (graph["entities"], graph["ranges"], graph["roles"]) == (115, 802, 347)
+    batch = atlas_append.batches()[10]
+    assert (jerusalen["entities"], jerusalen["passages"]) == (0, len(batch.passages))
+    assert jerusalen["proposal_sha256"] == batch.proposal_sha256
+
+
 RANGES: list[Any] = [
     ("place", "invented", 1, "webc", "TST.1.1", "TST.1.1", ["TST.1.1"])
 ]

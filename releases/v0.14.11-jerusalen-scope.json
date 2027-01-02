@@ -1,0 +1,92 @@
+{
+  "schema": "s73.jerusalen-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "1f913fcac383b7061ec3ff5dd4446179211ccc4fac211752ebab2f1ae8120d0b",
+  "prior": {
+    "characters_sha256": "e9c4a34ce3f626972b0aeaf7d75538edc2d3646141ec78d41afdc1a9db67efab",
+    "events_sha256": "aec61f2bbd21f649bd885db149879e903b9d635bcbd1f7630abad217dbb4db41",
+    "places_sha256": "5940f6666bb3afede33b5103c01bd104f90548dee9dc3a01c6c57c530bcc55f4"
+  },
+  "merged": {
+    "characters_sha256": "e9c4a34ce3f626972b0aeaf7d75538edc2d3646141ec78d41afdc1a9db67efab",
+    "events_sha256": "aec61f2bbd21f649bd885db149879e903b9d635bcbd1f7630abad217dbb4db41",
+    "places_sha256": "63f46780c2656a1f7e5c94c1f33586a21b61724a6b89a9e81c580ad5ae7749fa"
+  },
+  "people": [],
+  "events": [],
+  "places": [],
+  "passages": [
+    [
+      "jerusalen",
+      7
+    ],
+    [
+      "jerusalen",
+      8
+    ],
+    [
+      "jerusalen",
+      9
+    ],
+    [
+      "jerusalen",
+      10
+    ],
+    [
+      "jerusalen",
+      11
+    ],
+    [
+      "jerusalen",
+      12
+    ],
+    [
+      "templo-de-jerusalen",
+      5
+    ],
+    [
+      "templo-de-jerusalen",
+      6
+    ],
+    [
+      "templo-de-jerusalen",
+      7
+    ],
+    [
+      "templo-de-jerusalen",
+      8
+    ],
+    [
+      "templo-de-jerusalen",
+      9
+    ],
+    [
+      "templo-de-jerusalen",
+      10
+    ]
+  ],
+  "counts": {
+    "entities": 0,
+    "passages": 12,
+    "added_ranges": 24,
+    "added_roles": 14,
+    "merged_people": 45,
+    "merged_events": 44,
+    "merged_places": 26,
+    "native_ranges": 802,
+    "roles": 347,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}

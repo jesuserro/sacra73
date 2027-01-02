@@ -171,6 +171,13 @@ after the exact Samuel revision. The shared loader verifies both witnesses,
 the pinned rows and the navigation projection in one transaction. The default
 run rolls back. See the [release note](../releases/v0.14.10.md).
 
+`sacra73.jerusalen` requires the exact Egypt and Horeb batch. It appends
+Jerusalem positions 7–12 and Temple positions 5–10. The two witnesses
+supply 24 native ranges. Ten person roles and four event links extend
+the projection. The [release note](../releases/v0.14.11.md) explains the
+distinction between a place mentioned in speech and the setting of an event.
+
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event
