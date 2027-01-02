@@ -87,6 +87,7 @@ its artifacts are separate gates.
 | v0.14.10 | [Egypt and Horeb](../releases/v0.14.10.md). Eleven passages in two existing places. Pending Director review. |
 | v0.14.11 | [Jerusalem and the Temple](../releases/v0.14.11.md). Twelve passages in two existing places. Pending Director review. |
 | v0.14.12 | [OpenBible.info geography](../releases/v0.14.12.md). Twenty-four uncertain locations for three existing places. Pending Director review. |
+| v0.14.13 | [Judea, Samaria and Horeb](../releases/v0.14.13.md). Twelve passages in three existing places. Pending Director review. |
 | v0.12.1 | [Character Atlas pilot](../releases/v0.12.1.md). Four partial profiles with independently checked native ranges. Pending review and scoped rights decision. |
 | v0.12.0 | [Acts connections pilot](../releases/v0.12.0.md). Eleven explicit quotations in Christological contexts. Director-approved scope. |
 | Later | Entities and chronology. Introduce sourced people, places, timelines and related links. |

@@ -61,6 +61,7 @@ def batches() -> tuple[Batch, ...]:
         galilea,
         infancia,
         jerusalen,
+        judea,
         ministerio,
         relaciones,
         samuel,
@@ -79,6 +80,7 @@ def batches() -> tuple[Batch, ...]:
         samuel.BATCH,
         egipto.BATCH,
         jerusalen.BATCH,
+        judea.BATCH,
     )
 
 

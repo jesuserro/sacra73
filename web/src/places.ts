@@ -71,10 +71,21 @@ const selection: Record<string, Selection> = {
     ['MRK.1.16-18', 'llamada-junto-al-mar', 'jesus-christ', 'peter', 'andrew'],
     ['JHN.21.1-2', null, 'jesus-christ', 'peter', 'thomas', 'nathanael'],
   ] },
-  judea: { kind: 'Territorio', rows: [['LUK.1.5', null], ['LUK.2.4', null]] },
+  judea: { kind: 'Territorio', rows: [
+    ['LUK.1.5', null], ['LUK.2.4', null],
+    ['MAT.2.21-23', null, 'joseph-husband'],
+    ['MAT.3.5-6', null, 'john-baptist'],
+    ['JHN.4.3-4', null, 'jesus-christ'],
+    ['JHN.11.7-8', null, 'jesus-christ'],
+    ['ACT.1.8', null, 'jesus-christ'],
+    ['ACT.8.1', null],
+  ] },
   samaria: { kind: 'Región', rows: [
     ['JHN.4.3-4', null], ['JHN.4.5-7', null, 'jesus-christ'],
     ['LUK.17.11', 'curacion-de-diez-leprosos', 'jesus-christ'],
+    ['ACT.1.8', null],
+    ['ACT.8.1', null],
+    ['ACT.9.31', null],
   ] },
   cedron: { kind: 'Torrente', rows: [['JHN.18.1', null, 'jesus-christ']] },
   hermon: { kind: 'Monte', rows: [['DEU.3.8-9', null]] },
@@ -141,7 +152,12 @@ const selection: Record<string, Selection> = {
     ['LUK.19.29', 'entrada-en-jerusalen', 'jesus-christ'],
   ] },
   // Two fichas: the passages do not say that Horeb and Sinai are the same mountain.
-  horeb: { kind: 'Monte', rows: [['EXO.3.1-6', 'zarza-ardiente', 'moses'], ['1KI.19.8-9', null, 'elijah']] },
+  horeb: { kind: 'Monte', rows: [
+    ['EXO.3.1-6', 'zarza-ardiente', 'moses'], ['1KI.19.8-9', null, 'elijah'],
+    ['DEU.1.6-8', null, 'moses'],
+    ['DEU.4.10-13', null, 'moses'],
+    ['DEU.9.8-10', null, 'moses'],
+  ] },
   'monte-sinai': { kind: 'Monte', rows: [
     ['EXO.19.16-24', 'alianza-y-ley-en-el-sinai', 'moses', 'aaron'],
     ['EXO.24.15-18', 'alianza-y-ley-en-el-sinai', 'moses'],

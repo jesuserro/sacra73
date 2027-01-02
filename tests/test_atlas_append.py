@@ -17,6 +17,7 @@ from sacra73 import (
     galilea,
     infancia,
     jerusalen,
+    judea,
     ministerio,
     relaciones,
     samuel,
@@ -36,6 +37,7 @@ BATCHES = (
     samuel.BATCH,
     egipto.BATCH,
     jerusalen.BATCH,
+    judea.BATCH,
 )
 PROFILES = json.loads((ROOT / "web/profiles.json").read_bytes())
 

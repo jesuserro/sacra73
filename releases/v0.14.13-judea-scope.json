@@ -1,0 +1,92 @@
+{
+  "schema": "s73.judea-scope/1",
+  "status": "candidate-pending-director-review",
+  "proposal_sha256": "8cb95199e495d9e99e84bf7094513c5902a7f330f21988f43b56bd0455d3a14b",
+  "prior": {
+    "characters_sha256": "e9c4a34ce3f626972b0aeaf7d75538edc2d3646141ec78d41afdc1a9db67efab",
+    "events_sha256": "aec61f2bbd21f649bd885db149879e903b9d635bcbd1f7630abad217dbb4db41",
+    "places_sha256": "63f46780c2656a1f7e5c94c1f33586a21b61724a6b89a9e81c580ad5ae7749fa"
+  },
+  "merged": {
+    "characters_sha256": "e9c4a34ce3f626972b0aeaf7d75538edc2d3646141ec78d41afdc1a9db67efab",
+    "events_sha256": "aec61f2bbd21f649bd885db149879e903b9d635bcbd1f7630abad217dbb4db41",
+    "places_sha256": "826271125c2e7e15903822f3a38c7af0a68370dbc3bea4bac9a85fdfab0954bd"
+  },
+  "people": [],
+  "events": [],
+  "places": [],
+  "passages": [
+    [
+      "judea",
+      3
+    ],
+    [
+      "judea",
+      4
+    ],
+    [
+      "judea",
+      5
+    ],
+    [
+      "judea",
+      6
+    ],
+    [
+      "judea",
+      7
+    ],
+    [
+      "judea",
+      8
+    ],
+    [
+      "samaria",
+      4
+    ],
+    [
+      "samaria",
+      5
+    ],
+    [
+      "samaria",
+      6
+    ],
+    [
+      "horeb",
+      3
+    ],
+    [
+      "horeb",
+      4
+    ],
+    [
+      "horeb",
+      5
+    ]
+  ],
+  "counts": {
+    "entities": 0,
+    "passages": 12,
+    "added_ranges": 24,
+    "added_roles": 8,
+    "merged_people": 45,
+    "merged_events": 44,
+    "merged_places": 26,
+    "native_ranges": 826,
+    "roles": 355,
+    "citations": 113
+  },
+  "sources": {
+    "es-torres-amat-1884": "9eee3175e3ceb54e4dd7d0dcfd66934f6b5ceefb49c76cbc71afd2625516adf1",
+    "webc": "6cf50e89acea4a906d62476877e90aede4fea828fcc57a2942f37ea4cedbcda6"
+  },
+  "rights": {
+    "descriptions": "Original Spanish descriptions by Sacra73, CC-BY-4.0.",
+    "metadata": "Factual identifiers and native locators, CC0-1.0 where permitted.",
+    "corpus": "Existing approved Torres Amat and WEBC wording only. No verse text is copied into the proposal."
+  },
+  "public_export": "denied",
+  "editorial_review": null,
+  "rights_decision": null
+}
