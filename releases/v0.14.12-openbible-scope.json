@@ -1,0 +1,50 @@
+{
+  "schema": "s73.openbible-scope/1",
+  "software_version": "0.14.12",
+  "status": "candidate-pending-director-review",
+  "coverage": "partial",
+  "source": {
+    "credit": "OpenBible.info",
+    "revision": "7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
+    "uri": "https://github.com/openbibleinfo/Bible-Geocoding-Data/blob/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
+    "blobs": {
+      "ancient.jsonl": "b127b4446c6f4ba36ec62dde290c752afeb51bf3",
+      "modern.jsonl": "9da83575127fc5aa1dab7aff61e01d4bc5ac9fdc",
+      "geometry.jsonl": "4947ca07ce7ff9f0ca9a407c611e7c4221523b1b",
+      "source.jsonl": "da2267ee47a3f2efc824d8746b56281a5227f564",
+      "geometry/g55ebd7.geometry.geojson": "2932561d17ac8b88d4ff203c6f048a602a4ee839",
+      "geometry/gf5df80.isobands.geojson": "74efa8555523e6c1d6d8fb693eef1c4c2de1b2de",
+      "geometry/a9bb03e.geojson": "ee6e5cc389447ffc6650e2645eaceb465abcd90e"
+    }
+  },
+  "rights": {
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "distribution": "static HTML only; dataset export denied"
+  },
+  "proposal_sha256": "a38e92e1b99e920bb420f25f28f1ab46870acc15a5b61e7930525693e5d39812",
+  "rows_sha256": "ac45f794216cc00d7f7ee6a23ceac695da2e93e04d8d80c106252686bd00eb2e",
+  "revisions_sha256": "20054172e45885e6b0e6c9c1904b400d5ba79d55fc8da16034a6f8c2f9315496",
+  "projection_sha256": "87c8968467b89c01a8ee91ddc46b2aa4315ef817b00f6766285b5da6e2158fac",
+  "counts": {
+    "judea": 1,
+    "samaria": 9,
+    "horeb": 14
+  },
+  "matches": {
+    "judea": [
+      "LUK.1.5",
+      "LUK.2.4"
+    ],
+    "samaria": [
+      "JHN.4.4",
+      "JHN.4.5",
+      "JHN.4.7",
+      "LUK.17.11"
+    ],
+    "horeb": [
+      "EXO.3.1",
+      "1KI.19.8"
+    ]
+  }
+}

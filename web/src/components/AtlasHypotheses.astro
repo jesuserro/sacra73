@@ -1,0 +1,69 @@
+---
+import scope from '../../../releases/v0.14.12-openbible-scope.json';
+import { frame, path } from '../atlas-map';
+import { horebBounds, type Observation } from '../geography';
+import { basemap } from '../public-geography';
+
+const { rows } = Astro.props as { rows: Observation[] };
+const first = rows[0];
+const mountain = first.place_id === 'horeb';
+const region = first.place_id === 'samaria';
+const map = frame(basemap.bounds);
+const sites = frame(horebBounds);
+const decimal = (n: number) => String(n).replace('.', ',');
+---
+<section class="atlas-hypotheses" aria-labelledby="hypotheses">
+  <h2 id="hypotheses">{mountain ? 'Candidatos para el Horeb' : region ? 'Contornos de la región de Samaría' : 'Judea · límite aproximado'}</h2>
+  {mountain ? <p>OpenBible.info propone estos puntos solo si se identifica el Horeb con el monte Sinaí. Las dos fichas siguen separadas. La puntuación de la fuente, incluso cuando es negativa, expresa una valoración, no una probabilidad. Los {first.accuracy_m} m de precisión se refieren al punto moderno.</p>
+    : region ? <p>La región (Samaria 2) se distingue de la ciudad (Samaria 1). Cada mapa muestra un contorno de la fuente. Los porcentajes indican la confianza que asigna OpenBible.info, no una probabilidad calculada por Sacra73. Los contornos se superponen.</p>
+    : <p>Provincia romana ({first.period_label}, Judea 1). El trazado es aproximado. Se distingue de la Judea del periodo persa (Judea 2) y no fija los límites del relato de Lucas.</p>}
+  <p><a href={first.uri}>OpenBible.info · {first.uri.split('/').at(-1)}</a> · revisión <a href={scope.source.uri}>{first.source_revision}</a> · <a href={scope.rights.terms}>{first.license}</a>.
+    {mountain ? ' Sacra73 separó los puntos y presenta sus coordenadas en grados decimales. La fuente cita Wikidata.' :
+      ' Sacra73 proyectó los contornos en un mapa equirectangular sobre la costa actual de Natural Earth.'}
+    {region && ' Los nueve polígonos se extrajeron por separado, en el orden de la fuente.'}
+  </p>
+  {mountain ? <>
+    <figure class="atlas-map">
+      <svg viewBox={`0 0 ${sites.width} ${sites.height}`} role="img" aria-label="Catorce candidatos para el Horeb si se identifica con el Sinaí">
+        <rect width={sites.width} height={sites.height} class="atlas-map-sea" />
+        {[33, 34, 35].map(lon => {
+          const [x] = sites.project([lon, 31]);
+          return <><line class="atlas-map-grid" x1={x} y1="0" x2={x} y2={sites.height} /><text x={x + 3} y="14">{lon}° E</text></>;
+        })}
+        {[28, 29, 30].map(lat => {
+          const [, y] = sites.project([32, lat]);
+          return <><line class="atlas-map-grid" x1="0" y1={y} x2={sites.width} y2={y} /><text x="4" y={y - 3}>{lat}° N</text></>;
+        })}
+        {rows.map(row => {
+          if (row.geometry.type !== 'Point') return null;
+          const [x, y] = sites.project(row.geometry.coordinates);
+          return <circle cx={x} cy={y} r="3" class="atlas-map-point"><title>{row.locator.split(' · ')[0]}</title></circle>;
+        })}
+      </svg>
+      <figcaption>Posiciones relativas en la cuadrícula WGS84. Los puntos próximos pueden solaparse. La lista muestra las coordenadas de cada candidato.</figcaption>
+    </figure>
+    <ol>{rows.map(row => row.geometry.type === 'Point' && <li data-hypothesis="point">
+    <strong>{row.locator.split(' · ')[0]}</strong> · {decimal(row.geometry.coordinates[1])}° N, {decimal(row.geometry.coordinates[0])}° E
+    <br/>{row.locator.slice(row.locator.indexOf(' · ') + 3)}
+  </li>)}</ol></> : <div class="atlas-contours">
+    {rows.map(row => <figure class="atlas-map" data-hypothesis="polygon">
+      <figcaption>{row.locator}</figcaption>
+      <svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={row.locator}>
+        <rect width={map.width} height={map.height} class="atlas-map-sea" />
+        <path class="atlas-map-land" fill-rule="evenodd" d={path(map, { type: 'MultiPolygon', coordinates: basemap.land })} />
+        <path class="atlas-map-water" fill-rule="evenodd" d={path(map, { type: 'MultiPolygon', coordinates: basemap.water })} />
+        <path class="atlas-uncertain" d={path(map, row.geometry)} />
+        <text x="8" y="16">33,9° E · 33,8° N</text>
+        <text x={map.width - 8} y={map.height - 8} text-anchor="end">36,5° E · 30,9° N</text>
+      </svg>
+    </figure>)}
+  </div>}
+</section>
+<style>
+  .atlas-hypotheses { overflow-wrap: anywhere; }
+  .atlas-hypotheses li { margin-block: 1rem; }
+  .atlas-contours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .atlas-contours figure { margin: 0; }
+  .atlas-contours figcaption { margin: 0 0 .5rem; }
+  .atlas-uncertain { stroke: #f5ce83; stroke-width: 2; stroke-dasharray: 4 2; fill: #f5ce83; fill-opacity: .18; }
+</style>

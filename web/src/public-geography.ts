@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import scope from '../../releases/v0.13.2-geography-scope.json';
+import pilot from '../../releases/v0.14.12-openbible-scope.json';
 import type { Bounds, Pair } from './atlas-map';
 import { validateGeography } from './geography';
 import { pinnedBytes } from './profile';
@@ -22,7 +23,13 @@ export const observations = validateGeography(
   scope.proposal_sha256, new Set(places.map(place => place.id)), basemap.bounds,
 );
 
+export const hypotheses = validateGeography(
+  pinnedBytes('S73_PUBLIC_OPENBIBLE').toString('utf8'),
+  pilot.proposal_sha256, new Set(places.map(place => place.id)), basemap.bounds, pilot.source,
+);
+
 export const observationLabels = {
+  ancient_site: 'Hipótesis de localización',
   modern_representative: 'Punto de referencia actual',
   course: 'Curso contemporáneo',
   extent: 'Extensión contemporánea',
@@ -36,5 +43,5 @@ export const mapped = places.map(place => {
       : []),
     ...own,
   ];
-  return { ...place, observations: own, shapes };
+  return { ...place, observations: own, shapes, hypotheses: hypotheses.filter(row => row.place_id === place.id) };
 });

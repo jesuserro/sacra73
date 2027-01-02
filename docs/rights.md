@@ -570,6 +570,18 @@ no verse wording and keeps earlier rows unchanged. Dataset export remains
 denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
 an approval.
 
+## v0.14.12 OpenBible.info geography candidate
+
+The [scope](../releases/v0.14.12-openbible-scope.json) covers only the
+[geography pilot](../releases/v0.14.12.md) at the pinned revision.
+Attribution on each ficha links the geometry file, revision and
+[CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). The
+candidate uses ancient KML boundaries and the verified Wikidata-based
+points. It excludes OSM-derived geometries, images and source prose.
+The general OpenBible cross-reference quarantine continues. The private
+projection is for static HTML only. Dataset export is denied. A separate
+Director decision is pending.
+
 ## v0.14.11 Jerusalem and Temple candidate
 
 The [candidate](../releases/v0.14.11.md) adds twelve passages to two existing

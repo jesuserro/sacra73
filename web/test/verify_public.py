@@ -25,6 +25,7 @@ PROFILE = json.loads((WEB / 'profiles.json').read_bytes())['public']
 COUNTS = PROFILE['atlas_counts']
 IDENTITIES = COUNTS['people'] + COUNTS['events'] + COUNTS['places']
 PLACES_GEO = json.loads((WEB.parent / 'releases/v0.12.4-places-scope.json').read_bytes())['geography']
+OPENBIBLE = json.loads((WEB.parent / 'releases/v0.14.12-openbible-scope.json').read_bytes())
 GEO_SCOPE = json.loads((WEB.parent / 'releases/v0.13.2-geography-scope.json').read_bytes())
 PRIVACY_LINKS = {
     'mailto:hello@jesuserro.com',
@@ -120,6 +121,8 @@ class Page(HTMLParser):
             self.places_external.update(place['location']['uri'] for place in pinned('S73_PUBLIC_PLACES')['places'] if place['location'])
             self.places_external.add(GEO_SCOPE['rights']['terms'])
             self.places_external.update(row['uri'] for row in pinned('S73_PUBLIC_GEOGRAPHY')['observations'])
+            self.places_external.update(row['uri'] for row in pinned('S73_PUBLIC_OPENBIBLE')['observations'])
+            self.places_external.add(OPENBIBLE['source']['uri'])
         if 'atlas' in path.parts and 'acontecimientos' in path.parts:
             self.places_external = {row['uri'] for row in pinned('S73_PUBLIC_CHRONOLOGY')['assertions']}
         self.lexical_page = lexical_page
@@ -750,8 +753,13 @@ def check_places(pages, root):
     assert not set(observed) & {place['id'] for place in located}
     points = [p for p in places if p['location'] or observed.get(p['id'], {}).get('role') == 'modern_representative']
     linear = [p for p in places if p not in points and p['id'] in observed]
-    bare = [p for p in places if p not in points and p not in linear]
-    assert cards == [place['id'] for place in points + linear + bare]
+    pilot = pinned('S73_PUBLIC_OPENBIBLE')
+    assert pilot['proposal_sha256'] == OPENBIBLE['proposal_sha256']
+    hypotheses = pilot['observations']
+    historical = [p for p in places if any(row['place_id'] == p['id'] for row in hypotheses)]
+    assert len(historical) == 3 and len(hypotheses) == 24
+    bare = [p for p in places if p not in points and p not in linear and p not in historical]
+    assert cards == [place['id'] for place in points + linear + historical + bare]
     assert [place['id'] for place in places if place['id'] in cards] == [place['id'] for place in places]
     for place in places:
         assert place['name'] in html and f'href="/atlas/lugares/{place["id"]}/"' in html
@@ -774,6 +782,36 @@ def check_places(pages, root):
             assert place['reason'] in ficha_html
         # Only an approved Pleiades point carries its credit.
         assert ('Coordenadas WGS84 de' in ficha_html) == bool(location) == (PLACES_GEO['rights'] in ficha.links)
+        if place in historical:
+            rows = [r for r in hypotheses if r['place_id'] == place['id']]
+            assert len(rows) == OPENBIBLE['counts'][place['id']]
+            assert 'OpenBible.info' in ficha_html and 'CC BY 4.0' in ficha_html
+            assert OPENBIBLE['source']['uri'] in ficha.links
+            assert ficha_html.count('data-hypothesis=') == len(rows)
+            polygons = re.findall(r'<path class="atlas-uncertain" d="([^"]+)"', ficha_html)
+            dots = re.findall(r'<circle cx="([^"]+)" cy="([^"]+)" r="3" class="atlas-map-point"', ficha_html)
+            for row in rows:
+                assert row['uri'] in ficha.links
+                if row['place_id'] == 'horeb':
+                    name, metadata = row['locator'].split(' · ', 1)
+                    assert f'>{name}</strong>' in ficha_html and metadata in ficha_html
+                else:
+                    assert row['locator'] in ficha_html
+                shape = row['geometry']
+                if shape['type'] == 'Point':
+                    lon, lat = shape['coordinates']
+                    x, y = map(float, dots.pop(0))
+                    assert abs(x - (lon - 32) * 90) <= 0.006
+                    assert abs(y - (31 - lat) * 90 / math.cos(math.radians(29))) <= 0.006
+                    assert spanish(str(lat)) + '° N, ' + spanish(str(lon)) + '° E' in ficha_html
+                else:
+                    vertices = [tuple(map(float, pair.split())) for pair in re.findall(r'[\d.]+ [\d.]+', polygons.pop(0))]
+                    source = [project_point(*pair) for ring in shape['coordinates'] for pair in ring]
+                    assert len(vertices) == len(source)
+                    assert all(abs(a - c) <= 0.006 and abs(b - d) <= 0.006 for (a, b), (c, d) in zip(vertices, source))
+            assert not polygons and not dots
+        else:
+            assert 'data-hypothesis=' not in ficha_html
         observation = observed.get(place['id'])
         if observation:
             assert observation['uri'] in ficha.links and observation['attribution'] in ficha_html
@@ -849,7 +887,7 @@ def check_places(pages, root):
     assert 'Proyección equirectangular' in html and 'sin fronteras ni reconstrucción antigua' in html
     assert GEO_SCOPE['rights']['terms'] in html and '<image' not in html
     assert PLACES_GEO['rights'] in html and PLACES_GEO['license'] in html
-    print(f'Place Atlas: {len(places)} places, 4 points, 1 course, 1 extent, {len(bare)} without geometry; map and individual fichas verified.')
+    print(f'Place Atlas: {len(places)} places, 4 points, 1 course, 1 extent, 24 hypotheses, {len(bare)} without geometry; map and individual fichas verified.')
 
 
 def check_events(pages, root):

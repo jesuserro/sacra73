@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Append the pinned contemporary geography observations to the Atlas.
+"""Append pinned geography observations to the Atlas.
 
 The loader accepts one exact proposal and one exact approval record. It adds
-three `atlas.location` rows with their source revisions and never updates or
+`atlas.location` rows with their source revisions and never updates or
 deletes. An exact replay is a no-op; anything else under the same identities
 fails closed. The default run rolls back.
 """
@@ -159,15 +159,6 @@ def compact_json(value: object) -> bytes:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode() + b"\n"
 
 
-def read_proposal(path: Path) -> dict[str, Any]:
-    raw = path.read_bytes()
-    if digest(raw) != PROPOSAL_SHA256:
-        raise ValueError("geography proposal checksum mismatch")
-    value = cast(dict[str, Any], json.loads(raw))
-    check_proposal(value)
-    return value
-
-
 def check_proposal(value: dict[str, Any]) -> None:
     if value.get("schema") != SCHEMA or value.get("coverage") != "partial":
         raise ValueError("unexpected geography proposal identity")
@@ -184,8 +175,47 @@ def check_proposal(value: dict[str, Any]) -> None:
             raise ValueError(f"unexpected geography record: {spec.place_id}")
 
 
-def read_approval(path: Path) -> dict[str, str]:
-    value = cast(dict[str, str], json.loads(path.read_bytes()))
+@dataclass(frozen=True)
+class Scope:
+    source: str
+    proposal: tuple[str, str]
+    checksum: str
+    path: str
+    license: str
+    approval_schema: str
+    projection_schema: str
+    order: tuple[str, ...]
+
+
+NATURAL = Scope(
+    SOURCE_ID,
+    PROPOSAL_ID,
+    PROPOSAL_SHA256,
+    SCOPE_PATH,
+    LICENSE,
+    APPROVAL_SCHEMA,
+    PROJECTION_SCHEMA,
+    tuple(spec.place_id for spec in FEATURES),
+)
+
+
+def read_proposal(path: Path, scope: Scope = NATURAL) -> dict[str, Any]:
+    raw = path.read_bytes()
+    if digest(raw) != scope.checksum:
+        raise ValueError("geography proposal checksum mismatch")
+    value = cast(dict[str, Any], json.loads(raw))
+    if scope == NATURAL:
+        check_proposal(value)
+    return value
+
+
+def read_approval(path: Path, scope: Scope = NATURAL) -> dict[str, str]:
+    value = cast(dict[str, Any], json.loads(path.read_bytes()))
+    check_approval(value, scope)
+    return cast(dict[str, str], value)
+
+
+def check_approval(value: dict[str, Any], scope: Scope) -> None:
     fields = {
         "schema",
         "status",
@@ -196,15 +226,19 @@ def read_approval(path: Path) -> dict[str, str]:
     }
     if (
         set(value) != fields
-        or value["schema"] != APPROVAL_SCHEMA
+        or not all(isinstance(item, str) for item in value.values())
+        or value["schema"] != scope.approval_schema
         or value["status"] != "approved-scoped"
-        or value["proposal_sha256"] != PROPOSAL_SHA256
+        or value["proposal_sha256"] != scope.checksum
         or not value["decision"].strip()
         or not value["reviewer"].strip()
     ):
         raise PermissionError("geography approval is not an exact scoped grant")
-    datetime.date.fromisoformat(value["decided_on"])
-    return value
+    if (
+        datetime.date.fromisoformat(value["decided_on"]).isoformat()
+        != value["decided_on"]
+    ):
+        raise ValueError("expected an ISO decision date")
 
 
 KEYS = tuple(
@@ -217,13 +251,13 @@ ROW_SELECT = """
            encode(ST_AsEWKB(geometry, 'NDR'), 'hex'), accuracy_m::text,
            source_revision, retrieved_on::text
     FROM atlas.location
-    WHERE source_id = 'natural-earth'
-    ORDER BY place_id COLLATE "C", source_version COLLATE "C"
+    WHERE source_id = %s
+    ORDER BY place_id COLLATE "C", source_version COLLATE "C", locator COLLATE "C"
 """
 
 
-def stored_rows(conn: Connection) -> list[Row]:
-    return conn.execute(ROW_SELECT).fetchall()
+def stored_rows(conn: Connection, scope: Scope = NATURAL) -> list[Row]:
+    return conn.execute(ROW_SELECT, (scope.source,)).fetchall()
 
 
 def rows_digest(rows: Sequence[Row]) -> str:
@@ -260,49 +294,53 @@ def expected_rows(conn: Connection, proposal: dict[str, Any]) -> list[Row]:
                 row["period_label"],
                 None,
                 found[0],
-                None,
+                str(row["accuracy_m"]) if row["accuracy_m"] is not None else None,
                 row["source_revision"],
                 row["retrieved"],
             )
         )
-    return sorted(rows, key=lambda item: (str(item[0]), str(item[2])))
+    return sorted(rows, key=lambda item: (str(item[0]), str(item[2]), str(item[3])))
 
 
-def revision_rows(proposal: dict[str, Any]) -> list[Row]:
-    rows: list[Row] = [(*PROPOSAL_ID, PROPOSAL_SHA256, SCOPE_PATH)]
+def revision_rows(proposal: dict[str, Any], scope: Scope = NATURAL) -> list[Row]:
+    rows: list[Row] = [(*scope.proposal, scope.checksum, scope.path)]
     rows += [
         (row["source_id"], row["source_version"], row["sha256"], row["uri"])
         for row in cast(list[dict[str, Any]], proposal["observations"])
     ]
-    return sorted(rows, key=repr)
+    return sorted(set(rows), key=repr)
 
 
-def approval_row(approval: dict[str, str]) -> Row:
+def approval_row(approval: dict[str, str], scope: Scope = NATURAL) -> Row:
     return (
-        *PROPOSAL_ID,
+        *scope.proposal,
         "postgis-geography",
-        LICENSE,
+        scope.license,
         approval["reviewer"],
         approval["decided_on"],
-        f"{approval['decision']} {PROPOSAL_SHA256}",
+        f"{approval['decision']} {scope.checksum}",
     )
 
 
-def _state(conn: Connection) -> tuple[list[Row], list[Row], list[Row]]:
+def state(
+    conn: Connection, scope: Scope = NATURAL
+) -> tuple[list[Row], list[Row], list[Row]]:
     revisions = conn.execute(
         """
         SELECT source_id, version, sha256, provenance_uri FROM source.revision
-        WHERE source_id IN ('natural-earth', 's73.geography')
-        """
+        WHERE source_id IN (%s, %s)
+        """,
+        (scope.source, scope.proposal[0]),
     ).fetchall()
     approvals = conn.execute(
         """
         SELECT source_id, version, format, license, reviewer, decided_on::text, scope
         FROM source.publication_approval
-        WHERE source_id IN ('natural-earth', 's73.geography')
-        """
+        WHERE source_id IN (%s, %s)
+        """,
+        (scope.source, scope.proposal[0]),
     ).fetchall()
-    return stored_rows(conn), sorted(revisions, key=repr), approvals
+    return stored_rows(conn, scope), sorted(revisions, key=repr), approvals
 
 
 def apply(
@@ -311,15 +349,20 @@ def apply(
     approval: dict[str, str],
     *,
     verify_only: bool = False,
+    scope: Scope = NATURAL,
 ) -> bool:
-    """Insert the three observations, or confirm them. Returns True on insert."""
+    """Insert the observations, or confirm them. Returns True on insert."""
+    if scope != NATURAL:
+        check_approval(approval, scope)
+        if digest(compact_json(proposal)) != scope.checksum:
+            raise ValueError("geography proposal checksum mismatch")
     wanted = expected_rows(conn, proposal)
-    revisions = revision_rows(proposal)
-    approvals = [approval_row(approval)]
-    state = _state(conn)
-    if state == (wanted, revisions, approvals):
+    revisions = revision_rows(proposal, scope)
+    approvals = [approval_row(approval, scope)]
+    current = state(conn, scope)
+    if current == (wanted, revisions, approvals):
         return False
-    if any(state) or verify_only:
+    if any(current) or verify_only:
         raise ValueError("stored geography conflicts with the exact revision")
     with conn.cursor() as cursor:
         cursor.executemany(
@@ -335,10 +378,10 @@ def apply(
                 INSERT INTO atlas.location (
                     place_id, source_id, source_version, locator, attribution,
                     license, role, status, period_label, geometry,
-                    source_revision, retrieved_on
+                    accuracy_m, source_revision, retrieved_on
                 ) VALUES (
                     %s,%s,%s,%s,%s,%s,%s,%s,%s,
-                    ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326),%s,%s
+                    ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326),%s,%s,%s
                 )
                 """,
                 (
@@ -352,16 +395,17 @@ def apply(
                     row["status"],
                     row["period_label"],
                     json.dumps(row["geometry"]),
+                    row["accuracy_m"],
                     row["source_revision"],
                     row["retrieved"],
                 ),
             )
-    if _state(conn) != (wanted, revisions, approvals):
+    if state(conn, scope) != (wanted, revisions, approvals):
         raise ValueError("geography insert did not reproduce the exact revision")
     return True
 
 
-def project(conn: Connection) -> bytes:
+def project(conn: Connection, scope: Scope = NATURAL) -> bytes:
     """Project the stored geography rows for the static build, from SQL."""
     rows = conn.execute(
         """
@@ -372,9 +416,10 @@ def project(conn: Connection) -> bytes:
         FROM atlas.location l
         JOIN source.revision r
           ON (r.source_id, r.version) = (l.source_id, l.source_version)
-        WHERE l.source_id = 'natural-earth'
-        ORDER BY l.place_id COLLATE "C"
-        """
+        WHERE l.source_id = %s
+        ORDER BY l.place_id COLLATE "C", l.locator COLLATE "C"
+        """,
+        (scope.source,),
     ).fetchall()
     names = [
         "place_id",
@@ -392,7 +437,7 @@ def project(conn: Connection) -> bytes:
         "uri",
         "sha256",
     ]
-    order = [spec.place_id for spec in FEATURES]
+    order = scope.order
     observations = sorted(
         (
             {
@@ -405,9 +450,9 @@ def project(conn: Connection) -> bytes:
     )
     return compact_json(
         {
-            "schema": PROJECTION_SCHEMA,
+            "schema": scope.projection_schema,
             "coverage": "partial",
-            "proposal_sha256": PROPOSAL_SHA256,
+            "proposal_sha256": scope.checksum,
             "observations": observations,
         }
     )
@@ -421,6 +466,7 @@ def run(
     *,
     dry_run: bool = True,
     verify_only: bool = False,
+    scope: Scope = NATURAL,
 ) -> tuple[bool, bytes]:
     """One owner transaction: check the base layers, append, check, project."""
     # atlas_load imports this module to recognise the append.
@@ -437,15 +483,25 @@ def run(
         if conn.execute("SELECT current_user").fetchone() != ("s73_owner",):
             raise PermissionError("geography changes require the owner")
         before = atlas.load(conn, *layers, verify_only=True)
-        inserted = apply(conn, proposal, approval, verify_only=verify_only)
+        if scope != NATURAL:
+            from sacra73 import atlas_append
+
+            if not all(
+                atlas_append.stored_exact(conn, batch)
+                for batch in atlas_append.batches()
+            ):
+                raise ValueError(
+                    "geography requires the exact Atlas batches through Jerusalem"
+                )
+        inserted = apply(conn, proposal, approval, verify_only=verify_only, scope=scope)
         after = atlas.load(conn, *layers, verify_only=True)
         if before.database_sha256 != after.database_sha256:
             raise ValueError("approved Atlas layers changed")
-        result = inserted, project(conn)
+        result = inserted, project(conn, scope)
     return result
 
 
-def main() -> None:
+def main(scope: Scope = NATURAL) -> None:
     from sacra73 import atlas_load as atlas
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -459,8 +515,10 @@ def main() -> None:
     output = args.output.resolve()
     if output.is_relative_to(atlas.ROOT):
         raise ValueError("the projection output must stay outside the repository")
-    proposal = read_proposal(args.proposal)
-    approval = read_approval(args.approval)
+    if output.exists():
+        raise FileExistsError(output)
+    proposal = read_proposal(args.proposal, scope)
+    approval = read_approval(args.approval, scope)
     layers = (
         atlas.read_proposal(
             args.characters,
@@ -489,6 +547,7 @@ def main() -> None:
             layers,
             dry_run=not args.apply,
             verify_only=args.verify,
+            scope=scope,
         )
     with output.open("xb") as handle:
         output.chmod(0o600)
