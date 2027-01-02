@@ -191,6 +191,15 @@ confidence levels and conditional Horeb scores live in the source locators.
 The 14 modern points have source accuracy in metres. The Jordan and Sea of
 Galilee retain their Natural Earth observations.
 
+## OpenBible.info settlement points
+
+The [v0.14.14 append](../releases/v0.14.14.md) uses `sacra73.poblaciones`
+after the exact OpenBible pilot and the Judea batch. It adds seven uncertain
+modern points for Bethlehem, Jericho, Sychar and Cana under a separate
+source identity and grant. The earlier 24 OpenBible rows and their
+projection stay pinned. Scores remain source assessments, not percentages.
+The modern precision in metres is not ancient certainty.
+
 ## Judea, Samaria and Horeb passages
 
 The [v0.14.13 batch](../releases/v0.14.13.md) uses `sacra73.judea` after

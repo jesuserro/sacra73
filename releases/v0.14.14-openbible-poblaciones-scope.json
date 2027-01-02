@@ -1,0 +1,55 @@
+{
+  "schema": "s73.openbible-poblaciones-scope/1",
+  "software_version": "0.14.14",
+  "status": "candidate-pending-director-review",
+  "coverage": "partial",
+  "source": {
+    "credit": "OpenBible.info",
+    "revision": "7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
+    "uri": "https://github.com/openbibleinfo/Bible-Geocoding-Data/blob/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
+    "modern": "https://github.com/openbibleinfo/Bible-Geocoding-Data/blob/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f/modern.jsonl",
+    "blobs": {
+      "ancient.jsonl": "b127b4446c6f4ba36ec62dde290c752afeb51bf3",
+      "modern.jsonl": "9da83575127fc5aa1dab7aff61e01d4bc5ac9fdc",
+      "geometry.jsonl": "4947ca07ce7ff9f0ca9a407c611e7c4221523b1b",
+      "source.jsonl": "da2267ee47a3f2efc824d8746b56281a5227f564"
+    },
+    "modern_sha256": "da731f6e110bac4ea66a9f037a0a31cfb11c4f1efc1206aa9e109092b2c60087"
+  },
+  "rights": {
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "distribution": "static HTML only; dataset export denied"
+  },
+  "proposal_sha256": "976f2f3d16128a86a0e0c4195736101c07d7edac2d4f1feea9480e9bd13e46fe",
+  "rows_sha256": "f52c51bff3b62c2fb67779fcaac12ee38769e43ef2135b804c8a4cff3c4a8089",
+  "revisions_sha256": "943ac15eaf5d330b1ef6158f4de82ec63c343ef14a120ad95d80efb3d507dc2d",
+  "projection_sha256": "912a1b47c9cfc4b9c769495aa4de58027a294ab36b19792d3d356c2b69f33f1f",
+  "counts": {
+    "belen": 1,
+    "jerico": 1,
+    "sicar": 2,
+    "cana": 3
+  },
+  "matches": {
+    "belen": [
+      "1SA.16.4",
+      "LUK.2.4",
+      "MAT.2.1"
+    ],
+    "jerico": [
+      "LUK.19.1",
+      "MRK.10.46",
+      "LUK.18.35",
+      "MAT.20.29"
+    ],
+    "sicar": [
+      "JHN.4.5"
+    ],
+    "cana": [
+      "JHN.2.1",
+      "JHN.4.46",
+      "JHN.21.2"
+    ]
+  }
+}

@@ -484,7 +484,7 @@ def run(
             raise PermissionError("geography changes require the owner")
         before = atlas.load(conn, *layers, verify_only=True)
         if scope != NATURAL:
-            from sacra73 import atlas_append, jerusalen
+            from sacra73 import atlas_append, jerusalen, judea, openbible, poblaciones
 
             if not all(
                 atlas_append.stored_exact(conn, batch)
@@ -493,6 +493,15 @@ def run(
                 raise ValueError(
                     "geography requires the exact Atlas batches through Jerusalem"
                 )
+            if scope == poblaciones.SCOPE:
+                if not openbible.present(conn):
+                    raise ValueError(
+                        "settlement geography requires the exact OpenBible pilot"
+                    )
+                if not atlas_append.stored_exact(conn, judea.BATCH):
+                    raise ValueError(
+                        "settlement geography requires the exact Judea batch"
+                    )
         inserted = apply(conn, proposal, approval, verify_only=verify_only, scope=scope)
         after = atlas.load(conn, *layers, verify_only=True)
         if before.database_sha256 != after.database_sha256:

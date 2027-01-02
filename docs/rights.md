@@ -570,6 +570,18 @@ no verse wording and keeps earlier rows unchanged. Dataset export remains
 denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
 an approval.
 
+## v0.14.14 Bethlehem, Jericho, Sychar and Cana candidate
+
+The [scope](../releases/v0.14.14-openbible-poblaciones-scope.json) covers only
+the [settlement points](../releases/v0.14.14.md) at the same pinned
+OpenBible.info revision. The candidate uses the factual lonlat values of
+seven modern records. Wikidata coordinates remain CC0 factual data cited
+through OpenBible. Three DAAHL points are credited with site identifiers
+and URLs; DAAHL data, prose and shapes are not copied. OSM geometries,
+images, source prose and the generic cross-reference dataset stay excluded.
+The private projection is for static HTML only. Dataset export is denied.
+A separate Director decision is pending.
+
 ## v0.14.13 Judea, Samaria and Horeb candidate
 
 The [candidate](../releases/v0.14.13.md) adds twelve passages in three

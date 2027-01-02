@@ -40,7 +40,7 @@ try {
       fails({ ...env, [key]: bad }, `${key} conflicts`);
     }
   }
-  for (const key of ['S73_PUBLIC_WEBC', 'S73_PUBLIC_OBSERVATORY', 'S73_PUBLIC_CHARACTERS', 'S73_PUBLIC_EVENTS', 'S73_PUBLIC_PLACES', 'S73_PUBLIC_GEOGRAPHY', 'S73_PUBLIC_OPENBIBLE', 'S73_PUBLIC_CHRONOLOGY', 'S73_PUBLIC_RELATIONS', ...publicInputs.filter(key => key.includes('CONNECTIONS'))]) {
+  for (const key of ['S73_PUBLIC_WEBC', 'S73_PUBLIC_OBSERVATORY', 'S73_PUBLIC_CHARACTERS', 'S73_PUBLIC_EVENTS', 'S73_PUBLIC_PLACES', 'S73_PUBLIC_GEOGRAPHY', 'S73_PUBLIC_OPENBIBLE', 'S73_PUBLIC_POBLACIONES', 'S73_PUBLIC_CHRONOLOGY', 'S73_PUBLIC_RELATIONS', ...publicInputs.filter(key => key.includes('CONNECTIONS'))]) {
     const result = spawnSync('npm', ['run', 'build', '--', '--outDir', output], {
       env: { ...clean, [key]: bad }, encoding: 'utf8',
     });

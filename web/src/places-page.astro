@@ -14,6 +14,10 @@ const descriptions = {
   judea: 'Límite aproximado de la provincia romana',
   samaria: '9 contornos de confianza de la fuente',
   horeb: '14 candidatos si se identifica con el Sinaí',
+  belen: 'Punto moderno de Belén, sin fijar el nacimiento',
+  jerico: 'Tell el Alayiq, distinto de Tell es Sultan',
+  sicar: 'Dos candidatos: Tell Balatah y Askar',
+  cana: 'Tres candidatos; ninguno es definitivo',
 };
 const sections = [
   { id: 'lugares-localizados', title: 'Puntos de referencia actuales', rows: points },
@@ -36,7 +40,7 @@ const sections = [
     <li><span class="atlas-key-point" aria-hidden="true"></span> Punto de referencia actual</li>
     <li><span class="atlas-key-course" aria-hidden="true"></span> Curso contemporáneo de un río</li>
     <li><span class="atlas-key-extent" aria-hidden="true"></span> Extensión contemporánea de un lago</li>
-    <li>Las fichas de Judea, Samaría y Horeb muestran hipótesis en mapas separados.</li>
+    <li>Las fichas de Judea, Samaría, Horeb, Belén, Jericó, Sicar y Caná muestran hipótesis en mapas separados.</li>
     <li>{unknown.length} lugares de esta selección no tienen geometría y no aparecen en el mapa: {unknown.map((place, index) => <>{index ? ', ' : ''}<a href={atlasFicha('place', place.id)}>{place.name}</a></>)}.</li>
   </ul>
   <details class="atlas-jump">
