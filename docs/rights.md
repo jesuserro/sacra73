@@ -570,6 +570,16 @@ no verse wording and keeps earlier rows unchanged. Dataset export remains
 denied. The [scope](../releases/v0.14.8-exodo-scope.json) is a candidate, not
 an approval.
 
+## v0.14.13 Judea, Samaria and Horeb candidate
+
+The [candidate](../releases/v0.14.13.md) adds twelve passages in three
+existing places. The [scope](../releases/v0.14.13-judea-scope.json)
+proposes CC BY 4.0 for original Spanish descriptions and CC0 where
+permitted for factual identifiers and native locators. The existing
+Torres Amat and WEBC terms apply. The OpenBible geography retains its
+separate terms. Distribution is limited to static HTML. Dataset export
+is denied. Editorial review and a Director rights decision are pending.
+
 ## v0.14.12 OpenBible.info geography candidate
 
 The [scope](../releases/v0.14.12-openbible-scope.json) covers only the

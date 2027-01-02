@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.13
+
+- [Judea, Samaría y Horeb](releases/v0.14.13.md) incorpora doce pasajes en las dos ediciones. Las fichas distinguen el anuncio del testimonio en Hechos de la dispersión posterior y recogen tres recuerdos de Moisés en Deuteronomio. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.12
 
 - [Judea, Samaría y Horeb](releases/v0.14.12.md) incorpora 24 hipótesis de OpenBible.info. La ficha de Samaría muestra nueve contornos por separado y la de Horeb explica la identificación condicional con el Sinaí. Candidato pendiente de revisión y de decisión de derechos.

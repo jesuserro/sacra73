@@ -484,11 +484,11 @@ def run(
             raise PermissionError("geography changes require the owner")
         before = atlas.load(conn, *layers, verify_only=True)
         if scope != NATURAL:
-            from sacra73 import atlas_append
+            from sacra73 import atlas_append, jerusalen
 
             if not all(
                 atlas_append.stored_exact(conn, batch)
-                for batch in atlas_append.batches()
+                for batch in (*jerusalen.BATCH.after, jerusalen.BATCH)
             ):
                 raise ValueError(
                     "geography requires the exact Atlas batches through Jerusalem"

@@ -191,6 +191,16 @@ confidence levels and conditional Horeb scores live in the source locators.
 The 14 modern points have source accuracy in metres. The Jordan and Sea of
 Galilee retain their Natural Earth observations.
 
+## Judea, Samaria and Horeb passages
+
+The [v0.14.13 batch](../releases/v0.14.13.md) uses `sacra73.judea` after
+the exact Jerusalem batch. The OpenBible layer has its own grant and
+still requires the eleven batches through Jerusalem. Its verification
+works before and after the new passage append. The two regional fichas
+each link to Acts 1,8 and 8,1. The first describes future testimony and
+the second reports dispersion. The three Horeb passages record what
+Moses recalls in Deuteronomy.
+
 ## Approved layer storage
 
 Changeset `008-atlas-layers` loads the already approved character, event

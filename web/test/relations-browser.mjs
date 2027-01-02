@@ -245,7 +245,8 @@ try {
     // Older places gained passages: evidence, people and the linked event in both directions.
     // Each list holds the linked events per added passage, from position `first`.
     for (const [id, first, events] of [['betania-cerca-de-jerusalen', 3, [1, 1, 1, 1, 1]], ['jerusalen', 3, [1, 1, 1, 1, 0, 1, 1, 0, 1, 0]], ['cana', 4, [1]],
-      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0, 1]], ['samaria', 2, [0, 1]], ['templo-de-jerusalen', 4, [1, 1, 0, 0, 0, 0, 0]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]], ['belen', 3, [1]]]) {
+      ['cafarnaum', 2, [1, 0, 1]], ['sicar', 3, [0, 0, 1]], ['samaria', 2, [0, 1, 0, 0, 0]],
+      ['judea', 3, [0, 0, 0, 0, 0, 0]], ['horeb', 3, [0, 0, 0]], ['templo-de-jerusalen', 4, [1, 1, 0, 0, 0, 0, 0]], ['mar-de-galilea', 2, [1, 1, 0]], ['nazaret', 3, [0, 1, 1]], ['belen', 3, [1]]]) {
       const added = events.length;
       await visit(place(id));
       assert.equal(await page.locator('#grafo [data-graph-range^="place|' + id + '|"]').count(), 2 * (first + added - 1), id);
@@ -281,6 +282,7 @@ try {
     }
     for (const [id, from] of [...['lazarus-bethany', 'martha', 'mary-bethany'].map(id => [id, 'betania-cerca-de-jerusalen']),
       ...['jesus-christ', 'jacob', 'joseph-egypt'].map(id => [id, 'sicar']), ['jesus-christ', 'samaria'],
+      ...['joseph-husband', 'john-baptist', 'jesus-christ'].map(id => [id, 'judea']),
       ...['jesus-christ', 'peter', 'andrew', 'thomas', 'nathanael'].map(id => [id, 'mar-de-galilea']),
       ['jesus-christ', 'cafarnaum'], ...['jesus-christ', 'mary-mother', 'philip', 'nathanael'].map(id => [id, 'nazaret']),
       ...['abraham', 'jacob', 'joseph-egypt', 'moses', 'aaron', 'joseph-husband', 'mary-mother', 'jesus-christ'].map(id => [id, 'egipto']),
@@ -315,6 +317,12 @@ try {
 
     for (const edition of ['torres', 'webc']) {
       for (const [id, first, last] of [
+        ['judea', 'MAT.2.21', 'MAT.2.23'], ['judea', 'MAT.3.5', 'MAT.3.6'],
+        ['judea', 'JHN.4.3', 'JHN.4.4'], ['judea', 'JHN.11.7', 'JHN.11.8'],
+        ['judea', 'ACT.1.8', 'ACT.1.8'], ['judea', 'ACT.8.1', 'ACT.8.1'],
+        ['samaria', 'ACT.1.8', 'ACT.1.8'], ['samaria', 'ACT.8.1', 'ACT.8.1'],
+        ['samaria', 'ACT.9.31', 'ACT.9.31'],
+        ['horeb', 'DEU.1.6', 'DEU.1.8'], ['horeb', 'DEU.4.10', 'DEU.4.13'], ['horeb', 'DEU.9.8', 'DEU.9.10'],
         ['jerusalen', 'LUK.18.31', 'LUK.18.33'], ['jerusalen', 'LUK.23.27', 'LUK.23.28'],
         ['jerusalen', 'LUK.24.33', 'LUK.24.35'], ['jerusalen', 'LUK.24.46', 'LUK.24.49'],
         ['jerusalen', 'ACT.2.14', 'ACT.2.15'], ['jerusalen', 'ACT.9.26', 'ACT.9.27'],
