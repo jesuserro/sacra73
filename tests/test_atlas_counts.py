@@ -244,6 +244,28 @@ def test_v01413_judea_adds_passages_without_identities() -> None:
     assert judea["proposal_sha256"] == batch.proposal_sha256
 
 
+def test_v01414_poblaciones_adds_settlement_points() -> None:
+    previous = json.loads((ROOT / "releases/v0.14.13.json").read_bytes())
+    release = json.loads((ROOT / "releases/v0.14.14.json").read_bytes())
+    assert (ROOT / "releases/v0.14.14.md").is_file()
+    site, prior_site = (r["study_web"]["public_site"] for r in (release, previous))
+    poblaciones = site.pop("atlas_poblaciones")
+    graph, prior_graph = site.pop("atlas_graph"), prior_site.pop("atlas_graph")
+    for field in ("software_version", "release_kind", "dataset_changes"):
+        release.pop(field)
+        previous.pop(field)
+    assert release == previous
+    assert {key for key in graph if graph[key] != prior_graph[key]} == {"web_version"}
+    assert (graph["entities"], graph["ranges"], graph["roles"], graph["citations"]) == (
+        115,
+        826,
+        355,
+        113,
+    )
+    assert poblaciones["locations"] == 7 and poblaciones["places"] == 4
+    assert poblaciones["web_version"] == "0.14.14"
+
+
 RANGES: list[Any] = [
     ("place", "invented", 1, "webc", "TST.1.1", "TST.1.1", ["TST.1.1"])
 ]

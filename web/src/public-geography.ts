@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import scope from '../../releases/v0.13.2-geography-scope.json';
 import pilot from '../../releases/v0.14.12-openbible-scope.json';
+import settlements from '../../releases/v0.14.14-openbible-poblaciones-scope.json';
 import type { Bounds, Pair } from './atlas-map';
-import { validateGeography } from './geography';
+import { validateGeography, validateSettlements } from './geography';
 import { pinnedBytes } from './profile';
 import { places } from './public-places';
 
@@ -23,10 +24,16 @@ export const observations = validateGeography(
   scope.proposal_sha256, new Set(places.map(place => place.id)), basemap.bounds,
 );
 
-export const hypotheses = validateGeography(
-  pinnedBytes('S73_PUBLIC_OPENBIBLE').toString('utf8'),
-  pilot.proposal_sha256, new Set(places.map(place => place.id)), basemap.bounds, pilot.source,
-);
+export const hypotheses = [
+  ...validateGeography(
+    pinnedBytes('S73_PUBLIC_OPENBIBLE').toString('utf8'),
+    pilot.proposal_sha256, new Set(places.map(place => place.id)), basemap.bounds, pilot.source,
+  ),
+  ...validateSettlements(
+    pinnedBytes('S73_PUBLIC_POBLACIONES').toString('utf8'),
+    settlements.proposal_sha256, new Set(places.map(place => place.id)), basemap.bounds, settlements.source.revision,
+  ),
+];
 
 export const observationLabels = {
   ancient_site: 'Hipótesis de localización',

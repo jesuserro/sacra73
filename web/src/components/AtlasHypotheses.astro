@@ -1,18 +1,58 @@
 ---
 import scope from '../../../releases/v0.14.12-openbible-scope.json';
+import settlements from '../../../releases/v0.14.14-openbible-poblaciones-scope.json';
 import { frame, path } from '../atlas-map';
 import { horebBounds, type Observation } from '../geography';
 import { basemap } from '../public-geography';
 
 const { rows } = Astro.props as { rows: Observation[] };
 const first = rows[0];
+const settlement = first.source_id === 'openbible-poblaciones';
 const mountain = first.place_id === 'horeb';
 const region = first.place_id === 'samaria';
 const map = frame(basemap.bounds);
 const sites = frame(horebBounds);
 const decimal = (n: number) => String(n).replace('.', ',');
+const titles = {
+  belen: 'Punto moderno de Belén',
+  jerico: 'Punto moderno de Jericó',
+  sicar: 'Candidatos para Sicar',
+  cana: 'Candidatos para Caná',
+} as const;
+const notes = {
+  belen: 'El punto moderno de Belén (Bethlehem 1) no fija el lugar exacto del nacimiento. Bethlehem 2 y Bethlehem 3 quedan fuera. La geometría antigua de OSM no se usa.',
+  jerico: 'Tell el Alayiq corresponde a Jericho 2 de los Evangelios. Se distingue de Tell es Sultan (Jericho 1) y no fija el lugar de un episodio concreto.',
+  sicar: 'Tell Balatah y Askar son candidatos alternativos. La puntuación de la fuente expresa una valoración, no un porcentaje.',
+  cana: 'Horbat Qana, Kefr Kenna y Ain Qana son alternativas. No hay un punto definido de Caná ni del milagro. La puntuación de la fuente no es un porcentaje.',
+} as const;
 ---
-<section class="atlas-hypotheses" aria-labelledby="hypotheses">
+{settlement ? <section class="atlas-hypotheses" aria-labelledby="hypotheses">
+  <h2 id="hypotheses">{titles[first.place_id as keyof typeof titles]}</h2>
+  <p>{notes[first.place_id as keyof typeof notes]} La precisión en metros corresponde al punto moderno, no a una certeza antigua. La localización bíblica sigue sin determinar.</p>
+  <p><a href={settlements.source.modern}>OpenBible.info · modern.jsonl</a> · revisión <a href={settlements.source.uri}>{first.source_revision}</a> · <a href={settlements.rights.terms}>{first.license}</a>.
+    Sacra73 transforma las coordenadas lonlat de la fuente en puntos WGS84 y las presenta en grados decimales. Wikidata aporta coordenadas factuales CC0. Los puntos DAAHL se citan por identificador y URL del sitio, sin copiar su base de datos.
+  </p>
+  <figure class="atlas-map">
+    <svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={titles[first.place_id as keyof typeof titles] + ', hipótesis incierta'}>
+      <rect width={map.width} height={map.height} class="atlas-map-sea" />
+      <path class="atlas-map-land" fill-rule="evenodd" d={path(map, { type: 'MultiPolygon', coordinates: basemap.land })} />
+      <path class="atlas-map-water" fill-rule="evenodd" d={path(map, { type: 'MultiPolygon', coordinates: basemap.water })} />
+      {rows.map(row => {
+        if (row.geometry.type !== 'Point') return null;
+        const [x, y] = map.project(row.geometry.coordinates);
+        return <circle cx={x} cy={y} r="4" class="atlas-map-point atlas-uncertain-point"><title>{row.locator.split(' · ')[0]}</title></circle>;
+      })}
+      <text x="8" y="16">33,9° E · 33,8° N</text>
+      <text x={map.width - 8} y={map.height - 8} text-anchor="end">36,5° E · 30,9° N</text>
+    </svg>
+    <figcaption>Hipótesis incierta sobre la costa actual. El mapa no reconstruye la geografía antigua ni usa un servicio externo.</figcaption>
+  </figure>
+  <ol>{rows.map(row => row.geometry.type === 'Point' && <li data-hypothesis="point">
+    <strong>{row.locator.split(' · ')[0]}</strong> · {decimal(row.geometry.coordinates[1])}° N, {decimal(row.geometry.coordinates[0])}° E
+    <br/>{row.locator.slice(row.locator.indexOf(' · ') + 3)}
+    <br/><a href={row.uri}>{row.uri.includes('wikidata') ? 'Wikidata' : 'DAAHL'} · {row.uri.split('/').at(-1)}</a>
+  </li>)}</ol>
+</section> : <section class="atlas-hypotheses" aria-labelledby="hypotheses">
   <h2 id="hypotheses">{mountain ? 'Candidatos para el Horeb' : region ? 'Contornos de la región de Samaría' : 'Judea · límite aproximado'}</h2>
   {mountain ? <p>OpenBible.info propone estos puntos solo si se identifica el Horeb con el monte Sinaí. Las dos fichas siguen separadas. La puntuación de la fuente, incluso cuando es negativa, expresa una valoración, no una probabilidad. Los {first.accuracy_m} m de precisión se refieren al punto moderno.</p>
     : region ? <p>La región (Samaria 2) se distingue de la ciudad (Samaria 1). Cada mapa muestra un contorno de la fuente. Los porcentajes indican la confianza que asigna OpenBible.info, no una probabilidad calculada por Sacra73. Los contornos se superponen.</p>
@@ -58,7 +98,7 @@ const decimal = (n: number) => String(n).replace('.', ',');
       </svg>
     </figure>)}
   </div>}
-</section>
+</section>}
 <style>
   .atlas-hypotheses { overflow-wrap: anywhere; }
   .atlas-hypotheses li { margin-block: 1rem; }
@@ -66,4 +106,5 @@ const decimal = (n: number) => String(n).replace('.', ',');
   .atlas-contours figure { margin: 0; }
   .atlas-contours figcaption { margin: 0 0 .5rem; }
   .atlas-uncertain { stroke: #f5ce83; stroke-width: 2; stroke-dasharray: 4 2; fill: #f5ce83; fill-opacity: .18; }
+  .atlas-uncertain-point { fill: #f5ce83; stroke: #f5ce83; }
 </style>

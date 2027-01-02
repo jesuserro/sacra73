@@ -141,6 +141,7 @@ PUBLISHED = {
     "test/events.mjs",
     "test/public-profile.mjs",
     "test/relations-browser.mjs",
+    "test/poblaciones-browser.mjs",
     "test/graph-browser.mjs",
     "test/verify_indexes.py",
 }
@@ -381,6 +382,7 @@ def test_v080_public_torres_scope_and_pins() -> None:
         "S73_PUBLIC_RELATIONS",
         "S73_PUBLIC_GEOGRAPHY",
         "S73_PUBLIC_OPENBIBLE",
+        "S73_PUBLIC_POBLACIONES",
         "S73_PUBLIC_CHRONOLOGY",
         *[
             "S73_PUBLIC_CONNECTIONS_" + code
@@ -528,6 +530,7 @@ def test_v090_public_atlas_scope_and_pin() -> None:
         "S73_PUBLIC_RELATIONS",
         "S73_PUBLIC_GEOGRAPHY",
         "S73_PUBLIC_OPENBIBLE",
+        "S73_PUBLIC_POBLACIONES",
         "S73_PUBLIC_CHRONOLOGY",
     ]
     assert profile["sha256"]["S73_PUBLIC_OBSERVATORY"] == OBSERVATORY_SHA256

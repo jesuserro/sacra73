@@ -1086,11 +1086,13 @@ def _without_geography(
     and makes it fail.
     """
     index = [table for table, _ in TABLES].index("location")
-    from sacra73 import openbible
+    from sacra73 import openbible, poblaciones
 
     sources: set[str] = set()
     if openbible.present(conn):
         sources.add(openbible.SCOPE.source)
+    if poblaciones.present(conn):
+        sources.add(poblaciones.SCOPE.source)
     if any(row[1] == geography.SOURCE_ID for row in actual[index]) and (
         geography.rows_digest(geography.stored_rows(conn)) == geography.ROWS_SHA256
     ):

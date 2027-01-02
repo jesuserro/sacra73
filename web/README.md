@@ -177,6 +177,7 @@ export S73_PUBLIC_CONNECTIONS_ACT="$S73_PUBLIC_DIR/acts-connections.json"
 export S73_PUBLIC_RELATIONS="$S73_PUBLIC_DIR/relations.json"
 export S73_PUBLIC_GEOGRAPHY="$S73_PUBLIC_DIR/geography-projection.json"
 export S73_PUBLIC_OPENBIBLE="$S73_PUBLIC_DIR/openbible-projection.json"
+export S73_PUBLIC_POBLACIONES="$S73_PUBLIC_DIR/poblaciones-projection.json"
 export S73_TEST_SITE=/path/outside/repo/public-site
 npm ci --offline --ignore-scripts --no-audit --no-fund
 npm run build -- --outDir "$S73_TEST_SITE"

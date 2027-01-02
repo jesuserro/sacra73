@@ -100,6 +100,7 @@
       "S73_PUBLIC_RELATIONS": "494ffb2e0a1ec5cfc5b813d3b00a831036774cc59b24c10154fe88d873ae0866",
       "S73_PUBLIC_GEOGRAPHY": "8601ccddda48c44f253d209e73a87bd580348114c125a959cd19ebfe3a1f8a06",
       "S73_PUBLIC_OPENBIBLE": "87c8968467b89c01a8ee91ddc46b2aa4315ef817b00f6766285b5da6e2158fac",
+      "S73_PUBLIC_POBLACIONES": "912a1b47c9cfc4b9c769495aa4de58027a294ab36b19792d3d356c2b69f33f1f",
       "S73_PUBLIC_CHRONOLOGY": "9edf5e8e27b37b87eeb24f9fe8ba46cc179a18bcaf96163536640f0cf008791b"
     },
     "pages": 275,
@@ -115,7 +116,7 @@
       "event_passages": 118,
       "event_links": 466,
       "event_people": 190,
-      "places_without_geometry": 17
+      "places_without_geometry": 13
     },
     "witness_counts": {
       "torres": [

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.14
+
+- [Belén, Jericó, Sicar y Caná](releases/v0.14.14.md) incorpora siete puntos modernos de OpenBible.info. Las fichas distinguen el punto de Belén del lugar del nacimiento, Tell el Alayiq de Tell es Sultan, y presentan las alternativas de Sicar y Caná como hipótesis. Candidato pendiente de revisión y de decisión de derechos.
+
 ## v0.14.13
 
 - [Judea, Samaría y Horeb](releases/v0.14.13.md) incorpora doce pasajes en las dos ediciones. Las fichas distinguen el anuncio del testimonio en Hechos de la dispersión posterior y recogen tres recuerdos de Moisés en Deuteronomio. Candidato pendiente de revisión y de decisión de derechos.

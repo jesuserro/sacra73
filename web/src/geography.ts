@@ -35,6 +35,13 @@ function positions(value: unknown, depth: number, bounds: Bounds): void {
 export const horebBounds: Bounds = [32, 27, 36, 31];
 const DEPTH = { Point: 0, LineString: 1, MultiLineString: 2, Polygon: 2, MultiPolygon: 3 };
 
+const SETTLEMENTS = {
+  belen: { count: 1, scores: false },
+  jerico: { count: 1, scores: false },
+  sicar: { count: 2, scores: true },
+  cana: { count: 3, scores: true },
+} as const;
+
 export function validateGeography(raw: string, proposal: string, places: Set<string>, bounds: Bounds,
   pilot?: { revision: string; uri: string }): Observation[] {
   const data = JSON.parse(raw);
@@ -77,5 +84,39 @@ export function validateGeography(raw: string, proposal: string, places: Set<str
     positions(row.geometry.coordinates, DEPTH[row.geometry.type], pilot && row.place_id === 'horeb' ? horebBounds : bounds);
   }
   if (pilot) check(counts.judea === 1 && counts.samaria === 9 && counts.horeb === 14);
+  return data.observations;
+}
+
+export function validateSettlements(raw: string, proposal: string, places: Set<string>, bounds: Bounds,
+  revision: string): Observation[] {
+  const data = JSON.parse(raw);
+  check(raw.endsWith('}\n'));
+  fields(data, 'coverage observations proposal_sha256 schema');
+  check(data.schema === 's73.openbible-poblaciones-projection/1' && data.coverage === 'partial');
+  check(data.proposal_sha256 === proposal && Array.isArray(data.observations) && data.observations.length === 7);
+  const seen = new Set<string>();
+  const counts = { belen: 0, jerico: 0, sicar: 0, cana: 0 };
+  for (const row of data.observations as Observation[]) {
+    fields(row, 'accuracy_m attribution geometry license locator period_label place_id retrieved role sha256 source_id source_revision source_version status uri');
+    check(places.has(row.place_id) && !seen.has(row.locator));
+    seen.add(row.locator);
+    for (const value of [row.source_version, row.locator, row.attribution, row.source_revision]) text(value);
+    check(/^\d{4}-\d\d-\d\d$/.test(row.retrieved) && /^[a-f0-9]{64}$/.test(row.sha256));
+    check(row.source_id === 'openbible-poblaciones' && row.status === 'uncertain');
+    check(row.attribution === 'OpenBible.info' && row.license === 'CC BY 4.0');
+    check(row.source_revision === revision && row.role === 'ancient_site' && row.period_label === null);
+    check(typeof row.accuracy_m === 'number' && row.accuracy_m > 0);
+    check(Object.hasOwn(SETTLEMENTS, row.place_id));
+    const id = row.place_id as keyof typeof SETTLEMENTS;
+    counts[id]++;
+    check(row.source_version.startsWith(revision + '/modern.jsonl#'));
+    check(row.uri.startsWith('https://www.wikidata.org/wiki/Q') || row.uri.startsWith('https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo='));
+    check(SETTLEMENTS[id].scores === row.locator.includes('puntuación de la fuente'));
+    check(row.locator.includes('precisión moderna ' + row.accuracy_m + ' m'));
+    fields(row.geometry, 'coordinates type');
+    check(row.geometry.type === 'Point');
+    positions(row.geometry.coordinates, 0, bounds);
+  }
+  check(counts.belen === 1 && counts.jerico === 1 && counts.sicar === 2 && counts.cana === 3);
   return data.observations;
 }
